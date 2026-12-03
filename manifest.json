@@ -1,16 +1,410 @@
-{
-  "name": "Mahmoud Shahata - Music & Reflections",
-  "short_name": "Mahmoud Shahata",
-  "start_url": "/mahmoudshahata757-bit.solid-dollop/",
-  "display": "standalone",
-  "background_color": "#0b0d12",
-  "theme_color": "#0b0d12",
-  "orientation": "portrait",
-  "icons": [
-    {
-      "src": "https://cdn-icons-png.flaticon.com/512/3844/3844724.png",
-      "sizes": "512x512",
-      "type": "image/png"
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمود شحاتة | موسيقى وتأملات فلسفية</title>
+  <meta name="description" content="مساحة مستقلة للموسيقى الوترية الحزينة ذات الطابع المصري والتأملات الفلسفية العميقة." />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131720;
+      --surface-2: #191f2c;
+      --border: #232a3a;
+      --primary: #60a5fa;
+      --accent: #a78bfa;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #4ade80;
     }
-  ]
-}
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top right, #161d2f 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.85;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 13, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 30px 18px 60px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #151b28, #0f131c);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 38px 24px;
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(96, 165, 250, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 24px;
+      font-size: 1.03rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #3b82f6, #6366f1);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-install {
+      background: rgba(74, 222, 128, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      display: none;
+    }
+
+    #status-msg {
+      color: var(--success);
+      font-size: 0.88rem;
+      margin-top: 12px;
+      min-height: 22px;
+    }
+
+    .section-title {
+      font-size: 1.32rem;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .audio-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 34px;
+    }
+
+    .track {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-top: 12px;
+      gap: 12px;
+    }
+
+    .track-info strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .track-info span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .play-btn {
+      background: var(--primary);
+      color: #0b0d12;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: #1e2534;
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      list-style: none;
+    }
+
+    details p {
+      margin-top: 12px;
+      color: #cbd5e1;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">محمود شحاتة</div>
+      <div class="nav-links">
+        <a href="#music">الموسيقى</a>
+        <a href="#philosophy">الفلسفة</a>
+        <a href="#about">عن المساحة</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <span class="badge">مساحة إبداعية مستقلة • PWA</span>
+      <h1>أهلاً بك في عالم محمود شحاتة</h1>
+      <p>هنا تجتمع الألحان الوترية الحزينة ذات الطابع المصري الأصيل مع الأسئلة الفلسفية المفتوحة حول الوعي، والروح، وإدراك الحياة.</p>
+      <div class="hero-actions">
+        <a href="#music" class="btn btn-primary">استمع للتجارب الصوتية</a>
+        <button id="install-btn" class="btn btn-install" onclick="installApp()">تثبيت كتطبيق</button>
+        <button class="btn btn-outline" onclick="shareSite()">مشاركة رابط الموقع</button>
+      </div>
+      <div id="status-msg"></div>
+    </section>
+
+    <h2 class="section-title" id="music">الموسيقى والتجارب الصوتية</h2>
+    <div class="audio-box">
+      <p style="color: var(--muted);">مقطوعات وتجارب صوتية تمزج بين الشجن المصري والتوزيع الوتري الهادئ:</p>
+      <div class="track">
+        <div class="track-info">
+          <strong>لحن وتري حزين — تجربة أولى</strong>
+          <span>توزيع وتريات • طابع مصري درامي</span>
+        </div>
+        <button class="play-btn" onclick="playSample(this, 220, 164.81)">تشغيل نغمة</button>
+      </div>
+      <div class="track">
+        <div class="track-info">
+          <strong>سكون الليل — تأمل موسيقي</strong>
+          <span>إيقاع هادئ • مساحة للتفكير</span>
+        </div>
+        <button class="play-btn" onclick="playSample(this, 196, 146.83)">تشغيل نغمة</button>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="philosophy">تأملات ونقاشات فلسفية</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>طبيعة الروح والوعي</h3>
+        <p>هل الوعي مجرد نشاط مادي أم نافذة أعمق لفهم الذات والوجود؟ قراءة في الأسئلة التي لا تنتهي.</p>
+        <div class="tags">
+          <span class="tag">الروح</span>
+          <span class="tag">الوعي</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>إيقاع النفس والحياة</h3>
+        <p>كيف يؤثر الانتباه لتفاصيلنا البسيطة مثل عدّ التنفس والهدوء على صفاء الذهن وسط صخب اليوم.</p>
+        <div class="tags">
+          <span class="tag">تأمل</span>
+          <span class="tag">إدراك</span>
+        </div>
+      </div>
+    </div>
+
+    <details open>
+      <summary>اقرأ المقال: لماذا نعود دائماً للأسئلة الكبرى؟</summary>
+      <p>
+        في خضم الحياة اليومية، ينشغل الإنسان بالإجابات السريعة، لكن القيمة الحقيقية تكمن في جودة السؤال نفسه. عندما نتأمل في الموسيقى أو نناقش فكرة فلسفية بعمق، نكتشف أن لكل إنسان زاوية رؤية فريدة تستحق الاستماع والحوار.
+      </p>
+    </details>
+
+    <details id="about" open>
+      <summary>عن هذا الموقع وكيف تتواصل أو تشارك برأيك</summary>
+      <p>
+        هذا الموقع مبني ومستضاف كمنصة مستقلة لعرض الأفكار والمشاريع الصوتية. يمكنك نسخ الرابط من الزر في الأعلى ومشاركته مع أصدقائك لفتح باب النقاش حول الموسيقى والفلسفة.
+      </p>
+    </details>
+
+    <footer>
+      جميع الحقوق محفوظة © محمود شحاتة • 2026
+    </footer>
+  </div>
+
+  <script>
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('install-btn');
+    const statusMsg = document.getElementById('status-msg');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-block';
+    });
+
+    async function installApp() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        statusMsg.innerText = 'تم تثبيت التطبيق بنجاح على جهازك!';
+      }
+      deferredPrompt = null;
+      installBtn.style.display = 'none';
+    }
+
+    function showStatus(text) {
+      statusMsg.innerText = text;
+      setTimeout(() => {
+        if (statusMsg.innerText === text) statusMsg.innerText = '';
+      }, 3500);
+    }
+
+    function shareSite() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      showStatus('تم نسخ رابط الموقع! يمكنك مشاركته الآن.');
+    }
+
+    let audioCtx = null;
+    function playSample(btn, startFreq, endFreq) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
