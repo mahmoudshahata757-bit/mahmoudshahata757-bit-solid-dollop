@@ -17,6 +17,7 @@
       --gold: #d4a373;
       --gold-soft: rgba(212, 163, 115, 0.14);
       --violet: #9d8df1;
+      --violet-soft: rgba(157, 141, 241, 0.14);
       --text: #f3f1ed;
       --muted: #a1a6b3;
       --success: #6ee7b7;
@@ -82,8 +83,9 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       font-size: 0.9rem;
+      flex-wrap: wrap;
     }
 
     .nav a {
@@ -175,6 +177,16 @@
       background: #dfb285;
     }
 
+    .btn-violet {
+      background: var(--violet-soft);
+      color: #c8bfff;
+      border-color: rgba(157, 141, 241, 0.35);
+    }
+
+    .btn-violet:hover {
+      background: rgba(157, 141, 241, 0.24);
+    }
+
     .btn-ghost {
       background: var(--surface-elevated);
       color: var(--text);
@@ -222,6 +234,63 @@
     .section-head span {
       font-size: 0.84rem;
       color: var(--muted);
+    }
+
+    .ai-box {
+      background: linear-gradient(155deg, rgba(24, 28, 39, 0.96), rgba(18, 21, 29, 0.98));
+      border: 1px solid rgba(157, 141, 241, 0.28);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .ai-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ai-select,
+    .ai-input {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .ai-select:focus,
+    .ai-input:focus {
+      border-color: var(--gold);
+    }
+
+    .ai-input {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .ai-output {
+      background: #0d1017;
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--violet);
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 110px;
+    }
+
+    .ai-output-title {
+      font-size: 0.84rem;
+      color: #c8bfff;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .ai-output-text {
+      color: var(--text);
+      font-size: 0.96rem;
+      line-height: 1.85;
     }
 
     .stack {
@@ -400,9 +469,9 @@
         <span>محمود شحاتة</span>
       </div>
       <nav class="nav">
+        <a href="#ai-studio">الذكاء الاصطناعي</a>
         <a href="#music">الموسيقى</a>
         <a href="#reflections">التأملات</a>
-        <a href="#about">المساحة</a>
       </nav>
     </div>
   </header>
@@ -415,11 +484,35 @@
         مساحة هادئة ومنظمة تجمع بين الموسيقى الوترية الحزينة ذات الطابع المصري والأداء الغنائي الشجي، وبين تأملات فلسفية مفتوحة عن الروح، والإدراك، وإيقاع الحياة.
       </p>
       <div class="actions">
-        <a href="#music" class="btn btn-gold">استمع إلى المقطوعات</a>
+        <a href="#ai-studio" class="btn btn-gold">جرّب مساعد الإلهام</a>
         <button id="install-btn" class="btn btn-install" onclick="installApp()">تثبيت كتطبيق</button>
         <button class="btn btn-ghost" onclick="shareLink()">نسخ رابط المساحة</button>
       </div>
       <div id="status-msg"></div>
+    </section>
+
+    <section class="section" id="ai-studio">
+      <div class="section-head">
+        <h2>مساعد التأمل والإلهام الذكي</h2>
+        <span>توليد فوري • موسيقى وفلسفة</span>
+      </div>
+      <div class="ai-box">
+        <div class="ai-controls">
+          <select id="ai-mode" class="ai-select">
+            <option value="reflection">تأمل فلسفي (الروح والوعي)</option>
+            <option value="music">فكرة مقطوعة وترية / غنائية مصرية</option>
+            <option value="breath">تأمل التنفس وحضور الذهن</option>
+          </select>
+          <input id="ai-topic" type="text" class="ai-input" placeholder="اكتب فكرة أو كلمة مثل: الحنين، الروح، الليل..." />
+          <button class="btn btn-violet" onclick="generateAI()">توليد فكرة</button>
+        </div>
+        <div class="ai-output">
+          <div id="ai-title" class="ai-output-title">إلهام جاهز للتأمل</div>
+          <p id="ai-text" class="ai-output-text">
+            اختر نوع التوليد أو اكتب كلمة تلمس خاطرك ثم اضغط «توليد فكرة» ليقترح عليك تأملاً فلسفياً أو فكرة لحنية مصرية شجية.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="music">
@@ -439,7 +532,7 @@
         <article class="track-card">
           <div class="track-meta">
             <strong>صوت الغياب — تجربة غنائية ووترية</strong>
-            <p>مساحة صوتية شجية تمزج بين الكلمة الوجدانـية وحضور الوتريات المنخفضة.</p>
+            <p>مساحة صوتية شجية تمزج بين الكلمة الوجدانية وحضور الوتريات المنخفضة.</p>
           </div>
           <button class="play-btn" onclick="playTone(this, 196, 130.81)">استماع تجريبي</button>
         </article>
@@ -482,24 +575,105 @@
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="section-head">
-        <h2>عن المساحة</h2>
-        <span>تنظيم ومشاركة</span>
-      </div>
+    <footer class="footer">
+      محمود شحاتة • موسيقى وتأملات فلسفية © 2026
+    </footer>
+  </main>
 
-      <details class="note" open>
-        <summary>لماذا هذا الطابع الهادئ والمتناسق؟</summary>
-        <p>
-          المحتوى الحزين والعميق يحتاج واجهة نظيفة بلا ضجيج بصري؛ لذلك بُنيت الصفحة بتدرجات داكنة متوازنة ولمسات نحاسية دافئة لتبقى القراءة والاستماع مريحين على الهاتف.
-        </p>
-      </details>
+  <script>
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('install-btn');
+    const statusMsg = document.getElementById('status-msg');
 
-      <details class="note">
-        <summary>مشاركة الأعمال والنقاش</summary>
-        <p>
-          يمكنك استخدام زر «نسخ رابط المساحة» لإرسال الرابط ومشاركة المقطوعات والأفكار الفلسفية مع المهتمين بالحوار الهادئ.
-        </p>
-      </details>
-    </
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-flex';
+    });
+
+    async function installApp() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setStatus('تم تثبيت التطبيق على جهازك بنجاح.');
+      }
+      deferredPrompt = null;
+      installBtn.style.display = 'none';
+    }
+
+    function setStatus(message) {
+      statusMsg.innerText = message;
+      setTimeout(() => {
+        if (statusMsg.innerText === message) statusMsg.innerText = '';
+      }, 3500);
+    }
+
+    function shareLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      setStatus('تم نسخ رابط المساحة إلى الحافظة.');
+    }
+
+    const aiBank = {
+      reflection: [
+        'الوعي ليس مجرد صورة نراها، بل هو المساحة الصامتة التي تدرك أن هناك من يرى هذه الصورة من الداخل.',
+        'حين نقف أمام سؤال عميق حول الروح، نكتشف أن ما يربطنا بالمعنى أحياناً هو صدق التساؤل لا سرعة الوصول إلى جواب.',
+        'الذاكرة والشعور يتقاطعان في لحظة نادرة؛ فقد يعيدك إحساس خفي إلى معنى قديم كنت تظن أنه طُوي.'
+      ],
+      music: [
+        'مقطوعة «شجن الوتريات»: افتتاحية بطيئة بالكمان والتشيلو على مقام شجي، يتبعها غناء هادئ محمّل بالحنين المصري.',
+        'فكرة عمل «ليل الروح»: وتريات منخفضة ممتدة مع مساحة صمت مدروسة قبل دخول اللحن الرئيسي بلمسة درامية حزينة.',
+        'تجربة «صدى الغياب»: صوت غنائي خفي يتناوب مع جملة وترية حزينة تعبّر عن الفقد بهدوء وعمق.'
+      ],
+      breath: [
+        'خذ نفساً هادئاً وعدّ من واحد إلى أربعة أثناء الشهيق، ثم راقب هدوء الزفير دون استعجال؛ هنا يبدأ حضور اللحظة.',
+        'مراقبة النفس خطوة بسيطة تعيدك من زحام الأفكار المتلاحقة إلى نقطة ارتكاز ثابتة داخل نفسك.',
+        'بين كل شهيق وزفير فجوة صغيرة من السكون؛ جرّب أن تلاحظها قبل أن يأخذك التفكير إلى الغد.'
+      ]
+    };
+
+    const modeLabels = {
+      reflection: 'تأمل فلسفي مولّد',
+      music: 'فكرة مقطوعة موسيقية',
+      breath: 'تأمل التنفس والوعي'
+    };
+
+    function generateAI() {
+      const mode = document.getElementById('ai-mode').value;
+      const topic = document.getElementById('ai-topic').value.trim();
+      const list = aiBank[mode] || aiBank.reflection;
+      const picked = list[Math.floor(Math.random() * list.length)];
+      const prefix = topic ? `حول «${topic}»: ` : '';
+
+      document.getElementById('ai-title').innerText = modeLabels[mode];
+      document.getElementById('ai-text').innerText = prefix + picked;
+    }
+
+    let audioCtx = null;
+    function playTone(btn, startFreq, endFreq) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(startFreq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + 1.7);
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.8);
+
+      const original = btn.innerText;
+      btn.innerText = 'يُعزف الآن...';
+      setTimeout(() => { btn.innerText = original; }, 1800);
+    }
+  </script>
+</body>
+  </html>
   
