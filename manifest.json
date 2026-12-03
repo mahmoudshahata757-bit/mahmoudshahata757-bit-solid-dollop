@@ -1,0 +1,16 @@
+{
+  "name": "Mahmoud Shahata - Music & Reflections",
+  "short_name": "Mahmoud Shahata",
+  "start_url": "/mahmoudshahata757-bit.solid-dollop/",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3844/3844724.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
