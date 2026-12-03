@@ -81,33 +81,49 @@
       font-size: 0.88rem;
     }
     .stat b { color: #d4a373; }
-    .arena {
+    .road-wrap {
       position: relative;
-      height: 270px;
-      background: #0d1016;
-      border: 1px solid #262b38;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
+      border: 1px solid #2c3446;
+      background: #0b0e14;
+      margin-bottom: 12px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 320px;
+      touch-action: none;
+    }
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 12, 16, 0.84);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 20px;
     }
-    .orb {
-      position: absolute;
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: #d4a373;
-      color: #0b0c10;
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .drive-btn {
+      flex: 1;
+      background: #1a1f2c;
+      color: #f3f1ed;
+      border: 1px solid #2e3648;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 1rem;
       font-weight: 800;
-      border: 2px solid #fff3;
       cursor: pointer;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 18px rgba(212, 163, 115, 0.5);
+      user-select: none;
     }
+    .drive-btn:active { background: #262e40; }
     .item {
       background: #181d28;
       border: 1px solid #262b38;
@@ -124,7 +140,7 @@
   <header>
     <div class="logo">محمود شحاتة</div>
     <nav>
-      <a href="#game">اللعبة</a>
+      <a href="#gta-game">السباق</a>
       <a href="#music">الموسيقى</a>
       <a href="#ideas">التأملات</a>
     </nav>
@@ -135,27 +151,33 @@
       <span class="tag">ألحان مصرية حزينة • تأملات فلسفية</span>
       <h1>حيث يلتقي شجن الوتريات بعمق السؤال</h1>
       <p>مساحة هادئة تجمع بين الموسيقى الوترية الحزينة ذات الطابع المصري والأداء الغنائي الشجي، وبين تأملات في الروح والوعي والتنفس.</p>
-      <a href="#game" class="btn">ابدأ اللعبة</a>
+      <a href="#gta-game" class="btn">ابدأ السواقة</a>
       <button id="installBtn" class="btn btn-dark" style="display:none;" onclick="installPWA()">تثبيت كتطبيق</button>
       <button class="btn btn-dark" onclick="copyUrl()">نسخ الرابط</button>
       <div id="msg" style="color:#6ee7b7; font-size:0.86rem; margin-top:10px;"></div>
     </section>
 
-    <section class="box" id="game">
-      <h2>لعبة إيقاع الوتريات والتنفس</h2>
+    <section class="box" id="gta-game">
+      <h2>مطاردة الليل — سواقة وتفادي</h2>
       <div class="stats">
         <div class="stat">النقاط: <b id="score">0</b></div>
         <div class="stat">الأعلى: <b id="best">0</b></div>
-        <div class="stat">الوقت: <b id="timer">30</b> ث</div>
+        <div class="stat">السرعة: <b id="speed">1x</b></div>
       </div>
-      <div id="breath" style="color:#c8bfff; font-size:0.9rem; margin-bottom:10px;">شهيق هادئ... المس الدوائر الذهبية</div>
-      <div class="arena" id="arena">
-        <div id="startScreen">
-          <p>المس الدوائر الوترية قبل اختفائها لتعزف نغمة شجية وتجمع النقاط.</p>
-          <button class="btn" onclick="startGame()">تشغيل اللعبة</button>
+
+      <div class="road-wrap">
+        <canvas id="road" width="600" height="320"></canvas>
+        <div class="start-overlay" id="overlay">
+          <p>سوق عربيتك في الطريق الليلي، تفادى العربيات والمطبات، واجمع العملات الذهبية (+20).</p>
+          <button class="btn" onclick="startDrive()">انطلق الآن</button>
         </div>
       </div>
-      <button class="btn btn-dark" onclick="startGame()">إعادة اللعب</button>
+
+      <div class="controls-row">
+        <button class="drive-btn" id="btnLeft">◀ حارة يسار</button>
+        <button class="drive-btn" id="btnRight">حارة يمين ▶</button>
+      </div>
+      <div id="driveStatus" style="color:#c8bfff; font-size:0.88rem;">اسحب على الطريق أو اضغط أزرار الحارات.</div>
     </section>
 
     <section class="box" id="music">
@@ -210,92 +232,221 @@
       setTimeout(() => { m.innerText = ''; }, 3000);
     }
 
-    let ctx = null;
-    function playSound(f1, f2) {
-      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(f1, ctx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + 1.2);
-      g.gain.setValueAtTime(0.12, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.3);
+    let audioCtx = null;
+    function playSound(f1, f2, dur = 0.45) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(f1, audioCtx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(f2, audioCtx.currentTime + dur);
+      g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
       o.connect(g);
-      g.connect(ctx.destination);
+      g.connect(audioCtx.destination);
       o.start();
-      o.stop(ctx.currentTime + 1.3);
+      o.stop(audioCtx.currentTime + dur);
     }
 
-    const arena = document.getElementById('arena');
-    const startScreen = document.getElementById('startScreen');
+    const canvas = document.getElementById('road');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
     const scoreEl = document.getElementById('score');
     const bestEl = document.getElementById('best');
-    const timerEl = document.getElementById('timer');
-    const breathEl = document.getElementById('breath');
-    const notes = [146.83, 164.81, 174.61, 196, 220, 261.63];
+    const speedEl = document.getElementById('speed');
+    const driveStatus = document.getElementById('driveStatus');
 
+    const lanes = [150, 250, 350, 450];
+    let laneIndex = 1;
+    let carX = lanes[laneIndex];
     let score = 0;
-    let best = Number(localStorage.getItem('mahmoud_best') || 0);
-    let time = 30;
-    let t1 = null;
-    let t2 = null;
-    let running = false;
+    let best = Number(localStorage.getItem('mahmoud_gta_best') || 0);
+    let speed = 4.2;
+    let stripeOffset = 0;
+    let entities = [];
+    let active = false;
+    let rafId = null;
+    let tick = 0;
+
     bestEl.innerText = best;
 
-    function spawn() {
-      if (!running) return;
-      arena.querySelectorAll('.orb').forEach(el => el.remove());
-      const b = document.createElement('button');
-      b.className = 'orb';
-      b.innerText = 'وتر';
-      b.style.left = (18 + Math.random() * 64) + '%';
-      b.style.top = (22 + Math.random() * 56) + '%';
-      const n = notes[Math.floor(Math.random() * notes.length)];
-      b.onclick = function () {
-        if (!running) return;
-        score += 10;
-        scoreEl.innerText = score;
-        playSound(n, n * 0.85);
-        b.remove();
-      };
-      arena.appendChild(b);
-      setTimeout(() => { if (b.parentNode) b.remove(); }, 1350);
+    function moveLane(delta) {
+      if (!active) return;
+      laneIndex = Math.max(0, Math.min(lanes.length - 1, laneIndex + delta));
     }
 
-    function startGame() {
-      clearInterval(t1);
-      clearInterval(t2);
-      arena.querySelectorAll('.orb').forEach(el => el.remove());
-      score = 0;
-      time = 30;
-      running = true;
-      scoreEl.innerText = '0';
-      timerEl.innerText = '30';
-      startScreen.style.display = 'none';
-      breathEl.innerText = 'الجولة بدأت — شهيق وزفير بهدوء';
+    document.getElementById('btnLeft').addEventListener('click', () => moveLane(-1));
+    document.getElementById('btnRight').addEventListener('click', () => moveLane(1));
 
-      spawn();
-      t1 = setInterval(spawn, 1450);
-      t2 = setInterval(() => {
-        time--;
-        timerEl.innerText = time;
-        breathEl.innerText = time % 2 === 0 ? 'شهيق هادئ (1 - 2)...' : 'زفير بطيء وصفاء ذهن...';
-        if (time <= 0) {
-          running = false;
-          clearInterval(t1);
-          clearInterval(t2);
-          arena.querySelectorAll('.orb').forEach(el => el.remove());
-          if (score > best) {
-            best = score;
-            localStorage.setItem('mahmoud_best', String(best));
-            bestEl.innerText = best;
-          }
-          breathEl.innerText = 'انتهت الجولة — نتيجتك: ' + score + ' نقطة';
-          startScreen.style.display = 'block';
+    let touchStartX = null;
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    canvas.addEventListener('touchend', (e) => {
+      if (touchStartX === null || !e.changedTouches.length) return;
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 22) moveLane(diff > 0 ? 1 : -1);
+      touchStartX = null;
+    }, { passive: true });
+
+    function spawnEntity() {
+      const idx = Math.floor(Math.random() * lanes.length);
+      const isCoin = Math.random() < 0.35;
+      entities.push({
+        x: lanes[idx],
+        y: -45,
+        type: isCoin ? 'coin' : 'traffic',
+        color: isCoin ? '#d4a373' : (Math.random() > 0.5 ? '#9d8df1' : '#e06c75')
+      });
+    }
+
+    function drawRoad() {
+      ctx.fillStyle = '#0e121a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#171c28';
+      ctx.fillRect(95, 0, 410, canvas.height);
+
+      ctx.fillStyle = '#d4a373';
+      ctx.fillRect(95, 0, 4, canvas.height);
+      ctx.fillRect(501, 0, 4, canvas.height);
+
+      stripeOffset = (stripeOffset + speed * 2) % 44;
+      ctx.strokeStyle = 'rgba(243, 241, 237, 0.25)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([22, 22]);
+      ctx.lineDashOffset = -stripeOffset;
+
+      [198, 298, 398].forEach((xLine) => {
+        ctx.beginPath();
+        ctx.moveTo(xLine, 0);
+        ctx.lineTo(xLine, canvas.height);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+    }
+
+    function drawPlayerCar() {
+      carX += (lanes[laneIndex] - carX) * 0.25;
+      const y = canvas.height - 64;
+
+      ctx.fillStyle = 'rgba(212, 163, 115, 0.22)';
+      ctx.beginPath();
+      ctx.moveTo(carX - 10, y);
+      ctx.lineTo(carX - 28, y - 55);
+      ctx.lineTo(carX + 28, y - 55);
+      ctx.lineTo(carX + 10, y);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#d4a373';
+      ctx.beginPath();
+      ctx.roundRect(carX - 18, y, 36, 52, 8);
+      ctx.fill();
+
+      ctx.fillStyle = '#11151e';
+      ctx.fillRect(carX - 13, y + 10, 26, 12);
+    }
+
+    function drawEntities() {
+      const playerY = canvas.height - 64;
+      for (let i = entities.length - 1; i >= 0; i--) {
+        const ent = entities[i];
+        ent.y += speed;
+
+        if (ent.type === 'coin') {
+          ctx.fillStyle = ent.color;
+          ctx.beginPath();
+          ctx.arc(ent.x, ent.y + 14, 11, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = ent.color;
+          ctx.beginPath();
+          ctx.roundRect(ent.x - 18, ent.y, 36, 52, 8);
+          ctx.fill();
+          ctx.fillStyle = '#0d1017';
+          ctx.fillRect(ent.x - 13, ent.y + 30, 26, 11);
         }
-      }, 1000);
+
+        const hitX = Math.abs(ent.x - carX) < 30;
+        const hitY = ent.y + 44 > playerY && ent.y < playerY + 48;
+
+        if (hitX && hitY) {
+          if (ent.type === 'coin') {
+            score += 20;
+            scoreEl.innerText = score;
+            playSound(320, 440, 0.18);
+            driveStatus.innerText = 'لقطت عملة ذهبية (+20)!';
+            entities.splice(i, 1);
+            continue;
+          } else {
+            gameOver();
+            return;
+          }
+        }
+
+        if (ent.y > canvas.height + 50) {
+          if (ent.type === 'traffic') {
+            score += 5;
+            scoreEl.innerText = score;
+          }
+          entities.splice(i, 1);
+        }
+      }
     }
+
+    function gameLoop() {
+      if (!active) return;
+      tick++;
+      speed = Math.min(9.5, 4.2 + score / 140);
+      speedEl.innerText = (speed / 4.2).toFixed(1) + 'x';
+
+      if (tick % 38 === 0) spawnEntity();
+
+      drawRoad();
+      drawEntities();
+      drawPlayerCar();
+
+      rafId = requestAnimationFrame(gameLoop);
+    }
+
+    function startDrive() {
+      cancelAnimationFrame(rafId);
+      score = 0;
+      speed = 4.2;
+      tick = 0;
+      laneIndex = 1;
+      carX = lanes[laneIndex];
+      entities = [];
+      active = true;
+
+      scoreEl.innerText = '0';
+      speedEl.innerText = '1.0x';
+      overlay.style.display = 'none';
+      driveStatus.innerText = 'المطاردة بدأت — تفادى العربيات!';
+
+      spawnEntity();
+      rafId = requestAnimationFrame(gameLoop);
+    }
+
+    function gameOver() {
+      active = false;
+      cancelAnimationFrame(rafId);
+      playSound(150, 70, 0.35);
+
+      if (score > best) {
+        best = score;
+        localStorage.setItem('mahmoud_gta_best', String(best));
+        bestEl.innerText = best;
+      }
+
+      driveStatus.innerText = 'اصطدام! نتيجتك النهائية: ' + score + ' نقطة.';
+      overlay.style.display = 'flex';
+    }
+
+    drawRoad();
+    drawPlayerCar();
   </script>
 </body>
-      </html>
-  
+  </html>
+                                          
