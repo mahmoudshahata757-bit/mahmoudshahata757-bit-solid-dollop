@@ -65,7 +65,6 @@
     .brand {
       font-weight: 800;
       font-size: 1.12rem;
-      letter-spacing: 0.2px;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -83,9 +82,8 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       font-size: 0.9rem;
-      flex-wrap: wrap;
     }
 
     .nav a {
@@ -177,16 +175,6 @@
       background: #dfb285;
     }
 
-    .btn-violet {
-      background: var(--violet-soft);
-      color: #c8bfff;
-      border-color: rgba(157, 141, 241, 0.35);
-    }
-
-    .btn-violet:hover {
-      background: rgba(157, 141, 241, 0.24);
-    }
-
     .btn-ghost {
       background: var(--surface-elevated);
       color: var(--text);
@@ -236,61 +224,107 @@
       color: var(--muted);
     }
 
-    .ai-box {
-      background: linear-gradient(155deg, rgba(24, 28, 39, 0.96), rgba(18, 21, 29, 0.98));
-      border: 1px solid rgba(157, 141, 241, 0.28);
-      border-radius: 20px;
+    .game-card {
+      background: linear-gradient(155deg, rgba(24, 28, 39, 0.96), rgba(16, 19, 27, 0.98));
+      border: 1px solid var(--border-accent);
+      border-radius: 22px;
       padding: 22px;
     }
 
-    .ai-controls {
+    .game-hud {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .ai-select,
-    .ai-input {
+    .hud-pill {
       background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      outline: none;
     }
 
-    .ai-select:focus,
-    .ai-input:focus {
-      border-color: var(--gold);
+    .hud-pill strong {
+      color: var(--gold);
     }
 
-    .ai-input {
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .ai-output {
-      background: #0d1017;
-      border: 1px solid var(--border);
-      border-right: 3px solid var(--violet);
-      border-radius: 16px;
-      padding: 18px;
-      min-height: 110px;
-    }
-
-    .ai-output-title {
-      font-size: 0.84rem;
-      color: #c8bfff;
+    .breath-indicator {
+      text-align: center;
+      font-size: 0.95rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      color: #c8bfff;
+      margin-bottom: 12px;
+      min-height: 26px;
     }
 
-    .ai-output-text {
-      color: var(--text);
-      font-size: 0.96rem;
-      line-height: 1.85;
+    .game-stage {
+      position: relative;
+      height: 290px;
+      background: radial-gradient(circle at center, rgba(212, 163, 115, 0.08), rgba(11, 12, 16, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .game-overlay {
+      text-align: center;
+      padding: 18px;
+      z-index: 3;
+    }
+
+    .game-overlay p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 380px;
+      margin: 0 auto 14px;
+    }
+
+    .orb {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5cfa6, var(--gold) 65%, #8f6236);
+      box-shadow: 0 0 24px rgba(212, 163, 115, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111318;
+      font-weight: 800;
+      font-size: 0.82rem;
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: transform 0.14s ease, opacity 0.2s ease;
+      z-index: 2;
+    }
+
+    .orb:active {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .game-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .game-msg {
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     .stack {
@@ -307,12 +341,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .track-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-1px);
     }
 
     .track-meta strong {
@@ -339,7 +367,6 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .play-btn:hover {
@@ -376,304 +403,5 @@
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .quote-box {
-      background: linear-gradient(135deg, rgba(157, 141, 241, 0.08), rgba(212, 163, 115, 0.08));
-      border-right: 3px solid var(--gold);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      border-left: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 14px;
-    }
-
-    .quote-box blockquote {
-      font-size: 0.98rem;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .quote-box cite {
-      font-style: normal;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    details.note {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 12px;
-    }
-
-    details.note summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--text);
-      list-style: none;
-    }
-
-    details.note p {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      color: #d4d8e2;
-      font-size: 0.93rem;
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 560px) {
-      .hero {
-        padding: 28px 18px;
-        border-radius: 20px;
-      }
-
-      .track-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .play-btn {
-        width: 100%;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>محمود شحاتة</span>
-      </div>
-      <nav class="nav">
-        <a href="#ai-studio">الذكاء الاصطناعي</a>
-        <a href="#music">الموسيقى</a>
-        <a href="#reflections">التأملات</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero">
-      <span class="eyebrow">ألحان مصرية حزينة • تأملات في الروح والوعي</span>
-      <h1>حيث يلتقي شجن الوتريات بعمق السؤال</h1>
-      <p>
-        مساحة هادئة ومنظمة تجمع بين الموسيقى الوترية الحزينة ذات الطابع المصري والأداء الغنائي الشجي، وبين تأملات فلسفية مفتوحة عن الروح، والإدراك، وإيقاع الحياة.
-      </p>
-      <div class="actions">
-        <a href="#ai-studio" class="btn btn-gold">جرّب مساعد الإلهام</a>
-        <button id="install-btn" class="btn btn-install" onclick="installApp()">تثبيت كتطبيق</button>
-        <button class="btn btn-ghost" onclick="shareLink()">نسخ رابط المساحة</button>
-      </div>
-      <div id="status-msg"></div>
-    </section>
-
-    <section class="section" id="ai-studio">
-      <div class="section-head">
-        <h2>مساعد التأمل والإلهام الذكي</h2>
-        <span>توليد فوري • موسيقى وفلسفة</span>
-      </div>
-      <div class="ai-box">
-        <div class="ai-controls">
-          <select id="ai-mode" class="ai-select">
-            <option value="reflection">تأمل فلسفي (الروح والوعي)</option>
-            <option value="music">فكرة مقطوعة وترية / غنائية مصرية</option>
-            <option value="breath">تأمل التنفس وحضور الذهن</option>
-          </select>
-          <input id="ai-topic" type="text" class="ai-input" placeholder="اكتب فكرة أو كلمة مثل: الحنين، الروح، الليل..." />
-          <button class="btn btn-violet" onclick="generateAI()">توليد فكرة</button>
-        </div>
-        <div class="ai-output">
-          <div id="ai-title" class="ai-output-title">إلهام جاهز للتأمل</div>
-          <p id="ai-text" class="ai-output-text">
-            اختر نوع التوليد أو اكتب كلمة تلمس خاطرك ثم اضغط «توليد فكرة» ليقترح عليك تأملاً فلسفياً أو فكرة لحنية مصرية شجية.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="music">
-      <div class="section-head">
-        <h2>الأعمال والتجارب الصوتية</h2>
-        <span>طابع مصري • وتريات وغناء</span>
-      </div>
-      <div class="stack">
-        <article class="track-card">
-          <div class="track-meta">
-            <strong>مرثية الكمان على ضفاف السكون</strong>
-            <p>توزيع وتري حزين بروح مصرية درامية يميل إلى الشجن الهادئ والتأمل الليلي.</p>
-          </div>
-          <button class="play-btn" onclick="playTone(this, 220, 146.83)">استماع تجريبي</button>
-        </article>
-
-        <article class="track-card">
-          <div class="track-meta">
-            <strong>صوت الغياب — تجربة غنائية ووترية</strong>
-            <p>مساحة صوتية شجية تمزج بين الكلمة الوجدانية وحضور الوتريات المنخفضة.</p>
-          </div>
-          <button class="play-btn" onclick="playTone(this, 196, 130.81)">استماع تجريبي</button>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="reflections">
-      <div class="section-head">
-        <h2>تأملات فلسفية</h2>
-        <span>الروح • الوعي • التنفس</span>
-      </div>
-
-      <div class="quote-box">
-        <blockquote>«أحياناً لا نحتاج إلى إجابة قاطعة بقدر ما نحتاج إلى إنصات أعمق لما يدور في الداخل حين يهدأ الضجيج.»</blockquote>
-        <cite>— من دفاتر التأمل</cite>
-      </div>
-
-      <div class="grid-2">
-        <article class="panel">
-          <h3>الروح والوعي</h3>
-          <p>
-            تساؤلات حول جوهر الوعي وحدود الإدراك الإنساني، وكيف تتحول اللحظات العابرة إلى خبرة داخلية يصعب اختصارها في تعريف واحد.
-          </p>
-          <div class="chips">
-            <span class="chip">فلسفة الوعي</span>
-            <span class="chip">الروح</span>
-          </div>
-        </article>
-
-        <article class="panel">
-          <h3>عدّ التنفس وصفاء الانتباه</h3>
-          <p>
-            ملاحظة إيقاع النفس البسيط في وسط اليوم تمنح الذهن مساحة وعي أهدأ، وتكشف الفرق بين الانجراف التلقائي والحضور الحقيقي.
-          </p>
-          <div class="chips">
-            <span class="chip">إيقاع النفس</span>
-            <span class="chip">حضور الذهن</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <footer class="footer">
-      محمود شحاتة • موسيقى وتأملات فلسفية © 2026
-    </footer>
-  </main>
-
-  <script>
-    let deferredPrompt = null;
-    const installBtn = document.getElementById('install-btn');
-    const statusMsg = document.getElementById('status-msg');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.style.display = 'inline-flex';
-    });
-
-    async function installApp() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        setStatus('تم تثبيت التطبيق على جهازك بنجاح.');
-      }
-      deferredPrompt = null;
-      installBtn.style.display = 'none';
-    }
-
-    function setStatus(message) {
-      statusMsg.innerText = message;
-      setTimeout(() => {
-        if (statusMsg.innerText === message) statusMsg.innerText = '';
-      }, 3500);
-    }
-
-    function shareLink() {
-      const url = window.location.href;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).catch(() => {});
-      }
-      setStatus('تم نسخ رابط المساحة إلى الحافظة.');
-    }
-
-    const aiBank = {
-      reflection: [
-        'الوعي ليس مجرد صورة نراها، بل هو المساحة الصامتة التي تدرك أن هناك من يرى هذه الصورة من الداخل.',
-        'حين نقف أمام سؤال عميق حول الروح، نكتشف أن ما يربطنا بالمعنى أحياناً هو صدق التساؤل لا سرعة الوصول إلى جواب.',
-        'الذاكرة والشعور يتقاطعان في لحظة نادرة؛ فقد يعيدك إحساس خفي إلى معنى قديم كنت تظن أنه طُوي.'
-      ],
-      music: [
-        'مقطوعة «شجن الوتريات»: افتتاحية بطيئة بالكمان والتشيلو على مقام شجي، يتبعها غناء هادئ محمّل بالحنين المصري.',
-        'فكرة عمل «ليل الروح»: وتريات منخفضة ممتدة مع مساحة صمت مدروسة قبل دخول اللحن الرئيسي بلمسة درامية حزينة.',
-        'تجربة «صدى الغياب»: صوت غنائي خفي يتناوب مع جملة وترية حزينة تعبّر عن الفقد بهدوء وعمق.'
-      ],
-      breath: [
-        'خذ نفساً هادئاً وعدّ من واحد إلى أربعة أثناء الشهيق، ثم راقب هدوء الزفير دون استعجال؛ هنا يبدأ حضور اللحظة.',
-        'مراقبة النفس خطوة بسيطة تعيدك من زحام الأفكار المتلاحقة إلى نقطة ارتكاز ثابتة داخل نفسك.',
-        'بين كل شهيق وزفير فجوة صغيرة من السكون؛ جرّب أن تلاحظها قبل أن يأخذك التفكير إلى الغد.'
-      ]
-    };
-
-    const modeLabels = {
-      reflection: 'تأمل فلسفي مولّد',
-      music: 'فكرة مقطوعة موسيقية',
-      breath: 'تأمل التنفس والوعي'
-    };
-
-    function generateAI() {
-      const mode = document.getElementById('ai-mode').value;
-      const topic = document.getElementById('ai-topic').value.trim();
-      const list = aiBank[mode] || aiBank.reflection;
-      const picked = list[Math.floor(Math.random() * list.length)];
-      const prefix = topic ? `حول «${topic}»: ` : '';
-
-      document.getElementById('ai-title').innerText = modeLabels[mode];
-      document.getElementById('ai-text').innerText = prefix + picked;
-    }
-
-    let audioCtx = null;
-    function playTone(btn, startFreq, endFreq) {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(startFreq, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + 1.7);
-      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 1.8);
-
-      const original = btn.innerText;
-      btn.innerText = 'يُعزف الآن...';
-      setTimeout(() => { btn.innerText = original; }, 1800);
-    }
-  </script>
-</body>
-  </html>
+      gap
   
