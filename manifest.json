@@ -17,6 +17,7 @@
       --gold: #d4a373;
       --gold-soft: rgba(212, 163, 115, 0.14);
       --violet: #9d8df1;
+      --violet-soft: rgba(157, 141, 241, 0.14);
       --text: #f3f1ed;
       --muted: #a1a6b3;
       --success: #6ee7b7;
@@ -64,7 +65,6 @@
     .brand {
       font-weight: 800;
       font-size: 1.12rem;
-      letter-spacing: 0.2px;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -224,6 +224,109 @@
       color: var(--muted);
     }
 
+    .game-card {
+      background: linear-gradient(155deg, rgba(24, 28, 39, 0.96), rgba(16, 19, 27, 0.98));
+      border: 1px solid var(--border-accent);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hud-pill {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .hud-pill strong {
+      color: var(--gold);
+    }
+
+    .breath-indicator {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #c8bfff;
+      margin-bottom: 12px;
+      min-height: 26px;
+    }
+
+    .game-stage {
+      position: relative;
+      height: 290px;
+      background: radial-gradient(circle at center, rgba(212, 163, 115, 0.08), rgba(11, 12, 16, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .game-overlay {
+      text-align: center;
+      padding: 18px;
+      z-index: 3;
+    }
+
+    .game-overlay p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 380px;
+      margin: 0 auto 14px;
+    }
+
+    .orb {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5cfa6, var(--gold) 65%, #8f6236);
+      box-shadow: 0 0 24px rgba(212, 163, 115, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111318;
+      font-weight: 800;
+      font-size: 0.82rem;
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: transform 0.14s ease, opacity 0.2s ease;
+      z-index: 2;
+    }
+
+    .orb:active {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .game-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .game-msg {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
     .stack {
       display: grid;
       gap: 14px;
@@ -238,12 +341,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .track-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-1px);
     }
 
     .track-meta strong {
@@ -270,7 +367,6 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .play-btn:hover {
@@ -307,199 +403,5 @@
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .quote-box {
-      background: linear-gradient(135deg, rgba(157, 141, 241, 0.08), rgba(212, 163, 115, 0.08));
-      border-right: 3px solid var(--gold);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      border-left: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 14px;
-    }
-
-    .quote-box blockquote {
-      font-size: 0.98rem;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .quote-box cite {
-      font-style: normal;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    details.note {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 12px;
-    }
-
-    details.note summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--text);
-      list-style: none;
-    }
-
-    details.note p {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      color: #d4d8e2;
-      font-size: 0.93rem;
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 560px) {
-      .hero {
-        padding: 28px 18px;
-        border-radius: 20px;
-      }
-
-      .track-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .play-btn {
-        width: 100%;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>محمود شحاتة</span>
-      </div>
-      <nav class="nav">
-        <a href="#music">الموسيقى</a>
-        <a href="#reflections">التأملات</a>
-        <a href="#about">المساحة</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero">
-      <span class="eyebrow">ألحان مصرية حزينة • تأملات في الروح والوعي</span>
-      <h1>حيث يلتقي شجن الوتريات بعمق السؤال</h1>
-      <p>
-        مساحة هادئة ومنظمة تجمع بين الموسيقى الوترية الحزينة ذات الطابع المصري والأداء الغنائي الشجي، وبين تأملات فلسفية مفتوحة عن الروح، والإدراك، وإيقاع الحياة.
-      </p>
-      <div class="actions">
-        <a href="#music" class="btn btn-gold">استمع إلى المقطوعات</a>
-        <button id="install-btn" class="btn btn-install" onclick="installApp()">تثبيت كتطبيق</button>
-        <button class="btn btn-ghost" onclick="shareLink()">نسخ رابط المساحة</button>
-      </div>
-      <div id="status-msg"></div>
-    </section>
-
-    <section class="section" id="music">
-      <div class="section-head">
-        <h2>الأعمال والتجارب الصوتية</h2>
-        <span>طابع مصري • وتريات وغناء</span>
-      </div>
-      <div class="stack">
-        <article class="track-card">
-          <div class="track-meta">
-            <strong>مرثية الكمان على ضفاف السكون</strong>
-            <p>توزيع وتري حزين بروح مصرية درامية يميل إلى الشجن الهادئ والتأمل الليلي.</p>
-          </div>
-          <button class="play-btn" onclick="playTone(this, 220, 146.83)">استماع تجريبي</button>
-        </article>
-
-        <article class="track-card">
-          <div class="track-meta">
-            <strong>صوت الغياب — تجربة غنائية ووترية</strong>
-            <p>مساحة صوتية شجية تمزج بين الكلمة الوجدانـية وحضور الوتريات المنخفضة.</p>
-          </div>
-          <button class="play-btn" onclick="playTone(this, 196, 130.81)">استماع تجريبي</button>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="reflections">
-      <div class="section-head">
-        <h2>تأملات فلسفية</h2>
-        <span>الروح • الوعي • التنفس</span>
-      </div>
-
-      <div class="quote-box">
-        <blockquote>«أحياناً لا نحتاج إلى إجابة قاطعة بقدر ما نحتاج إلى إنصات أعمق لما يدور في الداخل حين يهدأ الضجيج.»</blockquote>
-        <cite>— من دفاتر التأمل</cite>
-      </div>
-
-      <div class="grid-2">
-        <article class="panel">
-          <h3>الروح والوعي</h3>
-          <p>
-            تساؤلات حول جوهر الوعي وحدود الإدراك الإنساني، وكيف تتحول اللحظات العابرة إلى خبرة داخلية يصعب اختصارها في تعريف واحد.
-          </p>
-          <div class="chips">
-            <span class="chip">فلسفة الوعي</span>
-            <span class="chip">الروح</span>
-          </div>
-        </article>
-
-        <article class="panel">
-          <h3>عدّ التنفس وصفاء الانتباه</h3>
-          <p>
-            ملاحظة إيقاع النفس البسيط في وسط اليوم تمنح الذهن مساحة وعي أهدأ، وتكشف الفرق بين الانجراف التلقائي والحضور الحقيقي.
-          </p>
-          <div class="chips">
-            <span class="chip">إيقاع النفس</span>
-            <span class="chip">حضور الذهن</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="section-head">
-        <h2>عن المساحة</h2>
-        <span>تنظيم ومشاركة</span>
-      </div>
-
-      <details class="note" open>
-        <summary>لماذا هذا الطابع الهادئ والمتناسق؟</summary>
-        <p>
-          المحتوى الحزين والعميق يحتاج واجهة نظيفة بلا ضجيج بصري؛ لذلك بُنيت الصفحة بتدرجات داكنة متوازنة ولمسات نحاسية دافئة لتبقى القراءة والاستماع مريحين على الهاتف.
-        </p>
-      </details>
-
-      <details class="note">
-        <summary>مشاركة الأعمال والنقاش</summary>
-        <p>
-          يمكنك استخدام زر «نسخ رابط المساحة» لإرسال الرابط ومشاركة المقطوعات والأفكار الفلسفية مع المهتمين بالحوار الهادئ.
-        </p>
-      </details>
-    </
+      gap
       
