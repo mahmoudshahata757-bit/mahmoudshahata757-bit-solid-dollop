@@ -9,7 +9,6 @@
     :root {
       --bg: #0b0d12;
       --surface: #131720;
-      --surface-hover: #191f2c;
       --border: #232a3a;
       --primary: #60a5fa;
       --accent: #a78bfa;
@@ -23,7 +22,6 @@
       color: var(--text);
       line-height: 1.8;
     }
-    /* شريط التنقل */
     nav {
       position: sticky;
       top: 0;
@@ -57,17 +55,12 @@
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--text); }
-
     .container {
       max-width: 920px;
       margin: 0 auto;
       padding: 32px 18px 60px;
     }
-
-    /* الواجهة الرئيسية Hero */
     .hero {
       background: linear-gradient(145deg, #151b28, #10141d);
       border: 1px solid var(--border);
@@ -90,7 +83,6 @@
     .hero h1 {
       font-size: 2.1rem;
       margin-bottom: 12px;
-      letter-spacing: -0.5px;
     }
     .hero p {
       color: var(--muted);
@@ -112,9 +104,7 @@
       cursor: pointer;
       border: none;
       text-decoration: none;
-      transition: transform 0.15s, opacity 0.2s;
     }
-    .btn:active { transform: scale(0.97); }
     .btn-primary {
       background: linear-gradient(90deg, #3b82f6, #6366f1);
       color: #fff;
@@ -124,14 +114,9 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
-
-    /* العناوين والأقسام */
     .section-title {
       font-size: 1.35rem;
       margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
       color: var(--text);
     }
     .grid {
@@ -145,11 +130,6 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .card:hover {
-      border-color: #38445e;
-      transform: translateY(-2px);
     }
     .card h3 {
       font-size: 1.15rem;
@@ -173,8 +153,6 @@
       border-radius: 999px;
       font-size: 0.82rem;
     }
-
-    /* مشغل صوتي تفاعلي */
     .audio-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -204,8 +182,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    /* تفاصيل قابلة للفتح */
     details {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -225,7 +201,6 @@
       border-top: 1px solid var(--border);
       padding-top: 12px;
     }
-
     footer {
       text-align: center;
       color: var(--muted);
@@ -359,5 +334,5 @@
     }
   </script>
 </body>
-            </html>
-  
+      </html>
+      
