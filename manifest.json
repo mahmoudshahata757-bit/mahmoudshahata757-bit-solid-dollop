@@ -1,17 +1,505 @@
-{
-  "name": "Mahmoud Shahata - Music & Reflections",
-  "short_name": "Mahmoud Shahata",
-  "start_url": "/mahmoudshahata757-bit-solid-dollop/",
-  "scope": "/mahmoudshahata757-bit-solid-dollop/",
-  "display": "standalone",
-  "background_color": "#0b0d12",
-  "theme_color": "#0b0d12",
-  "orientation": "portrait",
-  "icons": [
-    {
-      "src": "https://cdn-icons-png.flaticon.com/512/3844/3844724.png",
-      "sizes": "512x512",
-      "type": "image/png"
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمود شحاتة | موسيقى وتأملات فلسفية</title>
+  <meta name="description" content="مساحة شخصية للموسيقى الوترية الحزينة ذات الطابع المصري والغناء الشجي والتأملات الفلسفية." />
+  <meta name="theme-color" content="#0b0c10" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #12151d;
+      --surface-elevated: #181c27;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(212, 163, 115, 0.28);
+      --gold: #d4a373;
+      --gold-soft: rgba(212, 163, 115, 0.14);
+      --violet: #9d8df1;
+      --text: #f3f1ed;
+      --muted: #a1a6b3;
+      --success: #6ee7b7;
     }
-  ]
-}
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(212, 163, 115, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 15% 20%, rgba(157, 141, 241, 0.09) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 12, 16, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: 0.2px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      border-bottom-color: var(--gold);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, rgba(24, 28, 39, 0.95) 0%, rgba(15, 18, 25, 0.98) 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 24px;
+      padding: 36px 24px;
+      margin-bottom: 38px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 5vw, 2.25rem);
+      line-height: 1.35;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 13px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111318;
+    }
+
+    .btn-gold:hover {
+      background: #dfb285;
+    }
+
+    .btn-ghost {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-accent);
+    }
+
+    .btn-install {
+      background: rgba(110, 231, 183, 0.12);
+      color: var(--success);
+      border-color: rgba(110, 231, 183, 0.35);
+      display: none;
+    }
+
+    #status-msg {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--success);
+      min-height: 20px;
+    }
+
+    .section {
+      margin-bottom: 38px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-head span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .track-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .track-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+    }
+
+    .track-meta strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .track-meta p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .play-btn {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border-accent);
+      border-radius: 11px;
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .play-btn:hover {
+      background: var(--gold);
+      color: #111318;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .panel h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .panel p {
+      font-size: 0.93rem;
+      color: #d4d8e2;
+      margin-bottom: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, rgba(157, 141, 241, 0.08), rgba(212, 163, 115, 0.08));
+      border-right: 3px solid var(--gold);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+
+    .quote-box blockquote {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .quote-box cite {
+      font-style: normal;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    details.note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+
+    details.note summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      list-style: none;
+    }
+
+    details.note p {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: #d4d8e2;
+      font-size: 0.93rem;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 28px 18px;
+        border-radius: 20px;
+      }
+
+      .track-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .play-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>محمود شحاتة</span>
+      </div>
+      <nav class="nav">
+        <a href="#music">الموسيقى</a>
+        <a href="#reflections">التأملات</a>
+        <a href="#about">المساحة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">ألحان مصرية حزينة • تأملات في الروح والوعي</span>
+      <h1>حيث يلتقي شجن الوتريات بعمق السؤال</h1>
+      <p>
+        مساحة هادئة ومنظمة تجمع بين الموسيقى الوترية الحزينة ذات الطابع المصري والأداء الغنائي الشجي، وبين تأملات فلسفية مفتوحة عن الروح، والإدراك، وإيقاع الحياة.
+      </p>
+      <div class="actions">
+        <a href="#music" class="btn btn-gold">استمع إلى المقطوعات</a>
+        <button id="install-btn" class="btn btn-install" onclick="installApp()">تثبيت كتطبيق</button>
+        <button class="btn btn-ghost" onclick="shareLink()">نسخ رابط المساحة</button>
+      </div>
+      <div id="status-msg"></div>
+    </section>
+
+    <section class="section" id="music">
+      <div class="section-head">
+        <h2>الأعمال والتجارب الصوتية</h2>
+        <span>طابع مصري • وتريات وغناء</span>
+      </div>
+      <div class="stack">
+        <article class="track-card">
+          <div class="track-meta">
+            <strong>مرثية الكمان على ضفاف السكون</strong>
+            <p>توزيع وتري حزين بروح مصرية درامية يميل إلى الشجن الهادئ والتأمل الليلي.</p>
+          </div>
+          <button class="play-btn" onclick="playTone(this, 220, 146.83)">استماع تجريبي</button>
+        </article>
+
+        <article class="track-card">
+          <div class="track-meta">
+            <strong>صوت الغياب — تجربة غنائية ووترية</strong>
+            <p>مساحة صوتية شجية تمزج بين الكلمة الوجدانـية وحضور الوتريات المنخفضة.</p>
+          </div>
+          <button class="play-btn" onclick="playTone(this, 196, 130.81)">استماع تجريبي</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="reflections">
+      <div class="section-head">
+        <h2>تأملات فلسفية</h2>
+        <span>الروح • الوعي • التنفس</span>
+      </div>
+
+      <div class="quote-box">
+        <blockquote>«أحياناً لا نحتاج إلى إجابة قاطعة بقدر ما نحتاج إلى إنصات أعمق لما يدور في الداخل حين يهدأ الضجيج.»</blockquote>
+        <cite>— من دفاتر التأمل</cite>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <h3>الروح والوعي</h3>
+          <p>
+            تساؤلات حول جوهر الوعي وحدود الإدراك الإنساني، وكيف تتحول اللحظات العابرة إلى خبرة داخلية يصعب اختصارها في تعريف واحد.
+          </p>
+          <div class="chips">
+            <span class="chip">فلسفة الوعي</span>
+            <span class="chip">الروح</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>عدّ التنفس وصفاء الانتباه</h3>
+          <p>
+            ملاحظة إيقاع النفس البسيط في وسط اليوم تمنح الذهن مساحة وعي أهدأ، وتكشف الفرق بين الانجراف التلقائي والحضور الحقيقي.
+          </p>
+          <div class="chips">
+            <span class="chip">إيقاع النفس</span>
+            <span class="chip">حضور الذهن</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <h2>عن المساحة</h2>
+        <span>تنظيم ومشاركة</span>
+      </div>
+
+      <details class="note" open>
+        <summary>لماذا هذا الطابع الهادئ والمتناسق؟</summary>
+        <p>
+          المحتوى الحزين والعميق يحتاج واجهة نظيفة بلا ضجيج بصري؛ لذلك بُنيت الصفحة بتدرجات داكنة متوازنة ولمسات نحاسية دافئة لتبقى القراءة والاستماع مريحين على الهاتف.
+        </p>
+      </details>
+
+      <details class="note">
+        <summary>مشاركة الأعمال والنقاش</summary>
+        <p>
+          يمكنك استخدام زر «نسخ رابط المساحة» لإرسال الرابط ومشاركة المقطوعات والأفكار الفلسفية مع المهتمين بالحوار الهادئ.
+        </p>
+      </details>
+    </
+      
