@@ -3,107 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمود شحاتة — مساحة شخصية</title>
+  <title>محمود شحاتة | موسيقى وتأملات فلسفية</title>
+  <meta name="description" content="الموقع الرسمي لمحمود شحاتة — مساحة مستقلة للألحان الوترية الحزينة، التجارب الصوتية، والتأملات الفلسفية العميقة." />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0d12;
+      --surface: #131720;
+      --surface-hover: #191f2c;
+      --border: #232a3a;
+      --primary: #60a5fa;
+      --accent: #a78bfa;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: #0f1115;
-      color: #eef1f5;
-      line-height: 1.75;
-      padding: 24px 16px;
+      background: radial-gradient(circle at top right, #161d2f 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.8;
     }
-    .container {
-      max-width: 760px;
+    /* شريط التنقل */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .nav-inner {
+      max-width: 920px;
       margin: 0 auto;
-    }
-    header {
-      background: #171a21;
-      border: 1px solid #262b36;
-      border-radius: 16px;
-      padding: 28px 22px;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: 1.7rem;
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
-    .subtitle {
-      color: #a6b0c0;
-      font-size: 1rem;
-    }
-    section {
-      background: #171a21;
-      border: 1px solid #262b36;
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 18px;
-    }
-    h2 {
-      font-size: 1.2rem;
-      margin-bottom: 12px;
-      color: #7cc4fa;
-    }
-    p {
-      color: #d6dde6;
-      margin-bottom: 10px;
-    }
-    .tags {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 10px;
     }
-    .tag {
-      background: #222733;
-      color: #cbd5e1;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.9rem;
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    footer {
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 18px 60px;
+    }
+
+    /* الواجهة الرئيسية Hero */
+    .hero {
+      background: linear-gradient(145deg, #151b28, #10141d);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 26px;
       text-align: center;
-      color: #7f8999;
-      font-size: 0.88rem;
-      margin-top: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
     }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>محمود شحاتة</h1>
-      <p class="subtitle">مساحة مستقلة للموسيقى، والتأملات الفلسفية، والأفكار الإبداعية.</p>
-    </header>
-
-    <section>
-      <h2>الموسيقى والصوت</h2>
-      <p>
-        تجارب صوتية وموسيقية مستوحاة من الطابع المصري الحزين والتوزيعات الوترية، مع مساحة لمشاركة ما يلمس الوجدان بعيداً عن الضجيج اليومي.
-      </p>
-      <div class="tags">
-        <span class="tag">ألحان حزينة</span>
-        <span class="tag">وتريات</span>
-        <span class="tag">تجارب صوتية</span>
-      </div>
-    </section>
-
-    <section>
-      <h2>تأملات ونقاشات فلسفية</h2>
-      <p>
-        أسئلة مفتوحة حول الوعي، والروح، والإدراك، والطريقة التي نرى بها العالم من حولنا ونحاول فهم تفاصيله.
-      </p>
-      <div class="tags">
-        <span class="tag">فلسفة الوعي</span>
-        <span class="tag">تأملات</span>
-        <span class="tag">حوارات عميقة</span>
-      </div>
-    </section>
-
-    <footer>
-      محمود شحاتة • مساحة شخصية مستقلة
-    </footer>
-  </div>
-</body>
-</html>
+    .badge {
+      display: inline-block;
+      background: rgba(96, 165, 250, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(90deg, #3b82f6, #
+                                  
