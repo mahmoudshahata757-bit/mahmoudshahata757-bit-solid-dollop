@@ -116,5 +116,248 @@
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary {
-      background: linear-gradient(90deg, #3b82f6, #
-                                  
+      background: linear-gradient(90deg, #3b82f6, #6366f1);
+      color: #fff;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* العناوين والأقسام */
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: #38445e;
+      transform: translateY(-2px);
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      background: #1e2534;
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    /* مشغل صوتي تفاعلي */
+    .audio-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 36px;
+    }
+    .track {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px;
+      background: #0e121a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+      gap: 12px;
+    }
+    .track-info strong { display: block; font-size: 1rem; }
+    .track-info span { color: var(--muted); font-size: 0.85rem; }
+    .play-btn {
+      background: var(--primary);
+      color: #0b0d12;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* تفاصيل قابلة للفتح */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      list-style: none;
+    }
+    details p {
+      margin-top: 12px;
+      color: #cbd5e1;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      margin-top: 20px;
+    }
+    #copy-msg {
+      color: #4ade80;
+      font-size: 0.88rem;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">محمود شحاتة</div>
+      <div class="nav-links">
+        <a href="#music">الموسيقى</a>
+        <a href="#philosophy">الفلسفة</a>
+        <a href="#about">عن المساحة</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <span class="badge">مساحة إبداعية مستقلة</span>
+      <h1>أهلاً بك في عالم محمود شحاتة</h1>
+      <p>هنا تجتمع الألحان الوترية الحزينة ذات الطابع المصري الأصيل مع الأسئلة الفلسفية المفتوحة حول الوعي، والروح، وإدراك الحياة.</p>
+      <div class="hero-actions">
+        <a href="#music" class="btn btn-primary">استمع للتجارب الصوتية</a>
+        <button class="btn btn-outline" onclick="shareSite()">مشاركة رابط الموقع</button>
+      </div>
+      <div id="copy-msg">تم نسخ رابط الموقع! ابعته لأصحابك دلوقتي.</div>
+    </section>
+
+    <h2 class="section-title" id="music">الموسيقى والتجارب الصوتية</h2>
+    <div class="audio-box">
+      <p style="color: var(--muted);">مقطوعات وتجارب صوتية تمزج بين الشجن المصري والتوزيع الوتري الهادئ:</p>
+      <div class="track">
+        <div class="track-info">
+          <strong>لحن وتري حزين — تجربة أولى</strong>
+          <span>توزيع وتريات • طابع مصري درامي</span>
+        </div>
+        <button class="play-btn" onclick="toggleTone(this)">تشغيل نغمة تجريبية</button>
+      </div>
+      <div class="track">
+        <div class="track-info">
+          <strong>سكون الليل — تأمل موسيقي</strong>
+          <span>إيقاع هادئ • مساحة للتفكير</span>
+        </div>
+        <button class="play-btn" onclick="toggleTone(this)">تشغيل نغمة تجريبية</button>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="philosophy">تأملات ونقاشات فلسفية</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>طبيعة الروح والوعي</h3>
+        <p>هل الوعي مجرد نشاط مادي أم نافذة أعمق لفهم الذات والوجود؟ قراءة في الأسئلة التي لا تنتهي.</p>
+        <div class="tags">
+          <span class="tag">الروح</span>
+          <span class="tag">الوعي</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>إيقاع النفس والحياة</h3>
+        <p>كيف يؤثر الانتباه لتفاصيلنا البسيطة مثل التنفس والهدوء على صفاء الذهن وسط صخب اليوم.</p>
+        <div class="tags">
+          <span class="tag">تأمل</span>
+          <span class="tag">إدراك</span>
+        </div>
+      </div>
+    </div>
+
+    <details>
+      <summary>اقرأ المقال: لماذا نعود دائماً للأسئلة الكبرى؟</summary>
+      <p>
+        في خضم الحياة اليومية، ينشغل الإنسان بالإجابات السريعة، لكن القيمة الحقيقية تكمن في جودة السؤال نفسه. عندما نتأمل في الموسيقى أو نناقش فكرة فلسفية بعمق، نكتشف أن لكل إنسان زاوية رؤية فريدة تستحق الاستماع والحوار.
+      </p>
+    </details>
+
+    <details id="about">
+      <summary>عن هذا الموقع وكيف تتواصل أو تشارك برأيك</summary>
+      <p>
+        هذا الموقع مبني ومستضاف كمنصة مستقلة لعرض الأفكار والمشاريع الصوتية. يمكنك نسخ الرابط من الزر في الأعلى ومشاركته مع أصدقائك لفتح باب النقاش حول الموسيقى والفلسفة.
+      </p>
+    </details>
+
+    <footer>
+      جميع الحقوق محفوظة © محمود شحاتة • 2026
+    </footer>
+  </div>
+
+  <script>
+    function shareSite() {
+      const url = window.location.href;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url);
+      }
+      const msg = document.getElementById('copy-msg');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 3500);
+    }
+
+    let audioCtx = null;
+    function toggleTone(btn) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(164.81, audioCtx.currentTime + 1.5);
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.6);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.6);
+
+      const oldText = btn.innerText;
+      btn.innerText = 'جاري التشغيل...';
+      setTimeout(() => { btn.innerText = oldText; }, 1600);
+    }
+  </script>
+</body>
+            </html>
+  
