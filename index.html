@@ -10,224 +10,295 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 80% 0%, rgba(212, 163, 115, 0.12), transparent 45%),
-        radial-gradient(circle at 15% 25%, rgba(157, 141, 241, 0.10), transparent 45%),
-        #0b0c10;
+      background: #0b0c10;
       color: #f3f1ed;
-      line-height: 1.85;
+      line-height: 1.8;
       padding-bottom: 56px;
     }
     header {
-      background: rgba(18, 21, 29, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #262b38;
+      background: #14161f;
+      border-bottom: 1px solid #272b3a;
       padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
-    .logo { font-weight: 800; color: #d4a373; font-size: 1.12rem; }
-    nav a { color: #a1a6b3; text-decoration: none; margin-right: 14px; font-size: 0.9rem; }
+    .brand {
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: #d4a373;
+    }
+    nav a {
+      color: #a4aab8;
+      text-decoration: none;
+      margin-right: 14px;
+      font-size: 0.9rem;
+    }
     nav a:hover { color: #f3f1ed; }
-    .container { max-width: 820px; margin: 0 auto; padding: 24px 16px; }
-    .box {
-      background: #131720;
-      border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 20px;
-      padding: 24px 18px;
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+    .banner {
+      background: linear-gradient(135deg, #1d141b 0%, #141824 60%, #181526 100%);
+      border: 1px solid rgba(212, 163, 115, 0.32);
+      border-radius: 22px;
+      padding: 26px 20px;
       margin-bottom: 26px;
     }
-    .tag {
+    .pill {
       display: inline-block;
-      background: rgba(212, 163, 115, 0.14);
-      color: #d4a373;
+      background: rgba(212, 163, 115, 0.16);
+      color: #e6b88a;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 700;
       margin-bottom: 10px;
     }
-    h1 { font-size: 1.65rem; margin-bottom: 10px; line-height: 1.4; }
-    h2 { font-size: 1.25rem; margin-bottom: 14px; color: #d4a373; }
-    p { color: #b6bcc8; font-size: 0.95rem; margin-bottom: 16px; }
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .banner p {
+      color: #c2c7d4;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      max-width: 620px;
+    }
     .btn {
       background: #d4a373;
       color: #0b0c10;
       border: none;
       padding: 11px 18px;
       border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.92rem;
+      font-weight: 800;
+      font-size: 0.9rem;
       cursor: pointer;
       display: inline-block;
       text-decoration: none;
       margin-left: 8px;
       margin-top: 6px;
     }
-    .btn-dark {
-      background: #1b202c;
+    .btn-outline {
+      background: #191e2b;
       color: #f3f1ed;
-      border: 1px solid #2e3546;
+      border: 1px solid #2e364a;
     }
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .note-btn {
-      background: #181d28;
-      color: #f3f1ed;
-      border: 1px solid #2b3242;
-      border-radius: 14px;
-      padding: 14px 10px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-    .note-btn:active { transform: scale(0.97); }
-    .note-btn.active {
-      border-color: #d4a373;
-      background: rgba(212, 163, 115, 0.14);
-      color: #f3d2b0;
-    }
-    .note-btn span {
-      display: block;
-      font-size: 0.78rem;
-      color: #9da4b4;
-      margin-top: 4px;
-      font-weight: 500;
-    }
-    .breath-box {
-      background: #0e121a;
-      border: 1px solid #252c3d;
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .breath-circle {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 163, 115, 0.35), rgba(157, 141, 241, 0.14));
-      border: 1.5px solid rgba(212, 163, 115, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .section-title {
+      font-size: 1.2rem;
       font-weight: 800;
       color: #f3f1ed;
-      font-size: 0.9rem;
-      transition: transform 1.2s ease-in-out;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    textarea {
-      width: 100%;
-      min-height: 92px;
-      background: #0e121a;
-      color: #f3f1ed;
-      border: 1px solid #2a3142;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      resize: vertical;
-      margin-bottom: 10px;
+    .section-title span {
+      font-size: 0.82rem;
+      color: #d4a373;
+      font-weight: 600;
     }
-    .saved-thought {
-      background: #181d28;
-      border-right: 3px solid #9d8df1;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 12px;
-      color: #e4e7ee;
-      font-size: 0.93rem;
-      display: none;
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
     }
-    .item {
-      background: #181d28;
-      border: 1px solid #262b38;
-      border-radius: 14px;
+    .quick-card {
+      background: #131720;
+      border: 1px solid #252b3b;
+      border-radius: 16px;
       padding: 16px;
-      margin-bottom: 12px;
+      text-decoration: none;
+      color: #f3f1ed;
+      display: block;
     }
-    .item strong { display: block; margin-bottom: 4px; color: #f3f1ed; }
-    footer { text-align: center; color: #8c93a3; font-size: 0.85rem; margin-top: 20px; }
+    .quick-card strong {
+      display: block;
+      color: #d4a373;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .quick-card span {
+      font-size: 0.82rem;
+      color: #9fa6b6;
+    }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .plan-card {
+      background: #131720;
+      border: 1px solid #262c3d;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plan-card.featured {
+      border-color: #d4a373;
+      background: #171b26;
+    }
+    .plan-tag {
+      font-size: 0.76rem;
+      color: #c8bfff;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .plan-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #f3f1ed;
+    }
+    .plan-card p {
+      font-size: 0.9rem;
+      color: #aeb5c4;
+      margin-bottom: 16px;
+    }
+    .status-bar {
+      background: #151923;
+      border: 1px solid #282f42;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+      color: #e6b88a;
+    }
+    .note-box {
+      background: #131720;
+      border: 1px solid #252b3b;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .note-box strong {
+      display: block;
+      color: #d4a373;
+      margin-bottom: 4px;
+    }
+    .note-box p {
+      color: #c2c7d4;
+      font-size: 0.92rem;
+    }
+    footer {
+      text-align: center;
+      color: #878e9e;
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">محمود شحاتة</div>
+    <div class="brand">محمود شحاتة</div>
     <nav>
-      <a href="#lab">مختبر الأوتار</a>
-      <a href="#journal">دفتر التأمل</a>
-      <a href="#ideas">الفلسفة</a>
+      <a href="#services">الخدمات</a>
+      <a href="#bundles">الباقات</a>
+      <a href="#philosophy">الفلسفة</a>
     </nav>
   </header>
 
-  <div class="container">
-    <section class="box">
-      <span class="tag">ألحان مصرية حزينة • تأملات فلسفية</span>
-      <h1>حيث يلتقي شجن الوتريات بعمق السؤال</h1>
-      <p>مساحة هادئة تجمع بين الموسيقى الوترية الحزينة ذات الطابع المصري والأداء الغنائي الشجي، وبين تأملات في الروح والوعي والتنفس.</p>
-      <a href="#lab" class="btn">ادخل مختبر الأوتار</a>
-      <button id="installBtn" class="btn btn-dark" style="display:none;" onclick="installPWA()">تثبيت كتطبيق</button>
-      <button class="btn btn-dark" onclick="copyUrl()">نسخ الرابط</button>
-      <div id="msg" style="color:#6ee7b7; font-size:0.86rem; margin-top:10px;"></div>
+  <main class="container">
+    <section class="banner">
+      <span class="pill">منصة شخصية • وتريات وغناء وتأملات</span>
+      <h1>تجربة منظمة ومباشرة في الموسيقى والفلسفة</h1>
+      <p>واجهة مرتبة على نمط الخدمات السريعة تجمع بين المقطوعات الوترية الحزينة ذات الطابع المصري والتأملات الفلسفية حول الروح والوعي والتنفس.</p>
+      <a href="#bundles" class="btn">استعرض الباقات الصوتية</a>
+      <button id="installBtn" class="btn btn-outline" style="display:none;" onclick="installPWA()">تثبيت التطبيق</button>
+      <button class="btn btn-outline" onclick="copySiteLink()">نسخ الرابط</button>
     </section>
 
-    <section class="box" id="lab">
-      <h2>مختبر الأوتار والتنفس الهادئ</h2>
-      <p>اختر نغمة وترية شجية لعزفها، أو شغّل إيقاع التنفس الهادئ لتصفية الذهن.</p>
+    <div class="status-bar" id="liveStatus">جاهز للاستماع — اختر أي باقة صوتية لتشغيلها مباشرة.</div>
 
-      <div class="notes-grid">
-        <button class="note-btn" onclick="pluckString(this, 146.83, 'ري منخفض')">ري منخفض<span>شجن عميق</span></button>
-        <button class="note-btn" onclick="pluckString(this, 164.81, 'مي شجي')">مي شجي<span>حنين هادئ</span></button>
-        <button class="note-btn" onclick="pluckString(this, 174.61, 'فا درامي')">فا درامي<span>نبرة ليلية</span></button>
-        <button class="note-btn" onclick="pluckString(this, 196.00, 'صول وتري')">صول وتري<span>تأمل دافئ</span></button>
-        <button class="note-btn" onclick="pluckString(this, 220.00, 'لا حزين')">لا حزين<span>صدى الكمان</span></button>
-        <button class="note-btn" onclick="pluckString(this, 261.63, 'دو صافي')">دو صافي<span>صفاء النفس</span></button>
-      </div>
-
-      <div class="breath-box">
-        <div class="breath-circle" id="breathCircle">هدوء</div>
-        <div id="breathLabel" style="color:#c8bfff; font-size:0.92rem; margin-bottom:10px;">اضغط لبدء جلسة تنفس بطيئة</div>
-        <button class="btn" id="breathToggle" onclick="toggleBreath()">بدء إيقاع التنفس</button>
-      </div>
+    <div class="section-title" id="services">
+      <h2>الخدمات السريعة</h2>
+      <span>وصول فوري</span>
+    </div>
+    <section class="quick-grid">
+      <a href="#bundles" class="quick-card">
+        <strong>المقطوعات الحزينة</strong>
+        <span>وتريات مصرية وغناء شجي</span>
+      </a>
+      <a href="#philosophy" class="quick-card">
+        <strong>تأملات الروح والوعي</strong>
+        <span>أسئلة وجودية وحضور الذهن</span>
+      </a>
+      <a href="#philosophy" class="quick-card">
+        <strong>إيقاع التنفس</strong>
+        <span>هدوء وصفاء داخلي</span>
+      </a>
+      <a href="#bundles" class="quick-card">
+        <strong>مشاركة سريعة</strong>
+        <span>أرسل الرابط لأصدقائك</span>
+      </a>
     </section>
 
-    <section class="box" id="journal">
-      <h2>دفتر التأمل الحر</h2>
-      <p>اكتب خاطرة أو سؤالاً فلسفياً يخطر ببالك الآن واحفظه في جلستك الحالية.</p>
-      <textarea id="thoughtInput" placeholder="اكتب تأملك هنا... مثلاً: ما العلاقة بين الوعي والهدوء الداخلي؟"></textarea>
-      <button class="btn" onclick="saveThought()">حفظ الخاطرة</button>
-      <button class="btn btn-dark" onclick="clearThought()">مسح</button>
-      <div class="saved-thought" id="savedThought"></div>
+    <div class="section-title" id="bundles">
+      <h2>الباقات والأعمال الصوتية</h2>
+      <span>استماع مباشر</span>
+    </div>
+    <section class="plans-grid">
+      <article class="plan-card featured">
+        <div>
+          <div class="plan-tag">الأكثر استماعاً</div>
+          <h3>باقة الشجن الوتري</h3>
+          <p>مقطوعة وترية حزينة بروح مصرية درامية تمزج بين الكمان والهدوء الليلي.</p>
+        </div>
+        <button class="btn" onclick="playMix(220, 146.83, 'باقة الشجن الوتري')">تشغيل المقطوعة</button>
+      </article>
+
+      <article class="plan-card">
+        <div>
+          <div class="plan-tag">طابع غنائي</div>
+          <h3>باقة صوت الغياب</h3>
+          <p>تجربة صوتية شجية بطابع غنائي ووتري عميق يعبر عن الحنين والسكينة.</p>
+        </div>
+        <button class="btn btn-outline" onclick="playMix(196, 130.81, 'باقة صوت الغياب')">تشغيل المقطوعة</button>
+      </article>
+
+      <article class="plan-card">
+        <div>
+          <div class="plan-tag">تأمل صوتي</div>
+          <h3>باقة سكون الليل</h3>
+          <p>نغمات هادئة مخصصة للقراءة والتأمل الفلسفي ومراقبة إيقاع التنفس.</p>
+        </div>
+        <button class="btn btn-outline" onclick="playMix(164.81, 110, 'باقة سكون الليل')">تشغيل المقطوعة</button>
+      </article>
     </section>
 
-    <section class="box" id="ideas">
-      <h2>تأملات فلسفية</h2>
-      <div class="item">
+    <div class="section-title" id="philosophy">
+      <h2>التأملات الفلسفية</h2>
+      <span>الروح • الوعي • التنفس</span>
+    </div>
+    <section>
+      <div class="note-box">
         <strong>الروح والوعي</strong>
-        <p>تساؤلات حول جوهر الوعي وحدود الإدراك الإنساني حين يهدأ ضجيج اليوم.</p>
+        <p>تساؤلات حول جوهر الوعي وحدود الإدراك الإنساني، وكيف تبقى الأسئلة العميقة حية في داخلنا.</p>
       </div>
-      <div class="item">
+      <div class="note-box">
         <strong>عدّ التنفس وصفاء الانتباه</strong>
-        <p>مراقبة إيقاع النفس البسيط تمنح الذهن مساحة وعي أهدأ وحضوراً أعمق.</p>
+        <p>الانتباه الهادئ لإيقاع الشهيق والزفير يمنح الذهن توازناً أوضح وسط تفاصيل اليوم.</p>
       </div>
     </section>
 
     <footer>محمود شحاتة © 2026</footer>
-  </div>
+  </main>
 
   <script>
     let deferredPrompt = null;
     const installBtn = document.getElementById('installBtn');
+    const liveStatus = document.getElementById('liveStatus');
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -241,82 +312,33 @@
       installBtn.style.display = 'none';
     }
 
-    function copyUrl() {
-      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
-      const m = document.getElementById('msg');
-      m.innerText = 'تم نسخ الرابط بنجاح.';
-      setTimeout(() => { m.innerText = ''; }, 3000);
+    function copySiteLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+      liveStatus.innerText = 'تم نسخ رابط الموقع بنجاح.';
     }
 
     let audioCtx = null;
-    function pluckString(btn, freq, label) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(freq * 0.92, audioCtx.currentTime + 1.1);
-      g.gain.setValueAtTime(0.13, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.15);
-      o.connect(g);
-      g.connect(audioCtx.destination);
-      o.start();
-      o.stop(audioCtx.currentTime + 1.15);
-
-      document.querySelectorAll('.note-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('breathLabel').innerText = 'نغمة «' + label + '» — استمع بهدوء';
-    }
-
-    let breathTimer = null;
-    let breathPhase = 0;
-    function toggleBreath() {
-      const circle = document.getElementById('breathCircle');
-      const label = document.getElementById('breathLabel');
-      const toggle = document.getElementById('breathToggle');
-
-      if (breathTimer) {
-        clearInterval(breathTimer);
-        breathTimer = null;
-        circle.style.transform = 'scale(1)';
-        circle.innerText = 'هدوء';
-        label.innerText = 'تم إيقاف جلسة التنفس.';
-        toggle.innerText = 'بدء إيقاع التنفس';
-        return;
+    function playMix(f1, f2, name) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f1, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(f2, audioCtx.currentTime + 1.4);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.5);
 
-      toggle.innerText = 'إيقاف التنفس';
-      function step() {
-        if (breathPhase % 2 === 0) {
-          circle.style.transform = 'scale(1.22)';
-          circle.innerText = 'شهيق';
-          label.innerText = 'خذ شهيقاً بطيئاً وهادئاً...';
-        } else {
-          circle.style.transform = 'scale(0.92)';
-          circle.innerText = 'زفير';
-          label.innerText = 'أخرج الزفير بهدوء واترك التوتر...';
-        }
-        breathPhase++;
-      }
-      step();
-      breathTimer = setInterval(step, 3500);
-    }
-
-    function saveThought() {
-      const val = document.getElementById('thoughtInput').value.trim();
-      const box = document.getElementById('savedThought');
-      if (!val) return;
-      box.style.display = 'block';
-      box.innerText = val;
-    }
-
-    function clearThought() {
-      document.getElementById('thoughtInput').value = '';
-      const box = document.getElementById('savedThought');
-      box.innerText = '';
-      box.style.display = 'none';
+      liveStatus.innerText = 'جاري تشغيل: ' + name;
     }
   </script>
 </body>
-  </html>
-  
+          </html>
+      
