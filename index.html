@@ -3,195 +3,274 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استوديو الكاميرا</title>
-  <meta name="theme-color" content="#090b10" />
+  <title>Mahmoud Space | اختبارات ومشاريع</title>
+  <meta name="theme-color" content="#0b0d12" />
   <link rel="manifest" href="manifest.json" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: #090b10;
-      color: #f2efe9;
-      min-height: 100vh;
-      padding: 18px 14px 52px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      background: #0b0d12;
+      color: #f1efe9;
+      line-height: 1.75;
+      padding-bottom: 56px;
     }
-    .app-shell {
-      width: 100%;
-      max-width: 680px;
-    }
-    .top-bar {
+    header {
+      background: #121620;
+      border-bottom: 1px solid #242b3d;
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .badge {
-      background: rgba(212, 163, 115, 0.15);
-      color: #d4a373;
-      border: 1px solid rgba(212, 163, 115, 0.32);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
+    .brand {
       font-weight: 800;
+      font-size: 1.08rem;
+      color: #d4a373;
+    }
+    nav a {
+      color: #a6afc2;
+      text-decoration: none;
+      margin-right: 14px;
+      font-size: 0.9rem;
+    }
+    nav a:hover { color: #f1efe9; }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+    .card {
+      background: #121620;
+      border: 1px solid #242b3d;
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 22px;
+    }
+    .card-accent {
+      border-color: rgba(212, 163, 115, 0.35);
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(212, 163, 115, 0.14);
+      color: #d4a373;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.55rem; margin-bottom: 8px; line-height: 1.4; }
+    h2 { font-size: 1.2rem; color: #d4a373; margin-bottom: 12px; }
+    p { color: #b7c0d1; font-size: 0.93rem; margin-bottom: 14px; }
+    .btn {
+      background: #d4a373;
+      color: #0b0d12;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-dark {
+      background: #1a2030;
+      color: #f1efe9;
+      border: 1px solid #2c354c;
     }
     .install-btn {
       background: #9d8df1;
-      color: #090b10;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
+      color: #0b0d12;
       display: none;
     }
-    .cam-card {
-      background: #10141e;
-      border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 22px;
-      padding: 16px;
-    }
-    .viewfinder {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #06080c;
-      border: 1px solid #222a3c;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 14px;
+    .quiz-top {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-    }
-    video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .filter-none { filter: none; }
-    .filter-copper { filter: sepia(0.55) contrast(1.08) saturate(1.25); }
-    .filter-mono { filter: grayscale(1) contrast(1.15); }
-    .filter-violet { filter: hue-rotate(245deg) saturate(1.25); }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #242b3d;
+    }
+    .timer-badge {
+      background: #1a2030;
+      border: 1px solid #2c354c;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #f3d2b0;
+    }
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #f1efe9;
       margin-bottom: 12px;
     }
-    .btn {
-      background: #d4a373;
-      color: #090b10;
-      border: none;
-      padding: 11px 14px;
+    .opts {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: #171c2a;
+      color: #e4e8f0;
+      border: 1px solid #2a3349;
       border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.9rem;
+      padding: 11px 14px;
+      font-size: 0.92rem;
       cursor: pointer;
     }
-    .btn-dark {
-      background: #181e2c;
-      color: #f2efe9;
-      border: 1px solid #2b3449;
+    .opt-btn.selected {
+      border-color: #d4a373;
+      background: rgba(212, 163, 115, 0.16);
+      color: #f5d6b5;
+      font-weight: 700;
     }
-    .btn-accent {
-      background: #9d8df1;
-      color: #090b10;
+    .nav-right-row {
+      display: flex;
+      justify-content: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .filters-row {
+    .result-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #171c2a;
+      border: 1px solid #2c354c;
+      color: #6ee7b7;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .proj-item {
+      background: #171c2a;
+      border: 1px solid #262f45;
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .proj-item strong {
+      display: block;
+      color: #f1efe9;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .proj-item span {
+      display: block;
+      font-size: 0.86rem;
+      color: #a6afc2;
+      margin-bottom: 10px;
+    }
+    .proj-item a {
+      color: #d4a373;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .add-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
     }
-    .f-chip {
-      background: #171c29;
-      color: #c2c8d6;
-      border: 1px solid #2a3245;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
+    .add-row input {
+      flex: 1;
+      min-width: 180px;
+      background: #0d1018;
+      border: 1px solid #2b344b;
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #f1efe9;
+      font-size: 0.9rem;
+      outline: none;
     }
-    .f-chip.active {
-      background: rgba(212, 163, 115, 0.18);
-      color: #f3d2b0;
-      border-color: #d4a373;
-    }
-    .status-line {
-      font-size: 0.85rem;
-      color: #a9b2c4;
-      margin-bottom: 14px;
-      min-height: 22px;
-    }
-    .shot-box {
-      display: none;
-      border-top: 1px solid #222a3c;
-      padding-top: 14px;
-    }
-    .shot-box img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: contain;
-      border-radius: 14px;
-      background: #06080c;
-      border: 1px solid #222a3c;
-      margin-bottom: 10px;
-      display: block;
-    }
-    .shot-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    footer {
+      text-align: center;
+      color: #8790a3;
+      font-size: 0.84rem;
+      margin-top: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <div class="top-bar">
-      <span class="badge">تطبيق الكاميرا</span>
-      <button id="installBtn" class="install-btn" onclick="installPWA()">تثبيت</button>
-    </div>
 
-    <div class="cam-card">
-      <div class="viewfinder">
-        <video id="video" class="filter-none" autoplay playsinline muted></video>
+  <header>
+    <div class="brand">mahmoud-space</div>
+    <nav>
+      <a href="#quiz-box">التدريب</a>
+      <a href="#projects-box">المشاريع</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card card-accent">
+      <span class="tag">مساحة شخصية • تدريب ومشاريع</span>
+      <h1>لوحة تدريب سريعة ومساحة مشاريعك</h1>
+      <p>واجهة هادئة ومباشرة تجمع بين اختبار تدريبي سريع بعدّاد وقت، وقائمة مشاريعك وصفحاتك على GitHub Pages.</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="#quiz-box" class="btn">ابدأ التدريب</a>
+        <a href="#projects-box" class="btn btn-dark">عرض المشاريع</a>
+        <button id="installBtn" class="btn install-btn" onclick="installPWA()">تثبيت التطبيق</button>
+      </div>
+    </section>
+
+    <section class="card" id="quiz-box">
+      <div class="quiz-top">
+        <h2 style="margin:0;">لوحة الاختبار والتدريب السريع</h2>
+        <div class="timer-badge">الوقت المتبقي: <span id="qTime">01:30</span></div>
       </div>
 
-      <div class="controls-grid">
-        <button class="btn" id="startCamBtn" onclick="startCamera()">تشغيل الكاميرا</button>
-        <button class="btn btn-accent" onclick="capturePhoto()">التقاط صورة</button>
-        <button class="btn btn-dark" onclick="switchFacing()">تبديل أمامي / خلفي</button>
-        <button class="btn btn-dark" onclick="stopCamera()">إيقاف الكاميرا</button>
+      <div id="qProgress" style="font-size:0.84rem; color:#a6afc2; margin-bottom:6px;">سؤال 1 من 3</div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+
+      <div class="nav-right-row">
+        <button class="btn" onclick="nextQuestion()">السؤال التالي</button>
+        <button class="btn btn-dark" onclick="prevQuestion()">السابق</button>
+        <button class="btn btn-dark" onclick="finishQuiz()">إنهاء وتصحيح</button>
+        <button class="btn btn-dark" onclick="resetQuiz()">إعادة الاختبار</button>
       </div>
 
-      <div class="filters-row">
-        <button class="f-chip active" onclick="setFilter(this, 'filter-none')">طبيعي</button>
-        <button class="f-chip" onclick="setFilter(this, 'filter-copper')">نحاسي دافئ</button>
-        <button class="f-chip" onclick="setFilter(this, 'filter-mono')">أبيض وأسود</button>
-        <button class="f-chip" onclick="setFilter(this, 'filter-violet')">بنفسجي ليلي</button>
-      </div>
+      <div class="result-box" id="qResult"></div>
+    </section>
 
-      <div class="status-line" id="status">اضغط «تشغيل الكاميرا» واسمح بالوصول من المتصفح.</div>
-
-      <div class="shot-box" id="shotBox">
-        <img id="shotImg" alt="الصورة الملتقطة" />
-        <div class="shot-actions">
-          <a id="downloadLink" class="btn" download="photo.png">حفظ الصورة</a>
-          <button class="btn btn-dark" onclick="hideShot()">إخفاء</button>
+    <section class="card" id="projects-box">
+      <h2>مساحة المشاريع — mahmoud-space</h2>
+      <div class="proj-grid" id="projGrid">
+        <div class="proj-item">
+          <strong>منصة اختبارات اللوجستيات</strong>
+          <span>صفحة اختبار تفاعلية منشورة على GitHub Pages.</span>
+          <a href="https://mahmoudshahata757-bit.github.io/logistics-exam/" target="_blank">فتح الصفحة ↗</a>
+        </div>
+        <div class="proj-item">
+          <strong>صفحة التجارب الحالية</strong>
+          <span>المستودع الحالي على GitHub Pages.</span>
+          <a href="https://mahmoudshahata757-bit.github.io/mahmoudshahata757-bit-solid-dollop/" target="_blank">فتح الصفحة ↗</a>
         </div>
       </div>
-    </div>
-  </div>
 
-  <canvas id="canvas" style="display:none;"></canvas>
+      <div class="add-row">
+        <input id="projTitle" type="text" placeholder="اسم مشروع أو تجربة جديدة..." />
+        <input id="projUrl" type="text" placeholder="رابط المشروع (https://...)" />
+        <button class="btn" onclick="addProject()">إضافة للمساحة</button>
+      </div>
+    </section>
+
+    <footer>محمود شحاتة • mahmoud-space © 2026</footer>
+  </main>
 
   <script>
     let deferredPrompt = null;
@@ -208,82 +287,124 @@
       installBtn.style.display = 'none';
     }
 
-    const video = document.getElementById('video');
-    const canvas = document.getElementById('canvas');
-    const statusEl = document.getElementById('status');
-    const shotBox = document.getElementById('shotBox');
-    const shotImg = document.getElementById('shotImg');
-    const downloadLink = document.getElementById('downloadLink');
-
-    let stream = null;
-    let facingMode = 'environment';
-    let currentFilterClass = 'filter-none';
-
-    async function startCamera() {
-      stopCamera();
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusEl.innerText = 'المتصفح لا يدعم الوصول المباشر للكاميرا في هذا الوضع.';
-        return;
+    const questions = [
+      {
+        q: '1. ما الهدف الأساسي من إدارة المخزون في سلاسل الإمداد؟',
+        opts: ['موازنة توفر المواد مع تقليل تكلفة التخزين والنفاد', 'زيادة الفائض غير المستخدم باستمرار', 'تجاهل الطلب الفعلي للعملاء'],
+        ans: 0
+      },
+      {
+        q: '2. في تحليل البيانات والمشكلات التشغيلية، ما خطوة «تحليل الفجوة» (Gap Analysis)؟',
+        opts: ['مقارنة الوضع الحالي بالمستهدف لتحديد الفارق', 'حذف البيانات القديمة دون مراجعة', 'إلغاء أهداف المشروع بالكامل'],
+        ans: 0
+      },
+      {
+        q: '3. أي تكلفة تتغير إجمالياً مع تغير حجم النشاط أو الإنتاج؟',
+        opts: ['التكلفة المتغيرة (Variable Cost)', 'الإيجار الثابت للمبنى', 'إهلاك أصل ثابت بالقسط الثابت'],
+        ans: 0
       }
+    ];
 
-      statusEl.innerText = 'جاري تشغيل الكاميرا...';
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: facingMode } },
-          audio: false
-        });
-        video.srcObject = stream;
-        statusEl.innerText = facingMode === 'environment' ? 'الكاميرا الخلفية تعمل' : 'الكاميرا الأمامية تعمل';
-      } catch (err) {
-        statusEl.innerText = 'تعذر فتح الكاميرا — تأكد من إعطاء الإذن للمتصفح وعدم استخدامها في تطبيق آخر.';
+    let qIdx = 0;
+    let answers = Array(questions.length).fill(null);
+    let secLeft = 90;
+    let clockTimer = null;
+
+    function formatTime(s) {
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function startClock() {
+      clearInterval(clockTimer);
+      document.getElementById('qTime').innerText = formatTime(secLeft);
+      clockTimer = setInterval(() => {
+        secLeft--;
+        document.getElementById('qTime').innerText = formatTime(Math.max(0, secLeft));
+        if (secLeft <= 0) {
+          clearInterval(clockTimer);
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const item = questions[qIdx];
+      document.getElementById('qProgress').innerText = 'سؤال ' + (qIdx + 1) + ' من ' + questions.length;
+      document.getElementById('qText').innerText = item.q;
+      const optsEl = document.getElementById('qOpts');
+      optsEl.innerHTML = '';
+
+      item.opts.forEach((optText, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn' + (answers[qIdx] === i ? ' selected' : '');
+        b.innerText = optText;
+        b.onclick = () => {
+          answers[qIdx] = i;
+          renderQuestion();
+        };
+        optsEl.appendChild(b);
+      });
+    }
+
+    function nextQuestion() {
+      if (qIdx < questions.length - 1) {
+        qIdx++;
+        renderQuestion();
       }
     }
 
-    function stopCamera() {
-      if (stream) {
-        stream.getTracks().forEach(track => track.stop());
-        stream = null;
+    function prevQuestion() {
+      if (qIdx > 0) {
+        qIdx--;
+        renderQuestion();
       }
-      video.srcObject = null;
-      statusEl.innerText = 'الكاميرا متوقفة.';
     }
 
-    async function switchFacing() {
-      facingMode = facingMode === 'environment' ? 'user' : 'environment';
-      await startCamera();
+    function finishQuiz() {
+      clearInterval(clockTimer);
+      let score = 0;
+      questions.forEach((item, i) => {
+        if (answers[i] === item.ans) score++;
+      });
+      const resBox = document.getElementById('qResult');
+      resBox.style.display = 'block';
+      resBox.innerText = 'نتيجتك: ' + score + ' من ' + questions.length;
     }
 
-    function setFilter(btn, cls) {
-      document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      video.classList.remove(currentFilterClass);
-      currentFilterClass = cls;
-      video.classList.add(currentFilterClass);
+    function resetQuiz() {
+      qIdx = 0;
+      answers = Array(questions.length).fill(null);
+      secLeft = 90;
+      document.getElementById('qResult').style.display = 'none';
+      renderQuestion();
+      startClock();
     }
 
-    function capturePhoto() {
-      if (!stream || !video.videoWidth) {
-        statusEl.innerText = 'شغّل الكاميرا أولاً قبل التقاط الصورة.';
-        return;
-      }
+    function addProject() {
+      const tEl = document.getElementById('projTitle');
+      const uEl = document.getElementById('projUrl');
+      const title = tEl.value.trim();
+      const url = uEl.value.trim();
+      if (!title) return;
 
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.filter = getComputedStyle(video).filter;
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const safeUrl = /^https?:\/\//i.test(url) ? url : '#';
+      const card = document.createElement('div');
+      card.className = 'proj-item';
+      card.innerHTML = '<strong>' + title.replace(/</g, '&lt;') + '</strong>' +
+        '<span>مشروع مضاف حديثاً إلى مساحة العمل.</span>' +
+        '<a href="' + safeUrl + '" target="_blank">فتح الرابط ↗</a>';
 
-      const dataUrl = canvas.toDataURL('image/png');
-      shotImg.src = dataUrl;
-      downloadLink.href = dataUrl;
-      shotBox.style.display = 'block';
-      statusEl.innerText = 'تم التقاط الصورة — يمكنك حفظها الآن.';
+      document.getElementById('projGrid').appendChild(card);
+      tEl.value = '';
+      uEl.value = '';
     }
 
-    function hideShot() {
-      shotBox.style.display = 'none';
-    }
+    renderQuestion();
+    startClock();
   </script>
 </body>
-  </html>
+            </html>
   
