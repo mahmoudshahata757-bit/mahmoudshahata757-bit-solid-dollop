@@ -3,417 +3,311 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمود شحاتة | منصة الاختبارات والمراجعة</title>
-  <meta name="theme-color" content="#07080d" />
-  <link rel="manifest" href="manifest.json" />
+  <title>محمود شحاتة</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 85% 5%, rgba(124, 58, 237, 0.2), transparent 45%), #07080d;
+      background: #07080d;
       color: #f8fafc;
       line-height: 1.7;
       padding-bottom: 90px;
     }
-    .topbar {
+    .bar {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(7, 8, 13, 0.94);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center;
+      background: #0c0f17; border-bottom: 1px solid #22293a;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
     }
-    .brand { font-weight: 900; font-size: 1.05rem; color: #f8fafc; }
-    .timer {
-      background: rgba(34, 211, 238, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      color: #22d3ee; padding: 4px 12px; border-radius: 999px;
-      font-weight: 900; font-size: 0.86rem;
+    .tmr {
+      background: #10252e; color: #22d3ee; border: 1px solid #0e7490;
+      padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 14px; }
     .box {
-      background: #0f131d;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 18px; padding: 14px; margin-bottom: 14px;
+      background: #0f131d; border: 1px solid #22293a;
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
     .lbl { font-size: 0.82rem; color: #22d3ee; font-weight: 800; margin-bottom: 10px; }
-    .grid-sub {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .b {
+      background: #182032; color: #f1f5f9;
+      border: 1px solid #2c374f; border-bottom: 3px solid #090c14;
+      border-radius: 11px; padding: 10px; font-weight: 800; font-size: 0.85rem; cursor: pointer;
     }
-    .btn {
-      background: linear-gradient(180deg, #1e263a 0%, #131826 100%);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-bottom: 4px solid #080b12;
-      border-radius: 12px; padding: 11px 10px;
-      font-size: 0.86rem; font-weight: 800; cursor: pointer;
+    .b.active { background: #6d28d9; border-color: #a78bfa; border-bottom-color: #3b0764; color: #fff; }
+    .b.cy { background: #0891b2; border-color: #22d3ee; border-bottom-color: #164e63; color: #fff; }
+    .q { background: #0f131d; border: 1px solid #22293a; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .qt { font-weight: 800; font-size: 0.95rem; margin-bottom: 8px; }
+    .op {
+      display: block; width: 100%; text-align: right;
+      background: #161d2c; color: #e2e8f0;
+      border: 1px solid #283248; border-radius: 10px;
+      padding: 9px 12px; margin-bottom: 6px; font-size: 0.88rem; cursor: pointer;
     }
-    .btn:active { transform: translateY(2px); }
-    .btn.on {
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
-      color: #fff; border-color: #a78bfa; border-bottom-color: #312e81;
+    .op.pick { background: #4c1d95; border-color: #22d3ee; color: #fff; font-weight: 700; }
+    .op.right { background: #065f46; border-color: #10b981; color: #ecfdf5; }
+    .op.wrong { background: #881337; border-color: #f43f5e; color: #ffe4e6; }
+    .res {
+      margin-top: 10px; padding: 12px; border-radius: 12px;
+      background: #064e3b; border: 1px solid #10b981; color: #a7f3d0; font-weight: 800; display: none;
     }
-    .btn.cyan {
-      background: linear-gradient(135deg, #22d3ee, #0284c7);
-      color: #04131a; border-color: #67e8f9; border-bottom-color: #0c4a6e;
+    .note { background: #161d2c; border-right: 3px solid #22d3ee; padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+    .fab {
+      position: fixed; bottom: 18px; left: 18px; width: 54px; height: 54px; border-radius: 50%;
+      background: #7c3aed; color: #fff; border: 2px solid #22d3ee; font-weight: 900; cursor: pointer; z-index: 40;
     }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .q-card {
-      background: #0f131d; border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 16px; padding: 14px; margin-bottom: 10px;
+    .ai {
+      position: fixed; bottom: 80px; left: 16px; right: 16px; max-width: 360px;
+      background: #0d111a; border: 1px solid #7c3aed; border-radius: 16px; padding: 12px; display: none; z-index: 40;
     }
-    .q-txt { font-weight: 800; font-size: 0.96rem; margin-bottom: 10px; }
-    .opt {
-      width: 100%; text-align: right; display: block;
-      background: #161d2c; color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.18); border-bottom: 3px solid #090c14;
-      border-radius: 11px; padding: 10px 12px; margin-bottom: 7px;
-      font-size: 0.89rem; font-weight: 600; cursor: pointer;
-    }
-    .opt.sel { background: rgba(124, 58, 237, 0.35); border-color: #22d3ee; }
-    .opt.ok { background: rgba(16, 185, 129, 0.25); border-color: #10b981; color: #a7f3d0; }
-    .opt.bad { background: rgba(244, 63, 94, 0.22); border-color: #f43f5e; color: #fecdd3; }
-    .score {
-      margin-top: 12px; padding: 13px; border-radius: 12px;
-      background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981;
-      color: #6ee7b7; font-weight: 900; display: none;
-    }
-    .sum-item {
-      background: #161d2c; border-right: 3px solid #22d3ee;
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 0.9rem;
-    }
-    input.inp {
-      width: 100%; background: #080a10; border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px; padding: 10px; color: #fff; margin-bottom: 8px; font-size: 0.9rem;
-    }
-    .ai-fab {
-      position: fixed; bottom: 18px; left: 18px; z-index: 40;
-      width: 56px; height: 56px; border-radius: 50%;
-      background: linear-gradient(135deg, #7c3aed, #22d3ee);
-      color: #fff; border: 2px solid rgba(255,255,255,0.25);
-      font-weight: 900; font-size: 0.95rem; cursor: pointer;
-      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.5);
-    }
-    .ai-box {
-      position: fixed; bottom: 84px; left: 16px; right: 16px; max-width: 380px; z-index: 40;
-      background: #0d111a; border: 1px solid #7c3aed; border-radius: 18px;
-      display: none; flex-direction: column; overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-    }
-    .ai-box.open { display: flex; }
-    .ai-head {
-      background: #18132e; padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center;
-      color: #22d3ee; font-weight: 800; font-size: 0.9rem;
-    }
-    .ai-log { padding: 10px; max-height: 200px; overflow-y: auto; font-size: 0.85rem; }
-    .ai-msg { background: #161d2c; padding: 8px 10px; border-radius: 10px; margin-bottom: 6px; white-space: pre-line; }
-    .ai-row { display: flex; gap: 6px; padding: 8px; background: #090c13; }
+    .ai.open { display: block; }
   </style>
 </head>
 <body>
+  <div class="bar">
+    <strong>● محمود شحاتة</strong>
+    <span class="tmr">الوقت: <span id="t">08:00</span></span>
+  </div>
 
-  <header class="topbar">
-    <div class="brand">● محمود شحاتة</div>
-    <div class="timer">الوقت: <span id="clk">08:00</span></div>
-  </header>
-
-  <main class="wrap">
-    <section class="box">
-      <div class="lbl">1. اختر المادة الدراسية</div>
-      <div class="grid-sub" id="subBtns">
-        <button type="button" class="btn on" onclick="pickSub('econ', this)">الاقتصاد الجزئي</button>
-        <button type="button" class="btn" onclick="pickSub('mkt', this)">مبادئ التسويق</button>
-        <button type="button" class="btn" onclick="pickSub('cost', this)">محاسبة التكاليف</button>
-        <button type="button" class="btn" onclick="pickSub('ba', this)">تحليلات الأعمال</button>
-        <button type="button" class="btn" onclick="pickSub('log', this)">لوجستيات</button>
-        <button type="button" class="btn" onclick="pickSub('acc', this)">محاسبة</button>
+  <div class="wrap">
+    <div class="box">
+      <div class="lbl">اختر المادة</div>
+      <div class="grid2" id="subs">
+        <button type="button" class="b active" onclick="setSub(0,this)">الاقتصاد الجزئي</button>
+        <button type="button" class="b" onclick="setSub(1,this)">مبادئ التسويق</button>
+        <button type="button" class="b" onclick="setSub(2,this)">محاسبة التكاليف</button>
+        <button type="button" class="b" onclick="setSub(3,this)">تحليلات الأعمال</button>
+        <button type="button" class="b" onclick="setSub(4,this)">لوجستيات</button>
+        <button type="button" class="b" onclick="setSub(5,this)">محاسبة</button>
       </div>
-    </section>
-
-    <div class="tabs">
-      <button type="button" id="tQ" class="btn cyan" onclick="showTab('q')">الأسئلة</button>
-      <button type="button" id="tS" class="btn" onclick="showTab('s')">الملخصات</button>
-      <button type="button" id="tA" class="btn" onclick="showTab('a')">+ سؤال</button>
     </div>
 
-    <section id="secQ">
-      <div id="qList"></div>
-      <div style="display:flex; gap:8px; margin-top:10px;">
-        <button type="button" class="btn cyan" style="flex:1;" onclick="checkAns()">تصحيح جميع الأسئلة</button>
-        <button type="button" class="btn" onclick="resetQuiz()">إعادة</button>
-      </div>
-      <div class="score" id="scoreOut"></div>
-    </section>
+    <div class="grid3">
+      <button type="button" id="b1" class="b cy" onclick="tab(1)">الأسئلة</button>
+      <button type="button" id="b2" class="b" onclick="tab(2)">الملخص</button>
+      <button type="button" id="b3" class="b" onclick="tab(3)">+ سؤال</button>
+    </div>
 
-    <section id="secS" style="display:none;">
+    <div id="p1">
+      <div id="qArea"></div>
+      <div class="grid2">
+        <button type="button" class="b cy" onclick="grade()">تصحيح</button>
+        <button type="button" class="b" onclick="resetQ()">إعادة</button>
+      </div>
+      <div class="res" id="resBox"></div>
+    </div>
+
+    <div id="p2" style="display:none;">
+      <div class="box" id="sumArea"></div>
+    </div>
+
+    <div id="p3" style="display:none;">
       <div class="box">
-        <div class="lbl" id="sumHead">ملخص ومراجعة المادة</div>
-        <div id="sumBody"></div>
+        <div class="lbl">إضافة سؤال للمادة الحالية</div>
+        <input id="fq" class="op" style="background:#080a10;cursor:text;" placeholder="اكتب السؤال" />
+        <input id="fa" class="op" style="background:#080a10;cursor:text;" placeholder="الإجابة الصحيحة" />
+        <input id="fb" class="op" style="background:#080a10;cursor:text;" placeholder="اختيار ثاني" />
+        <input id="fc" class="op" style="background:#080a10;cursor:text;" placeholder="اختيار ثالث" />
+        <button type="button" class="b cy" style="width:100%;" onclick="addOne()">حفظ السؤال</button>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section id="secA" style="display:none;">
-      <div class="box">
-        <div class="lbl">إضافة سؤال جديد للمادة الحالية</div>
-        <input id="nq" class="inp" placeholder="اكتب السؤال..." />
-        <input id="no0" class="inp" placeholder="الاختيار الأول (الصحيح)" />
-        <input id="no1" class="inp" placeholder="الاختيار الثاني" />
-        <input id="no2" class="inp" placeholder="الاختيار الثالث" />
-        <button type="button" class="btn cyan" style="width:100%;" onclick="addQ()">حفظ السؤال</button>
-      </div>
-    </section>
-  </main>
-
-  <button type="button" class="ai-fab" onclick="toggleAi()">AI</button>
-
-  <div class="ai-box" id="aiBox">
-    <div class="ai-head">
+  <button type="button" class="fab" onclick="document.getElementById('aiBox').classList.toggle('open')">AI</button>
+  <div class="ai" id="aiBox">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:#22d3ee;font-weight:800;">
       <span>المساعد الذكي</span>
-      <button type="button" style="background:none;border:none;color:#94a3b8;font-size:1.1rem;cursor:pointer;" onclick="toggleAi()">✕</button>
+      <button type="button" style="background:none;border:none;color:#94a3b8;cursor:pointer;" onclick="document.getElementById('aiBox').classList.remove('open')">✕</button>
     </div>
-    <div class="ai-log" id="aiLog">
-      <div class="ai-msg">أهلاً يا محمود! اكتب سؤالك أو اضغط «ملخص» تحت.</div>
-    </div>
-    <div style="padding:0 10px 6px; display:flex; gap:6px;">
-      <button type="button" class="btn" style="padding:5px 10px;font-size:0.78rem;" onclick="askQuick('ملخص')">ملخص المادة</button>
-      <button type="button" class="btn" style="padding:5px 10px;font-size:0.78rem;" onclick="askQuick('قوانين')">القوانين</button>
-    </div>
-    <div class="ai-row">
-      <input id="aiInp" class="inp" style="margin:0;" placeholder="اكتب سؤالك..." />
-      <button type="button" class="btn cyan" style="padding:8px 12px;" onclick="sendAi()">إرسال</button>
+    <div id="aiOut" class="note" style="border-right-color:#7c3aed;">اضغط «ملخص» لأهم نقاط المادة الحالية.</div>
+    <div class="grid2">
+      <button type="button" class="b cy" onclick="aiSum()">ملخص</button>
+      <button type="button" class="b" onclick="aiRule()">قاعدة مهمة</button>
     </div>
   </div>
 
   <script>
-    const DB = {
-      econ: {
-        name: 'الاقتصاد الجزئي',
-        sum: [
-          'قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة مع ثبات العوامل الأخرى.',
-          'قانون العرض: علاقة طردية بين السعر والكمية المعروضة.',
-          'توازن السوق يتحقق عند تساوي الكمية المطلوبة مع الكمية المعروضة.',
-          'المرونة السعرية للطلب = نسبة التغير في الكمية المطلوبة ÷ نسبة التغير في السعر.'
-        ],
-        qs: [
-          { q: '1. عند ارتفاع سعر سلعة مع ثبات العوامل الأخرى، فإن الكمية المطلوبة:', o: ['تنخفض', 'ترتفع', 'تثبت دائماً'], a: 0 },
-          { q: '2. يتحقق توازن السوق التنافسي عندما:', o: ['تتساوى الكمية المطلوبة مع المعروضة', 'يزيد العرض عن الطلب', 'ينخفض السعر للصفر'], a: 0 },
-          { q: '3. العلاقة بين السعر والكمية المعروضة وفق قانون العرض هي علاقة:', o: ['طردية', 'عكسية', 'منعدمة'], a: 0 },
-          { q: '4. زيادة دخل المستهلك لسلعة عادية تنقل منحنى الطلب إلى:', o: ['اليمين', 'اليسار', 'لا ينتقل'], a: 0 },
-          { q: '5. إذا كان السعر أعلى من سعر التوازن يحدث في السوق:', o: ['فائض عرض', 'فائض طلب', 'توازن'], a: 0 },
-          { q: '6. إذا كانت مرونة الطلب السعرية أكبر من 1 يوصف الطلب بأنه:', o: ['مرن', 'غير مرن', 'عديم المرونة'], a: 0 }
+    var data = [
+      {
+        n: 'الاقتصاد الجزئي',
+        s: ['قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة مع ثبات العوامل الأخرى.', 'قانون العرض: علاقة طردية بين السعر والكمية المعروضة.', 'التوازن يحدث عند تساوي الكمية المطلوبة مع المعروضة.'],
+        q: [
+          ['1. عند ارتفاع سعر سلعة مع ثبات العوامل الأخرى، الكمية المطلوبة:', ['تنخفض', 'ترتفع', 'تثبت'], 0],
+          ['2. يتحقق توازن السوق عندما:', ['تتساوى الكمية المطلوبة والمعروضة', 'يزيد العرض دائماً', 'ينعدم السعر'], 0],
+          ['3. العلاقة بين السعر والكمية المعروضة وفق قانون العرض:', ['طردية', 'عكسية', 'منعدمة'], 0],
+          ['4. زيادة دخل المستهلك لسلعة عادية تنقل منحنى الطلب إلى:', ['اليمين', 'اليسار', 'لا يتحرك'], 0]
         ]
       },
-      mkt: {
-        name: 'مبادئ التسويق',
-        sum: [
-          'المزيج التسويقي (4Ps): المنتج، السعر، التوزيع، الترويج.',
-          'التسويق الحديث يبدأ بدراسة حاجات ورغبات العملاء قبل الإنتاج.',
-          'تقسيم السوق يهدف لتوجيه العرض الأنسب لكل شريحة مستهدفة.',
-          'دورة حياة المنتج: التقديم، النمو، النضج، الانحدار.'
-        ],
-        qs: [
-          { q: '1. عناصر المزيج التسويقي التقليدي (4Ps) هي:', o: ['المنتج والسعر والتوزيع والترويج', 'المحاسبة والضرائب والمراجعة', 'النقل والتخزين فقط'], a: 0 },
-          { q: '2. نقطة البداية في المفهوم التسويقي الحديث هي:', o: ['دراسة احتياجات ورغبات العملاء', 'تصريف المخزون بأي طريقة', 'رفع السعر دون قيمة'], a: 0 },
-          { q: '3. تقسيم السوق (Segmentation) يساعد المنظمة على:', o: ['خدمة كل شريحة بعرض يناسبها', 'إهمال العملاء الحاليين', 'توحيد الإعلان للجميع'], a: 0 },
-          { q: '4. الإعلان والعلاقات العامة وتنشيط المبيعات تندرج ضمن:', o: ['الترويج', 'التسعير', 'التخزين'], a: 0 },
-          { q: '5. ترتفع المبيعات بسرعة وتزداد المنافسة في مرحلة:', o: ['النمو', 'الانحدار', 'التصفية'], a: 0 },
-          { q: '6. قنوات التوزيع غير المباشرة تعتمد على:', o: ['وجود وسطاء مثل تجار الجملة والتجزئة', 'البيع المباشر من المصنع للمستهلك فقط', 'إلغاء النقل'], a: 0 }
+      {
+        n: 'مبادئ التسويق',
+        s: ['المزيج التسويقي (4Ps): المنتج، السعر، التوزيع، الترويج.', 'التسويق الحديث يبدأ بدراسة حاجات العملاء.', 'تقسيم السوق يساعد على خدمة كل شريحة بعرض مناسب.'],
+        q: [
+          ['1. عناصر المزيج التسويقي التقليدي (4Ps) هي:', ['المنتج والسعر والتوزيع والترويج', 'المحاسبة والضرائب', 'النقل فقط'], 0],
+          ['2. نقطة البداية في التسويق الحديث هي:', ['فهم احتياجات العملاء', 'تكديس المخزون', 'رفع السعر بلا سبب'], 0],
+          ['3. تقسيم السوق يهدف إلى:', ['ملاءمة العرض لكل شريحة', 'إهمال العملاء', 'توحيد كل شيء'], 0],
+          ['4. الإعلان وتنشيط المبيعات من عناصر:', ['الترويج', 'التسعير', 'التخزين'], 0]
         ]
       },
-      cost: {
-        name: 'محاسبة التكاليف',
-        sum: [
-          'التكلفة الأولية = مواد مباشرة + أجور مباشرة.',
-          'تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.',
-          'التكلفة المتغيرة تتغير إجمالياً مع حجم النشاط، ونصيب الوحدة منها ثابت.',
-          'التكلفة الثابتة ثابتة إجمالياً داخل المدى الملائم، ويقل نصيب الوحدة بزيادة الإنتاج.'
-        ],
-        qs: [
-          { q: '1. تتكون التكلفة الأولية (Prime Cost) من:', o: ['المواد المباشرة + الأجور المباشرة', 'الأجور المباشرة + غير المباشرة', 'المصروفات البيعية والإدارية'], a: 0 },
-          { q: '2. تتكون تكلفة التحويل (Conversion Cost) من:', o: ['الأجور المباشرة + التكاليف الصناعية غير المباشرة', 'المواد المباشرة فقط', 'الإيجار الثابت فقط'], a: 0 },
-          { q: '3. أي مما يلي يُعد تكلفة متغيرة إجمالياً؟', o: ['المواد المباشرة للوحدة', 'إيجار المصنع الشهري', 'مرتب مدير المصنع'], a: 0 },
-          { q: '4. بزيادة حجم الإنتاج داخل المدى الملائم، نصيب الوحدة من التكلفة الثابتة:', o: ['ينخفض', 'يرتفع', 'يبقى ثابتاً'], a: 0 },
-          { q: '5. طريقة الحد الأعلى والأدنى تُستخدم في:', o: ['فصل الجزء الثابت عن المتغير في التكلفة المختلطة', 'حساب رأس المال', 'تقييم الأراضي'], a: 0 },
-          { q: '6. التكلفة المختلطة هي تكلفة:', o: ['تجمع بين شق ثابت وشق متغير', 'ثابتة دائماً', 'لا تتأثر بالتشغيل مطلقاً'], a: 0 }
+      {
+        n: 'محاسبة التكاليف',
+        s: ['التكلفة الأولية = مواد مباشرة + أجور مباشرة.', 'تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.', 'التكلفة المتغيرة تتغير إجمالياً مع حجم النشاط.'],
+        q: [
+          ['1. التكلفة الأولية تساوي:', ['مواد مباشرة + أجور مباشرة', 'أجور + غير مباشرة', 'مصاريف إدارية'], 0],
+          ['2. تكلفة التحويل تساوي:', ['أجور مباشرة + تكاليف صناعية غير مباشرة', 'مواد مباشرة فقط', 'إيجار فقط'], 0],
+          ['3. مثال على تكلفة متغيرة إجمالياً:', ['المواد المباشرة للوحدة', 'إيجار المصنع الشهري', 'مرتب المدير الثابت'], 0],
+          ['4. بزيادة الإنتاج داخل المدى الملائم، نصيب الوحدة من التكلفة الثابتة:', ['ينخفض', 'يرتفع', 'يثبت'], 0]
         ]
       },
-      ba: {
-        name: 'تحليلات الأعمال',
-        sum: [
-          'تحليل الفجوة يقارن الوضع الحالي بالمستهدف لتحديد الفارق وخطوات العلاج.',
-          'جودة البيانات تعتمد على الدقة والاكتمال والاتساق والتوقيت.',
-          'التحليلات الوصفية تلخص ما حدث، والتشخيصية تفسر لماذا حدث.',
-          'مؤشرات الأداء (KPIs) تقيس التقدم نحو الأهداف.'
-        ],
-        qs: [
-          { q: '1. الغرض من تحليل الفجوة (Gap Analysis) هو:', o: ['مقارنة الأداء الحالي بالمستهدف لتحديد الفارق', 'حذف البيانات القديمة', 'تأجيل القرارات'], a: 0 },
-          { q: '2. من معايير جودة البيانات:', o: ['الدقة والاكتمال والاتساق', 'لون الجدول فقط', 'كثرة الأعمدة الفارغة'], a: 0 },
-          { q: '3. التحليلات الوصفية تركز على:', o: ['فهم وتلخيص ما حدث في البيانات السابقة', 'التنبؤ دون بيانات', 'إلغاء التقارير'], a: 0 },
-          { q: '4. التحليلات التشخيصية تجيب عن سؤال:', o: ['لماذا حدث هذا الانخفاض أو التغير؟', 'ما اسم الموظف؟', 'كم عدد الفروع؟'], a: 0 },
-          { q: '5. تحديد أصحاب المصلحة (Stakeholders) مهم لـ:', o: ['فهم احتياجات وتأثير كل طرف على المشروع', 'تقليل دقة البيانات', 'تجاهل المستخدمين'], a: 0 },
-          { q: '6. التفكير المنظومي يعني:', o: ['النظر لترابط أجزاء النظام وتأثيرها الكلي', 'عزل كل قسم عن الآخر', 'تجاهل النتائج'], a: 0 }
+      {
+        n: 'تحليلات الأعمال',
+        s: ['تحليل الفجوة يقارن الوضع الحالي بالمستهدف.', 'جودة البيانات: الدقة، الاكتمال، الاتساق، التوقيت.', 'التحليلات الوصفية توضح ما حدث والتشخيصية تفسر السبب.'],
+        q: [
+          ['1. الغرض من تحليل الفجوة هو:', ['مقارنة الحالي بالمستهدف لتحديد الفارق', 'حذف البيانات', 'تأجيل القرار'], 0],
+          ['2. من معايير جودة البيانات:', ['الدقة والاكتمال والاتساق', 'لون الخط', 'كثرة الأعمدة الفارغة'], 0],
+          ['3. التحليلات التشخيصية تجيب عن:', ['لماذا حدث هذا؟', 'ما اسم الشركة؟', 'كم عدد الفروع؟'], 0],
+          ['4. تحديد أصحاب المصلحة يفيد في:', ['فهم احتياجات وتأثير كل طرف', 'تقليل الدقة', 'تجاهل المستخدم'], 0]
         ]
       },
-      log: {
-        name: 'لوجستيات',
-        sum: [
-          'اللوجستيات تدير تدفق وتخزين السلع والمعلومات من المنشأ للاستهلاك.',
-          'التدفقات في سلسلة الإمداد: المواد، المعلومات، والأموال.',
-          'إدارة المخزون توازن بين تكلفة التخزين وتكلفة النفاد.',
-          'نقطة إعادة الطلب = (الاستخدام اليومي × فترة التوريد) + مخزون الأمان.'
-        ],
-        qs: [
-          { q: '1. الهدف الأساسي من إدارة المخزون هو:', o: ['موازنة توفر المواد وتقليل تكلفة التخزين والنفاد', 'زيادة الفائض الراكد', 'إلغاء متابعة الطلب'], a: 0 },
-          { q: '2. من معايير اختيار الموردين:', o: ['الجودة والتكلفة والالتزام بمواعيد التسليم', 'لون شعار المورد', 'عشوائية التعاقد'], a: 0 },
-          { q: '3. التدفقات الرئيسية في سلسلة الإمداد تشمل:', o: ['المواد والمعلومات والأموال', 'الورق فقط', 'الإعلانات فقط'], a: 0 },
-          { q: '4. مخزون الأمان يُحتفظ به لمواجهة:', o: ['تقلبات الطلب أو تأخر التوريد', 'توقف البيع الدائم', 'إغلاق المخازن'], a: 0 },
-          { q: '5. اللوجستيات العكسية تختص بـ:', o: ['إدارة المرتجعات وإعادة التدوير والإصلاح', 'تعيين الموظفين', 'التسويق الرقمي'], a: 0 },
-          { q: '6. نفاد المخزون المفاجئ يؤدي إلى:', o: ['تعطل العمليات وفقدان ثقة العميل', 'زيادة الأرباح فوراً', 'انخفاض التكاليف للصفر'], a: 0 }
+      {
+        n: 'لوجستيات',
+        s: ['اللوجستيات تدير تدفق وتخزين السلع والمعلومات.', 'التدفقات: مواد، معلومات، أموال.', 'إدارة المخزون توازن بين تكلفة التخزين والنفاد.'],
+        q: [
+          ['1. الهدف الأساسي لإدارة المخزون:', ['موازنة توفر المواد وتقليل التكلفة والنفاد', 'زيادة الفائض الراكد', 'إلغاء الطلب'], 0],
+          ['2. التدفقات في سلسلة الإمداد تشمل:', ['المواد والمعلومات والأموال', 'الورق فقط', 'الإعلان فقط'], 0],
+          ['3. مخزون الأمان يُستخدم لمواجهة:', ['تقلبات الطلب أو تأخر التوريد', 'توقف البيع', 'إغلاق المخازن'], 0],
+          ['4. اللوجستيات العكسية تختص بـ:', ['المرتجعات وإعادة التدوير', 'التعيين', 'التسويق'], 0]
         ]
       },
-      acc: {
-        name: 'محاسبة',
-        sum: [
-          'المعادلة المحاسبية: الأصول = الالتزامات + حقوق الملكية.',
-          'القيد المزدوج يقتضي تساوي الطرف المدين مع الطرف الدائن.',
-          'الأصول والمصروفات طبيعتها مدينة، والالتزامات وحقوق الملكية والإيرادات دائنة.',
-          'قائمة الدخل تقيس نتيجة النشاط من ربح أو خسارة خلال الفترة.'
-        ],
-        qs: [
-          { q: '1. المعادلة المحاسبية الأساسية هي:', o: ['الأصول = الالتزامات + حقوق الملكية', 'الإيرادات = الأصول', 'الالتزامات = المصروفات'], a: 0 },
-          { q: '2. شرط صحة القيد المزدوج هو:', o: ['تساوي الجانب المدين مع الجانب الدائن', 'زيادة المدين دائماً', 'تسجيل طرف واحد فقط'], a: 0 },
-          { q: '3. من الأصول المتداولة:', o: ['النقدية والمدينون والمخزون', 'رأس المال', 'القروض طويلة الأجل'], a: 0 },
-          { q: '4. تُسجل العمليات المالية أولاً في:', o: ['دفتر اليومية العامة', 'الميزانية مباشرة', 'قائمة التدفقات'], a: 0 },
-          { q: '5. الطبيعة الحسابية لحسابات الأصول والمصروفات هي:', o: ['مدينة', 'دائنة', 'محايدة'], a: 0 },
-          { q: '6. قائمة الدخل تُظهر:', o: ['الإيرادات والمصروفات وصافي الربح أو الخسارة', 'الأصول فقط', 'رأس المال فقط'], a: 0 }
+      {
+        n: 'محاسبة',
+        s: ['المعادلة المحاسبية: الأصول = الالتزامات + حقوق الملكية.', 'القيد المزدوج يتطلب تساوي المدين والدائن.', 'الأصول والمصروفات مدينة، والالتزامات وحقوق الملكية والإيرادات دائنة.'],
+        q: [
+          ['1. المعادلة المحاسبية الأساسية:', ['الأصول = الالتزامات + حقوق الملكية', 'الإيرادات = الأصول', 'الالتزامات = المصروفات'], 0],
+          ['2. شرط القيد المزدوج:', ['تساوي المدين مع الدائن', 'زيادة المدين دائماً', 'طرف واحد فقط'], 0],
+          ['3. من الأصول المتداولة:', ['النقدية والمدينون والمخزون', 'رأس المال', 'القروض طويلة الأجل'], 0],
+          ['4. تُسجل العمليات أولاً في:', ['دفتر اليومية العامة', 'الميزانية مباشرة', 'قائمة التدفقات'], 0]
         ]
       }
-    };
+    ];
 
-    let cur = 'econ';
-    let picks = { econ: [], mkt: [], cost: [], ba: [], log: [], acc: [] };
-    let done = false;
-    let sec = 480;
+    var cur = 0;
+    var ans = [[], [], [], [], [], []];
+    var done = false;
+    var sec = 480;
 
-    setInterval(() => {
+    setInterval(function () {
       if (sec > 0 && !done) {
         sec--;
-        const m = String(Math.floor(sec / 60)).padStart(2, '0');
-        const s = String(sec % 60).padStart(2, '0');
-        document.getElementById('clk').innerText = m + ':' + s;
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        document.getElementById('t').innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
       }
     }, 1000);
 
-    function pickSub(key, btn) {
-      cur = key;
+    function setSub(idx, el) {
+      cur = idx;
       done = false;
-      document.getElementById('scoreOut').style.display = 'none';
-      document.querySelectorAll('#subBtns .btn').forEach(b => b.classList.remove('on'));
-      if (btn) btn.classList.add('on');
-      drawQs();
-      drawSum();
+      document.getElementById('resBox').style.display = 'none';
+      var btns = document.getElementById('subs').getElementsByTagName('button');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      if (el) el.classList.add('active');
+      renderQ();
+      renderS();
     }
 
-    function showTab(t) {
-      document.getElementById('secQ').style.display = t === 'q' ? 'block' : 'none';
-      document.getElementById('secS').style.display = t === 's' ? 'block' : 'none';
-      document.getElementById('secA').style.display = t === 'a' ? 'block' : 'none';
-      document.getElementById('tQ').className = 'btn' + (t === 'q' ? ' cyan' : '');
-      document.getElementById('tS').className = 'btn' + (t === 's' ? ' cyan' : '');
-      document.getElementById('tA').className = 'btn' + (t === 'a' ? ' cyan' : '');
+    function tab(n) {
+      document.getElementById('p1').style.display = n === 1 ? 'block' : 'none';
+      document.getElementById('p2').style.display = n === 2 ? 'block' : 'none';
+      document.getElementById('p3').style.display = n === 3 ? 'block' : 'none';
+      document.getElementById('b1').className = 'b' + (n === 1 ? ' cy' : '');
+      document.getElementById('b2').className = 'b' + (n === 2 ? ' cy' : '');
+      document.getElementById('b3').className = 'b' + (n === 3 ? ' cy' : '');
     }
 
-    function drawQs() {
-      const list = DB[cur].qs;
-      const box = document.getElementById('qList');
-      document.getElementById('tQ').innerText = 'الأسئلة (' + list.length + ')';
-      box.innerHTML = '';
-
-      list.forEach((item, qi) => {
-        const card = document.createElement('div');
-        card.className = 'q-card';
-        const h = document.createElement('div');
-        h.className = 'q-txt';
-        h.innerText = item.q;
-        card.appendChild(h);
-
-        item.o.forEach((optText, oi) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          let c = 'opt';
+    function renderQ() {
+      var list = data[cur].q;
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        html += '<div class="q"><div class="qt">' + list[i][0] + '</div>';
+        for (var j = 0; j < list[i][1].length; j++) {
+          var cls = 'op';
           if (done) {
-            if (oi === item.a) c += ' ok';
-            else if (picks[cur][qi] === oi) c += ' bad';
-          } else if (picks[cur][qi] === oi) {
-            c += ' sel';
+            if (j === list[i][2]) cls += ' right';
+            else if (ans[cur][i] === j) cls += ' wrong';
+          } else if (ans[cur][i] === j) {
+            cls += ' pick';
           }
-          b.className = c;
-          b.innerText = optText;
-          b.onclick = () => {
-            if (done) return;
-            picks[cur][qi] = oi;
-            drawQs();
-          };
-          card.appendChild(b);
-        });
-        box.appendChild(card);
-      });
+          html += '<button type="button" class="' + cls + '" onclick="pick(' + i + ',' + j + ')">' + list[i][1][j] + '</button>';
+        }
+        html += '</div>';
+      }
+      document.getElementById('qArea').innerHTML = html;
     }
 
-    function checkAns() {
+    function pick(qi, oi) {
+      if (done) return;
+      ans[cur][qi] = oi;
+      renderQ();
+    }
+
+    function grade() {
       done = true;
-      const list = DB[cur].qs;
-      let sc = 0;
-      list.forEach((item, i) => {
-        if (picks[cur][i] === item.a) sc++;
-      });
-      drawQs();
-      const out = document.getElementById('scoreOut');
-      out.style.display = 'block';
-      out.innerText = 'نتيجتك في ' + DB[cur].name + ': ' + sc + ' من ' + list.length;
+      var list = data[cur].q;
+      var sc = 0;
+      for (var i = 0; i < list.length; i++) {
+        if (ans[cur][i] === list[i][2]) sc++;
+      }
+      renderQ();
+      var box = document.getElementById('resBox');
+      box.style.display = 'block';
+      box.innerText = 'نتيجتك في ' + data[cur].n + ': ' + sc + ' من ' + list.length;
     }
 
-    function resetQuiz() {
+    function resetQ() {
       done = false;
-      picks[cur] = [];
+      ans[cur] = [];
       sec = 480;
-      document.getElementById('scoreOut').style.display = 'none';
-      drawQs();
+      document.getElementById('resBox').style.display = 'none';
+      renderQ();
     }
 
-    function drawSum() {
-      document.getElementById('sumHead').innerText = 'ملخص: ' + DB[cur].name;
-      const body = document.getElementById('sumBody');
-      body.innerHTML = '';
-      DB[cur].sum.forEach(line => {
-        const d = document.createElement('div');
-        d.className = 'sum-item';
-        d.innerText = line;
-        body.appendChild(d);
-      });
+    function renderS() {
+      var s = data[cur].s;
+      var h = '<div class="lbl">ملخص ' + data[cur].n + '</div>';
+      for (var i = 0; i < s.length; i++) {
+        h += '<div class="note">' + s[i] + '</div>';
+      }
+      document.getElementById('sumArea').innerHTML = h;
     }
 
-    function addQ() {
-      const q = document.getElementById('nq').value.trim();
-      const o0 = document.getElementById('no0').value.trim();
-      const o1 = document.getElementById('no1').value.trim();
-      const o2 = document.getElementById('no2').value.trim();
-      if (!q || !o0 || !o1 || !o2) return;
-
-      const list = DB[cur].qs;
-      list.push({ q: (list.length + 1) + '. ' + q, o: [o0, o1, o2], a: 0 });
-      document.getElementById('nq').value = '';
-      document.getElementById('no0').value = '';
-      document.getElementById('no1').value = '';
-      document.getElementById('no2').value = '';
-      showTab('q');
-      drawQs();
+    function addOne() {
+      var qv = document.getElementById('fq').value;
+      var a0 = document.getElementById('fa').value;
+      var a1 = document.getElementById('fb').value;
+      var a2 = document.getElementById('fc').value;
+      if (!qv || !a0 || !a1 || !a2) return;
+      var list = data[cur].q;
+      list.push([(list.length + 1) + '. ' + qv, [a0, a1, a2], 0]);
+      document.getElementById('fq').value = '';
+      document.getElementById('fa').value = '';
+      document.getElementById('fb').value = '';
+      document.getElementById('fc').value = '';
+      tab(1);
+      renderQ();
     }
 
-    function toggleAi() {
-      document.getElementById('aiBox').classList.toggle('open');
+    function aiSum() {
+      document.getElementById('aiOut').innerText = data[cur].s.join('\n• ');
     }
 
-    function addAiMsg(txt) {
-      const log = document.getElementById('aiLog');
-      const d = document.createElement('
+    function aiRule() {
+      document.getElementById('aiOut').innerText = data[cur].s[0];
+    }
+
+    renderQ();
+    renderS();
+  </script>
+</body>
+  </html>
+  
