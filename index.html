@@ -10,13 +10,17 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0c10;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(212, 163, 115, 0.12), transparent 45%),
+        radial-gradient(circle at 15% 25%, rgba(157, 141, 241, 0.10), transparent 45%),
+        #0b0c10;
       color: #f3f1ed;
-      line-height: 1.8;
-      padding-bottom: 50px;
+      line-height: 1.85;
+      padding-bottom: 56px;
     }
     header {
-      background: #12151d;
+      background: rgba(18, 21, 29, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid #262b38;
       padding: 14px 18px;
       display: flex;
@@ -26,9 +30,10 @@
       top: 0;
       z-index: 10;
     }
-    .logo { font-weight: 800; color: #d4a373; font-size: 1.1rem; }
+    .logo { font-weight: 800; color: #d4a373; font-size: 1.12rem; }
     nav a { color: #a1a6b3; text-decoration: none; margin-right: 14px; font-size: 0.9rem; }
-    .container { max-width: 820px; margin: 0 auto; padding: 22px 16px; }
+    nav a:hover { color: #f3f1ed; }
+    .container { max-width: 820px; margin: 0 auto; padding: 24px 16px; }
     .box {
       background: #131720;
       border: 1px solid rgba(212, 163, 115, 0.25);
@@ -45,7 +50,7 @@
       font-size: 0.8rem;
       margin-bottom: 10px;
     }
-    h1 { font-size: 1.6rem; margin-bottom: 10px; line-height: 1.4; }
+    h1 { font-size: 1.65rem; margin-bottom: 10px; line-height: 1.4; }
     h2 { font-size: 1.25rem; margin-bottom: 14px; color: #d4a373; }
     p { color: #b6bcc8; font-size: 0.95rem; margin-bottom: 16px; }
     .btn {
@@ -67,63 +72,82 @@
       color: #f3f1ed;
       border: 1px solid #2e3546;
     }
-    .stats {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .stat {
-      background: #1a1f2b;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
+    .note-btn {
+      background: #181d28;
+      color: #f3f1ed;
+      border: 1px solid #2b3242;
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
-    .stat b { color: #d4a373; }
-    .road-wrap {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid #2c3446;
-      background: #0b0e14;
-      margin-bottom: 12px;
+    .note-btn:active { transform: scale(0.97); }
+    .note-btn.active {
+      border-color: #d4a373;
+      background: rgba(212, 163, 115, 0.14);
+      color: #f3d2b0;
     }
-    canvas {
+    .note-btn span {
       display: block;
-      width: 100%;
-      height: 320px;
-      touch-action: none;
+      font-size: 0.78rem;
+      color: #9da4b4;
+      margin-top: 4px;
+      font-weight: 500;
     }
-    .start-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(11, 12, 16, 0.84);
+    .breath-box {
+      background: #0e121a;
+      border: 1px solid #252c3d;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .breath-circle {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 163, 115, 0.35), rgba(157, 141, 241, 0.14));
+      border: 1.5px solid rgba(212, 163, 115, 0.55);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 20px;
+      font-weight: 800;
+      color: #f3f1ed;
+      font-size: 0.9rem;
+      transition: transform 1.2s ease-in-out;
     }
-    .controls-row {
-      display: flex;
-      gap: 10px;
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      background: #0e121a;
+      color: #f3f1ed;
+      border: 1px solid #2a3142;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      resize: vertical;
       margin-bottom: 10px;
     }
-    .drive-btn {
-      flex: 1;
-      background: #1a1f2c;
-      color: #f3f1ed;
-      border: 1px solid #2e3648;
+    .saved-thought {
+      background: #181d28;
+      border-right: 3px solid #9d8df1;
       border-radius: 12px;
-      padding: 13px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      user-select: none;
+      padding: 14px;
+      margin-top: 12px;
+      color: #e4e7ee;
+      font-size: 0.93rem;
+      display: none;
     }
-    .drive-btn:active { background: #262e40; }
     .item {
       background: #181d28;
       border: 1px solid #262b38;
@@ -140,9 +164,9 @@
   <header>
     <div class="logo">محمود شحاتة</div>
     <nav>
-      <a href="#gta-game">السباق</a>
-      <a href="#music">الموسيقى</a>
-      <a href="#ideas">التأملات</a>
+      <a href="#lab">مختبر الأوتار</a>
+      <a href="#journal">دفتر التأمل</a>
+      <a href="#ideas">الفلسفة</a>
     </nav>
   </header>
 
@@ -151,47 +175,39 @@
       <span class="tag">ألحان مصرية حزينة • تأملات فلسفية</span>
       <h1>حيث يلتقي شجن الوتريات بعمق السؤال</h1>
       <p>مساحة هادئة تجمع بين الموسيقى الوترية الحزينة ذات الطابع المصري والأداء الغنائي الشجي، وبين تأملات في الروح والوعي والتنفس.</p>
-      <a href="#gta-game" class="btn">ابدأ السواقة</a>
+      <a href="#lab" class="btn">ادخل مختبر الأوتار</a>
       <button id="installBtn" class="btn btn-dark" style="display:none;" onclick="installPWA()">تثبيت كتطبيق</button>
       <button class="btn btn-dark" onclick="copyUrl()">نسخ الرابط</button>
       <div id="msg" style="color:#6ee7b7; font-size:0.86rem; margin-top:10px;"></div>
     </section>
 
-    <section class="box" id="gta-game">
-      <h2>مطاردة الليل — سواقة وتفادي</h2>
-      <div class="stats">
-        <div class="stat">النقاط: <b id="score">0</b></div>
-        <div class="stat">الأعلى: <b id="best">0</b></div>
-        <div class="stat">السرعة: <b id="speed">1x</b></div>
+    <section class="box" id="lab">
+      <h2>مختبر الأوتار والتنفس الهادئ</h2>
+      <p>اختر نغمة وترية شجية لعزفها، أو شغّل إيقاع التنفس الهادئ لتصفية الذهن.</p>
+
+      <div class="notes-grid">
+        <button class="note-btn" onclick="pluckString(this, 146.83, 'ري منخفض')">ري منخفض<span>شجن عميق</span></button>
+        <button class="note-btn" onclick="pluckString(this, 164.81, 'مي شجي')">مي شجي<span>حنين هادئ</span></button>
+        <button class="note-btn" onclick="pluckString(this, 174.61, 'فا درامي')">فا درامي<span>نبرة ليلية</span></button>
+        <button class="note-btn" onclick="pluckString(this, 196.00, 'صول وتري')">صول وتري<span>تأمل دافئ</span></button>
+        <button class="note-btn" onclick="pluckString(this, 220.00, 'لا حزين')">لا حزين<span>صدى الكمان</span></button>
+        <button class="note-btn" onclick="pluckString(this, 261.63, 'دو صافي')">دو صافي<span>صفاء النفس</span></button>
       </div>
 
-      <div class="road-wrap">
-        <canvas id="road" width="600" height="320"></canvas>
-        <div class="start-overlay" id="overlay">
-          <p>سوق عربيتك في الطريق الليلي، تفادى العربيات والمطبات، واجمع العملات الذهبية (+20).</p>
-          <button class="btn" onclick="startDrive()">انطلق الآن</button>
-        </div>
+      <div class="breath-box">
+        <div class="breath-circle" id="breathCircle">هدوء</div>
+        <div id="breathLabel" style="color:#c8bfff; font-size:0.92rem; margin-bottom:10px;">اضغط لبدء جلسة تنفس بطيئة</div>
+        <button class="btn" id="breathToggle" onclick="toggleBreath()">بدء إيقاع التنفس</button>
       </div>
-
-      <div class="controls-row">
-        <button class="drive-btn" id="btnLeft">◀ حارة يسار</button>
-        <button class="drive-btn" id="btnRight">حارة يمين ▶</button>
-      </div>
-      <div id="driveStatus" style="color:#c8bfff; font-size:0.88rem;">اسحب على الطريق أو اضغط أزرار الحارات.</div>
     </section>
 
-    <section class="box" id="music">
-      <h2>الأعمال والتجارب الصوتية</h2>
-      <div class="item">
-        <strong>مرثية الكمان على ضفاف السكون</strong>
-        <p>توزيع وتري حزين بطابع مصري درامي يميل إلى الشجن الهادئ.</p>
-        <button class="btn" onclick="playSound(220, 146.83)">استماع تجريبي</button>
-      </div>
-      <div class="item">
-        <strong>صوت الغياب — تجربة غنائية ووترية</strong>
-        <p>مساحة صوتية شجية تمزج بين الكلمة الوجدانية وحضور الوتريات.</p>
-        <button class="btn" onclick="playSound(196, 130.81)">استماع تجريبي</button>
-      </div>
+    <section class="box" id="journal">
+      <h2>دفتر التأمل الحر</h2>
+      <p>اكتب خاطرة أو سؤالاً فلسفياً يخطر ببالك الآن واحفظه في جلستك الحالية.</p>
+      <textarea id="thoughtInput" placeholder="اكتب تأملك هنا... مثلاً: ما العلاقة بين الوعي والهدوء الداخلي؟"></textarea>
+      <button class="btn" onclick="saveThought()">حفظ الخاطرة</button>
+      <button class="btn btn-dark" onclick="clearThought()">مسح</button>
+      <div class="saved-thought" id="savedThought"></div>
     </section>
 
     <section class="box" id="ideas">
@@ -233,220 +249,74 @@
     }
 
     let audioCtx = null;
-    function playSound(f1, f2, dur = 0.45) {
+    function pluckString(btn, freq, label) {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(f1, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(f2, audioCtx.currentTime + dur);
-      g.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(freq * 0.92, audioCtx.currentTime + 1.1);
+      g.gain.setValueAtTime(0.13, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.15);
       o.connect(g);
       g.connect(audioCtx.destination);
       o.start();
-      o.stop(audioCtx.currentTime + dur);
+      o.stop(audioCtx.currentTime + 1.15);
+
+      document.querySelectorAll('.note-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('breathLabel').innerText = 'نغمة «' + label + '» — استمع بهدوء';
     }
 
-    const canvas = document.getElementById('road');
-    const ctx = canvas.getContext('2d');
-    const overlay = document.getElementById('overlay');
-    const scoreEl = document.getElementById('score');
-    const bestEl = document.getElementById('best');
-    const speedEl = document.getElementById('speed');
-    const driveStatus = document.getElementById('driveStatus');
+    let breathTimer = null;
+    let breathPhase = 0;
+    function toggleBreath() {
+      const circle = document.getElementById('breathCircle');
+      const label = document.getElementById('breathLabel');
+      const toggle = document.getElementById('breathToggle');
 
-    const lanes = [150, 250, 350, 450];
-    let laneIndex = 1;
-    let carX = lanes[laneIndex];
-    let score = 0;
-    let best = Number(localStorage.getItem('mahmoud_gta_best') || 0);
-    let speed = 4.2;
-    let stripeOffset = 0;
-    let entities = [];
-    let active = false;
-    let rafId = null;
-    let tick = 0;
+      if (breathTimer) {
+        clearInterval(breathTimer);
+        breathTimer = null;
+        circle.style.transform = 'scale(1)';
+        circle.innerText = 'هدوء';
+        label.innerText = 'تم إيقاف جلسة التنفس.';
+        toggle.innerText = 'بدء إيقاع التنفس';
+        return;
+      }
 
-    bestEl.innerText = best;
-
-    function moveLane(delta) {
-      if (!active) return;
-      laneIndex = Math.max(0, Math.min(lanes.length - 1, laneIndex + delta));
-    }
-
-    document.getElementById('btnLeft').addEventListener('click', () => moveLane(-1));
-    document.getElementById('btnRight').addEventListener('click', () => moveLane(1));
-
-    let touchStartX = null;
-    canvas.addEventListener('touchstart', (e) => {
-      if (e.touches.length) touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-    canvas.addEventListener('touchend', (e) => {
-      if (touchStartX === null || !e.changedTouches.length) return;
-      const diff = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(diff) > 22) moveLane(diff > 0 ? 1 : -1);
-      touchStartX = null;
-    }, { passive: true });
-
-    function spawnEntity() {
-      const idx = Math.floor(Math.random() * lanes.length);
-      const isCoin = Math.random() < 0.35;
-      entities.push({
-        x: lanes[idx],
-        y: -45,
-        type: isCoin ? 'coin' : 'traffic',
-        color: isCoin ? '#d4a373' : (Math.random() > 0.5 ? '#9d8df1' : '#e06c75')
-      });
-    }
-
-    function drawRoad() {
-      ctx.fillStyle = '#0e121a';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = '#171c28';
-      ctx.fillRect(95, 0, 410, canvas.height);
-
-      ctx.fillStyle = '#d4a373';
-      ctx.fillRect(95, 0, 4, canvas.height);
-      ctx.fillRect(501, 0, 4, canvas.height);
-
-      stripeOffset = (stripeOffset + speed * 2) % 44;
-      ctx.strokeStyle = 'rgba(243, 241, 237, 0.25)';
-      ctx.lineWidth = 3;
-      ctx.setLineDash([22, 22]);
-      ctx.lineDashOffset = -stripeOffset;
-
-      [198, 298, 398].forEach((xLine) => {
-        ctx.beginPath();
-        ctx.moveTo(xLine, 0);
-        ctx.lineTo(xLine, canvas.height);
-        ctx.stroke();
-      });
-      ctx.setLineDash([]);
-    }
-
-    function drawPlayerCar() {
-      carX += (lanes[laneIndex] - carX) * 0.25;
-      const y = canvas.height - 64;
-
-      ctx.fillStyle = 'rgba(212, 163, 115, 0.22)';
-      ctx.beginPath();
-      ctx.moveTo(carX - 10, y);
-      ctx.lineTo(carX - 28, y - 55);
-      ctx.lineTo(carX + 28, y - 55);
-      ctx.lineTo(carX + 10, y);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#d4a373';
-      ctx.beginPath();
-      ctx.roundRect(carX - 18, y, 36, 52, 8);
-      ctx.fill();
-
-      ctx.fillStyle = '#11151e';
-      ctx.fillRect(carX - 13, y + 10, 26, 12);
-    }
-
-    function drawEntities() {
-      const playerY = canvas.height - 64;
-      for (let i = entities.length - 1; i >= 0; i--) {
-        const ent = entities[i];
-        ent.y += speed;
-
-        if (ent.type === 'coin') {
-          ctx.fillStyle = ent.color;
-          ctx.beginPath();
-          ctx.arc(ent.x, ent.y + 14, 11, 0, Math.PI * 2);
-          ctx.fill();
+      toggle.innerText = 'إيقاف التنفس';
+      function step() {
+        if (breathPhase % 2 === 0) {
+          circle.style.transform = 'scale(1.22)';
+          circle.innerText = 'شهيق';
+          label.innerText = 'خذ شهيقاً بطيئاً وهادئاً...';
         } else {
-          ctx.fillStyle = ent.color;
-          ctx.beginPath();
-          ctx.roundRect(ent.x - 18, ent.y, 36, 52, 8);
-          ctx.fill();
-          ctx.fillStyle = '#0d1017';
-          ctx.fillRect(ent.x - 13, ent.y + 30, 26, 11);
+          circle.style.transform = 'scale(0.92)';
+          circle.innerText = 'زفير';
+          label.innerText = 'أخرج الزفير بهدوء واترك التوتر...';
         }
-
-        const hitX = Math.abs(ent.x - carX) < 30;
-        const hitY = ent.y + 44 > playerY && ent.y < playerY + 48;
-
-        if (hitX && hitY) {
-          if (ent.type === 'coin') {
-            score += 20;
-            scoreEl.innerText = score;
-            playSound(320, 440, 0.18);
-            driveStatus.innerText = 'لقطت عملة ذهبية (+20)!';
-            entities.splice(i, 1);
-            continue;
-          } else {
-            gameOver();
-            return;
-          }
-        }
-
-        if (ent.y > canvas.height + 50) {
-          if (ent.type === 'traffic') {
-            score += 5;
-            scoreEl.innerText = score;
-          }
-          entities.splice(i, 1);
-        }
+        breathPhase++;
       }
+      step();
+      breathTimer = setInterval(step, 3500);
     }
 
-    function gameLoop() {
-      if (!active) return;
-      tick++;
-      speed = Math.min(9.5, 4.2 + score / 140);
-      speedEl.innerText = (speed / 4.2).toFixed(1) + 'x';
-
-      if (tick % 38 === 0) spawnEntity();
-
-      drawRoad();
-      drawEntities();
-      drawPlayerCar();
-
-      rafId = requestAnimationFrame(gameLoop);
+    function saveThought() {
+      const val = document.getElementById('thoughtInput').value.trim();
+      const box = document.getElementById('savedThought');
+      if (!val) return;
+      box.style.display = 'block';
+      box.innerText = val;
     }
 
-    function startDrive() {
-      cancelAnimationFrame(rafId);
-      score = 0;
-      speed = 4.2;
-      tick = 0;
-      laneIndex = 1;
-      carX = lanes[laneIndex];
-      entities = [];
-      active = true;
-
-      scoreEl.innerText = '0';
-      speedEl.innerText = '1.0x';
-      overlay.style.display = 'none';
-      driveStatus.innerText = 'المطاردة بدأت — تفادى العربيات!';
-
-      spawnEntity();
-      rafId = requestAnimationFrame(gameLoop);
+    function clearThought() {
+      document.getElementById('thoughtInput').value = '';
+      const box = document.getElementById('savedThought');
+      box.innerText = '';
+      box.style.display = 'none';
     }
-
-    function gameOver() {
-      active = false;
-      cancelAnimationFrame(rafId);
-      playSound(150, 70, 0.35);
-
-      if (score > best) {
-        best = score;
-        localStorage.setItem('mahmoud_gta_best', String(best));
-        bestEl.innerText = best;
-      }
-
-      driveStatus.innerText = 'اصطدام! نتيجتك النهائية: ' + score + ' نقطة.';
-      overlay.style.display = 'flex';
-    }
-
-    drawRoad();
-    drawPlayerCar();
   </script>
 </body>
   </html>
-                                          
+  
