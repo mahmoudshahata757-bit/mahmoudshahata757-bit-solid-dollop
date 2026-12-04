@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مرآة الزمن والنبض</title>
+  <title>استوديو الكاميرا</title>
   <meta name="theme-color" content="#090b10" />
   <link rel="manifest" href="manifest.json" />
   <style>
@@ -11,14 +11,14 @@
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: #090b10;
-      color: #eef1f6;
+      color: #f2efe9;
       min-height: 100vh;
-      padding: 20px 14px 48px;
+      padding: 18px 14px 52px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-    .shell {
+    .app-shell {
       width: 100%;
       max-width: 680px;
     }
@@ -26,20 +26,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       gap: 10px;
     }
-    .title-badge {
-      font-size: 0.85rem;
-      color: #c8bfff;
-      background: rgba(157, 141, 241, 0.12);
-      border: 1px solid rgba(157, 141, 241, 0.28);
+    .badge {
+      background: rgba(212, 163, 115, 0.15);
+      color: #d4a373;
+      border: 1px solid rgba(212, 163, 115, 0.32);
       padding: 5px 12px;
       border-radius: 999px;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
     .install-btn {
-      background: #d4a373;
+      background: #9d8df1;
       color: #090b10;
       border: none;
       padding: 7px 14px;
@@ -49,95 +49,149 @@
       cursor: pointer;
       display: none;
     }
-    .mirror-card {
+    .cam-card {
       background: #10141e;
       border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 24px;
-      padding: 20px 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-radius: 22px;
+      padding: 16px;
     }
-    .clock-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .live-clock {
-      font-size: 1.9rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: #f3d2b0;
-    }
-    .phase-label {
-      font-size: 0.9rem;
-      color: #a7b0c2;
-    }
-    canvas {
-      display: block;
+    .viewfinder {
+      position: relative;
       width: 100%;
-      height: 310px;
-      border-radius: 18px;
-      background: #07090e;
-      border: 1px solid #1f2636;
-      touch-action: none;
-      cursor: crosshair;
+      aspect-ratio: 4 / 3;
+      background: #06080c;
+      border: 1px solid #222a3c;
+      border-radius: 16px;
+      overflow: hidden;
       margin-bottom: 14px;
-    }
-    .controls {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .filter-none { filter: none; }
+    .filter-copper { filter: sepia(0.55) contrast(1.08) saturate(1.25); }
+    .filter-mono { filter: grayscale(1) contrast(1.15); }
+    .filter-violet { filter: hue-rotate(245deg) saturate(1.25); }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .btn {
       background: #d4a373;
       color: #090b10;
       border: none;
-      padding: 10px 16px;
+      padding: 11px 14px;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
-    .btn-ghost {
+    .btn-dark {
       background: #181e2c;
-      color: #eef1f6;
-      border: 1px solid #2a3347;
+      color: #f2efe9;
+      border: 1px solid #2b3449;
     }
-    .telemetry {
-      font-size: 0.84rem;
-      color: #9da6b8;
+    .btn-accent {
+      background: #9d8df1;
+      color: #090b10;
     }
-    .telemetry b { color: #d4a373; }
+    .filters-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .f-chip {
+      background: #171c29;
+      color: #c2c8d6;
+      border: 1px solid #2a3245;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .f-chip.active {
+      background: rgba(212, 163, 115, 0.18);
+      color: #f3d2b0;
+      border-color: #d4a373;
+    }
+    .status-line {
+      font-size: 0.85rem;
+      color: #a9b2c4;
+      margin-bottom: 14px;
+      min-height: 22px;
+    }
+    .shot-box {
+      display: none;
+      border-top: 1px solid #222a3c;
+      padding-top: 14px;
+    }
+    .shot-box img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #06080c;
+      border: 1px solid #222a3c;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .shot-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
-  <div class="shell">
+  <div class="app-shell">
     <div class="top-bar">
-      <span class="title-badge">مرآة الزمن والنبض</span>
+      <span class="badge">تطبيق الكاميرا</span>
       <button id="installBtn" class="install-btn" onclick="installPWA()">تثبيت</button>
     </div>
 
-    <div class="mirror-card">
-      <div class="clock-row">
-        <div class="live-clock" id="clock">00:00:00</div>
-        <div class="phase-label" id="phase">قراءة نبض اللحظة...</div>
+    <div class="cam-card">
+      <div class="viewfinder">
+        <video id="video" class="filter-none" autoplay playsinline muted></video>
       </div>
 
-      <canvas id="field" width="640" height="310"></canvas>
+      <div class="controls-grid">
+        <button class="btn" id="startCamBtn" onclick="startCamera()">تشغيل الكاميرا</button>
+        <button class="btn btn-accent" onclick="capturePhoto()">التقاط صورة</button>
+        <button class="btn btn-dark" onclick="switchFacing()">تبديل أمامي / خلفي</button>
+        <button class="btn btn-dark" onclick="stopCamera()">إيقاف الكاميرا</button>
+      </div>
 
-      <div class="controls">
-        <div>
-          <button class="btn" id="soundToggle" onclick="toggleSound()">تشغيل الصوت التفاعلي</button>
-          <button class="btn btn-ghost" onclick="clearTrace()">مسح الأثر</button>
+      <div class="filters-row">
+        <button class="f-chip active" onclick="setFilter(this, 'filter-none')">طبيعي</button>
+        <button class="f-chip" onclick="setFilter(this, 'filter-copper')">نحاسي دافئ</button>
+        <button class="f-chip" onclick="setFilter(this, 'filter-mono')">أبيض وأسود</button>
+        <button class="f-chip" onclick="setFilter(this, 'filter-violet')">بنفسجي ليلي</button>
+      </div>
+
+      <div class="status-line" id="status">اضغط «تشغيل الكاميرا» واسمح بالوصول من المتصفح.</div>
+
+      <div class="shot-box" id="shotBox">
+        <img id="shotImg" alt="الصورة الملتقطة" />
+        <div class="shot-actions">
+          <a id="downloadLink" class="btn" download="photo.png">حفظ الصورة</a>
+          <button class="btn btn-dark" onclick="hideShot()">إخفاء</button>
         </div>
-        <div class="telemetry">التردد: <b id="freqRead">0 Hz</b> • الأثر: <b id="ptsRead">0</b></div>
       </div>
     </div>
   </div>
+
+  <canvas id="canvas" style="display:none;"></canvas>
 
   <script>
     let deferredPrompt = null;
@@ -154,116 +208,82 @@
       installBtn.style.display = 'none';
     }
 
-    const clockEl = document.getElementById('clock');
-    const phaseEl = document.getElementById('phase');
-    function updateClock() {
-      const now = new Date();
-      clockEl.innerText = now.toTimeString().slice(0, 8);
-      const h = now.getHours();
-      if (h >= 5 && h < 12) phaseEl.innerText = 'صباح صاعد • إيقاع متجدد';
-      else if (h >= 12 && h < 17) phaseEl.innerText = 'ذروة النهار • حركة نشطة';
-      else if (h >= 17 && h < 21) phaseEl.innerText = 'غسق متوازن • انتقال هادئ';
-      else phaseEl.innerText = 'عمق الليل • سكون وتأمل';
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const statusEl = document.getElementById('status');
+    const shotBox = document.getElementById('shotBox');
+    const shotImg = document.getElementById('shotImg');
+    const downloadLink = document.getElementById('downloadLink');
 
-    let audioCtx = null;
-    let soundOn = false;
-    let lastToneTime = 0;
+    let stream = null;
+    let facingMode = 'environment';
+    let currentFilterClass = 'filter-none';
 
-    function toggleSound() {
-      soundOn = !soundOn;
-      if (soundOn && !audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    async function startCamera() {
+      stopCamera();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.innerText = 'المتصفح لا يدعم الوصول المباشر للكاميرا في هذا الوضع.';
+        return;
       }
-      document.getElementById('soundToggle').innerText = soundOn ? 'إيقاف الصوت' : 'تشغيل الصوت التفاعلي';
-    }
 
-    function triggerPulse(freq) {
-      document.getElementById('freqRead').innerText = Math.round(freq) + ' Hz';
-      if (!soundOn || !audioCtx) return;
-      const t = audioCtx.currentTime;
-      if (t - lastToneTime < 0.09) return;
-      lastToneTime = t;
-
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.05, t);
-      gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.35);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(t);
-      osc.stop(t + 0.36);
-    }
-
-    const canvas = document.getElementById('field');
-    const ctx = canvas.getContext('2d');
-    const ptsRead = document.getElementById('ptsRead');
-    let trail = [];
-    let pointerDown = false;
-
-    function addPoint(clientX, clientY) {
-      const rect = canvas.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * canvas.width;
-      const y = ((clientY - rect.top) / rect.height) * canvas.height;
-      trail.push({ x, y, life: 1 });
-      if (trail.length > 140) trail.shift();
-      ptsRead.innerText = trail.length;
-
-      const normY = 1 - Math.max(0, Math.min(1, y / canvas.height));
-      const freq = 130 + normY * 310;
-      triggerPulse(freq);
-    }
-
-    canvas.addEventListener('pointerdown', (e) => {
-      pointerDown = true;
-      addPoint(e.clientX, e.clientY);
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      if (!pointerDown) return;
-      addPoint(e.clientX, e.clientY);
-    });
-    window.addEventListener('pointerup', () => { pointerDown = false; });
-
-    function clearTrace() {
-      trail = [];
-      ptsRead.innerText = '0';
-      document.getElementById('freqRead').innerText = '0 Hz';
-    }
-
-    function render() {
-      ctx.fillStyle = 'rgba(7, 9, 14, 0.24)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      for (let i = 0; i < trail.length; i++) {
-        const p = trail[i];
-        p.life -= 0.006;
-        if (p.life <= 0) continue;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 4 + p.life * 10, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(212, 163, 115, ${p.life * 0.45})`;
-        ctx.fill();
-
-        if (i > 0) {
-          const prev = trail[i - 1];
-          ctx.beginPath();
-          ctx.moveTo(prev.x, prev.y);
-          ctx.lineTo(p.x, p.y);
-          ctx.strokeStyle = `rgba(157, 141, 241, ${p.life * 0.55})`;
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        }
+      statusEl.innerText = 'جاري تشغيل الكاميرا...';
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facingMode } },
+          audio: false
+        });
+        video.srcObject = stream;
+        statusEl.innerText = facingMode === 'environment' ? 'الكاميرا الخلفية تعمل' : 'الكاميرا الأمامية تعمل';
+      } catch (err) {
+        statusEl.innerText = 'تعذر فتح الكاميرا — تأكد من إعطاء الإذن للمتصفح وعدم استخدامها في تطبيق آخر.';
       }
-      trail = trail.filter(p => p.life > 0);
-      ptsRead.innerText = trail.length;
-
-      requestAnimationFrame(render);
     }
-    render();
+
+    function stopCamera() {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+      statusEl.innerText = 'الكاميرا متوقفة.';
+    }
+
+    async function switchFacing() {
+      facingMode = facingMode === 'environment' ? 'user' : 'environment';
+      await startCamera();
+    }
+
+    function setFilter(btn, cls) {
+      document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      video.classList.remove(currentFilterClass);
+      currentFilterClass = cls;
+      video.classList.add(currentFilterClass);
+    }
+
+    function capturePhoto() {
+      if (!stream || !video.videoWidth) {
+        statusEl.innerText = 'شغّل الكاميرا أولاً قبل التقاط الصورة.';
+        return;
+      }
+
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.filter = getComputedStyle(video).filter;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      shotImg.src = dataUrl;
+      downloadLink.href = dataUrl;
+      shotBox.style.display = 'block';
+      statusEl.innerText = 'تم التقاط الصورة — يمكنك حفظها الآن.';
+    }
+
+    function hideShot() {
+      shotBox.style.display = 'none';
+    }
   </script>
 </body>
-</html>
+  </html>
+  
