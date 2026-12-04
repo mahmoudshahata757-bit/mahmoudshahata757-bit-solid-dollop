@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمود • خلاصة المنشورات</title>
+  <title>Mahmoud Shahata | الملف الشخصي</title>
   <meta name="theme-color" content="#18191a" />
   <link rel="manifest" href="manifest.json" />
   <style>
@@ -13,7 +13,7 @@
       background: #18191a;
       color: #e4e6eb;
       line-height: 1.6;
-      padding-bottom: 60px;
+      padding-bottom: 64px;
     }
     .topbar {
       position: sticky;
@@ -21,34 +21,27 @@
       z-index: 20;
       background: #242526;
       border-bottom: 1px solid #393a3b;
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .brand-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #2d88ff;
-      color: #fff;
+    .brand-logo {
+      color: #2d88ff;
       font-weight: 900;
-      font-size: 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.5px;
     }
-    .top-search {
+    .search-pill {
       flex: 1;
-      max-width: 260px;
+      max-width: 240px;
       background: #3a3b3c;
       border: none;
       border-radius: 999px;
       padding: 8px 14px;
       color: #e4e6eb;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
     .install-btn {
@@ -62,26 +55,100 @@
       cursor: pointer;
       display: none;
     }
-    .feed-wrap {
-      max-width: 560px;
+    .page {
+      max-width: 600px;
       margin: 0 auto;
-      padding: 16px 12px;
+      padding: 12px;
+    }
+    .profile-card {
+      background: #242526;
+      border: 1px solid #393a3b;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .cover {
+      height: 135px;
+      background: linear-gradient(135deg, #2d3748 0%, #1a202c 55%, #2b3a55 100%);
+    }
+    .profile-body {
+      padding: 0 16px 16px;
+    }
+    .avatar-ring {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: #3a3b3c;
+      border: 4px solid #242526;
+      margin-top: -52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #e4e6eb;
+      margin-bottom: 10px;
+    }
+    .profile-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #e4e6eb;
+      margin-bottom: 4px;
+    }
+    .profile-bio {
+      font-size: 0.92rem;
+      color: #d0d3d8;
+      margin-bottom: 14px;
+    }
+    .profile-btns {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .btn-blue {
+      background: #2d88ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-gray {
+      background: #3a3b3c;
+      color: #e4e6eb;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .details-list {
+      border-top: 1px solid #393a3b;
+      padding-top: 12px;
+      font-size: 0.88rem;
+      color: #b0b3b8;
+      display: grid;
+      gap: 6px;
     }
     .card {
       background: #242526;
       border: 1px solid #393a3b;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 14px;
     }
-    .composer-top {
+    .composer-row {
       display: flex;
       gap: 10px;
       align-items: flex-start;
     }
-    .avatar {
-      width: 40px;
-      height: 40px;
+    .mini-avatar {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #3a3b3c;
       color: #e4e6eb;
@@ -90,22 +157,32 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 1rem;
     }
-    .composer-area {
+    .post-input {
       flex: 1;
       background: #3a3b3c;
       border: none;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 10px 14px;
       color: #e4e6eb;
       font-family: inherit;
-      font-size: 0.95rem;
-      min-height: 68px;
+      font-size: 0.94rem;
+      min-height: 62px;
       resize: vertical;
       outline: none;
     }
-    .composer-footer {
+    .img-url-input {
+      width: 100%;
+      margin-top: 8px;
+      background: #3a3b3c;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: #e4e6eb;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .composer-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
@@ -113,63 +190,38 @@
       padding-top: 10px;
       border-top: 1px solid #393a3b;
     }
-    .btn-primary {
-      background: #2d88ff;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 18px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: #1a73e8; }
-    .btn-subtle {
-      background: #3a3b3c;
-      color: #b0b3b8;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .post-head {
+    .post-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
     }
-    .post-author-wrap {
+    .post-user {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .post-author {
+    .post-name {
       font-weight: 700;
       font-size: 0.95rem;
-      color: #e4e6eb;
     }
-    .post-time {
+    .post-meta {
       font-size: 0.78rem;
       color: #b0b3b8;
     }
-    .del-post {
-      background: none;
-      border: none;
-      color: #b0b3b8;
-      font-size: 0.85rem;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-    .del-post:hover { background: #3a3b3c; color: #f87171; }
-    .post-body {
-      font-size: 0.96rem;
-      color: #e4e6eb;
+    .post-content {
+      font-size: 0.95rem;
       white-space: pre-wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .post-counts {
+    .post-photo {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .stats-line {
       display: flex;
       justify-content: space-between;
       font-size: 0.82rem;
@@ -177,34 +229,34 @@
       padding-bottom: 8px;
       border-bottom: 1px solid #393a3b;
     }
-    .post-actions {
+    .action-bar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding-top: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding-top: 4px;
     }
     .act-btn {
       background: transparent;
       border: none;
       color: #b0b3b8;
-      padding: 8px;
+      padding: 8px 6px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
     .act-btn:hover { background: #3a3b3c; }
     .act-btn.liked { color: #2d88ff; }
-    .comments-box {
-      margin-top: 10px;
-      padding-top: 10px;
+    .comments-sec {
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1px solid #393a3b;
     }
-    .comment-item {
+    .comment-bubble {
       background: #3a3b3c;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 7px 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       margin-bottom: 6px;
     }
     .comment-form {
@@ -212,17 +264,17 @@
       gap: 6px;
       margin-top: 6px;
     }
-    .comment-input {
+    .comment-field {
       flex: 1;
       background: #3a3b3c;
       border: none;
       border-radius: 999px;
       padding: 7px 12px;
       color: #e4e6eb;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       outline: none;
     }
-    .comment-send {
+    .comment-btn {
       background: #3a3b3c;
       color: #2d88ff;
       border: none;
@@ -238,25 +290,44 @@
 
   <header class="topbar">
     <div style="display:flex; align-items:center; gap:10px; flex:1;">
-      <div class="brand-circle">م</div>
-      <input id="searchPosts" class="top-search" type="text" placeholder="ابحث في المنشورات..." oninput="renderFeed()" />
+      <div class="brand-logo">facebook</div>
+      <input id="searchBox" class="search-pill" type="text" placeholder="ابحث في المنشورات..." oninput="renderFeed()" />
     </div>
     <button id="installBtn" class="install-btn" onclick="installPWA()">تثبيت</button>
   </header>
 
-  <main class="feed-wrap">
-    <section class="card">
-      <div class="composer-top">
-        <div class="avatar">م</div>
-        <textarea id="postText" class="composer-area" placeholder="بمَ تفكر يا محمود؟ اكتب منشوراً جديداً..."></textarea>
-      </div>
-      <div class="composer-footer">
-        <button class="btn-subtle" onclick="resetDemo()">استعادة الافتراضي</button>
-        <button class="btn-primary" onclick="addPost()">نشر</button>
+  <main class="page">
+    <section class="profile-card">
+      <div class="cover"></div>
+      <div class="profile-body">
+        <div class="avatar-ring">م</div>
+        <div class="profile-name">Mahmoud Shahata (حوده)</div>
+        <div class="profile-bio">يا مقلب القلوب، ثبت قلبي على دينك.. يا رب، قوني بيك، واصرف عني شر نفسي وشر الشيطان.</div>
+        <div class="profile-btns">
+          <button class="btn-blue" onclick="document.getElementById('postInput').focus()">+ إضافة منشور</button>
+          <button class="btn-gray" onclick="copyLink()">نسخ الرابط</button>
+        </div>
+        <div class="details-list">
+          <div>يقيم في <strong>Hosh `Isa, Al Buhayrah, Egypt</strong></div>
+          <div>من <strong>دمنهور</strong></div>
+        </div>
+        <div id="copyMsg" style="color:#6ee7b7; font-size:0.82rem; margin-top:8px;"></div>
       </div>
     </section>
 
-    <div id="feedContainer"></div>
+    <section class="card">
+      <div class="composer-row">
+        <div class="mini-avatar">م</div>
+        <textarea id="postInput" class="post-input" placeholder="بم تفكر يا محمود؟"></textarea>
+      </div>
+      <input id="imgUrlInput" class="img-url-input" type="text" placeholder="رابط صورة اختياري (https://...)" />
+      <div class="composer-actions">
+        <button class="btn-gray" onclick="resetPosts()">إعادة الضبط</button>
+        <button class="btn-blue" onclick="publishPost()">نشر</button>
+      </div>
+    </section>
+
+    <div id="feed"></div>
   </main>
 
   <script>
@@ -275,16 +346,25 @@
       installBtn.style.display = 'none';
     }
 
-    const STORAGE_KEY = 'mahmoud_fb_feed_v1';
-    const defaultPosts = [
+    function copyLink() {
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+      const m = document.getElementById('copyMsg');
+      m.innerText = 'تم نسخ رابط الصفحة.';
+      setTimeout(() => { m.innerText = ''; }, 2500);
+    }
+
+    const KEY = 'mahmoud_profile_feed_v2';
+    const initialPosts = [
       {
         id: 1,
-        author: 'محمود شحاتة',
+        name: 'Mahmoud Shahata',
         time: 'الآن',
-        text: 'أهلاً بك في الخلاصة الجديدة — اكتب أي منشور فوق، واضغط إعجاب أو أضف تعليقاً تحت كل بطاقة.',
+        text: 'منشور تجريبي في صفحتك الشخصية — اكتب منشوراً جديداً أو أضف تعليقاً أو اضغط إعجاب.',
+        image: '',
         likes: 1,
         liked: false,
-        comments: ['بداية مرتبة وبسيطة.']
+        shares: 0,
+        comments: ['منشور مرتب.']
       }
     ];
 
@@ -292,41 +372,46 @@
 
     function loadPosts() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(defaultPosts));
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(defaultPosts));
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return JSON.parse(JSON.stringify(initialPosts));
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) && arr.length ? arr : JSON.parse(JSON.stringify(initialPosts));
       } catch {
-        return JSON.parse(JSON.stringify(defaultPosts));
+        return JSON.parse(JSON.stringify(initialPosts));
       }
     }
 
     function savePosts() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      localStorage.setItem(KEY, JSON.stringify(posts));
     }
 
-    function addPost() {
-      const input = document.getElementById('postText');
-      const text = input.value.trim();
-      if (!text) return;
+    function publishPost() {
+      const txtEl = document.getElementById('postInput');
+      const imgEl = document.getElementById('imgUrlInput');
+      const text = txtEl.value.trim();
+      const image = imgEl.value.trim();
+      if (!text && !image) return;
 
       posts.unshift({
         id: Date.now(),
-        author: 'محمود شحاتة',
+        name: 'Mahmoud Shahata',
         time: 'الآن',
         text: text,
+        image: /^https?:\/\//i.test(image) ? image : '',
         likes: 0,
         liked: false,
+        shares: 0,
         comments: []
       });
 
-      input.value = '';
+      txtEl.value = '';
+      imgEl.value = '';
       savePosts();
       renderFeed();
     }
 
     function toggleLike(id) {
-      const p = posts.find(item => item.id === id);
+      const p = posts.find(x => x.id === id);
       if (!p) return;
       p.liked = !p.liked;
       p.likes += p.liked ? 1 : -1;
@@ -334,34 +419,43 @@
       renderFeed();
     }
 
-    function addComment(e, id) {
+    function sharePost(id) {
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      p.shares = (p.shares || 0) + 1;
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+      savePosts();
+      renderFeed();
+    }
+
+    function sendComment(e, id) {
       e.preventDefault();
-      const input = document.getElementById('c-input-' + id);
+      const input = document.getElementById('c-' + id);
       if (!input) return;
       const val = input.value.trim();
       if (!val) return;
-      const p = posts.find(item => item.id === id);
+      const p = posts.find(x => x.id === id);
       if (!p) return;
       p.comments.push(val);
       savePosts();
       renderFeed();
     }
 
-    function deletePost(id) {
-      posts = posts.filter(item => item.id !== id);
-      if (!posts.length) posts = JSON.parse(JSON.stringify(defaultPosts));
+    function removePost(id) {
+      posts = posts.filter(x => x.id !== id);
+      if (!posts.length) posts = JSON.parse(JSON.stringify(initialPosts));
       savePosts();
       renderFeed();
     }
 
-    function resetDemo() {
-      posts = JSON.parse(JSON.stringify(defaultPosts));
+    function resetPosts() {
+      posts = JSON.parse(JSON.stringify(initialPosts));
       savePosts();
       renderFeed();
     }
 
-    function escapeHtml(str) {
-      return str
+    function esc(s) {
+      return String(s)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -369,43 +463,46 @@
     }
 
     function renderFeed() {
-      const q = (document.getElementById('searchPosts').value || '').trim().toLowerCase();
-      const container = document.getElementById('feedContainer');
-      const filtered = q ? posts.filter(p => p.text.toLowerCase().includes(q)) : posts;
+      const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+      const feed = document.getElementById('feed');
+      const list = q ? posts.filter(p => (p.text || '').toLowerCase().includes(q)) : posts;
 
-      if (!filtered.length) {
-        container.innerHTML = '<div class="card" style="text-align:center; color:#b0b3b8;">لا توجد منشورات مطابقة للبحث.</div>';
+      if (!list.length) {
+        feed.innerHTML = '<div class="card" style="text-align:center; color:#b0b3b8;">لا توجد نتائج مطابقة.</div>';
         return;
       }
 
-      container.innerHTML = filtered.map(p => {
-        const commentsHtml = p.comments.map(c => '<div class="comment-item">' + escapeHtml(c) + '</div>').join('');
+      feed.innerHTML = list.map(p => {
+        const commentsHtml = p.comments.map(c => '<div class="comment-bubble">' + esc(c) + '</div>').join('');
+        const imgHtml = p.image ? '<img class="post-photo" src="' + esc(p.image) + '" alt="" />' : '';
         return `
           <article class="card">
-            <div class="post-head">
-              <div class="post-author-wrap">
-                <div class="avatar">م</div>
+            <div class="post-top">
+              <div class="post-user">
+                <div class="mini-avatar">م</div>
                 <div>
-                  <div class="post-author">${escapeHtml(p.author)}</div>
-                  <div class="post-time">${escapeHtml(p.time)}</div>
+                  <div class="post-name">${esc(p.name)}</div>
+                  <div class="post-meta">${esc(p.time)}</div>
                 </div>
               </div>
-              <button class="del-post" onclick="deletePost(${p.id})">✕</button>
+              <button class="act-btn" style="padding:4px 8px;" onclick="removePost(${p.id})">✕</button>
             </div>
-            <div class="post-body">${escapeHtml(p.text)}</div>
-            <div class="post-counts">
+            ${p.text ? '<div class="post-content">' + esc(p.text) + '</div>' : ''}
+            ${imgHtml}
+            <div class="stats-line">
               <span>${p.likes} إعجاب</span>
-              <span>${p.comments.length} تعليق</span>
+              <span>${p.comments.length} تعليق • ${p.shares || 0} مشاركة</span>
             </div>
-            <div class="post-actions">
+            <div class="action-bar">
               <button class="act-btn ${p.liked ? 'liked' : ''}" onclick="toggleLike(${p.id})">👍 إعجاب</button>
-              <button class="act-btn" onclick="document.getElementById('c-input-${p.id}').focus()">💬 تعليق</button>
+              <button class="act-btn" onclick="document.getElementById('c-${p.id}').focus()">💬 تعليق</button>
+              <button class="act-btn" onclick="sharePost(${p.id})">↗ مشاركة</button>
             </div>
-            <div class="comments-box">
+            <div class="comments-sec">
               ${commentsHtml}
-              <form class="comment-form" onsubmit="addComment(event, ${p.id})">
-                <input id="c-input-${p.id}" class="comment-input" type="text" placeholder="اكتب تعليقاً..." autocomplete="off" />
-                <button class="comment-send" type="submit">إرسال</button>
+              <form class="comment-form" onsubmit="sendComment(event, ${p.id})">
+                <input id="c-${p.id}" class="comment-field" type="text" placeholder="اكتب تعليقاً..." autocomplete="off" />
+                <button class="comment-btn" type="submit">إرسال</button>
               </form>
             </div>
           </article>
@@ -416,5 +513,5 @@
     renderFeed();
   </script>
 </body>
-  </html>
-  
+          </html>
+    
