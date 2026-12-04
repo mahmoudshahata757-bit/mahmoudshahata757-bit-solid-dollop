@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمود شحاتة | منصة الاختبارات والمراجعة</title>
+  <title>محمود شحاتة | الأسئلة والمراجعات</title>
   <meta name="theme-color" content="#07080d" />
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg: #07080d;
-      --card: #0e121b;
-      --card-2: #151b28;
-      --border: rgba(148, 163, 184, 0.14);
+      --card: #0f131d;
+      --card-2: #161d2c;
+      --border: rgba(148, 163, 184, 0.16);
       --primary: #7c3aed;
-      --primary-glow: rgba(124, 58, 237, 0.35);
       --cyan: #22d3ee;
-      --cyan-soft: rgba(34, 211, 238, 0.14);
       --emerald: #10b981;
+      --rose: #f43f5e;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -25,14 +24,13 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      scroll-behavior: smooth;
     }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background:
-        radial-gradient(circle at 88% 4%, rgba(124, 58, 237, 0.18) 0%, transparent 42%),
-        radial-gradient(circle at 12% 20%, rgba(34, 211, 238, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 4%, rgba(124, 58, 237, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 12% 20%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
         var(--bg);
       color: var(--text);
       line-height: 1.75;
@@ -44,7 +42,7 @@
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(7, 8, 13, 0.88);
+      background: rgba(7, 8, 13, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -52,12 +50,11 @@
     .topbar-inner {
       max-width: 920px;
       margin: 0 auto;
-      padding: 13px 16px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
     .brand {
@@ -65,11 +62,10 @@
       font-size: 1.08rem;
       display: flex;
       align-items: center;
-      gap: 9px;
-      letter-spacing: -0.2px;
+      gap: 8px;
     }
 
-    .status-dot {
+    .dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
@@ -77,281 +73,179 @@
       box-shadow: 0 0 12px var(--cyan);
     }
 
-    .nav {
-      display: flex;
-      gap: 14px;
-      font-size: 0.88rem;
-    }
-
-    .nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .nav a:hover {
+    .timer-pill {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
       color: var(--cyan);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
     }
 
     .wrap {
       max-width: 920px;
       margin: 0 auto;
-      padding: 18px 14px;
+      padding: 16px 14px;
     }
 
-    /* أزرار المواد البارزة في الأعلى */
-    .subjects-panel {
+    /* أزرار المواد المجسمة */
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
 
-    .panel-label {
+    .panel-title {
       font-size: 0.82rem;
       color: var(--cyan);
       font-weight: 800;
       margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .subjects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
     }
 
-    .subj-btn {
-      background: linear-gradient(180deg, #1b2234 0%, #121724 100%);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-bottom: 3px solid #090c14;
+    .btn-3d {
+      background: linear-gradient(180deg, #1e263a 0%, #131826 100%);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-bottom: 4px solid #080b12;
       border-radius: 13px;
       padding: 11px 12px;
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
-      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
     }
 
-    .subj-btn:active {
+    .btn-3d:active {
       transform: translateY(2px);
+      border-bottom-width: 2px;
     }
 
-    .subj-btn.active {
+    .btn-3d.active-purple {
       background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
       color: #ffffff;
       border-color: #a78bfa;
-      border-bottom-color: #3730a3;
-      box-shadow: 0 8px 22px var(--primary-glow);
+      border-bottom: 4px solid #312e81;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
     }
 
-    /* بطاقة الاختبار الرئيسية */
-    .exam-card {
+    .btn-3d.active-cyan {
+      background: linear-gradient(135deg, #22d3ee 0%, #0284c7 100%);
+      color: #04131a;
+      border-color: #67e8f9;
+      border-bottom: 4px solid #0c4a6e;
+      box-shadow: 0 8px 20px rgba(34, 211, 238, 0.3);
+    }
+
+    /* أزرار التبديل بين الأسئلة والملخصات */
+    .tabs-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* قائمة الأسئلة الكاملة */
+    .q-card {
       background: var(--card);
-      border: 1px solid rgba(124, 58, 237, 0.3);
-      border-radius: 22px;
-      padding: 20px 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .exam-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px;
       margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .exam-head h1 {
-      font-size: 1.18rem;
-      font-weight: 900;
-      color: var(--text);
-    }
-
-    .timer-pill {
-      background: var(--cyan-soft);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      color: var(--cyan);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 900;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: var(--card-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 12.5%;
-      background: linear-gradient(90deg, var(--primary), var(--cyan));
-      transition: width 0.25s ease;
-    }
-
-    .q-counter {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 700;
     }
 
     .q-title {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       color: var(--text);
     }
 
-    .choices {
+    .opts-list {
       display: grid;
-      gap: 9px;
-      margin-bottom: 18px;
+      gap: 7px;
     }
 
-    .choice-btn {
+    .opt-btn {
       width: 100%;
       text-align: right;
-      background: linear-gradient(180deg, #182030 0%, #121824 100%);
+      background: linear-gradient(180deg, #192132 0%, #121825 100%);
       color: var(--text);
       border: 1px solid rgba(148, 163, 184, 0.18);
       border-bottom: 3px solid #090c14;
-      border-radius: 13px;
-      padding: 12px 14px;
-      font-size: 0.93rem;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .choice-btn:hover {
-      border-color: rgba(34, 211, 238, 0.45);
-    }
-
-    .choice-btn.picked {
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(34, 211, 238, 0.2));
+    .opt-btn.picked {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(34, 211, 238, 0.22));
       border-color: var(--cyan);
       border-bottom-color: #0e7490;
       color: #ffffff;
       font-weight: 800;
     }
 
-    /* أزرار التحكم المجسمة */
-    .btn-row {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      justify-content: flex-start;
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--emerald);
+      border-bottom-color: #065f46;
+      color: #a7f3d0;
     }
 
-    .btn-3d {
-      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-      color: #ffffff;
-      border: none;
-      border-bottom: 3px solid #3b0764;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
-      transition: transform 0.12s ease;
-    }
-
-    .btn-3d:active {
-      transform: translateY(2px);
-    }
-
-    .btn-cyan {
-      background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
-      color: #041318;
-      border-bottom: 3px solid #155e75;
-      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.25);
-    }
-
-    .btn-dark {
-      background: linear-gradient(180deg, #1e2638 0%, #141a27 100%);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-bottom: 3px solid #090c14;
-      box-shadow: none;
+    .opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: var(--rose);
+      border-bottom-color: #881337;
+      color: #fecdd3;
     }
 
     .score-banner {
-      margin-top: 14px;
-      padding: 13px 16px;
-      border-radius: 13px;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       color: #6ee7b7;
-      font-weight: 800;
-      font-size: 0.94rem;
+      font-weight: 900;
+      font-size: 0.96rem;
       display: none;
     }
 
-    /* قسم المراجعة المركزة وإضافة سؤال */
-    .section {
+    /* الملخصات والمراجعات */
+    .summary-card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 18px;
       padding: 18px 16px;
-      margin-bottom: 18px;
-    }
-
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
       margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .sec-head h2 {
-      font-size: 1.1rem;
-      font-weight: 800;
+    .summary-card h3 {
+      color: var(--cyan);
+      font-size: 1.02rem;
+      margin-bottom: 10px;
     }
 
-    .review-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 0.91rem;
-      color: #cbd5e1;
-    }
-
-    .review-list li {
+    .summary-item {
       background: var(--card-2);
-      border-right: 3px solid var(--cyan);
-      padding: 9px 12px;
+      border-right: 3px solid var(--primary);
+      padding: 10px 12px;
       border-radius: 10px;
-    }
-
-    .add-q-form {
-      display: grid;
-      gap: 8px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
     }
 
     .input-dark {
@@ -362,15 +256,16 @@
       padding: 10px 12px;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.89rem;
+      font-size: 0.9rem;
       outline: none;
+      margin-bottom: 8px;
     }
 
     .input-dark:focus {
       border-color: var(--cyan);
     }
 
-    /* فقاعة الذكاء الاصطناعي العائمة في الجنب */
+    /* فقاعة الذكاء الاصطناعي العائمة */
     .ai-fab {
       position: fixed;
       bottom: 18px;
@@ -381,19 +276,14 @@
       border-radius: 50%;
       background: linear-gradient(135deg, #7c3aed 0%, #22d3ee 100%);
       color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.55);
       font-weight: 900;
       font-size: 0.95rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.18s ease;
-    }
-
-    .ai-fab:active {
-      transform: scale(0.94);
     }
 
     .ai-popup {
@@ -406,7 +296,7 @@
       background: #0d111a;
       border: 1px solid rgba(124, 58, 237, 0.45);
       border-radius: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
       display: none;
       flex-direction: column;
       overflow: hidden;
@@ -430,18 +320,9 @@
       color: var(--cyan);
     }
 
-    .ai-close {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-
     .ai-messages {
       padding: 12px;
-      max-height: 230px;
+      max-height: 220px;
       overflow-y: auto;
       display: grid;
       gap: 8px;
@@ -453,13 +334,12 @@
       border: 1px solid var(--border);
       padding: 9px 11px;
       border-radius: 12px;
-      color: var(--text);
       white-space: pre-line;
     }
 
     .u-msg {
-      background: rgba(124, 58, 237, 0.25);
-      border: 1px solid rgba(124, 58, 237, 0.4);
+      background: rgba(124, 58, 237, 0.28);
+      border: 1px solid rgba(124, 58, 237, 0.45);
       padding: 8px 11px;
       border-radius: 12px;
       color: #ede9fe;
@@ -475,7 +355,7 @@
     .mini-chip {
       background: var(--card-2);
       color: var(--cyan);
-      border: 1px solid rgba(34, 211, 238, 0.25);
+      border: 1px solid rgba(34, 211, 238, 0.28);
       border-radius: 999px;
       padding: 4px 10px;
       font-size: 0.76rem;
@@ -501,17 +381,11 @@
       outline: none;
     }
 
-    .install-btn {
-      display: none;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-    }
-
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.83rem;
-      margin-top: 14px;
+      margin-top: 18px;
     }
   </style>
 </head>
@@ -520,128 +394,103 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="status-dot"></span>
+        <span class="dot"></span>
         <span>محمود شحاتة</span>
       </div>
-      <nav class="nav">
-        <a href="#exams">الأسئلة</a>
-        <a href="#reviews">المراجعة</a>
-        <a href="#add-box">إضافة سؤال</a>
-      </nav>
-      <button id="installBtn" class="btn-3d btn-cyan install-btn" onclick="installPWA()">تثبيت التطبيق</button>
+      <div class="timer-pill">الوقت: <span id="timerText">08:00</span></div>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- أزرار المواد -->
-    <section class="subjects-panel">
-      <div class="panel-label">
-        <span>اختر المادة الدراسية</span>
-        <span id="totalQBadge">8 أسئلة لكل مادة</span>
-      </div>
+    <!-- اختيار المادة -->
+    <section class="panel">
+      <div class="panel-title">1. اختر المادة الدراسية</div>
       <div class="subjects-grid" id="subjectButtons"></div>
     </section>
 
-    <!-- الأسئلة والاختبار المباشر -->
-    <section class="exam-card" id="exams">
-      <div class="exam-head">
-        <h1 id="activeSubjectTitle">مبادئ الاقتصاد الجزئي</h1>
-        <div class="timer-pill">الوقت: <span id="timerText">05:00</span></div>
-      </div>
+    <!-- أزرار التبديل السريع بين الأسئلة والملخصات -->
+    <div class="tabs-row">
+      <button type="button" id="tabQuestions" class="btn-3d active-cyan" onclick="switchTab('questions')">الأسئلة (8)</button>
+      <button type="button" id="tabSummary" class="btn-3d" onclick="switchTab('summary')">الملخص والمراجعة</button>
+      <button type="button" id="tabAdd" class="btn-3d" onclick="switchTab('add')">+ إضافة سؤال</button>
+    </div>
 
-      <div class="progress-track">
-        <div class="progress-fill" id="progressBar"></div>
-      </div>
+    <!-- قسم جميع الأسئلة دفعة واحدة -->
+    <section id="viewQuestions">
+      <div id="allQuestionsContainer"></div>
 
-      <div class="q-counter" id="qMeta">السؤال 1 من 8</div>
-      <div class="q-title" id="qText"></div>
-      <div class="choices" id="qChoices"></div>
-
-      <div class="btn-row">
-        <button class="btn-3d" onclick="nextQ()">التالي</button>
-        <button class="btn-3d btn-dark" onclick="prevQ()">السابق</button>
-        <button class="btn-3d btn-cyan" onclick="gradeExam()">تصحيح النتيجة</button>
-        <button class="btn-3d btn-dark" onclick="resetExam()">إعادة الاختبار</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button type="button" class="btn-3d active-cyan" style="flex:1;" onclick="gradeAll()">تصحيح جميع الأسئلة</button>
+        <button type="button" class="btn-3d" onclick="resetAll()">إعادة المحاولة</button>
       </div>
 
       <div class="score-banner" id="scoreBox"></div>
     </section>
 
-    <!-- مراجعة سريعة للمادة -->
-    <section class="section" id="reviews">
-      <div class="sec-head">
-        <h2>مراجعة مركزة للمادة</h2>
-        <span id="reviewSubLabel" style="font-size:0.84rem; color:var(--cyan); font-weight:700;"></span>
+    <!-- قسم الملخصات والمراجعات -->
+    <section id="viewSummary" style="display:none;">
+      <div class="summary-card">
+        <h3 id="summaryTitle">ملخص ومراجعة المادة</h3>
+        <div id="summaryList"></div>
       </div>
-      <ul class="review-list" id="reviewPoints"></ul>
+      <div class="summary-card">
+        <h3>أهم القوانين والمفاهيم السريعة</h3>
+        <div id="formulasList"></div>
+      </div>
     </section>
 
-    <!-- إضافة سؤال جديد للمادة -->
-    <section class="section" id="add-box">
-      <div class="sec-head">
-        <h2>إضافة سؤال جديد للمادة الحالية</h2>
-      </div>
-      <form class="add-q-form" onsubmit="addCustomQuestion(event)">
-        <input id="customQ" class="input-dark" type="text" placeholder="اكتب نص السؤال..." required />
-        <div class="grid-2">
-          <input id="opt0" class="input-dark" type="text" placeholder="الاختيار الأول (الصحيح)" required />
+    <!-- قسم إضافة سؤال -->
+    <section id="viewAdd" style="display:none;">
+      <div class="panel">
+        <div class="panel-title">إضافة سؤال جديد للمادة المختارة</div>
+        <form onsubmit="addCustomQuestion(event)">
+          <input id="customQ" class="input-dark" type="text" placeholder="اكتب نص السؤال..." required />
+          <input id="opt0" class="input-dark" type="text" placeholder="الاختيار الأول (الإجابة الصحيحة)" required />
           <input id="opt1" class="input-dark" type="text" placeholder="الاختيار الثاني" required />
           <input id="opt2" class="input-dark" type="text" placeholder="الاختيار الثالث" required />
-        </div>
-        <div>
-          <button type="submit" class="btn-3d btn-cyan">حفظ السؤال في المادة</button>
-        </div>
-      </form>
+          <button type="submit" class="btn-3d active-cyan" style="width:100%;">حفظ السؤال وإظهاره في القائمة</button>
+        </form>
+      </div>
     </section>
 
     <footer>محمود شحاتة © 2026</footer>
   </main>
 
-  <!-- فقاعة المساعد الذكي العائمة -->
+  <!-- فقاعة الذكاء الاصطناعي في الجنب -->
   <button class="ai-fab" onclick="toggleAiPopup()" title="المساعد الذكي">AI</button>
 
   <div class="ai-popup" id="aiPopup">
     <div class="ai-pop-head">
       <strong>المساعد الذكي للمذاكرة</strong>
-      <button class="ai-close" onclick="toggleAiPopup()">✕</button>
+      <button style="background:none; border:none; color:#94a3b8; font-size:1.1rem; cursor:pointer;" onclick="toggleAiPopup()">✕</button>
     </div>
     <div class="ai-messages" id="aiMessages">
-      <div class="b-msg">أهلاً يا محمود! اسألني في أي مادة أو اضغط على الأزرار السريعة تحت عشان ألخص لك المادة الحالية أو أديك سؤال تدريب.</div>
+      <div class="b-msg">أهلاً يا محمود! اسألني عن ملخص أي مادة أو القوانين أو اطلب سؤال تدريب سريع.</div>
     </div>
     <div class="ai-quick-row">
-      <button type="button" class="mini-chip" onclick="quickAi('لخص المادة الحالية')">ملخص المادة</button>
-      <button type="button" class="mini-chip" onclick="quickAi('اعطني سؤال تدريب')">سؤال سريع</button>
-      <button type="button" class="mini-chip" onclick="quickAi('اهم القوانين')">أهم القوانين</button>
+      <button type="button" class="mini-chip" onclick="quickAi('لخص المادة')">ملخص المادة</button>
+      <button type="button" class="mini-chip" onclick="quickAi('القوانين')">القوانين</button>
+      <button type="button" class="mini-chip" onclick="quickAi('سؤال سريع')">سؤال سريع</button>
     </div>
     <form class="ai-pop-form" onsubmit="sendAiMessage(event)">
       <input id="aiInput" type="text" placeholder="اكتب سؤالك هنا..." autocomplete="off" />
-      <button type="submit" class="btn-3d btn-cyan" style="padding:7px 12px; font-size:0.82rem;">إرسال</button>
+      <button type="submit" class="btn-3d active-cyan" style="padding:7px 12px; font-size:0.82rem;">إرسال</button>
     </form>
   </div>
 
   <script>
-    let deferredPrompt = null;
-    const installBtn = document.getElementById('installBtn');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.style.display = 'inline-flex';
-    });
-    function installPWA() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt = null;
-      installBtn.style.display = 'none';
-    }
-
     const courses = {
       econ: {
         name: 'الاقتصاد الجزئي',
-        review: [
-          'قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة مع ثبات العوامل الأخرى.',
-          'قانون العرض: علاقة طردية بين السعر والكمية المعروضة مع ثبات العوامل الأخرى.',
-          'توازن السوق يتحقق عند تساوي الكمية المطلوبة مع الكمية المعروضة.',
-          'المرونة السعرية للطلب تقيس درجة استجابة الكمية المطلوبة للتغير في السعر.'
+        summary: [
+          'قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة مع ثبات العوامل الأخرى (الدخل، الأذواق، أسعار السلع الأخرى).',
+          'قانون العرض: علاقة طردية بين السعر والكمية المعروضة مع ثبات تكاليف الإنتاج والتقنية.',
+          'توازن السوق: يتحقق عند تقاطع منحنى الطلب مع منحنى العرض حيث تتساوى الكمية المطلوبة مع المعروضة.',
+          'فائض العرض يحدث عندما يكون السعر أعلى من سعر التوازن، وفائض الطلب يحدث عندما يكون السعر أقل من سعر التوازن.'
+        ],
+        formulas: [
+          'المرونة السعرية للطلب = نسبة التغير في الكمية المطلوبة ÷ نسبة التغير في السعر.',
+          'إذا كانت المرونة > 1 فالطلب مرن، وإذا كانت < 1 فالطلب غير مرن، وإذا كانت = 1 فمتكافئ المرونة.'
         ],
         questions: [
           { q: '1. عند ارتفاع سعر سلعة مع ثبات العوامل الأخرى، ماذا يحدث للكمية المطلوبة؟', opts: ['تنخفض الكمية المطلوبة', 'ترتفع الكمية المطلوبة', 'لا تتغير مطلقاً'], ans: 0 },
@@ -656,11 +505,15 @@
       },
       mkt: {
         name: 'مبادئ التسويق',
-        review: [
-          'عناصر المزيج التسويقي الأربعة (4Ps): المنتج، السعر، التوزيع، الترويج.',
-          'التسويق الحديث يبدأ بدراسة حاجات ورغبات المستهلك قبل الإنتاج.',
-          'تقسيم السوق (Segmentation) يقسم السوق إلى مجموعات متجانسة لخدمتها بكفاءة.',
-          'دورة حياة المنتج تمر بمراحل: التقديم، النمو، النضج، الانحدار.'
+        summary: [
+          'المزيج التسويقي التقليدي (4Ps) يتكون من: المنتج (Product)، السعر (Price)، المكان/التوزيع (Place)، والترويج (Promotion).',
+          'المفهوم التسويقي الحديث يبدأ بدراسة احتياجات ورغبات العميل وتقديم قيمة متفوقة له.',
+          'تجزئة السوق (Segmentation) تعني تقسيم السوق الكلي إلى مجموعات متجانسة لتوجيه العرض الأنسب لكل شريحة.',
+          'دورة حياة المنتج تمر بأربع مراحل رئيسية: التقديم، النمو، النضج، ثم الانحدار.'
+        ],
+        formulas: [
+          'المزيج التسويقي = منتج + سعر + توزيع + ترويج.',
+          'القيمة المدركة للعميل = المنافع المتوقعة من المنتج − التكاليف التي يتحملها العميل.'
         ],
         questions: [
           { q: '1. ما العناصر الأساسية للمزيج التسويقي (4Ps)؟', opts: ['المنتج والسعر والتوزيع والترويج', 'المحاسبة والمراجعة والضرائب', 'التخزين والنقل والجمارك فقط'], ans: 0 },
@@ -675,7 +528,38 @@
       },
       cost: {
         name: 'محاسبة التكاليف',
-        review: [
+        summary: [
+          'التكاليف المتغيرة تتغير في مجموعها طردياً مع حجم النشاط، بينما يظل نصيب الوحدة الواحدة منها ثابتاً.',
+          'التكاليف الثابتة تظل ثابتة في مجموعها داخل المدى الملائم، بينما يقل نصيب الوحدة الواحدة كلما زاد حجم الإنتاج.',
+          'التكلفة المختلطة (شبه المتغيرة) تحتوي على جزء ثابت وجزء متغير، وتُفصل بطريقة الحد الأعلى والأدنى.',
+          'المخزون يُقيّم وفق طرق مثل الوارد أولاً صادر أولاً (FIFO) أو المتوسط المرجح.'
+        ],
+        formulas: [
           'التكلفة الأولية (Prime Cost) = مواد مباشرة + أجور مباشرة.',
           'تكلفة التحويل (Conversion Cost) = أجور مباشرة + تكاليف صناعية غير مباشرة.',
-          'التكلفة المتغيرة تتغي
+          'معدل التغير (طريقة الحد الأعلى والأدنى) = (تكلفة أعلى نشاط − تكلفة أدنى نشاط) ÷ (أعلى نشاط − أدنى نشاط).'
+        ],
+        questions: [
+          { q: '1. أي مما يلي يُعد تكلفة متغيرة إجمالياً؟', opts: ['المواد المباشرة للوحدة المنتجة', 'إيجار المصنع الشهري الثابت', 'مرتب مدير المصنع الثابت'], ans: 0 },
+          { q: '2. مما تتكون التكلفة الأولية (Prime Cost)؟', opts: ['المواد المباشرة + الأجور المباشرة', 'الأجور المباشرة + التكاليف غير المباشرة', 'المصروفات الإدارية + البيعية'], ans: 0 },
+          { q: '3. مما تتكون تكلفة التحويل (Conversion Cost)؟', opts: ['الأجور المباشرة + التكاليف الصناعية غير المباشرة', 'المواد المباشرة فقط', 'تكلفة الإعلان فقط'], ans: 0 },
+          { q: '4. ما سلوك إجمالي التكلفة الثابتة داخل المدى الملائم؟', opts: ['يظل ثابتاً رغم تغير حجم الإنتاج', 'يتغير بنفس نسبة الإنتاج', 'يساوي صفراً عند التشغيل'], ans: 0 },
+          { q: '5. عند زيادة حجم الإنتاج داخل المدى الملائم، فإن نصيب الوحدة من التكلفة الثابتة:', opts: ['ينخفض', 'يرتفع', 'يبقى ثابتاً'], ans: 0 },
+          { q: '6. التكلفة المختلطة (شبه المتغيرة) هي تكلفة:', opts: ['تجمع بين جزء ثابت وجزء متغير', 'ثابتة بالكامل في كل الأحوال', 'غير مرتبطة بالنشاط مطلقاً'], ans: 0 },
+          { q: '7. طريقة الحد الأعلى والأدنى تُستخدم في:', opts: ['فصل الشق الثابت عن الشق المتغير في التكلفة المختلطة', 'حساب الإهلاك الضريبي فقط', 'تقييم الأراضي'], ans: 0 },
+          { q: '8. تكلفة البضاعة المباعة في المنشآت الصناعية ترتبط بـ:', opts: ['تكلفة الإنتاج التام خلال الفترة ومخزون التام أول وآخر المدة', 'المصروفات البيعية فقط', 'فوائد القروض'], ans: 0 }
+        ]
+      },
+      ba: {
+        name: 'تحليلات الأعمال',
+        summary: [
+          'تحليلات الأعمال تحول البيانات الخام إلى رؤى تدعم اتخاذ القرارات التشغيلية والاستراتيجية.',
+          'مستويات التحليل الأربعة: الوصفية (ماذا حدث؟)، التشخيصية (لماذا حدث؟)، التنبؤية (ماذا سيحدث؟)، والتوجيهية (ماذا يجب أن نفعل؟).',
+          'جودة البيانات تعتمد على: الدقة، الاكتمال، الاتساق، والتوقيت المناسب.',
+          'تحليل الفجوة (Gap Analysis) يحدد الفارق بين الأداء الحالي والهدف المنشود وخطوات سد الفجوة.'
+        ],
+        formulas: [
+          'الفجوة (Gap) = الأداء المستهدف − الأداء الفعلي الحالي.',
+          'متوسط قيمة الطلب (AOV) = إجمالي المبيعات ÷ عدد الطلبات.'
+        ],
+       
