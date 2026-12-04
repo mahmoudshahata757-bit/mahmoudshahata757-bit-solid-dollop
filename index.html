@@ -3,302 +3,283 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمود شحاتة | موسيقى وتأملات فلسفية</title>
-  <meta name="theme-color" content="#0b0c10" />
+  <title>Mahmoud Search & Tools</title>
+  <meta name="theme-color" content="#1f1f1f" />
   <link rel="manifest" href="manifest.json" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0c10;
-      color: #f3f1ed;
-      line-height: 1.8;
-      padding-bottom: 56px;
-    }
-    header {
-      background: #14161f;
-      border-bottom: 1px solid #272b3a;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .brand {
-      font-weight: 800;
-      font-size: 1.12rem;
-      color: #d4a373;
-    }
-    nav a {
-      color: #a4aab8;
-      text-decoration: none;
-      margin-right: 14px;
-      font-size: 0.9rem;
-    }
-    nav a:hover { color: #f3f1ed; }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 22px 16px;
-    }
-    .banner {
-      background: linear-gradient(135deg, #1d141b 0%, #141824 60%, #181526 100%);
-      border: 1px solid rgba(212, 163, 115, 0.32);
-      border-radius: 22px;
-      padding: 26px 20px;
-      margin-bottom: 26px;
-    }
-    .pill {
-      display: inline-block;
-      background: rgba(212, 163, 115, 0.16);
-      color: #e6b88a;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-size: 1.65rem;
-      line-height: 1.4;
-      margin-bottom: 10px;
-    }
-    .banner p {
-      color: #c2c7d4;
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-      max-width: 620px;
-    }
-    .btn {
-      background: #d4a373;
-      color: #0b0c10;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: inline-block;
-      text-decoration: none;
-      margin-left: 8px;
-      margin-top: 6px;
-    }
-    .btn-outline {
-      background: #191e2b;
-      color: #f3f1ed;
-      border: 1px solid #2e364a;
-    }
-    .section-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #f3f1ed;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .section-title span {
-      font-size: 0.82rem;
-      color: #d4a373;
-      font-weight: 600;
-    }
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .quick-card {
-      background: #131720;
-      border: 1px solid #252b3b;
-      border-radius: 16px;
-      padding: 16px;
-      text-decoration: none;
-      color: #f3f1ed;
-      display: block;
-    }
-    .quick-card strong {
-      display: block;
-      color: #d4a373;
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-    }
-    .quick-card span {
-      font-size: 0.82rem;
-      color: #9fa6b6;
-    }
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .plan-card {
-      background: #131720;
-      border: 1px solid #262c3d;
-      border-radius: 18px;
-      padding: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #1f1f1f;
+      color: #e8eaed;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
+    }
+    header {
+      padding: 14px 20px;
+      display: flex;
       justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
     }
-    .plan-card.featured {
-      border-color: #d4a373;
-      background: #171b26;
+    .top-links a {
+      color: #bdc1c6;
+      text-decoration: none;
+      margin-left: 16px;
     }
-    .plan-tag {
-      font-size: 0.76rem;
-      color: #c8bfff;
+    .top-links a:hover { text-decoration: underline; }
+    .install-chip {
+      background: #8ab4f8;
+      color: #1f1f1f;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
       font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: none;
     }
-    .plan-card h3 {
+    main {
+      flex: 1;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .brand-word {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin: 18px 0 24px;
+      user-select: none;
+    }
+    .g-blue { color: #8ab4f8; }
+    .g-red { color: #f28b82; }
+    .g-yellow { color: #fdd663; }
+    .g-green { color: #81c995; }
+
+    .search-box {
+      width: 100%;
+      background: #303134;
+      border: 1px solid #5f6368;
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .search-box:focus-within {
+      background: #303134;
+      border-color: #8ab4f8;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #e8eaed;
+      font-size: 1rem;
+    }
+    .clear-x {
+      background: none;
+      border: none;
+      color: #9aa0a6;
       font-size: 1.1rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .search-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    .g-btn {
+      background: #303134;
+      color: #e8eaed;
+      border: 1px solid #3c4043;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .g-btn:hover { border-color: #5f6368; }
+
+    .shortcuts {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .shortcut {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #e8eaed;
+      padding: 12px 6px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    .shortcut:hover { background: #292a2d; }
+    .icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #303134;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
       margin-bottom: 8px;
-      color: #f3f1ed;
     }
-    .plan-card p {
-      font-size: 0.9rem;
-      color: #aeb5c4;
-      margin-bottom: 16px;
+
+    .tools-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
     }
-    .status-bar {
-      background: #151923;
-      border: 1px solid #282f42;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 28px;
-      font-size: 0.9rem;
-      color: #e6b88a;
+    .tool-card {
+      background: #292a2d;
+      border: 1px solid #3c4043;
+      border-radius: 16px;
+      padding: 16px;
     }
-    .note-box {
-      background: #131720;
-      border: 1px solid #252b3b;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
+    .tool-card h3 {
+      font-size: 0.98rem;
+      color: #8ab4f8;
+      margin-bottom: 10px;
     }
-    .note-box strong {
-      display: block;
-      color: #d4a373;
-      margin-bottom: 4px;
+    .calc-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    .note-box p {
-      color: #c2c7d4;
+    .calc-row input {
+      flex: 1;
+      background: #1f1f1f;
+      border: 1px solid #5f6368;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #e8eaed;
       font-size: 0.92rem;
     }
-    footer {
-      text-align: center;
-      color: #878e9e;
+    .calc-res {
+      font-size: 0.9rem;
+      color: #81c995;
+      min-height: 22px;
+    }
+    .todo-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+    .todo-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid #3c4043;
+      font-size: 0.9rem;
+    }
+    .todo-list li button {
+      background: none;
+      border: none;
+      color: #f28b82;
+      cursor: pointer;
       font-size: 0.85rem;
-      margin-top: 24px;
+    }
+    footer {
+      background: #171717;
+      border-top: 1px solid #3c4043;
+      padding: 14px 20px;
+      text-align: center;
+      color: #9aa0a6;
+      font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="brand">محمود شحاتة</div>
-    <nav>
-      <a href="#services">الخدمات</a>
-      <a href="#bundles">الباقات</a>
-      <a href="#philosophy">الفلسفة</a>
-    </nav>
+    <div class="top-links">
+      <a href="https://mail.google.com" target="_blank">Gmail</a>
+      <a href="https://drive.google.com" target="_blank">Drive</a>
+      <a href="https://www.youtube.com" target="_blank">YouTube</a>
+    </div>
+    <button id="installBtn" class="install-chip" onclick="installPWA()">تثبيت التطبيق</button>
   </header>
 
-  <main class="container">
-    <section class="banner">
-      <span class="pill">منصة شخصية • وتريات وغناء وتأملات</span>
-      <h1>تجربة منظمة ومباشرة في الموسيقى والفلسفة</h1>
-      <p>واجهة مرتبة على نمط الخدمات السريعة تجمع بين المقطوعات الوترية الحزينة ذات الطابع المصري والتأملات الفلسفية حول الروح والوعي والتنفس.</p>
-      <a href="#bundles" class="btn">استعرض الباقات الصوتية</a>
-      <button id="installBtn" class="btn btn-outline" style="display:none;" onclick="installPWA()">تثبيت التطبيق</button>
-      <button class="btn btn-outline" onclick="copySiteLink()">نسخ الرابط</button>
-    </section>
-
-    <div class="status-bar" id="liveStatus">جاهز للاستماع — اختر أي باقة صوتية لتشغيلها مباشرة.</div>
-
-    <div class="section-title" id="services">
-      <h2>الخدمات السريعة</h2>
-      <span>وصول فوري</span>
+  <main>
+    <div class="brand-word">
+      <span class="g-blue">M</span><span class="g-red">a</span><span class="g-yellow">h</span><span class="g-blue">m</span><span class="g-green">o</span><span class="g-red">u</span><span class="g-blue">d</span>
     </div>
-    <section class="quick-grid">
-      <a href="#bundles" class="quick-card">
-        <strong>المقطوعات الحزينة</strong>
-        <span>وتريات مصرية وغناء شجي</span>
-      </a>
-      <a href="#philosophy" class="quick-card">
-        <strong>تأملات الروح والوعي</strong>
-        <span>أسئلة وجودية وحضور الذهن</span>
-      </a>
-      <a href="#philosophy" class="quick-card">
-        <strong>إيقاع التنفس</strong>
-        <span>هدوء وصفاء داخلي</span>
-      </a>
-      <a href="#bundles" class="quick-card">
-        <strong>مشاركة سريعة</strong>
-        <span>أرسل الرابط لأصدقائك</span>
-      </a>
-    </section>
 
-    <div class="section-title" id="bundles">
-      <h2>الباقات والأعمال الصوتية</h2>
-      <span>استماع مباشر</span>
+    <form class="search-box" onsubmit="doSearch(event)">
+      <input id="q" type="text" placeholder="ابحث في جوجل أو اكتب رابطاً..." autocomplete="off" />
+      <button type="button" class="clear-x" onclick="document.getElementById('q').value=''">✕</button>
+    </form>
+
+    <div class="search-actions">
+      <button class="g-btn" onclick="doSearch(event)">بحث Google</button>
+      <button class="g-btn" onclick="searchYouTube()">بحث YouTube</button>
     </div>
-    <section class="plans-grid">
-      <article class="plan-card featured">
-        <div>
-          <div class="plan-tag">الأكثر استماعاً</div>
-          <h3>باقة الشجن الوتري</h3>
-          <p>مقطوعة وترية حزينة بروح مصرية درامية تمزج بين الكمان والهدوء الليلي.</p>
-        </div>
-        <button class="btn" onclick="playMix(220, 146.83, 'باقة الشجن الوتري')">تشغيل المقطوعة</button>
-      </article>
 
-      <article class="plan-card">
-        <div>
-          <div class="plan-tag">طابع غنائي</div>
-          <h3>باقة صوت الغياب</h3>
-          <p>تجربة صوتية شجية بطابع غنائي ووتري عميق يعبر عن الحنين والسكينة.</p>
-        </div>
-        <button class="btn btn-outline" onclick="playMix(196, 130.81, 'باقة صوت الغياب')">تشغيل المقطوعة</button>
-      </article>
-
-      <article class="plan-card">
-        <div>
-          <div class="plan-tag">تأمل صوتي</div>
-          <h3>باقة سكون الليل</h3>
-          <p>نغمات هادئة مخصصة للقراءة والتأمل الفلسفي ومراقبة إيقاع التنفس.</p>
-        </div>
-        <button class="btn btn-outline" onclick="playMix(164.81, 110, 'باقة سكون الليل')">تشغيل المقطوعة</button>
-      </article>
-    </section>
-
-    <div class="section-title" id="philosophy">
-      <h2>التأملات الفلسفية</h2>
-      <span>الروح • الوعي • التنفس</span>
+    <div class="shortcuts">
+      <a class="shortcut" href="https://www.google.com" target="_blank">
+        <div class="icon-circle g-blue">G</div>
+        <span>Google</span>
+      </a>
+      <a class="shortcut" href="https://www.youtube.com" target="_blank">
+        <div class="icon-circle g-red">▶</div>
+        <span>YouTube</span>
+      </a>
+      <a class="shortcut" href="https://translate.google.com" target="_blank">
+        <div class="icon-circle g-green">تر</div>
+        <span>الترجمة</span>
+      </a>
+      <a class="shortcut" href="https://maps.google.com" target="_blank">
+        <div class="icon-circle g-yellow">📍</div>
+        <span>الخرائط</span>
+      </a>
     </div>
-    <section>
-      <div class="note-box">
-        <strong>الروح والوعي</strong>
-        <p>تساؤلات حول جوهر الوعي وحدود الإدراك الإنساني، وكيف تبقى الأسئلة العميقة حية في داخلنا.</p>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <h3>حاسبة سريعة</h3>
+        <div class="calc-row">
+          <input id="expr" type="text" placeholder="مثال: 150 * 4 + 25" />
+          <button class="g-btn" onclick="calcExpr()">احسب</button>
+        </div>
+        <div class="calc-res" id="calcOut"></div>
       </div>
-      <div class="note-box">
-        <strong>عدّ التنفس وصفاء الانتباه</strong>
-        <p>الانتباه الهادئ لإيقاع الشهيق والزفير يمنح الذهن توازناً أوضح وسط تفاصيل اليوم.</p>
-      </div>
-    </section>
 
-    <footer>محمود شحاتة © 2026</footer>
+      <div class="tool-card">
+        <h3>مهامي اليومية</h3>
+        <div class="calc-row">
+          <input id="taskIn" type="text" placeholder="اكتب مهمة جديدة..." />
+          <button class="g-btn" onclick="addTask()">إضافة</button>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+      </div>
+    </div>
   </main>
+
+  <footer>محمود شحاتة • بوابة الأدوات السريعة 2026</footer>
 
   <script>
     let deferredPrompt = null;
     const installBtn = document.getElementById('installBtn');
-    const liveStatus = document.getElementById('liveStatus');
-
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
@@ -312,33 +293,65 @@
       installBtn.style.display = 'none';
     }
 
-    function copySiteLink() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(window.location.href).catch(() => {});
-      }
-      liveStatus.innerText = 'تم نسخ رابط الموقع بنجاح.';
+    function doSearch(e) {
+      if (e) e.preventDefault();
+      const val = document.getElementById('q').value.trim();
+      if (!val) return;
+      window.open('https://www.google.com/search?q=' + encodeURIComponent(val), '_blank');
     }
 
-    let audioCtx = null;
-    function playMix(f1, f2, name) {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(f1, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(f2, audioCtx.currentTime + 1.4);
-      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 1.5);
-
-      liveStatus.innerText = 'جاري تشغيل: ' + name;
+    function searchYouTube() {
+      const val = document.getElementById('q').value.trim();
+      if (!val) return;
+      window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(val), '_blank');
     }
+
+    function calcExpr() {
+      const raw = document.getElementById('expr').value.trim();
+      const out = document.getElementById('calcOut');
+      if (!raw) return;
+      if (!/^[0-9+\-*/().\s]+$/.test(raw)) {
+        out.innerText = 'اكتب أرقام وعمليات حسابية فقط';
+        return;
+      }
+      try {
+        const res = Function('"use strict";return (' + raw + ')')();
+        out.innerText = 'النتيجة: ' + res;
+      } catch {
+        out.innerText = 'صيغة غير صحيحة';
+      }
+    }
+
+    let tasks = JSON.parse(localStorage.getItem('mahmoud_tasks') || '[]');
+    const todoList = document.getElementById('todoList');
+
+    function renderTasks() {
+      todoList.innerHTML = '';
+      tasks.forEach((t, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = '<span>' + t + '</span><button onclick="delTask(' + idx + ')">حذف</button>';
+        todoList.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const input = document.getElementById('taskIn');
+      const v = input.value.trim();
+      if (!v) return;
+      tasks.push(v);
+      localStorage.setItem('mahmoud_tasks', JSON.stringify(tasks));
+      input.value = '';
+      renderTasks();
+    }
+
+    function delTask(i) {
+      tasks.splice(i, 1);
+      localStorage.setItem('mahmoud_tasks', JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    renderTasks();
   </script>
 </body>
-          </html>
-      
+            </html>
+  
