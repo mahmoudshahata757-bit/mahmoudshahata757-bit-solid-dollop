@@ -3,64 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمود شحاتة | منصة المذاكرة والاختبارات</title>
+  <title>محمود شحاتة</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 85% 5%, rgba(124, 58, 237, 0.22), transparent 45%), #07080d;
+      background: #07080d;
       color: #f8fafc;
-      line-height: 1.75;
-      padding-bottom: 96px;
+      line-height: 1.7;
+      padding-bottom: 90px;
     }
     .bar {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(12, 15, 23, 0.95);
-      border-bottom: 1px solid #22293a;
-      padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center;
+      background: #0c0f17; border-bottom: 1px solid #22293a;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
     }
     .tmr {
       background: #10252e; color: #22d3ee; border: 1px solid #0e7490;
       padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
     }
-    .wrap { max-width: 840px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 14px; }
     .box {
       background: #0f131d; border: 1px solid #22293a;
       border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
-    .lbl {
-      font-size: 0.84rem; color: #22d3ee; font-weight: 800;
-      margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
-    }
+    .lbl { font-size: 0.84rem; color: #22d3ee; font-weight: 800; margin-bottom: 10px; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .b {
-      background: linear-gradient(180deg, #1d263b 0%, #121826 100%);
-      color: #f1f5f9;
+      background: #182032; color: #f1f5f9;
       border: 1px solid #2c374f; border-bottom: 3px solid #090c14;
       border-radius: 11px; padding: 10px; font-weight: 800; font-size: 0.85rem; cursor: pointer;
     }
-    .b:active { transform: translateY(2px); }
-    .b.active {
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
-      border-color: #a78bfa; border-bottom-color: #3b0764; color: #fff;
-    }
-    .b.cy {
-      background: linear-gradient(135deg, #06b6d4, #0284c7);
-      border-color: #67e8f9; border-bottom-color: #164e63; color: #04131a;
-    }
-    .q {
-      background: #0f131d; border: 1px solid #22293a;
-      border-radius: 14px; padding: 14px; margin-bottom: 10px;
-    }
-    .qt { font-weight: 800; font-size: 0.96rem; margin-bottom: 8px; color: #f8fafc; }
+    .b.active { background: #6d28d9; border-color: #a78bfa; border-bottom-color: #3b0764; color: #fff; }
+    .b.cy { background: #0891b2; border-color: #22d3ee; border-bottom-color: #164e63; color: #fff; }
+    .q { background: #0f131d; border: 1px solid #22293a; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .qt { font-weight: 800; font-size: 0.95rem; margin-bottom: 8px; }
     .op {
       display: block; width: 100%; text-align: right;
       background: #161d2c; color: #e2e8f0;
-      border: 1px solid #283248; border-bottom: 2px solid #090c14;
-      border-radius: 10px; padding: 9px 12px; margin-bottom: 6px;
-      font-size: 0.89rem; cursor: pointer;
+      border: 1px solid #283248; border-radius: 10px;
+      padding: 9px 12px; margin-bottom: 6px; font-size: 0.88rem; cursor: pointer;
     }
     .op.pick { background: #4c1d95; border-color: #22d3ee; color: #fff; font-weight: 700; }
     .op.right { background: #065f46; border-color: #10b981; color: #ecfdf5; }
@@ -69,59 +51,27 @@
       margin-top: 10px; padding: 12px; border-radius: 12px;
       background: #064e3b; border: 1px solid #10b981; color: #a7f3d0; font-weight: 800; display: none;
     }
-    .note {
-      background: #161d2c; border-right: 3px solid #22d3ee;
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 8px;
-      font-size: 0.9rem; color: #e2e8f0;
-    }
-    .rule {
-      background: #171529; border-right: 3px solid #a78bfa;
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 8px;
-      font-size: 0.89rem; color: #ede9fe;
-    }
-    input.inp {
-      width: 100%; background: #080a10; border: 1px solid #283248;
-      border-radius: 10px; padding: 10px; color: #fff; margin-bottom: 8px; font-size: 0.9rem;
-    }
+    .note { background: #161d2c; border-right: 3px solid #22d3ee; padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
     .fab {
-      position: fixed; bottom: 18px; left: 18px; width: 56px; height: 56px; border-radius: 50%;
-      background: linear-gradient(135deg, #7c3aed, #22d3ee);
-      color: #fff; border: 2px solid rgba(255,255,255,0.28);
-      font-weight: 900; font-size: 0.95rem; cursor: pointer; z-index: 40;
-      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.5);
+      position: fixed; bottom: 18px; left: 18px; width: 54px; height: 54px; border-radius: 50%;
+      background: #7c3aed; color: #fff; border: 2px solid #22d3ee; font-weight: 900; cursor: pointer; z-index: 40;
     }
     .ai {
-      position: fixed; bottom: 82px; left: 16px; right: 16px; max-width: 390px;
-      background: #0d111a; border: 1px solid #7c3aed; border-radius: 18px;
-      padding: 12px; display: none; z-index: 40; box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      position: fixed; bottom: 80px; left: 16px; right: 16px; max-width: 360px;
+      background: #0d111a; border: 1px solid #7c3aed; border-radius: 16px; padding: 12px; display: none; z-index: 40;
     }
     .ai.open { display: block; }
-    .ai-stream {
-      max-height: 210px; overflow-y: auto; margin-bottom: 8px;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .m-user {
-      align-self: flex-start; background: #3b0764; border: 1px solid #7c3aed;
-      color: #f3e8ff; padding: 7px 10px; border-radius: 10px; font-size: 0.84rem;
-    }
-    .m-bot {
-      align-self: stretch; background: #161d2c; border: 1px solid #283248;
-      color: #f8fafc; padding: 8px 10px; border-radius: 10px; font-size: 0.84rem; white-space: pre-line;
-    }
   </style>
 </head>
 <body>
   <div class="bar">
     <strong>● محمود شحاتة</strong>
-    <span class="tmr">الوقت: <span id="t">10:00</span></span>
+    <span class="tmr">الوقت: <span id="t">08:00</span></span>
   </div>
 
   <div class="wrap">
     <div class="box">
-      <div class="lbl">
-        <span>اختر المادة الدراسية</span>
-        <span id="subCount" style="color:#a78bfa;font-size:0.78rem;">8 أسئلة</span>
-      </div>
+      <div class="lbl">اختر المادة</div>
       <div class="grid2" id="subs">
         <button type="button" class="b active" onclick="setSub(0,this)">الاقتصاد الجزئي</button>
         <button type="button" class="b" onclick="setSub(1,this)">مبادئ التسويق</button>
@@ -132,54 +82,66 @@
       </div>
     </div>
 
-    <div class="grid3">
+    <div class="grid2" style="margin-bottom:12px;">
       <button type="button" id="b1" class="b cy" onclick="tab(1)">الأسئلة</button>
       <button type="button" id="b2" class="b" onclick="tab(2)">الملخص الكامل</button>
-      <button type="button" id="b3" class="b" onclick="tab(3)">+ سؤال</button>
     </div>
 
     <div id="p1">
-      <div id="qArea"></div>
+      <div id="qArea">
+        <div class="q">
+          <div class="qt">1. عند ارتفاع سعر سلعة مع ثبات العوامل الأخرى، فإن الكمية المطلوبة:</div>
+          <button type="button" class="op" onclick="pick(0,0,this)">تنخفض</button>
+          <button type="button" class="op" onclick="pick(0,1,this)">ترتفع</button>
+          <button type="button" class="op" onclick="pick(0,2,this)">تثبت دائماً</button>
+        </div>
+        <div class="q">
+          <div class="qt">2. يتحقق توازن السوق التنافسي عندما:</div>
+          <button type="button" class="op" onclick="pick(1,0,this)">تتساوى الكمية المطلوبة مع المعروضة</button>
+          <button type="button" class="op" onclick="pick(1,1,this)">يزيد العرض عن الطلب</button>
+          <button type="button" class="op" onclick="pick(1,2,this)">ينعدم السعر</button>
+        </div>
+        <div class="q">
+          <div class="qt">3. العلاقة بين السعر والكمية المعروضة وفق قانون العرض:</div>
+          <button type="button" class="op" onclick="pick(2,0,this)">طردية</button>
+          <button type="button" class="op" onclick="pick(2,1,this)">عكسية</button>
+          <button type="button" class="op" onclick="pick(2,2,this)">منعدمة</button>
+        </div>
+        <div class="q">
+          <div class="qt">4. زيادة دخل المستهلك لسلعة عادية تنقل منحنى الطلب إلى:</div>
+          <button type="button" class="op" onclick="pick(3,0,this)">اليمين</button>
+          <button type="button" class="op" onclick="pick(3,1,this)">اليسار</button>
+          <button type="button" class="op" onclick="pick(3,2,this)">لا يتحرك</button>
+        </div>
+      </div>
+
       <div class="grid2">
-        <button type="button" class="b cy" onclick="grade()">تصحيح جميع الأسئلة</button>
-        <button type="button" class="b" onclick="resetQ()">إعادة الاختبار</button>
+        <button type="button" class="b cy" onclick="grade()">تصحيح</button>
+        <button type="button" class="b" onclick="resetQ()">إعادة</button>
       </div>
       <div class="res" id="resBox"></div>
     </div>
 
     <div id="p2" style="display:none;">
-      <div class="box" id="sumArea"></div>
-    </div>
-
-    <div id="p3" style="display:none;">
-      <div class="box">
-        <div class="lbl">إضافة سؤال جديد للمادة الحالية</div>
-        <input id="fq" class="inp" placeholder="اكتب السؤال..." />
-        <input id="fa" class="inp" placeholder="الإجابة الصحيحة" />
-        <input id="fb" class="inp" placeholder="اختيار ثاني" />
-        <input id="fc" class="inp" placeholder="اختيار ثالث" />
-        <button type="button" class="b cy" style="width:100%;" onclick="addOne()">حفظ السؤال</button>
+      <div class="box" id="sumArea">
+        <div class="lbl">ملخص الاقتصاد الجزئي</div>
+        <div class="note">قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة مع ثبات العوامل الأخرى.</div>
+        <div class="note">قانون العرض: علاقة طردية بين السعر والكمية المعروضة.</div>
+        <div class="note">التوازن يحدث عند تساوي الكمية المطلوبة مع المعروضة.</div>
       </div>
     </div>
   </div>
 
   <button type="button" class="fab" onclick="document.getElementById('aiBox').classList.toggle('open')">AI</button>
   <div class="ai" id="aiBox">
-    <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:#22d3ee;font-weight:800;font-size:0.9rem;">
-      <span id="aiTitle">المساعد الذكي</span>
-      <button type="button" style="background:none;border:none;color:#94a3b8;font-size:1.1rem;cursor:pointer;" onclick="document.getElementById('aiBox').classList.remove('open')">✕</button>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:#22d3ee;font-weight:800;">
+      <span>المساعد الذكي</span>
+      <button type="button" style="background:none;border:none;color:#94a3b8;cursor:pointer;" onclick="document.getElementById('aiBox').classList.remove('open')">✕</button>
     </div>
-    <div class="ai-stream" id="aiStream">
-      <div class="m-bot">أهلاً يا محمود! اسألني عن أي مفهوم أو قانون في المادة الحالية، أو اضغط الأزرار السريعة بالأسفل.</div>
-    </div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-      <button type="button" class="b cy" style="padding:6px 10px;font-size:0.78rem;" onclick="aiAction('summary')">ملخص شامل</button>
-      <button type="button" class="b" style="padding:6px 10px;font-size:0.78rem;" onclick="aiAction('rules')">القوانين</button>
-      <button type="button" class="b" style="padding:6px 10px;font-size:0.78rem;" onclick="aiAction('quiz')">سؤال تدريب</button>
-    </div>
-    <div style="display:flex;gap:6px;">
-      <input id="aiAsk" class="inp" style="margin:0;" placeholder="اكتب سؤالك هنا..." />
-      <button type="button" class="b cy" style="padding:8px 12px;" onclick="aiCustom()">إرسال</button>
+    <div id="aiOut" class="note" style="border-right-color:#7c3aed;">اضغط «ملخص» لأهم نقاط المادة الحالية.</div>
+    <div class="grid2">
+      <button type="button" class="b cy" onclick="aiSum()">ملخص</button>
+      <button type="button" class="b" onclick="aiRule()">قاعدة مهمة</button>
     </div>
   </div>
 
@@ -187,138 +149,163 @@
     var data = [
       {
         n: 'الاقتصاد الجزئي',
-        s: [
-          'قانون الطلب: علاقة عكسية بين سعر السلعة والكمية المطلوبة منها مع بقاء العوامل الأخرى ثابتة (الدخل، الأذواق، أسعار السلع البديلة والمكملة).',
-          'قانون العرض: علاقة طردية بين سعر السلعة والكمية المعروضة منها مع بقاء العوامل الأخرى ثابتة (تكاليف الإنتاج، التكنولوجيا، الضرائب).',
-          'توازن السوق: يتحقق عندما تتساوى الكمية المطلوبة مع الكمية المعروضة عند سعر التوازن؛ وإذا زاد السعر عن التوازن يظهر فائض عرض، وإذا قل يظهر فائض طلب.',
-          'المرونة السعرية للطلب: تقيس مدى استجابة الكمية المطلوبة للتغير في السعر؛ وتكون أكبر من 1 في الطلب المرن، وأقل من 1 في الطلب غير المرن.'
-        ],
-        r: [
-          'المرونة السعرية للطلب = % التغير في الكمية المطلوبة ÷ % التغير في السعر.',
-          'زيادة دخل المستهلك لسلعة عادية تنقل منحنى الطلب لليمين، وللسلعة الرديئة تنقله لليسار.'
-        ],
+        s: ['قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة مع ثبات العوامل الأخرى.', 'قانون العرض: علاقة طردية بين السعر والكمية المعروضة.', 'التوازن يحدث عند تساوي الكمية المطلوبة مع المعروضة.'],
         q: [
-          ['1. عند ارتفاع سعر سلعة مع ثبات العوامل الأخرى، فإن الكمية المطلوبة:', ['تنخفض', 'ترتفع', 'تثبت دائماً'], 0],
-          ['2. يتحقق توازن السوق التنافسي عندما:', ['تتساوى الكمية المطلوبة مع الكمية المعروضة', 'يزيد العرض عن الطلب باستمرار', 'ينخفض السعر إلى الصفر'], 0],
-          ['3. العلاقة بين السعر والكمية المعروضة وفق قانون العرض هي علاقة:', ['طردية', 'عكسية', 'منعدمة'], 0],
-          ['4. زيادة دخل المستهلك لسلعة عادية تنقل منحنى الطلب إلى:', ['اليمين (زيادة الطلب)', 'اليسار (انخفاض الطلب)', 'لا يتحرك'], 0],
-          ['5. إذا كان السعر أعلى من سعر التوازن يحدث في السوق:', ['فائض عرض', 'فائض طلب', 'توازن تام'], 0],
-          ['6. إذا كانت مرونة الطلب السعرية أكبر من 1 يوصف الطلب بأنه:', ['مرن', 'غير مرن', 'عديم المرونة'], 0],
-          ['7. السلع البديلة هي السلع التي:', ['يحل بعضها محل بعض في إشباع نفس الحاجة', 'تُستخدم معاً في وقت واحد دائماً', 'لا ترتبط بسعر أو دخل'], 0],
-          ['8. ارتفاع تكلفة المواد الخام المستخدمة في الإنتاج يؤدي عادة إلى:', ['انخفاض العرض وانتقال منحناه لليسار', 'زيادة العرض لليمين', 'عدم تأثر العرض'], 0]
+          ['1. عند ارتفاع سعر سلعة مع ثبات العوامل الأخرى، الكمية المطلوبة:', ['تنخفض', 'ترتفع', 'تثبت'], 0],
+          ['2. يتحقق توازن السوق عندما:', ['تتساوى الكمية المطلوبة والمعروضة', 'يزيد العرض دائماً', 'ينعدم السعر'], 0],
+          ['3. العلاقة بين السعر والكمية المعروضة وفق قانون العرض:', ['طردية', 'عكسية', 'منعدمة'], 0],
+          ['4. زيادة دخل المستهلك لسلعة عادية تنقل منحنى الطلب إلى:', ['اليمين', 'اليسار', 'لا يتحرك'], 0]
         ]
       },
       {
         n: 'مبادئ التسويق',
-        s: [
-          'المزيج التسويقي (4Ps): يضم المنتج (Product)، السعر (Price)، المكان/التوزيع (Place)، والترويج (Promotion).',
-          'التوجه التسويقي الحديث: يبدأ من السوق بفهم حاجات ورغبات العملاء وتقديم قيمة أفضل من المنافسين لتحقيق الربح عبر رضا العميل.',
-          'تجزئة السوق (Segmentation): تقسيم السوق الكلي إلى قطاعات متجانسة لخدمة كل شريحة بعرض ورسالة مناسبة.',
-          'دورة حياة المنتج: تمر بمراحل التقديم (مبيعات منخفضة وتكاليف مرتفعة)، النمو (نمو سريع ومنافسة)، النضج (ذروة المبيعات)، والانحدار.'
-        ],
-        r: [
-          'المزيج التسويقي (4Ps) = منتج + سعر + توزيع + ترويج.',
-          'استهداف السوق (Targeting) يأتي بعد تجزئة السوق واختيار الشرائح الأكثر ملاءمة.'
-        ],
+        s: ['المزيج التسويقي (4Ps): المنتج، السعر، التوزيع، الترويج.', 'التسويق الحديث يبدأ بدراسة حاجات العملاء.', 'تقسيم السوق يساعد على خدمة كل شريحة بعرض مناسب.'],
         q: [
-          ['1. العناصر الأساسية للمزيج التسويقي التقليدي (4Ps) هي:', ['المنتج والسعر والتوزيع والترويج', 'المحاسبة والضرائب والمراجعة', 'النقل والتخزين فقط'], 0],
-          ['2. نقطة البداية الصحيحة في المفهوم التسويقي الحديث هي:', ['دراسة احتياجات ورغبات العملاء', 'تصريف المخزون بأي طريقة', 'رفع السعر دون مبرر'], 0],
-          ['3. تقسيم السوق (Segmentation) يهدف إلى:', ['خدمة كل شريحة بعرض يناسب احتياجاتها', 'إهمال العملاء الحاليين', 'توحيد الإعلان للجميع'], 0],
-          ['4. الإعلان وتنشيط المبيعات والعلاقات العامة تندرج ضمن:', ['الترويج (Promotion)', 'التسعير فقط', 'التخزين فقط'], 0],
-          ['5. ترتفع المبيعات بسرعة وتبدأ المنافسة في الاشتداد في مرحلة:', ['النمو', 'الانحدار', 'التصفية'], 0],
-          ['6. قنوات التوزيع غير المباشرة تعتمد على:', ['وجود وسطاء مثل تجار الجملة والتجزئة', 'البيع من المصنع للمستهلك فقط', 'إلغاء النقل'], 0],
-          ['7. التسعير على أساس القيمة المدركة يعتمد على:', ['مدى تقدير العميل لقيمة المنتج ومنفعته', 'التكلفة الثابتة فقط', 'تجاهل المنافسين'], 0],
-          ['8. الميزة التنافسية تعني:', ['تقديم قيمة متميزة للعميل يصعب على المنافسين مجاراتها بسهولة', 'تقليد المنافسين في كل شيء', 'تقليل الجودة دائماً'], 0]
+          ['1. عناصر المزيج التسويقي التقليدي (4Ps) هي:', ['المنتج والسعر والتوزيع والترويج', 'المحاسبة والضرائب', 'النقل فقط'], 0],
+          ['2. نقطة البداية في التسويق الحديث هي:', ['فهم احتياجات العملاء', 'تكديس المخزون', 'رفع السعر بلا سبب'], 0],
+          ['3. تقسيم السوق يهدف إلى:', ['ملاءمة العرض لكل شريحة', 'إهمال العملاء', 'توحيد كل شيء'], 0],
+          ['4. الإعلان وتنشيط المبيعات من عناصر:', ['الترويج', 'التسعير', 'التخزين'], 0]
         ]
       },
       {
         n: 'محاسبة التكاليف',
-        s: [
-          'التكاليف المتغيرة: تتغير في مجموعها طردياً مع تغير حجم النشاط، بينما يظل نصيب الوحدة الواحدة ثابتاً.',
-          'التكاليف الثابتة: تظل ثابتة في مجموعها داخل المدى الملائم، بينما ينخفض نصيب الوحدة كلما زاد حجم الإنتاج.',
-          'التكاليف المختلطة (شبه المتغيرة): تتضمن شقاً ثابتاً وآخر متغيراً، ويُفصلان بطريقة الحد الأعلى والأدنى.',
-          'التكلفة الأولية وتكلفة التحويل: التكلفة الأولية تجمع المواد والأجور المباشرة، بينما تكلفة التحويل تجمع الأجور المباشرة والتكاليف الصناعية غير المباشرة.'
-        ],
-        r: [
-          'التكلفة الأولية (Prime Cost) = مواد مباشرة + أجور مباشرة.',
-          'تكلفة التحويل (Conversion Cost) = أجور مباشرة + تكاليف صناعية غير مباشرة.',
-          'معدل التكلفة المتغيرة للوحدة (حد أعلى وأدنى) = (تكلفة أعلى نشاط − تكلفة أدنى نشاط) ÷ (أعلى نشاط − أدنى نشاط).'
-        ],
+        s: ['التكلفة الأولية = مواد مباشرة + أجور مباشرة.', 'تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.', 'التكلفة المتغيرة تتغير إجمالياً مع حجم النشاط.'],
         q: [
-          ['1. تتكون التكلفة الأولية (Prime Cost) من:', ['المواد المباشرة + الأجور المباشرة', 'الأجور المباشرة + غير المباشرة', 'المصاريف الإدارية والبيعية'], 0],
-          ['2. تتكون تكلفة التحويل (Conversion Cost) من:', ['الأجور المباشرة + التكاليف الصناعية غير المباشرة', 'المواد المباشرة فقط', 'الإيجار الثابت فقط'], 0],
-          ['3. أي مما يلي يُعد تكلفة متغيرة إجمالياً؟', ['المواد المباشرة للوحدة المنتجة', 'إيجار المصنع الشهري الثابت', 'مرتب مدير المصنع الثابت'], 0],
-          ['4. بزيادة حجم الإنتاج داخل المدى الملائم، نصيب الوحدة من التكلفة الثابتة:', ['ينخفض', 'يرتفع', 'يبقى ثابتاً'], 0],
-          ['5. طريقة الحد الأعلى والأدنى تُستخدم في:', ['فصل الجزء الثابت عن المتغير في التكلفة المختلطة', 'حساب رأس المال', 'تقييم الأراضي'], 0],
-          ['6. التكلفة المختلطة هي تكلفة:', ['تجمع بين شق ثابت وشق متغير', 'ثابتة دائماً في كل الظروف', 'لا تتأثر بالتشغيل مطلقاً'], 0],
-          ['7. إذا كانت أعلى تكلفة 9000 عند 1000 وحدة وأدنى تكلفة 5000 عند 500 وحدة، فالتغير للوحدة:', ['8 جنيهات', '10 جنيهات', '4 جنيهات'], 0],
-          ['8. هدف محاسبة التكاليف الرئيسي يشمل:', ['قياس تكلفة المنتج أو الخدمة والمساعدة في الرقابة واتخاذ القرار', 'إعداد الإقرارات الضريبية فقط', 'حصر الأصول الثابتة فقط'], 0]
+          ['1. التكلفة الأولية تساوي:', ['مواد مباشرة + أجور مباشرة', 'أجور + غير مباشرة', 'مصاريف إدارية'], 0],
+          ['2. تكلفة التحويل تساوي:', ['أجور مباشرة + تكاليف صناعية غير مباشرة', 'مواد مباشرة فقط', 'إيجار فقط'], 0],
+          ['3. مثال على تكلفة متغيرة إجمالياً:', ['المواد المباشرة للوحدة', 'إيجار المصنع الشهري', 'مرتب المدير الثابت'], 0],
+          ['4. بزيادة الإنتاج داخل المدى الملائم، نصيب الوحدة من التكلفة الثابتة:', ['ينخفض', 'يرتفع', 'يثبت'], 0]
         ]
       },
       {
         n: 'تحليلات الأعمال',
-        s: [
-          'تحليل الفجوة (Gap Analysis): مقارنة الأداء الفعلي الحالي بالأداء المستهدف لتحديد الفارق وأسبابه ووضع خطة لسد الفجوة.',
-          'جودة البيانات: تعتمد على الدقة (Accuracy)، الاكتمال (Completeness)، الاتساق (Consistency)، والتوقيت المناسب (Timeliness).',
-          'مستويات التحليلات: الوصفية (ماذا حدث؟)، التشخيصية (لماذا حدث؟)، التنبؤية (ماذا سيحدث؟)، والتوجيهية (ما القرار الأمثل؟).',
-          'التفكير المنظومي وأصحاب المصلحة: النظر للنظام ككل مترابط وفهم احتياجات وتأثير أصحاب المصلحة (Stakeholders).'
-        ],
-        r: [
-          'الفجوة (Gap) = الأداء المستهدف − الأداء الفعلي الحالي.',
-          'مؤشرات الأداء الرئيسية (KPIs) تربط البيانات بالأهداف القابلة للقياس.'
-        ],
+        s: ['تحليل الفجوة يقارن الوضع الحالي بالمستهدف.', 'جودة البيانات: الدقة، الاكتمال، الاتساق، التوقيت.', 'التحليلات الوصفية توضح ما حدث والتشخيصية تفسر السبب.'],
         q: [
-          ['1. الغرض من تحليل الفجوة (Gap Analysis) هو:', ['مقارنة الأداء الحالي بالمستهدف لتحديد الفارق وسببه', 'حذف البيانات القديمة', 'تأجيل القرارات'], 0],
-          ['2. من معايير جودة البيانات الأساسية:', ['الدقة والاكتمال والاتساق والتوقيت', 'لون الخط فقط', 'كثرة الأعمدة الفارغة'], 0],
-          ['3. التحليلات التشخيصية تجيب عن سؤال:', ['لماذا حدث هذا الأداء أو الانخفاض؟', 'ما اسم الموظف؟', 'كم عدد الفروع؟'], 0],
-          ['4. تحديد أصحاب المصلحة (Stakeholders) يفيد في:', ['فهم احتياجات وتأثير كل طرف على المشروع والقرار', 'تقليل دقة البيانات', 'تجاهل المستخدم'], 0],
-          ['5. التحليلات الوصفية تركز على:', ['تلخيص وفهم ما حدث في البيانات التاريخية', 'التنبؤ دون بيانات', 'إلغاء التقارير'], 0],
-          ['6. التفكير المنظومي يعني:', ['النظر لترابط أجزاء النظام وتأثيرها الكلي', 'عزل كل قسم عن الآخر', 'تجاهل النتائج'], 0],
-          ['7. المتطلبات الوظيفية توضح:', ['ما يجب أن يقوم به النظام من وظائف وعمليات', 'لون خلفية الواجهة فقط', 'سعر الكهرباء'], 0],
-          ['8. إذا كان المستهدف 1000 طلب والفعلي 700 طلب، فإن الفجوة تساوي:', ['300 طلب', '1700 طلب', '70 طلب'], 0]
+          ['1. الغرض من تحليل الفجوة هو:', ['مقارنة الحالي بالمستهدف لتحديد الفارق', 'حذف البيانات', 'تأجيل القرار'], 0],
+          ['2. من معايير جودة البيانات:', ['الدقة والاكتمال والاتساق', 'لون الخط', 'كثرة الأعمدة الفارغة'], 0],
+          ['3. التحليلات التشخيصية تجيب عن:', ['لماذا حدث هذا؟', 'ما اسم الشركة؟', 'كم عدد الفروع؟'], 0],
+          ['4. تحديد أصحاب المصلحة يفيد في:', ['فهم احتياجات وتأثير كل طرف', 'تقليل الدقة', 'تجاهل المستخدم'], 0]
         ]
       },
       {
         n: 'لوجستيات',
-        s: [
-          'اللوجستيات: تخطيط وتنفيذ ورقابة تدفق وتخزين السلع والخدمات والمعلومات بكفاءة من نقطة المنشأ إلى نقطة الاستهلاك.',
-          'التدفقات في سلسلة الإمداد: تدفق المواد/السلع، تدفق المعلومات، والتدفق المالي.',
-          'إدارة المخزون: توازن بين تكاليف الاحتفاظ بالمخزون وتكاليف نفاده (Stockout)، وتستخدم مخزون الأمان لمواجهة تقلبات الطلب أو التأخير.',
-          'اختيار الموردين والتفاوض: يعتمد على الجودة، السعر، الالتزام بمواعيد التسليم، الموثوقية، والإعداد الجيد للتفاوض.'
-        ],
-        r: [
-          'نقطة إعادة الطلب (ROP) = (معدل الاستخدام اليومي × فترة التوريد بالأيام) + مخزون الأمان.',
-          'اللوجستيات العكسية (Reverse Logistics) تدير المرتجعات وإعادة التدوير والإصلاح.'
-        ],
+        s: ['اللوجستيات تدير تدفق وتخزين السلع والمعلومات.', 'التدفقات: مواد، معلومات، أموال.', 'إدارة المخزون توازن بين تكلفة التخزين والنفاد.'],
         q: [
-          ['1. الهدف الأساسي لإدارة المخزون هو:', ['موازنة توفر المواد وتقليل تكلفة التخزين والنفاد', 'زيادة الفائض الراكد باستمرار', 'إلغاء متابعة الطلب'], 0],
-          ['2. التدفقات الرئيسية في سلسلة الإمداد تشمل:', ['تدفق المواد والمعلومات والأموال', 'الورق فقط', 'الإعلان فقط'], 0],
-          ['3. مخزون الأمان (Safety Stock) يُحتفظ به لمواجهة:', ['تقلبات الطلب أو تأخر التوريد', 'توقف البيع الدائم', 'إغلاق المخازن'], 0],
-          ['4. اللوجستيات العكسية تختص بـ:', ['إدارة المرتجعات وإعادة التدوير والإصلاح', 'تعيين الموظفين', 'التسويق الرقمي'], 0],
-          ['5. من أهم معايير اختيار الموردين:', ['الجودة والتكلفة والالتزام بمواعيد التسليم', 'لون شعار المورد', 'عشوائية التعاقد'], 0],
-          ['6. نفاد المخزون المفاجئ يؤدي إلى:', ['تعطل العمليات وفقدان ثقة العميل', 'زيادة الأرباح فوراً', 'انخفاض التكاليف للصفر'], 0],
-          ['7. إذا كان الاستخدام اليومي 20 وحدة وفترة التوريد 3 أيام ومخزون الأمان 40 وحدة، فنقطة إعادة الطلب:', ['100 وحدة', '60 وحدة', '80 وحدة'], 0],
-          ['8. التفاوض الفعال مع الموردين يبدأ بـ:', ['التحضير المسبق وتحديد الأهداف والبدائل', 'الدخول دون أي معلومات', 'إهمال الجودة بالكامل'], 0]
+          ['1. الهدف الأساسي لإدارة المخزون:', ['موازنة توفر المواد وتقليل التكلفة والنفاد', 'زيادة الفائض الراكد', 'إلغاء الطلب'], 0],
+          ['2. التدفقات في سلسلة الإمداد تشمل:', ['المواد والمعلومات والأموال', 'الورق فقط', 'الإعلان فقط'], 0],
+          ['3. مخزون الأمان يُستخدم لمواجهة:', ['تقلبات الطلب أو تأخر التوريد', 'توقف البيع', 'إغلاق المخازن'], 0],
+          ['4. اللوجستيات العكسية تختص بـ:', ['المرتجعات وإعادة التدوير', 'التعيين', 'التسويق'], 0]
         ]
       },
       {
         n: 'محاسبة',
-        s: [
-          'المعادلة المحاسبية الأساسية: الأصول = الالتزامات + حقوق الملكية، وتظل متوازنة بعد كل عملية مالية.',
-          'القيد المزدوج: لكل عملية مالية طرف مدين وطرف دائن متساويان في القيمة؛ والأصول والمصروفات مدينة، بينما الالتزامات وحقوق الملكية والإيرادات دائنة.',
-          'الدورة المحاسبية: تحليل المستندات، التسجيل في دفتر اليومية العامة، الترحيل لدفتر الأستاذ، إعداد ميزان المراجعة، التسويات، ثم القوائم المالية.',
-          'أساس الاستحقاق: الاعتراف بالإيرادات والمصروفات التي تخص الفترة المحاسبية سواء تم تحصيلها أو سدادها نقداً أم لا.'
-        ],
-        r: [
-          'الأصول = الالتزامات + حقوق الملكية.',
-          'صافي الربح (أو الخسارة) = إجمالي الإيرادات − إجمالي المصروفات.'
-        ],
+        s: ['المعادلة المحاسبية: الأصول = الالتزامات + حقوق الملكية.', 'القيد المزدوج يتطلب تساوي المدين والدائن.', 'الأصول والمصروفات مدينة، والالتزامات وحقوق الملكية والإيرادات دائنة.'],
         q: [
-          ['1. المعادلة المحاسبية الأساسية هي:', ['الأصول = الالتزامات + حقوق الملكية', 'الإيرادات = الأصول', 'الالتزامات = المصروفات'], 0],
-          ['2. شرط صحة القيد المزدوج هو:', ['تساوي الجانب المدين مع الجانب الدائن', 'زيادة المدين دائماً', 'تسجيل طرف واحد فقط'], 0],
-          ['3. من الأصول المتداولة:', ['النقدية والمدينون والمخزون', 'رأس المال المدفوع', 'القروض طويلة الأجل'], 0],
-          ['4. تُسجل العمليات المالية أولاً في:', ['دفتر اليومية العامة', 'الميزانية مباشرة', 'قائمة التدفقات النقدية'], 0],
-          ['5. الطبيعة الحسابية لحسابات الأصول والمصروفات هي:', ['مدينة', 'دائنة', 'محايدة'], 0],
-          ['6. قائمة الدخل تُظهر:', ['الإيرادات والمصروفات وصافي الربح أو الخسارة خلال الفترة', 'الأصول فقط', 'رأس المال فقط'], 0],
-          ['7. إذا كانت الأصول 150,000 والالتزامات 60,000، فإن حقوق الملكية تساوي:', ['90,000', '210,000', '150,000'], 0],
-          ['8. أساس الاستحقاق المحاسبي يعني:', ['الاعتراف بإيرادات ومصروفات الفترة بغض النظر عن التحصيل أو السداد النقدي', 'الا
+          ['1. المعادلة المحاسبية الأساسية:', ['الأصول = الالتزامات + حقوق الملكية', 'الإيرادات = الأصول', 'الالتزامات = المصروفات'], 0],
+          ['2. شرط القيد المزدوج:', ['تساوي المدين مع الدائن', 'زيادة المدين دائماً', 'طرف واحد فقط'], 0],
+          ['3. من الأصول المتداولة:', ['النقدية والمدينون والمخزون', 'رأس المال', 'القروض طويلة الأجل'], 0],
+          ['4. تُسجل العمليات أولاً في:', ['دفتر اليومية العامة', 'الميزانية مباشرة', 'قائمة التدفقات'], 0]
+        ]
+      }
+    ];
+
+    var cur = 0;
+    var ans = [];
+    var done = false;
+    var sec = 480;
+
+    setInterval(function () {
+      if (sec > 0 && !done) {
+        sec--;
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        document.getElementById('t').innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+    }, 1000);
+
+    function setSub(idx, el) {
+      cur = idx;
+      done = false;
+      ans = [];
+      document.getElementById('resBox').style.display = 'none';
+      var btns = document.getElementById('subs').getElementsByTagName('button');
+      for (var i = 0; i < btns.length; i++) btns[i].className = 'b';
+      if (el) el.className = 'b active';
+      renderQ();
+      renderS();
+    }
+
+    function tab(n) {
+      document.getElementById('p1').style.display = n === 1 ? 'block' : 'none';
+      document.getElementById('p2').style.display = n === 2 ? 'block' : 'none';
+      document.getElementById('b1').className = 'b' + (n === 1 ? ' cy' : '');
+      document.getElementById('b2').className = 'b' + (n === 2 ? ' cy' : '');
+    }
+
+    function renderQ() {
+      var list = data[cur].q;
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        html += '<div class="q"><div class="qt">' + list[i][0] + '</div>';
+        for (var j = 0; j < list[i][1].length; j++) {
+          var cls = 'op';
+          if (done) {
+            if (j === list[i][2]) cls += ' right';
+            else if (ans[i] === j) cls += ' wrong';
+          } else if (ans[i] === j) {
+            cls += ' pick';
+          }
+          html += '<button type="button" class="' + cls + '" onclick="pick(' + i + ',' + j + ',this)">' + list[i][1][j] + '</button>';
+        }
+        html += '</div>';
+      }
+      document.getElementById('qArea').innerHTML = html;
+    }
+
+    function pick(qi, oi) {
+      if (done) return;
+      ans[qi] = oi;
+      renderQ();
+    }
+
+    function grade() {
+      done = true;
+      var list = data[cur].q;
+      var sc = 0;
+      for (var i = 0; i < list.length; i++) {
+        if (ans[i] === list[i][2]) sc++;
+      }
+      renderQ();
+      var box = document.getElementById('resBox');
+      box.style.display = 'block';
+      box.innerText = 'نتيجتك في ' + data[cur].n + ': ' + sc + ' من ' + list.length;
+    }
+
+    function resetQ() {
+      done = false;
+      ans = [];
+      sec = 480;
+      document.getElementById('resBox').style.display = 'none';
+      renderQ();
+    }
+
+    function renderS() {
+      var s = data[cur].s;
+      var h = '<div class="lbl">ملخص ' + data[cur].n + '</div>';
+      for (var i = 0; i < s.length; i++) {
+        h += '<div class="note">' + s[i] + '</div>';
+      }
+      document.getElementById('sumArea').innerHTML = h;
+    }
+
+    function aiSum() {
+      document.getElementById('aiOut').innerText = data[cur].s.join('\n• ');
+    }
+
+    function aiRule() {
+      document.getElementById('aiOut').innerText = data[cur].s[0];
+    }
+  </script>
+</body>
+  </html>
+  
