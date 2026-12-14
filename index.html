@@ -216,7 +216,7 @@
       <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
 
       <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
-      <button type="button" class="btn btn-cyan" onclick="loginNow()">دخول</button>
+      <button type="button" class="btn btn-cyan" id="loginBtn" onclick="loginNow()">دخول</button>
     </div>
   </main>
 
@@ -369,23 +369,26 @@
     var secLeft = 1200;
     var clockTimer = null;
     var currentUser = '';
+    var sharedAudioCtx = null;
 
-    function playBell(type) {
+    function playBell(kind) {
       try {
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
-        var ctx = new AC();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.value = (type === 'finish') ? 784 : (type === 'confirm' ? 1244.51 : 1046.5);
-        gain.gain.value = 0.1;
+        if (!sharedAudioCtx) sharedAudioCtx = new AC();
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume();
+        }
+        var osc = sharedAudioCtx.createOscillator();
+        var gain = sharedAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = (kind === 'finish') ? 784 : (kind === 'confirm' ? 1244.51 : 1046.5);
+        gain.gain.value = 0.08;
         osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(function () {
-          try { osc.stop(); ctx.close(); } catch (e) {}
-        }, 170);
+        gain.connect(sharedAudioCtx.destination);
+        var now = sharedAudioCtx.currentTime;
+        osc.start(now);
+        osc.stop(now + 0.16);
       } catch (e) {}
     }
 
@@ -466,7 +469,6 @@
 
       err.innerText = '';
       currentUser = u;
-      playBell('click');
 
       document.getElementById('view-login').style.display = 'none';
       document.getElementById('view-exams').style.display = 'block';
@@ -475,6 +477,7 @@
       document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
 
       syncExamRowForUser(currentUser);
+      playBell('click');
     }
 
     function startQuizNow() {
@@ -613,9 +616,4 @@
 
     function backToExams() {
       playBell('click');
-      document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
-      syncExamRowForUser(currentUser);
-      showView('view-exams');
-    }
-
-    function logo
+ 
