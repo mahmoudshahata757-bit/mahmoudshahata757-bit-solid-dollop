@@ -283,7 +283,7 @@
   </footer>
 
   <script>
-    var EXAM_VERSION = 1;
+    var EXAM_VERSION = 2;
     var SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
     var questions = [
@@ -369,6 +369,38 @@
     var secLeft = 1200;
     var clockTimer = null;
     var currentUser = '';
+    var audioCtx = null;
+
+    function playBell(kind) {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        var now = audioCtx.currentTime;
+        var notes = kind === 'finish' ? [880, 1174.66] : kind === 'confirm' ? [987.77, 1318.51] : [1046.5];
+
+        for (var i = 0; i < notes.length; i++) {
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[i], now + i * 0.12);
+
+          gain.gain.setValueAtTime(0.001, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.12 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 0.45);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.46);
+        }
+      } catch (e) {}
+    }
 
     function storageKey(u) {
       return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + u;
@@ -432,6 +464,7 @@
     }
 
     function loginNow() {
+      playBell('click');
       var u = document.getElementById('userInput').value.trim();
       var p = document.getElementById('passInput').value.trim();
       if (!u || !p) {
@@ -448,6 +481,7 @@
     }
 
     function startQuizNow() {
+      playBell('click');
       if (hasTakenExam(currentUser)) {
         syncExamRowForUser(currentUser);
         return;
@@ -465,6 +499,7 @@
     }
 
     function prevQ() {
+      playBell('click');
       if (curIdx > 0) {
         curIdx--;
         renderQ();
@@ -475,11 +510,13 @@
       if (typeof picks[curIdx] !== 'number') {
         document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
       } else {
+        playBell('confirm');
         document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
       }
     }
 
     function nextQ() {
+      playBell('click');
       if (curIdx < questions.length - 1) {
         curIdx++;
         renderQ();
@@ -533,6 +570,7 @@
     }
 
     function finishQuiz() {
+      playBell('finish');
       if (clockTimer) clearInterval(clockTimer);
       var score = 0;
       var wrongNums = [];
@@ -568,6 +606,7 @@
     }
 
     function openDetailsView() {
+      playBell('click');
       var saved = getSavedScore(currentUser);
       document.getElementById('detUser').innerText = currentUser;
       document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
@@ -576,21 +615,7 @@
     }
 
     function backToExams() {
+      playBell('click');
       document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
       syncExamRowForUser(currentUser);
-      showView('view-exams');
-    }
-
-    function logoutNow() {
-      if (clockTimer) clearInterval(clockTimer);
-      currentUser = '';
-      document.getElementById('userInput').value = '';
-      document.getElementById('passInput').value = '';
-      document.getElementById('bottomBar').style.display = 'none';
-      document.getElementById('subHead').innerText = 'لا تملك حساب ؟ أنشئ حساب جديد.';
-      showView('view-login');
-    }
-  </script>
-</body>
-  </html>
-  
+      sh
