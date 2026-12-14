@@ -36,8 +36,6 @@
       margin: 14px auto;
       padding: 0 12px;
       flex: 1;
-      position: relative;
-      z-index: 50;
     }
     .card {
       background: #0e1417;
@@ -70,9 +68,6 @@
       font-size: 0.95rem;
       cursor: pointer;
       color: #ffffff;
-      touch-action: manipulation;
-      position: relative;
-      z-index: 60;
     }
     .btn-cyan { background: #1fb6e8; width: 100%; }
     .btn-blue { background: #1fb6e8; }
@@ -214,14 +209,14 @@
 
   <main class="wrap" id="view-login">
     <div class="card">
-      <label class="lbl">اسم المستخدم</label>
-      <input type="text" id="userInput" class="inp" placeholder="أدخل اسم المستخدم" />
+      <label class="lbl">كود الطالب / اسم المستخدم</label>
+      <input type="text" id="userInput" class="inp" placeholder="أدخل كود الطالب" />
 
       <label class="lbl">كلمة المرور</label>
       <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
 
       <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
-      <button type="button" class="btn btn-cyan" id="loginBtn" onclick="loginNow()" ontouchstart="loginNow()">دخول</button>
+      <button type="button" class="btn btn-cyan" onclick="loginNow()">دخول</button>
     </div>
   </main>
 
@@ -374,30 +369,51 @@
     var secLeft = 1200;
     var clockTimer = null;
     var currentUser = '';
-    var loginFiredAt = 0;
+
+    function playBell(type) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = (type === 'finish') ? 784 : (type === 'confirm' ? 1244.51 : 1046.5);
+        gain.gain.value = 0.1;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(function () {
+          try { osc.stop(); ctx.close(); } catch (e) {}
+        }, 170);
+      } catch (e) {}
+    }
 
     function storageKey(u) {
-      return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + u;
+      return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + u.trim();
     }
 
     function hasTakenExam(u) {
       if (!u) return false;
-      try { if (localStorage.getItem(storageKey(u)) !== null) return true; } catch (e) {}
-      try { if (sessionStorage.getItem(storageKey(u)) !== null) return true; } catch (e) {}
+      var k = storageKey(u);
+      try { if (localStorage.getItem(k) !== null) return true; } catch (e) {}
+      try { if (sessionStorage.getItem(k) !== null) return true; } catch (e) {}
       return false;
     }
 
     function getSavedScore(u) {
       if (!u) return null;
-      try { var v = localStorage.getItem(storageKey(u)); if (v !== null) return v; } catch (e) {}
-      try { var s = sessionStorage.getItem(storageKey(u)); if (s !== null) return s; } catch (e) {}
+      var k = storageKey(u);
+      try { var v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+      try { var s = sessionStorage.getItem(k); if (s !== null) return s; } catch (e) {}
       return null;
     }
 
     function saveExamLock(u, score) {
       if (!u) return;
-      try { localStorage.setItem(storageKey(u), String(score)); } catch (e) {}
-      try { sessionStorage.setItem(storageKey(u), String(score)); } catch (e) {}
+      var k = storageKey(u);
+      try { localStorage.setItem(k, String(score)); } catch (e) {}
+      try { sessionStorage.setItem(k, String(score)); } catch (e) {}
     }
 
     function sendResultToSheet(payload) {
@@ -439,13 +455,18 @@
     }
 
     function loginNow() {
-      var now = Date.now();
-      if (now - loginFiredAt < 300) return;
-      loginFiredAt = now;
+      var u = (document.getElementById('userInput').value || '').trim();
+      var p = (document.getElementById('passInput').value || '').trim();
+      var err = document.getElementById('errBox');
 
-      var u = (document.getElementById('userInput').value || '').trim() || 'طالب_تجريبي';
-      var p = (document.getElementById('passInput').value || '').trim() || '1234';
+      if (!u || !p) {
+        err.innerText = 'من فضلك أدخل كود الطالب وكلمة المرور أولاً';
+        return;
+      }
+
+      err.innerText = '';
       currentUser = u;
+      playBell('click');
 
       document.getElementById('view-login').style.display = 'none';
       document.getElementById('view-exams').style.display = 'block';
@@ -456,12 +477,8 @@
       syncExamRowForUser(currentUser);
     }
 
-    var loginBtnEl = document.getElementById('loginBtn');
-    if (loginBtnEl) {
-      loginBtnEl.addEventListener('click', loginNow);
-    }
-
     function startQuizNow() {
+      playBell('click');
       if (hasTakenExam(currentUser)) {
         syncExamRowForUser(currentUser);
         return;
@@ -479,6 +496,7 @@
     }
 
     function prevQ() {
+      playBell('click');
       if (curIdx > 0) {
         curIdx--;
         renderQ();
@@ -489,11 +507,13 @@
       if (typeof picks[curIdx] !== 'number') {
         document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
       } else {
+        playBell('confirm');
         document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
       }
     }
 
     function nextQ() {
+      playBell('click');
       if (curIdx < questions.length - 1) {
         curIdx++;
         renderQ();
@@ -547,6 +567,7 @@
     }
 
     function finishQuiz() {
+      playBell('finish');
       if (clockTimer) clearInterval(clockTimer);
       var score = 0;
       var wrongNums = [];
@@ -582,6 +603,7 @@
     }
 
     function openDetailsView() {
+      playBell('click');
       var saved = getSavedScore(currentUser);
       document.getElementById('detUser').innerText = currentUser;
       document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
@@ -590,21 +612,10 @@
     }
 
     function backToExams() {
+      playBell('click');
       document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
       syncExamRowForUser(currentUser);
       showView('view-exams');
     }
 
-    function logoutNow() {
-      if (clockTimer) clearInterval(clockTimer);
-      currentUser = '';
-      document.getElementById('userInput').value = '';
-      document.getElementById('passInput').value = '';
-      document.getElementById('bottomBar').style.display = 'none';
-      document.getElementById('subHead').innerText = 'لا تملك حساب ؟ أنشئ حساب جديد.';
-      showView('view-login');
-    }
-  </script>
-</body>
-  </html>
-  
+    function logo
