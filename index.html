@@ -3,158 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المعهد العالي للعلوم الادارية بجناكليس - منصة الاختبارات الالكترونية</title>
+  <title>منصة الاختبارات الإلكترونية</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      font-family: Tahoma, Arial, sans-serif;
       background: #172126;
-      color: #d7e3e8;
+      color: #e6f4fa;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-    .top-banner {
+    .top-bar {
       background: #1fb6e8;
       color: #0b1b24;
-      padding: 12px 14px 20px;
-    }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      min-height: 32px;
-    }
-    .menu-btn {
-      width: 36px;
-      height: 32px;
-      background: #18a5d6;
-      border: 1px solid #138cb8;
-      border-radius: 4px;
-      color: #0c2330;
-      font-size: 1.2rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .main-title {
+      padding: 14px;
       text-align: center;
-      color: #f3fbff;
-      font-size: 1.32rem;
-      font-weight: bold;
-      line-height: 1.55;
-      margin: 6px 0;
     }
-    .sub-title {
-      text-align: center;
-      color: #e0f6ff;
+    .top-bar h1 {
+      font-size: 1.25rem;
+      color: #ffffff;
+      line-height: 1.6;
+      margin-bottom: 4px;
+    }
+    .top-bar p {
       font-size: 0.82rem;
+      color: #e6f8ff;
     }
-    .container {
+    .wrap {
       width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 14px 12px;
+      max-width: 820px;
+      margin: 14px auto;
+      padding: 0 12px;
       flex: 1;
     }
-    .dark-panel {
+    .card {
       background: #0e1417;
-      border: 1px solid #1e2c33;
-      border-radius: 4px;
-      padding: 16px 14px;
+      border: 1px solid #22323a;
+      border-radius: 6px;
+      padding: 16px;
       margin-bottom: 14px;
     }
-    .field-group { margin-bottom: 14px; }
-    .field-label {
+    .lbl {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: #b7c9d1;
       margin-bottom: 6px;
-      text-align: right;
     }
-    .field-box {
+    .inp {
       width: 100%;
-      background: #0e1417;
+      background: #131d22;
       border: 1px solid #3c5461;
       border-radius: 4px;
       padding: 10px 12px;
-      color: #e6f4fa;
-      font-size: 0.9rem;
-      outline: none;
-      text-align: right;
-    }
-    .btn-cyan {
-      width: 100%;
-      background: #1fb6e8;
       color: #ffffff;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    .btn {
       border: none;
       border-radius: 4px;
-      padding: 11px;
-      font-size: 0.95rem;
+      padding: 10px 14px;
       font-weight: bold;
+      font-size: 0.9rem;
       cursor: pointer;
+      color: #ffffff;
     }
-    .table-wrap {
-      background: #0e1417;
-      border: 1px solid #1f2e35;
-      overflow-x: auto;
-    }
+    .btn-cyan { background: #1fb6e8; width: 100%; }
+    .btn-blue { background: #1fb6e8; }
+    .btn-green { background: #16a34a; }
+    .btn-red { background: #dc2626; width: 170px; }
+
     table {
       width: 100%;
       border-collapse: collapse;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
     th {
-      background: #0b1013;
-      color: #cbd9df;
+      background: #090d10;
       padding: 11px 6px;
       border-bottom: 1px solid #22323a;
+      color: #cbd9df;
     }
     td {
-      padding: 14px 8px;
+      padding: 12px 6px;
       border-bottom: 1px solid #1b282e;
-      color: #d7e3e8;
+      line-height: 1.5;
     }
-    .start-btn {
-      background: #1fb6e8;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      padding: 7px 16px;
-      font-weight: bold;
-      cursor: pointer;
+
+    .timer-box {
+      text-align: left;
+      margin-bottom: 10px;
     }
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 230px;
-      height: 100%;
-      background: #0d1316;
-      border-left: 1px solid #1f2e35;
-      z-index: 50;
-      padding: 14px;
-      display: none;
-    }
-    .drawer-item {
-      display: block;
-      width: 100%;
-      text-align: right;
-      background: transparent;
-      color: #1fb6e8;
-      border: none;
-      padding: 11px 10px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-    .exam-top {
-      display: flex;
-      justify-content: flex-start;
-      margin-bottom: 12px;
-    }
-    .exam-timer {
+    .timer-badge {
+      display: inline-block;
       background: #122933;
       border: 1px solid #1fb6e8;
       color: #7ee0ff;
@@ -163,353 +106,354 @@
       font-weight: bold;
       direction: ltr;
     }
-    .q-box { display: none; }
-    .q-box.show { display: block; }
-    .q-title {
+    .q-text {
       font-size: 1rem;
       font-weight: bold;
-      color: #f3fbff;
       margin-bottom: 12px;
-      line-height: 1.65;
+      line-height: 1.6;
     }
-    .opt-lbl {
+    .opt {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: #131c21;
-      border: 1px solid #24353d;
+      background: #141e24;
+      border: 1px solid #283a44;
       border-radius: 4px;
       padding: 10px 12px;
       margin-bottom: 8px;
       cursor: pointer;
-      color: #e6f4fa;
-      font-size: 0.9rem;
     }
-    .triple-row {
+    .nav-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 14px;
     }
-    .btn-blue {
-      background: #1fb6e8;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      padding: 10px 6px;
-      font-weight: bold;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .btn-green {
-      background: #16a34a;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      padding: 10px 6px;
-      font-weight: bold;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .finish-wrap {
+    .confirm-col {
       display: flex;
-      justify-content: center;
-      margin-top: 10px;
-    }
-    .btn-red {
-      width: 170px;
-      background: #dc2626;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      padding: 10px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .user-strip {
-      background: #d8dee0;
-      padding: 8px 14px;
-      display: flex;
-      justify-content: flex-start;
+      flex-direction: column;
       align-items: center;
       gap: 8px;
+      margin-top: 12px;
+    }
+    .confirm-col .btn-green {
+      width: 170px;
+    }
+    .note {
+      text-align: center;
+      color: #4ade80;
+      font-size: 0.85rem;
+      min-height: 22px;
+      margin-top: 8px;
+    }
+    .foot {
+      background: #679c99;
+      color: #0e2423;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.8rem;
+      font-weight: bold;
       margin-top: auto;
     }
-    .user-badge {
-      background: #e9eded;
-      border: 1px solid #7a8b91;
-      color: #1d2b30;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      font-weight: bold;
-    }
-    .logout-btn {
-      background: #9e5874;
-      color: #ffffff;
-      border: none;
-      padding: 7px 16px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .lang-bar {
-      background: #679c99;
-      padding: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-    }
-    .lang-btn {
-      padding: 10px 14px;
-      border: none;
-      font-weight: bold;
-      font-size: 0.85rem;
-      cursor: pointer;
-      background: transparent;
-      color: #0e2423;
-    }
-    .lang-btn.active {
-      background: #f5b915;
-      color: #7d6200;
-    }
-    .footer-copy {
-      background: #9aaeb3;
-      color: #ffde59;
-      text-align: center;
-      padding: 10px 12px;
-      font-size: 0.78rem;
-      line-height: 1.6;
-      font-weight: bold;
-    }
   </style>
-  <script>
-    var leftSec = 1200;
-    var iv = null;
-    function enterApp() {
-      var u = document.getElementById('uInp').value.trim();
-      var p = document.getElementById('pInp').value.trim();
-      if (!u || !p) {
-        document.getElementById('loginMsg').innerText = 'اكتب اسم المستخدم وكلمة المرور';
-        return;
-      }
-      document.getElementById('loginMsg').innerText = '';
-      document.getElementById('uBadge').innerText = 'المستخدم: ' + u;
-      document.getElementById('uCodeShow').innerText = u;
-      document.getElementById('menuBtn').style.visibility = 'visible';
-      document.getElementById('strip1').style.display = 'none';
-      document.getElementById('strip2').style.display = 'flex';
-      document.getElementById('headerSub').style.display = 'none';
-      document.getElementById('headerTitle').innerText = 'قائمة الاختبارات';
-      document.getElementById('scr-login').style.display = 'none';
-      document.getElementById('scr-list').style.display = 'block';
-    }
-    function startExam() {
-      var b = document.getElementById('mktStartBtn');
-      if (b.dataset.done === '1') return;
-      document.getElementById('scr-list').style.display = 'none';
-      document.getElementById('scr-exam').style.display = 'block';
-      document.getElementById('headerTitle').innerText = 'امتحان مبادئ التسويق';
-      if (iv) clearInterval(iv);
-      leftSec = 1200;
-      document.getElementById('t20').innerText = '20:00';
-      iv = setInterval(function () {
-        if (leftSec > 0) {
-          leftSec--;
-          var m = Math.floor(leftSec / 60);
-          var s = leftSec % 60;
-          var el = document.getElementById('t20');
-          if (el) el.innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-        } else {
-          finishExam();
-        }
-      }, 1000);
-    }
-    function getVal(name) {
-      var els = document.getElementsByName(name);
-      for (var i = 0; i < els.length; i++) {
-        if (els[i].checked) return els[i].value;
-      }
-      return '-1';
-    }
-    function finishExam() {
-      if (iv) clearInterval(iv);
-      var sc = 0;
-      if (getVal('q1o') === '3') sc++;
-      if (getVal('q2o') === '0') sc++;
-      if (getVal('q3o') === '0') sc++;
-      if (getVal('q4o') === '0') sc++;
-      document.getElementById('scr-exam').style.display = 'none';
-      document.getElementById('scr-done').style.display = 'block';
-      document.getElementById('finalScoreTxt').innerText = 'الدرجة: ' + sc + ' من 4';
-      document.getElementById('mktStatus').innerText = 'مكتمل (' + sc + '/4)';
-      var b = document.getElementById('mktStartBtn');
-      b.dataset.done = '1';
-      b.innerText = 'مغلق';
-      b.style.background = '#52656e';
-    }
-  </script>
 </head>
 <body>
 
-  <aside class="drawer" id="drawer">
-    <button type="button" style="background:#173642;color:#4dd0ff;border:none;padding:5px 10px;float:left;cursor:pointer;" onclick="document.getElementById('drawer').style.display='none'">✕</button>
-    <div style="clear:both;padding-top:14px;">
-      <button type="button" class="drawer-item" onclick="document.getElementById('drawer').style.display='none';document.getElementById('scr-list').style.display='block';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='none';document.getElementById('scr-pass').style.display='none';document.getElementById('headerTitle').innerText='قائمة الاختبارات';">فهرس</button>
-      <button type="button" class="drawer-item" onclick="document.getElementById('drawer').style.display='none';document.getElementById('scr-list').style.display='none';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='block';document.getElementById('scr-pass').style.display='none';document.getElementById('headerTitle').innerText='المستخدم';">المستخدم</button>
-      <button type="button" class="drawer-item" onclick="document.getElementById('drawer').style.display='none';document.getElementById('scr-list').style.display='none';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='none';document.getElementById('scr-pass').style.display='block';document.getElementById('headerTitle').innerText='تعديل كلمة المرور';">تعديل كلمة المرور</button>
-      <button type="button" class="drawer-item" onclick="if(iv)clearInterval(iv);document.getElementById('drawer').style.display='none';document.getElementById('menuBtn').style.visibility='hidden';document.getElementById('strip2').style.display='none';document.getElementById('strip1').style.display='flex';document.getElementById('scr-login').style.display='block';document.getElementById('scr-list').style.display='none';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='none';document.getElementById('scr-pass').style.display='none';document.getElementById('scr-done').style.display='none';document.getElementById('headerSub').style.display='block';document.getElementById('headerTitle').innerHTML='المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية';">الخروج</button>
-    </div>
-  </aside>
-
-  <header class="top-banner">
-    <div class="top-row">
-      <button type="button" class="menu-btn" id="menuBtn" style="visibility:hidden;" onclick="document.getElementById('drawer').style.display='block'">☰</button>
-      <div></div>
-    </div>
-    <h1 class="main-title" id="headerTitle">
-      المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية
-    </h1>
-    <div class="sub-title" id="headerSub">لا تملك حساب ؟ أنشئ حساب جديد.</div>
+  <header class="top-bar">
+    <h1 id="mainHead">المعهد العالي للعلوم الإدارية بجناكليس<br />منصة الاختبارات الإلكترونية</h1>
+    <p id="subHead">أدخل بياناتك لبدء الجلسة</p>
   </header>
 
-  <main class="container" id="scr-login">
-    <div class="dark-panel">
-      <div class="field-group">
-        <label class="field-label">اسم المستخدم</label>
-        <input type="text" id="uInp" class="field-box" placeholder="أدخل اسم المستخدم" autocomplete="off" />
-      </div>
-      <div class="field-group">
-        <label class="field-label">كلمة المرور</label>
-        <input type="password" id="pInp" class="field-box" placeholder="أدخل كلمة المرور" autocomplete="off" />
-      </div>
-      <div id="loginMsg" style="color:#f87171;font-size:0.84rem;margin-bottom:10px;text-align:center;"></div>
-      <button type="button" class="btn-cyan" onclick="enterApp();">دخول</button>
+  <!-- 1. الدخول -->
+  <main class="wrap" id="view-login">
+    <div class="card">
+      <label class="lbl">اسم المستخدم</label>
+      <input type="text" id="userInput" class="inp" placeholder="اكتب اسم المستخدم أو الكود" />
+
+      <label class="lbl">كلمة المرور</label>
+      <input type="password" id="passInput" class="inp" placeholder="اكتب كلمة المرور" />
+
+      <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
+      <button type="button" class="btn btn-cyan" id="loginBtn">دخول</button>
     </div>
-    <div class="dark-panel" style="padding:10px;"></div>
   </main>
 
-  <main class="container" id="scr-list" style="display:none;max-width:900px;">
-    <div class="table-wrap">
+  <!-- 2. قائمة الاختبارات -->
+  <main class="wrap" id="view-exams" style="display:none;">
+    <div class="card" style="padding:0;overflow-x:auto;">
       <table>
         <thead>
           <tr>
             <th>الاختبار</th>
-            <th>المدة</th>
+            <th>من</th>
+            <th>إلى</th>
             <th>الحالة</th>
-            <th>الاجراء</th>
+            <th>الإجراء</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td style="color:#1fb6e8;font-weight:bold;">امتحان مبادئ التسويق</td>
-            <td>20 دقيقة</td>
-            <td id="mktStatus">متاح (مرة واحدة)</td>
-            <td>
-              <button type="button" class="start-btn" id="mktStartBtn" onclick="startExam();">بدء</button>
-            </td>
+            <td>2026-12-14<br />16:00:00</td>
+            <td>2026-12-15<br />23:59:00</td>
+            <td id="examState">متاح (مرة واحدة)</td>
+            <td><button type="button" class="btn btn-blue" id="startBtn">بدء</button></td>
           </tr>
         </tbody>
       </table>
     </div>
+    <button type="button" class="btn btn-red" style="width:auto;" id="logoutBtn">تسجيل الخروج</button>
   </main>
 
-  <main class="container" id="scr-exam" style="display:none;">
-    <div class="exam-top">
-      <div class="exam-timer" id="t20">20:00</div>
+  <!-- 3. شاشة الامتحان -->
+  <main class="wrap" id="view-quiz" style="display:none;">
+    <div class="timer-box">
+      <span class="timer-badge" id="timerTxt">20:00</span>
     </div>
 
-    <div class="dark-panel">
-      <div class="q-box show" id="q1">
-        <div class="q-title">1. (اختر) أي من التالي ليس من عناصر المزيج التسويقي (4Ps)؟</div>
-        <label class="opt-lbl"><input type="radio" name="q1o" value="0" /> المنتج (Product)</label>
-        <label class="opt-lbl"><input type="radio" name="q1o" value="1" /> السعر (Price)</label>
-        <label class="opt-lbl"><input type="radio" name="q1o" value="2" /> الترويج (Promotion)</label>
-        <label class="opt-lbl"><input type="radio" name="q1o" value="3" /> المحاسبة الضريبية</label>
-        <div class="triple-row">
-          <button type="button" class="btn-blue">السابق 1</button>
-          <button type="button" class="btn-green" onclick="document.getElementById('cNote').innerText='تم تأكيد إجابة سؤال 1';">تأكيد</button>
-          <button type="button" class="btn-blue" onclick="document.getElementById('q1').className='q-box';document.getElementById('q2').className='q-box show';document.getElementById('cNote').innerText='';">التالي 2</button>
-        </div>
-      </div>
-
-      <div class="q-box" id="q2">
-        <div class="q-title">2. (صح وغلط) يبدأ التسويق الحديث بدراسة حاجات العملاء قبل الإنتاج.</div>
-        <label class="opt-lbl"><input type="radio" name="q2o" value="0" /> صح</label>
-        <label class="opt-lbl"><input type="radio" name="q2o" value="1" /> غلط</label>
-        <div class="triple-row">
-          <button type="button" class="btn-blue" onclick="document.getElementById('q2').className='q-box';document.getElementById('q1').className='q-box show';document.getElementById('cNote').innerText='';">السابق 2</button>
-          <button type="button" class="btn-green" onclick="document.getElementById('cNote').innerText='تم تأكيد إجابة سؤال 2';">تأكيد</button>
-          <button type="button" class="btn-blue" onclick="document.getElementById('q2').className='q-box';document.getElementById('q3').className='q-box show';document.getElementById('cNote').innerText='';">التالي 3</button>
-        </div>
-      </div>
-
-      <div class="q-box" id="q3">
-        <div class="q-title">3. (اختر) تقسيم السوق إلى قطاعات متجانسة لخدمة كل شريحة يُسمى:</div>
-        <label class="opt-lbl"><input type="radio" name="q3o" value="0" /> تجزئة السوق (Segmentation)</label>
-        <label class="opt-lbl"><input type="radio" name="q3o" value="1" /> التسعير الإغراقي</label>
-        <label class="opt-lbl"><input type="radio" name="q3o" value="2" /> التصفية الموسمية</label>
-        <div class="triple-row">
-          <button type="button" class="btn-blue" onclick="document.getElementById('q3').className='q-box';document.getElementById('q2').className='q-box show';document.getElementById('cNote').innerText='';">السابق 3</button>
-          <button type="button" class="btn-green" onclick="document.getElementById('cNote').innerText='تم تأكيد إجابة سؤال 3';">تأكيد</button>
-          <button type="button" class="btn-blue" onclick="document.getElementById('q3').className='q-box';document.getElementById('q4').className='q-box show';document.getElementById('cNote').innerText='';">التالي 4</button>
-        </div>
-      </div>
-
-      <div class="q-box" id="q4">
-        <div class="q-title">4. (صح وغلط) في مرحلة النضج من دورة حياة المنتج تصل المبيعات إلى ذروتها.</div>
-        <label class="opt-lbl"><input type="radio" name="q4o" value="0" /> صح</label>
-        <label class="opt-lbl"><input type="radio" name="q4o" value="1" /> غلط</label>
-        <div class="triple-row">
-          <button type="button" class="btn-blue" onclick="document.getElementById('q4').className='q-box';document.getElementById('q3').className='q-box show';document.getElementById('cNote').innerText='';">السابق 4</button>
-          <button type="button" class="btn-green" onclick="document.getElementById('cNote').innerText='تم تأكيد إجابة سؤال 4';">تأكيد</button>
-          <button type="button" class="btn-blue">التالي 4</button>
-        </div>
-      </div>
-
-      <div id="cNote" style="text-align:center;color:#4ade80;font-size:0.84rem;min-height:20px;margin-top:8px;"></div>
-
-      <div class="finish-wrap">
-        <button type="button" class="btn-red" onclick="finishExam();">منتهي</button>
-      </div>
-    </div>
+    <div class="card" id="qCard"></div>
   </main>
 
-  <main class="container" id="scr-done" style="display:none;">
-    <div class="dark-panel" style="text-align:center;">
+  <!-- 4. النتيجة -->
+  <main class="wrap" id="view-done" style="display:none;">
+    <div class="card" style="text-align:center;">
       <div style="color:#1fb6e8;font-size:1.1rem;font-weight:bold;margin-bottom:8px;">تم إنهاء الامتحان</div>
-      <div id="finalScoreTxt" style="font-size:1rem;color:#fff;margin-bottom:8px;"></div>
-      <div style="color:#fda4af;font-size:0.84rem;margin-bottom:14px;">لا يمكن إعادة هذا الامتحان مرة أخرى.</div>
-      <button type="button" class="start-btn" onclick="document.getElementById('scr-done').style.display='none';document.getElementById('scr-list').style.display='block';document.getElementById('headerTitle').innerText='قائمة الاختبارات';">العودة للقائمة</button>
+      <div id="scoreTxt" style="font-size:1rem;margin-bottom:8px;"></div>
+      <div style="color:#fda4af;font-size:0.84rem;margin-bottom:14px;">لا يمكن إعادة الامتحان مرة أخرى.</div>
+      <button type="button" class="btn btn-blue" id="backListBtn">العودة للقائمة</button>
     </div>
   </main>
 
-  <main class="container" id="scr-user" style="display:none;">
-    <div class="dark-panel">
-      <div>المستخدم: <strong style="color:#1fb6e8;" id="uCodeShow"></strong></div>
-    </div>
-  </main>
+  <footer class="foot">
+    <span id="activeUserSpan">غير مسجل</span> — منصة الاختبارات الإلكترونية
+  </footer>
 
-  <main class="container" id="scr-pass" style="display:none;">
-    <div class="dark-panel">
-      <div class="field-group">
-        <label class="field-label">كلمة المرور الحالية</label>
-        <input type="password" class="field-box" />
-      </div>
-      <div class="field-group">
-        <label class="field-label">كلمة المرور الجديدة</label>
-        <input type="password" class="field-box" />
-      </div>
-      <button type="button" class="btn-cyan" onclick="document.getElementById('pOk').innerText='تم التحديث';">تحديث</button>
-      <div id="pOk" style="color:#4ade80;text-align:center;margin-top:8px;"></div>
-    </div>
-  </main>
+  <script>
+    (function () {
+      var questions = [
+        {
+          q: '1. (اختر) أي من التالي ليس من عناصر المزيج التسويقي (4Ps)؟',
+          opts: ['المنتج (Product)', 'السعر (Price)', 'الترويج (Promotion)', 'المحاسبة الضريبية'],
+          ans: 3
+        },
+        {
+          q: '2. (صح وغلط) يبدأ التسويق الحديث بدراسة احتياجات العملاء قبل الإنتاج.',
+          opts: ['صح', 'غلط'],
+          ans: 0
+        },
+        {
+          q: '3. (اختر) تقسيم السوق إلى قطاعات متجانسة لخدمة كل شريحة يُسمى:',
+          opts: ['تجزئة السوق (Segmentation)', 'التسعير الإغراقي', 'التصفية الموسمية'],
+          ans: 0
+        },
+        {
+          q: '4. (صح وغلط) في مرحلة النضج من دورة حياة المنتج تصل المبيعات إلى ذروتها.',
+          opts: ['صح', 'غلط'],
+          ans: 0
+        }
+      ];
 
-  <div class="user-strip" id="strip1">
-    <button type="button" class="logout-btn" onclick="enterApp();">دخول</button>
-  </div>
+      var curIdx = 0;
+      var picks = [];
+      var secLeft = 1200;
+      var clockTimer = null;
+      var currentUser = '';
 
-  <div class="user-strip" id="strip2" style="display:none;">
-    <div class="user-badge" id="uBadge">المستخدم:</div>
-    <button type="button" class="logout-btn" onclick="if(iv)clearInterval(iv);document.getElementById('menuBtn').style.visibility='hidden';document.getElementById('strip2').style.display='none';document.getElementById('strip1').style.display='flex';document.getElementById('scr-login').style.display='block';document.getElementById('scr-list').style.display='none';document.getE
+      function storageKey(u) {
+        return 'mkt_exam_lock_' + u;
+      }
+
+      function hasTakenExam(u) {
+        if (!u) return false;
+        try {
+          if (localStorage.getItem(storageKey(u)) !== null) return true;
+        } catch (e) {}
+        try {
+          if (sessionStorage.getItem(storageKey(u)) !== null) return true;
+        } catch (e) {}
+        return false;
+      }
+
+      function getSavedScore(u) {
+        if (!u) return null;
+        try {
+          var v = localStorage.getItem(storageKey(u));
+          if (v !== null) return v;
+        } catch (e) {}
+        try {
+          var s = sessionStorage.getItem(storageKey(u));
+          if (s !== null) return s;
+        } catch (e) {}
+        return null;
+      }
+
+      function saveExamLock(u, score) {
+        if (!u) return;
+        try { localStorage.setItem(storageKey(u), String(score)); } catch (e) {}
+        try { sessionStorage.setItem(storageKey(u), String(score)); } catch (e) {}
+      }
+
+      function showView(id) {
+        ['view-login', 'view-exams', 'view-quiz', 'view-done'].forEach(function (v) {
+          document.getElementById(v).style.display = (v === id) ? 'block' : 'none';
+        });
+      }
+
+      function syncExamRowForUser(u) {
+        var sb = document.getElementById('startBtn');
+        var st = document.getElementById('examState');
+        if (hasTakenExam(u)) {
+          var saved = getSavedScore(u);
+          st.innerText = 'مكتمل (' + (saved !== null ? saved : 0) + '/' + questions.length + ')';
+          sb.disabled = true;
+          sb.innerText = 'مغلق';
+          sb.style.background = '#4b5563';
+          sb.style.cursor = 'not-allowed';
+        } else {
+          st.innerText = 'متاح (مرة واحدة)';
+          sb.disabled = false;
+          sb.innerText = 'بدء';
+          sb.style.background = '#1fb6e8';
+          sb.style.cursor = 'pointer';
+        }
+      }
+
+      function renderQ() {
+        var item = questions[curIdx];
+        var nextLabel = (curIdx < questions.length - 1) ? ('التالي ' + (curIdx + 2)) : 'النهاية';
+        var html = '<div class="q-text">' + item.q + '</div>';
+
+        for (var i = 0; i < item.opts.length; i++) {
+          var checked = (picks[curIdx] === i) ? 'checked' : '';
+          html += '<label class="opt"><input type="radio" name="ansOpt" value="' + i + '" ' + checked + ' /><span>' + item.opts[i] + '</span></label>';
+        }
+
+        html += '<div id="confirmMsg" class="note"></div>';
+        html += '<div class="nav-row">' +
+          '<button type="button" class="btn btn-blue" id="prevQBtn">السابق ' + (curIdx + 1) + '</button>' +
+          '<button type="button" class="btn btn-blue" id="nextQBtn">' + nextLabel + '</button>' +
+        '</div>';
+        html += '<div class="confirm-col">' +
+          '<button type="button" class="btn btn-green" id="confirmQBtn">تأكيد</button>' +
+          '<button type="button" class="btn btn-red" id="finishQBtn">منتهي</button>' +
+        '</div>';
+
+        document.getElementById('qCard').innerHTML = html;
+
+        var radios = document.getElementsByName('ansOpt');
+        for (var r = 0; r < radios.length; r++) {
+          radios[r].addEventListener('change', function () {
+            picks[curIdx] = parseInt(this.value, 10);
+          });
+        }
+
+        document.getElementById('prevQBtn').addEventListener('click', function () {
+          if (curIdx > 0) {
+            curIdx--;
+            renderQ();
+          }
+        });
+
+        document.getElementById('confirmQBtn').addEventListener('click', function () {
+          var chosen = null;
+          for (var k = 0; k < radios.length; k++) {
+            if (radios[k].checked) chosen = parseInt(radios[k].value, 10);
+          }
+          if (chosen === null) {
+            document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
+          } else {
+            picks[curIdx] = chosen;
+            document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
+          }
+        });
+
+        document.getElementById('nextQBtn').addEventListener('click', function () {
+          if (curIdx < questions.length - 1) {
+            curIdx++;
+            renderQ();
+          }
+        });
+
+        document.getElementById('finishQBtn').addEventListener('click', finishQuiz);
+      }
+
+      function startTimer() {
+        if (clockTimer) clearInterval(clockTimer);
+        secLeft = 1200;
+        updateTimer();
+        clockTimer = setInterval(function () {
+          if (secLeft > 0) {
+            secLeft--;
+            updateTimer();
+          } else {
+            finishQuiz();
+          }
+        }, 1000);
+      }
+
+      function updateTimer() {
+        var m = Math.floor(secLeft / 60);
+        var s = secLeft % 60;
+        document.getElementById('timerTxt').innerText =
+          (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function finishQuiz() {
+        if (clockTimer) clearInterval(clockTimer);
+        var score = 0;
+        for (var i = 0; i < questions.length; i++) {
+          if (picks[i] === questions[i].ans) score++;
+        }
+        saveExamLock(currentUser, score);
+        syncExamRowForUser(currentUser);
+        document.getElementById('scoreTxt').innerText = 'درجتك: ' + score + ' من ' + questions.length;
+        showView('view-done');
+      }
+
+      document.getElementById('loginBtn').addEventListener('click', function () {
+        var u = document.getElementById('userInput').value.trim();
+        var p = document.getElementById('passInput').value.trim();
+        if (!u || !p) {
+          document.getElementById('errBox').innerText = 'من فضلك اكتب اسم المستخدم وكلمة المرور';
+          return;
+        }
+        document.getElementById('errBox').innerText = '';
+        currentUser = u;
+        document.getElementById('activeUserSpan').innerText = 'المستخدم: ' + u;
+        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
+        syncExamRowForUser(currentUser);
+        showView('view-exams');
+      });
+
+      document.getElementById('startBtn').addEventListener('click', function () {
+        if (this.disabled || hasTakenExam(currentUser)) {
+          syncExamRowForUser(currentUser);
+          return;
+        }
+        curIdx = 0;
+        picks = [];
+        document.getElementById('subHead').innerText = 'امتحان مبادئ التسويق';
+        showView('view-quiz');
+        renderQ();
+        startTimer();
+      });
+
+      document.getElementById('backListBtn').addEventListener('click', function () {
+        syncExamRowForUser(currentUser);
+        showView('view-exams');
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', function () {
+        if (clockTimer) clearInterval(clockTimer);
+        currentUser = '';
+        document.getElementById('userInput').value = '';
+        document.getElementById('passInput').value = '';
+        document.getElementById('activeUserSpan').innerText = 'غير مسجل';
+        document.getElementById('subHead').innerText = 'أدخل بياناتك لبدء الجلسة';
+        showView('view-login');
+      });
+    })();
+  </script>
+</body>
+  </html>
+  
