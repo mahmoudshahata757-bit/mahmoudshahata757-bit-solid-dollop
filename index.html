@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الاختبارات الإلكترونية</title>
+  <title>المعهد العالي للعلوم الادارية بجناكليس - منصة الاختبارات الالكترونية</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -71,7 +71,7 @@
     }
     .btn-cyan { background: #1fb6e8; width: 100%; }
     .btn-blue { background: #1fb6e8; }
-    .btn-green { background: #16a34a; }
+    .btn-green { background: #16a34a; width: 170px; }
     .btn-red { background: #dc2626; width: 170px; }
 
     table {
@@ -90,6 +90,12 @@
       padding: 12px 6px;
       border-bottom: 1px solid #1b282e;
       line-height: 1.5;
+    }
+    .exam-link {
+      color: #1fb6e8;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     .timer-box {
@@ -123,21 +129,21 @@
       margin-bottom: 8px;
       cursor: pointer;
     }
-    .nav-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+
+    /* صف السابق والتالي، وتحتهم تأكيد في النص وتحته منتهي في النص */
+    .sides-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
       margin-top: 14px;
     }
-    .confirm-col {
+    .center-stack {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
       margin-top: 12px;
-    }
-    .confirm-col .btn-green {
-      width: 170px;
     }
     .note {
       text-align: center;
@@ -146,6 +152,49 @@
       min-height: 22px;
       margin-top: 8px;
     }
+    .info-row {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .info-box {
+      background: #122933;
+      border: 1px solid #1e3f4d;
+      padding: 9px 12px;
+      border-radius: 4px;
+      text-align: left;
+      direction: ltr;
+      margin-top: 4px;
+      color: #e6f4fa;
+    }
+
+    /* شريط المستخدم والخروج في الأسفل */
+    .bottom-user-bar {
+      background: #d8dee0;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .user-chip {
+      background: #e9eded;
+      border: 1px solid #7a8b91;
+      color: #1d2b30;
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .exit-btn {
+      background: #9e5874;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      font-size: 0.86rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
     .foot {
       background: #679c99;
       color: #0e2423;
@@ -153,7 +202,6 @@
       padding: 10px;
       font-size: 0.8rem;
       font-weight: bold;
-      margin-top: auto;
     }
   </style>
 </head>
@@ -193,7 +241,7 @@
         </thead>
         <tbody>
           <tr>
-            <td style="color:#1fb6e8;font-weight:bold;">امتحان مبادئ التسويق</td>
+            <td><span class="exam-link" id="examTitleLink">امتحان مبادئ التسويق</span></td>
             <td>2026-12-14<br />16:00:00</td>
             <td>2026-12-15<br />23:59:00</td>
             <td id="examState">متاح (مرة واحدة)</td>
@@ -202,7 +250,6 @@
         </tbody>
       </table>
     </div>
-    <button type="button" class="btn btn-red" style="width:auto;" id="logoutBtn">تسجيل الخروج</button>
   </main>
 
   <!-- 3. شاشة الامتحان -->
@@ -210,11 +257,23 @@
     <div class="timer-box">
       <span class="timer-badge" id="timerTxt">20:00</span>
     </div>
-
     <div class="card" id="qCard"></div>
   </main>
 
-  <!-- 4. النتيجة -->
+  <!-- 4. تفاصيل الاختبار والنتيجة -->
+  <main class="wrap" id="view-details" style="display:none;">
+    <div class="card">
+      <div class="info-row">المستخدم:<div class="info-box" id="detUser"></div></div>
+      <div class="info-row">الاختبار:<div class="info-box" style="direction:rtl;text-align:right;">امتحان مبادئ التسويق</div></div>
+      <div class="info-row">الدرجة:<div class="info-box" id="detScore"></div></div>
+      <div class="info-row">يسمح بالاعاده:<div class="info-box" style="direction:rtl;text-align:right;">لا</div></div>
+      <div style="text-align:center;margin-top:12px;">
+        <button type="button" class="btn btn-blue" id="backFromDetailsBtn">العودة لقائمة الاختبارات</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 5. النتيجة بعد الانتهاء -->
   <main class="wrap" id="view-done" style="display:none;">
     <div class="card" style="text-align:center;">
       <div style="color:#1fb6e8;font-size:1.1rem;font-weight:bold;margin-bottom:8px;">تم إنهاء الامتحان</div>
@@ -224,8 +283,13 @@
     </div>
   </main>
 
+  <div class="bottom-user-bar" id="bottomBar" style="display:none;">
+    <button type="button" class="user-chip" id="userChipBtn">المستخدم:</button>
+    <button type="button" class="exit-btn" id="logoutBtn">الخروج</button>
+  </div>
+
   <footer class="foot">
-    <span id="activeUserSpan">غير مسجل</span> — منصة الاختبارات الإلكترونية
+    منصة الاختبارات الإلكترونية — المعهد العالي للعلوم الإدارية بجناكليس
   </footer>
 
   <script>
@@ -294,7 +358,7 @@
       }
 
       function showView(id) {
-        ['view-login', 'view-exams', 'view-quiz', 'view-done'].forEach(function (v) {
+        ['view-login', 'view-exams', 'view-quiz', 'view-details', 'view-done'].forEach(function (v) {
           document.getElementById(v).style.display = (v === id) ? 'block' : 'none';
         });
       }
@@ -329,11 +393,11 @@
         }
 
         html += '<div id="confirmMsg" class="note"></div>';
-        html += '<div class="nav-row">' +
+        html += '<div class="sides-row">' +
           '<button type="button" class="btn btn-blue" id="prevQBtn">السابق ' + (curIdx + 1) + '</button>' +
           '<button type="button" class="btn btn-blue" id="nextQBtn">' + nextLabel + '</button>' +
         '</div>';
-        html += '<div class="confirm-col">' +
+        html += '<div class="center-stack">' +
           '<button type="button" class="btn btn-green" id="confirmQBtn">تأكيد</button>' +
           '<button type="button" class="btn btn-red" id="finishQBtn">منتهي</button>' +
         '</div>';
@@ -410,6 +474,14 @@
         showView('view-done');
       }
 
+      function openDetailsView() {
+        var saved = getSavedScore(currentUser);
+        document.getElementById('detUser').innerText = currentUser;
+        document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
+        document.getElementById('subHead').innerText = 'تفاصيل الاختبار والنتيجة';
+        showView('view-details');
+      }
+
       document.getElementById('loginBtn').addEventListener('click', function () {
         var u = document.getElementById('userInput').value.trim();
         var p = document.getElementById('passInput').value.trim();
@@ -419,7 +491,8 @@
         }
         document.getElementById('errBox').innerText = '';
         currentUser = u;
-        document.getElementById('activeUserSpan').innerText = 'المستخدم: ' + u;
+        document.getElementById('userChipBtn').innerText = 'المستخدم: ' + u;
+        document.getElementById('bottomBar').style.display = 'flex';
         document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
         syncExamRowForUser(currentUser);
         showView('view-exams');
@@ -438,7 +511,17 @@
         startTimer();
       });
 
+      document.getElementById('examTitleLink').addEventListener('click', openDetailsView);
+      document.getElementById('userChipBtn').addEventListener('click', openDetailsView);
+
+      document.getElementById('backFromDetailsBtn').addEventListener('click', function () {
+        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
+        syncExamRowForUser(currentUser);
+        showView('view-exams');
+      });
+
       document.getElementById('backListBtn').addEventListener('click', function () {
+        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
         syncExamRowForUser(currentUser);
         showView('view-exams');
       });
@@ -448,12 +531,12 @@
         currentUser = '';
         document.getElementById('userInput').value = '';
         document.getElementById('passInput').value = '';
-        document.getElementById('activeUserSpan').innerText = 'غير مسجل';
+        document.getElementById('bottomBar').style.display = 'none';
         document.getElementById('subHead').innerText = 'أدخل بياناتك لبدء الجلسة';
         showView('view-login');
       });
     })();
   </script>
 </body>
-  </html>
-  
+      </html>
+        
