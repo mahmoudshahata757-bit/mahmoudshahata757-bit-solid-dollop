@@ -37,7 +37,7 @@
       padding: 0 12px;
       flex: 1;
       position: relative;
-      z-index: 2;
+      z-index: 10;
     }
     .card {
       background: #0e1417;
@@ -65,12 +65,13 @@
     .btn {
       border: none;
       border-radius: 4px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-weight: bold;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       cursor: pointer;
       color: #ffffff;
       touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(31, 182, 232, 0.35);
     }
     .btn-cyan { background: #1fb6e8; width: 100%; }
     .btn-blue { background: #1fb6e8; }
@@ -213,13 +214,13 @@
   <main class="wrap" id="view-login">
     <div class="card">
       <label class="lbl" for="userInput">اسم المستخدم</label>
-      <input type="text" id="userInput" class="inp" placeholder="أدخل اسم المستخدم" autocomplete="username" />
+      <input type="text" id="userInput" class="inp" placeholder="أدخل اسم المستخدم" />
 
       <label class="lbl" for="passInput">كلمة المرور</label>
-      <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" autocomplete="current-password" />
+      <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
 
       <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
-      <button type="button" class="btn btn-cyan" id="loginBtn">دخول</button>
+      <button type="button" class="btn btn-cyan" id="loginBtn" onclick="window.__doLogin && window.__doLogin()">دخول</button>
     </div>
   </main>
 
@@ -583,11 +584,9 @@
       }
 
       function handleLogin() {
-        var userEl = document.getElementById('userInput');
-        var passEl = document.getElementById('passInput');
-        var errEl = document.getElementById('errBox');
-        var u = userEl ? userEl.value.trim() : '';
-        var p = passEl ? passEl.value.trim() : '';
-
-        if (!u || !p) {
-          if (errEl) errEl.innerText = 'من فض
+        try {
+          var userEl = document.getElementById('userInput');
+          var passEl = document.getElementById('passInput');
+          var errEl = document.getElementById('errBox');
+          var u = userEl ? userEl.value.trim() : '';
+          var p = passEl ? passEl.value.trim
