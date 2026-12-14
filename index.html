@@ -4,48 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>المعهد العالي للعلوم الادارية بجناكليس - منصة الاختبارات الالكترونية</title>
-  <script>
-    var leftSec = 1200;
-    var iv = null;
-    function startTimer20() {
-      if (iv) clearInterval(iv);
-      leftSec = 1200;
-      iv = setInterval(function () {
-        if (leftSec > 0) {
-          leftSec--;
-          var m = Math.floor(leftSec / 60);
-          var s = leftSec % 60;
-          var el = document.getElementById('t20');
-          if (el) el.innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-        } else {
-          finishExamNow();
-        }
-      }, 1000);
-    }
-    function getVal(name) {
-      var els = document.getElementsByName(name);
-      for (var i = 0; i < els.length; i++) {
-        if (els[i].checked) return els[i].value;
-      }
-      return '-1';
-    }
-    function finishExamNow() {
-      if (iv) clearInterval(iv);
-      var sc = 0;
-      if (getVal('q1o') === '3') sc++;
-      if (getVal('q2o') === '0') sc++;
-      if (getVal('q3o') === '0') sc++;
-      if (getVal('q4o') === '0') sc++;
-      document.getElementById('scr-exam').style.display = 'none';
-      document.getElementById('scr-done').style.display = 'block';
-      document.getElementById('finalScoreTxt').innerText = 'الدرجة: ' + sc + ' من 4';
-      document.getElementById('mktStatus').innerText = 'مكتمل (' + sc + '/4)';
-      var b = document.getElementById('mktStartBtn');
-      b.dataset.done = '1';
-      b.innerText = 'مغلق';
-      b.style.background = '#52656e';
-    }
-  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -227,8 +185,6 @@
       color: #e6f4fa;
       font-size: 0.9rem;
     }
-
-    /* صف الأزرار الثلاثة جنب بعض */
     .triple-row {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -271,7 +227,6 @@
       font-size: 0.9rem;
       cursor: pointer;
     }
-
     .user-strip {
       background: #d8dee0;
       padding: 8px 14px;
@@ -329,6 +284,72 @@
       font-weight: bold;
     }
   </style>
+  <script>
+    var leftSec = 1200;
+    var iv = null;
+    function enterApp() {
+      var u = document.getElementById('uInp').value.trim();
+      var p = document.getElementById('pInp').value.trim();
+      if (!u || !p) {
+        document.getElementById('loginMsg').innerText = 'اكتب اسم المستخدم وكلمة المرور';
+        return;
+      }
+      document.getElementById('loginMsg').innerText = '';
+      document.getElementById('uBadge').innerText = 'المستخدم: ' + u;
+      document.getElementById('uCodeShow').innerText = u;
+      document.getElementById('menuBtn').style.visibility = 'visible';
+      document.getElementById('strip1').style.display = 'none';
+      document.getElementById('strip2').style.display = 'flex';
+      document.getElementById('headerSub').style.display = 'none';
+      document.getElementById('headerTitle').innerText = 'قائمة الاختبارات';
+      document.getElementById('scr-login').style.display = 'none';
+      document.getElementById('scr-list').style.display = 'block';
+    }
+    function startExam() {
+      var b = document.getElementById('mktStartBtn');
+      if (b.dataset.done === '1') return;
+      document.getElementById('scr-list').style.display = 'none';
+      document.getElementById('scr-exam').style.display = 'block';
+      document.getElementById('headerTitle').innerText = 'امتحان مبادئ التسويق';
+      if (iv) clearInterval(iv);
+      leftSec = 1200;
+      document.getElementById('t20').innerText = '20:00';
+      iv = setInterval(function () {
+        if (leftSec > 0) {
+          leftSec--;
+          var m = Math.floor(leftSec / 60);
+          var s = leftSec % 60;
+          var el = document.getElementById('t20');
+          if (el) el.innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        } else {
+          finishExam();
+        }
+      }, 1000);
+    }
+    function getVal(name) {
+      var els = document.getElementsByName(name);
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].checked) return els[i].value;
+      }
+      return '-1';
+    }
+    function finishExam() {
+      if (iv) clearInterval(iv);
+      var sc = 0;
+      if (getVal('q1o') === '3') sc++;
+      if (getVal('q2o') === '0') sc++;
+      if (getVal('q3o') === '0') sc++;
+      if (getVal('q4o') === '0') sc++;
+      document.getElementById('scr-exam').style.display = 'none';
+      document.getElementById('scr-done').style.display = 'block';
+      document.getElementById('finalScoreTxt').innerText = 'الدرجة: ' + sc + ' من 4';
+      document.getElementById('mktStatus').innerText = 'مكتمل (' + sc + '/4)';
+      var b = document.getElementById('mktStartBtn');
+      b.dataset.done = '1';
+      b.innerText = 'مغلق';
+      b.style.background = '#52656e';
+    }
+  </script>
 </head>
 <body>
 
@@ -338,7 +359,7 @@
       <button type="button" class="drawer-item" onclick="document.getElementById('drawer').style.display='none';document.getElementById('scr-list').style.display='block';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='none';document.getElementById('scr-pass').style.display='none';document.getElementById('headerTitle').innerText='قائمة الاختبارات';">فهرس</button>
       <button type="button" class="drawer-item" onclick="document.getElementById('drawer').style.display='none';document.getElementById('scr-list').style.display='none';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='block';document.getElementById('scr-pass').style.display='none';document.getElementById('headerTitle').innerText='المستخدم';">المستخدم</button>
       <button type="button" class="drawer-item" onclick="document.getElementById('drawer').style.display='none';document.getElementById('scr-list').style.display='none';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='none';document.getElementById('scr-pass').style.display='block';document.getElementById('headerTitle').innerText='تعديل كلمة المرور';">تعديل كلمة المرور</button>
-      <button type="button" class="drawer-item" onclick="document.getElementById('drawer').style.display='none';document.getElementById('menuBtn').style.visibility='hidden';document.getElementById('strip2').style.display='none';document.getElementById('strip1').style.display='flex';document.getElementById('scr-login').style.display='block';document.getElementById('scr-list').style.display='none';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='none';document.getElementById('scr-pass').style.display='none';document.getElementById('scr-done').style.display='none';document.getElementById('headerSub').style.display='block';document.getElementById('headerTitle').innerHTML='المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية';">الخروج</button>
+      <button type="button" class="drawer-item" onclick="if(iv)clearInterval(iv);document.getElementById('drawer').style.display='none';document.getElementById('menuBtn').style.visibility='hidden';document.getElementById('strip2').style.display='none';document.getElementById('strip1').style.display='flex';document.getElementById('scr-login').style.display='block';document.getElementById('scr-list').style.display='none';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='none';document.getElementById('scr-pass').style.display='none';document.getElementById('scr-done').style.display='none';document.getElementById('headerSub').style.display='block';document.getElementById('headerTitle').innerHTML='المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية';">الخروج</button>
     </div>
   </aside>
 
@@ -353,7 +374,6 @@
     <div class="sub-title" id="headerSub">لا تملك حساب ؟ أنشئ حساب جديد.</div>
   </header>
 
-  <!-- 1. دخول -->
   <main class="container" id="scr-login">
     <div class="dark-panel">
       <div class="field-group">
@@ -365,12 +385,11 @@
         <input type="password" id="pInp" class="field-box" placeholder="أدخل كلمة المرور" autocomplete="off" />
       </div>
       <div id="loginMsg" style="color:#f87171;font-size:0.84rem;margin-bottom:10px;text-align:center;"></div>
-      <button type="button" class="btn-cyan" onclick="var u=document.getElementById('uInp').value.trim();var p=document.getElementById('pInp').value.trim();if(!u||!p){document.getElementById('loginMsg').innerText='اكتب اسم المستخدم وكلمة المرور';return;}document.getElementById('loginMsg').innerText='';document.getElementById('uBadge').innerText='المستخدم: '+u;document.getElementById('uCodeShow').innerText=u;document.getElementById('menuBtn').style.visibility='visible';document.getElementById('strip1').style.display='none';document.getElementById('strip2').style.display='flex';document.getElementById('headerSub').style.display='none';document.getElementById('headerTitle').innerText='قائمة الاختبارات';document.getElementById('scr-login').style.display='none';document.getElementById('scr-list').style.display='block';">دخول</button>
+      <button type="button" class="btn-cyan" onclick="enterApp();">دخول</button>
     </div>
     <div class="dark-panel" style="padding:10px;"></div>
   </main>
 
-  <!-- 2. قائمة الاختبارات -->
   <main class="container" id="scr-list" style="display:none;max-width:900px;">
     <div class="table-wrap">
       <table>
@@ -388,7 +407,7 @@
             <td>20 دقيقة</td>
             <td id="mktStatus">متاح (مرة واحدة)</td>
             <td>
-              <button type="button" class="start-btn" id="mktStartBtn" onclick="if(this.dataset.done==='1')return;document.getElementById('scr-list').style.display='none';document.getElementById('scr-exam').style.display='block';document.getElementById('headerTitle').innerText='امتحان مبادئ التسويق';startTimer20();">بدء</button>
+              <button type="button" class="start-btn" id="mktStartBtn" onclick="startExam();">بدء</button>
             </td>
           </tr>
         </tbody>
@@ -396,14 +415,12 @@
     </div>
   </main>
 
-  <!-- 3. شاشة الامتحان -->
   <main class="container" id="scr-exam" style="display:none;">
     <div class="exam-top">
       <div class="exam-timer" id="t20">20:00</div>
     </div>
 
     <div class="dark-panel">
-      <!-- سؤال 1 -->
       <div class="q-box show" id="q1">
         <div class="q-title">1. (اختر) أي من التالي ليس من عناصر المزيج التسويقي (4Ps)؟</div>
         <label class="opt-lbl"><input type="radio" name="q1o" value="0" /> المنتج (Product)</label>
@@ -417,7 +434,6 @@
         </div>
       </div>
 
-      <!-- سؤال 2 -->
       <div class="q-box" id="q2">
         <div class="q-title">2. (صح وغلط) يبدأ التسويق الحديث بدراسة حاجات العملاء قبل الإنتاج.</div>
         <label class="opt-lbl"><input type="radio" name="q2o" value="0" /> صح</label>
@@ -429,7 +445,6 @@
         </div>
       </div>
 
-      <!-- سؤال 3 -->
       <div class="q-box" id="q3">
         <div class="q-title">3. (اختر) تقسيم السوق إلى قطاعات متجانسة لخدمة كل شريحة يُسمى:</div>
         <label class="opt-lbl"><input type="radio" name="q3o" value="0" /> تجزئة السوق (Segmentation)</label>
@@ -442,7 +457,6 @@
         </div>
       </div>
 
-      <!-- سؤال 4 -->
       <div class="q-box" id="q4">
         <div class="q-title">4. (صح وغلط) في مرحلة النضج من دورة حياة المنتج تصل المبيعات إلى ذروتها.</div>
         <label class="opt-lbl"><input type="radio" name="q4o" value="0" /> صح</label>
@@ -457,12 +471,11 @@
       <div id="cNote" style="text-align:center;color:#4ade80;font-size:0.84rem;min-height:20px;margin-top:8px;"></div>
 
       <div class="finish-wrap">
-        <button type="button" class="btn-red" onclick="finishExamNow();">منتهي</button>
+        <button type="button" class="btn-red" onclick="finishExam();">منتهي</button>
       </div>
     </div>
   </main>
 
-  <!-- 4. بعد الانتهاء -->
   <main class="container" id="scr-done" style="display:none;">
     <div class="dark-panel" style="text-align:center;">
       <div style="color:#1fb6e8;font-size:1.1rem;font-weight:bold;margin-bottom:8px;">تم إنهاء الامتحان</div>
@@ -472,14 +485,12 @@
     </div>
   </main>
 
-  <!-- 5. المستخدم -->
   <main class="container" id="scr-user" style="display:none;">
     <div class="dark-panel">
       <div>المستخدم: <strong style="color:#1fb6e8;" id="uCodeShow"></strong></div>
     </div>
   </main>
 
-  <!-- 6. تعديل كلمة المرور -->
   <main class="container" id="scr-pass" style="display:none;">
     <div class="dark-panel">
       <div class="field-group">
@@ -496,4 +507,9 @@
   </main>
 
   <div class="user-strip" id="strip1">
-    <button type="button" class="logout-btn" onclick="var u=document.getElementById('uInp').value.trim();var p=document.getElementById('pInp').value.trim();if(!u||!p){document.getElementById('loginMsg').innerText='اكتب اسم المستخدم وكلمة المرور';return;}document.getElementById('loginMsg').innerText='';document.getElementById('uBadge').innerText='المستخدم: '+u;document.getElementById('uCodeShow').innerText=u;document.getElementById('menuBtn').style.visibility='visible';document.getElementById('strip1').style.display='none';document.getElementById('strip2').style.display='flex';document.getElementById('headerSub').style.display='none';docum
+    <button type="button" class="logout-btn" onclick="enterApp();">دخول</button>
+  </div>
+
+  <div class="user-strip" id="strip2" style="display:none;">
+    <div class="user-badge" id="uBadge">المستخدم:</div>
+    <button type="button" class="logout-btn" onclick="if(iv)clearInterval(iv);document.getElementById('menuBtn').style.visibility='hidden';document.getElementById('strip2').style.display='none';document.getElementById('strip1').style.display='flex';document.getElementById('scr-login').style.display='block';document.getElementById('scr-list').style.display='none';document.getE
