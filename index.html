@@ -36,6 +36,8 @@
       margin: 14px auto;
       padding: 0 12px;
       flex: 1;
+      position: relative;
+      z-index: 50;
     }
     .card {
       background: #0e1417;
@@ -68,6 +70,9 @@
       font-size: 0.95rem;
       cursor: pointer;
       color: #ffffff;
+      touch-action: manipulation;
+      position: relative;
+      z-index: 60;
     }
     .btn-cyan { background: #1fb6e8; width: 100%; }
     .btn-blue { background: #1fb6e8; }
@@ -216,7 +221,7 @@
       <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
 
       <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
-      <button type="button" class="btn btn-cyan" onclick="loginNow()">دخول</button>
+      <button type="button" class="btn btn-cyan" id="loginBtn" onclick="loginNow()" ontouchstart="loginNow()">دخول</button>
     </div>
   </main>
 
@@ -369,25 +374,7 @@
     var secLeft = 1200;
     var clockTimer = null;
     var currentUser = '';
-
-    function playBell(freq) {
-      try {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        var audioCtx = new AC();
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq || 1046.5;
-        gain.gain.value = 0.07;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        setTimeout(function () {
-          try { osc.stop(); audioCtx.close(); } catch (e) {}
-        }, 160);
-      } catch (e) {}
-    }
+    var loginFiredAt = 0;
 
     function storageKey(u) {
       return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + u;
@@ -452,6 +439,10 @@
     }
 
     function loginNow() {
+      var now = Date.now();
+      if (now - loginFiredAt < 300) return;
+      loginFiredAt = now;
+
       var u = (document.getElementById('userInput').value || '').trim() || 'طالب_تجريبي';
       var p = (document.getElementById('passInput').value || '').trim() || '1234';
       currentUser = u;
@@ -463,11 +454,14 @@
       document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
 
       syncExamRowForUser(currentUser);
-      playBell(1046.5);
+    }
+
+    var loginBtnEl = document.getElementById('loginBtn');
+    if (loginBtnEl) {
+      loginBtnEl.addEventListener('click', loginNow);
     }
 
     function startQuizNow() {
-      playBell(1046.5);
       if (hasTakenExam(currentUser)) {
         syncExamRowForUser(currentUser);
         return;
@@ -485,7 +479,6 @@
     }
 
     function prevQ() {
-      playBell(987.77);
       if (curIdx > 0) {
         curIdx--;
         renderQ();
@@ -496,13 +489,11 @@
       if (typeof picks[curIdx] !== 'number') {
         document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
       } else {
-        playBell(1318.51);
         document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
       }
     }
 
     function nextQ() {
-      playBell(987.77);
       if (curIdx < questions.length - 1) {
         curIdx++;
         renderQ();
@@ -556,7 +547,6 @@
     }
 
     function finishQuiz() {
-      playBell(880);
       if (clockTimer) clearInterval(clockTimer);
       var score = 0;
       var wrongNums = [];
@@ -592,7 +582,6 @@
     }
 
     function openDetailsView() {
-      playBell(1046.5);
       var saved = getSavedScore(currentUser);
       document.getElementById('detUser').innerText = currentUser;
       document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
@@ -601,16 +590,21 @@
     }
 
     function backToExams() {
-      playBell(1046.5);
       document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
       syncExamRowForUser(currentUser);
       showView('view-exams');
     }
 
     function logoutNow() {
-      playBell(987.77);
       if (clockTimer) clearInterval(clockTimer);
       currentUser = '';
       document.getElementById('userInput').value = '';
       document.getElementById('passInput').value = '';
-      document.getElementByI
+      document.getElementById('bottomBar').style.display = 'none';
+      document.getElementById('subHead').innerText = 'لا تملك حساب ؟ أنشئ حساب جديد.';
+      showView('view-login');
+    }
+  </script>
+</body>
+  </html>
+  
