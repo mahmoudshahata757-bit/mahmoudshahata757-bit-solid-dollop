@@ -373,32 +373,23 @@
     var clockTimer = null;
     var currentUser = '';
 
-    function ringSound(kind) {
-      setTimeout(function () {
-        try {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          var ctx = new Ctx();
-          var notes = (kind === 'finish') ? [880, 1174.66] : (kind === 'confirm' ? [1244.51] : [1046.5]);
-          var t0 = ctx.currentTime;
-          for (var i = 0; i < notes.length; i++) {
-            var osc = ctx.createOscillator();
-            var gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(notes[i], t0 + i * 0.11);
-            gain.gain.setValueAtTime(0.001, t0 + i * 0.11);
-            gain.gain.exponentialRampToValueAtTime(0.18, t0 + i * 0.11 + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.11 + 0.24);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(t0 + i * 0.11);
-            osc.stop(t0 + i * 0.11 + 0.25);
-          }
-          setTimeout(function () {
-            try { ctx.close(); } catch (e) {}
-          }, 500);
-        } catch (e) {}
-      }, 0);
+    function playBell(kind) {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        var ctx = new Ctx();
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = kind === 'finish' ? 784 : (kind === 'confirm' ? 1244.51 : 1046.5);
+        g.gain.value = 0.08;
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start();
+        setTimeout(function () {
+          try { o.stop(); ctx.close(); } catch (e) {}
+        }, 140);
+      } catch (e) {}
     }
 
     function storageKey(u) {
@@ -483,13 +474,13 @@
       document.getElementById('bottomBar').style.display = 'flex';
       document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
       syncExamRowForUser(currentUser);
-      ringSound('click');
+      playBell('click');
     }
 
     function startQuizNow() {
+      playBell('click');
       if (hasTakenExam(currentUser)) {
         syncExamRowForUser(currentUser);
-        ringSound('click');
         return;
       }
       curIdx = 0;
@@ -498,7 +489,6 @@
       showView('view-quiz');
       renderQ();
       startTimer();
-      ringSound('click');
     }
 
     function pickOption(val) {
@@ -506,28 +496,28 @@
     }
 
     function prevQ() {
+      playBell('click');
       if (curIdx > 0) {
         curIdx--;
         renderQ();
       }
-      ringSound('click');
     }
 
     function confirmQ() {
       if (typeof picks[curIdx] !== 'number') {
         document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
       } else {
+        playBell('confirm');
         document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
-        ringSound('confirm');
       }
     }
 
     function nextQ() {
+      playBell('click');
       if (curIdx < questions.length - 1) {
         curIdx++;
         renderQ();
       }
-      ringSound('click');
     }
 
     function renderQ() {
@@ -577,6 +567,7 @@
     }
 
     function finishQuiz() {
+      playBell('finish');
       if (clockTimer) clearInterval(clockTimer);
       var score = 0;
       var wrongNums = [];
@@ -609,9 +600,24 @@
       });
 
       showView('view-done');
-      ringSound('finish');
     }
 
     function openDetailsView() {
+      playBell('click');
       var saved = getSavedScore(currentUser);
-      document.getElementById('detUser
+      document.getElementById('detUser').innerText = currentUser;
+      document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
+      document.getElementById('subHead').innerText = 'تفاصيل الاختبار والنتيجة';
+      showView('view-details');
+    }
+
+    function backToExams() {
+      playBell('click');
+      document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
+      syncExamRowForUser(currentUser);
+      showView('view-exams');
+    }
+
+    function logoutNow() {
+      playBell('click');
+      i
