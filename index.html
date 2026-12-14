@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مبادئ التسويق - منصة الاختبارات الإلكترونية</title>
+  <title>المعهد العالي للعلوم الادارية بجناكليس - منصة الاختبارات الالكترونية</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -206,25 +206,25 @@
 <body>
 
   <header class="top-bar">
-    <h1 id="mainHead">امتحان مبادئ التسويق<br />منصة الاختبارات الإلكترونية</h1>
-    <p id="subHead">أدخل الكود وكلمة المرور لبدء امتحان التسويق</p>
+    <h1 id="mainHead">المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية</h1>
+    <p id="subHead">لا تملك حساب ؟ أنشئ حساب جديد.</p>
   </header>
 
   <!-- 1. الدخول -->
   <main class="wrap" id="view-login">
     <div class="card">
-      <label class="lbl">اسم المستخدم (الكود)</label>
-      <input type="text" id="userInput" class="inp" placeholder="اكتب اسم المستخدم أو الكود" />
+      <label class="lbl">اسم المستخدم</label>
+      <input type="text" id="userInput" class="inp" placeholder="أدخل اسم المستخدم" />
 
       <label class="lbl">كلمة المرور</label>
-      <input type="password" id="passInput" class="inp" placeholder="اكتب كلمة المرور" />
+      <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
 
       <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
       <button type="button" class="btn btn-cyan" id="loginBtn">دخول</button>
     </div>
   </main>
 
-  <!-- 2. قائمة الاختبارات (التسويق فقط) -->
+  <!-- 2. قائمة الاختبارات -->
   <main class="wrap" id="view-exams" style="display:none;">
     <div class="card" style="padding:0;overflow-x:auto;">
       <table>
@@ -274,9 +274,9 @@
   <!-- 5. النتيجة بعد الانتهاء -->
   <main class="wrap" id="view-done" style="display:none;">
     <div class="card" style="text-align:center;">
-      <div style="color:#1fb6e8;font-size:1.1rem;font-weight:bold;margin-bottom:8px;">تم إنهاء امتحان مبادئ التسويق</div>
+      <div style="color:#1fb6e8;font-size:1.1rem;font-weight:bold;margin-bottom:8px;">تم إنهاء الامتحان</div>
       <div id="scoreTxt" style="font-size:1rem;margin-bottom:8px;"></div>
-      <div style="color:#fda4af;font-size:0.84rem;margin-bottom:14px;">لا يمكن إعادة امتحان مبادئ التسويق مرة أخرى.</div>
+      <div style="color:#fda4af;font-size:0.84rem;margin-bottom:14px;">لا يمكن إعادة الامتحان مرة أخرى.</div>
       <button type="button" class="btn btn-blue" id="backListBtn">العودة للقائمة</button>
     </div>
   </main>
@@ -287,7 +287,7 @@
   </div>
 
   <footer class="foot">
-    امتحان مبادئ التسويق — منصة الاختبارات الإلكترونية
+    منصة الاختبارات الإلكترونية — المعهد العالي للعلوم الإدارية بجناكليس
   </footer>
 
   <script>
@@ -322,7 +322,7 @@
       var currentUser = '';
 
       function storageKey(u) {
-        return 'mkt_only_lock_' + u;
+        return 'mkt_exam_lock_' + u;
       }
 
       function hasTakenExam(u) {
@@ -476,7 +476,7 @@
         var saved = getSavedScore(currentUser);
         document.getElementById('detUser').innerText = currentUser;
         document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
-        document.getElementById('subHead').innerText = 'تفاصيل امتحان مبادئ التسويق';
+        document.getElementById('subHead').innerText = 'تفاصيل الاختبار والنتيجة';
         showView('view-details');
       }
 
@@ -491,7 +491,7 @@
         currentUser = u;
         document.getElementById('userChipBtn').innerText = 'المستخدم: ' + u;
         document.getElementById('bottomBar').style.display = 'flex';
-        document.getElementById('subHead').innerText = 'امتحان مبادئ التسويق';
+        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
         syncExamRowForUser(currentUser);
         showView('view-exams');
       });
@@ -513,13 +513,13 @@
       document.getElementById('userChipBtn').addEventListener('click', openDetailsView);
 
       document.getElementById('backFromDetailsBtn').addEventListener('click', function () {
-        document.getElementById('subHead').innerText = 'امتحان مبادئ التسويق';
+        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
         syncExamRowForUser(currentUser);
         showView('view-exams');
       });
 
       document.getElementById('backListBtn').addEventListener('click', function () {
-        document.getElementById('subHead').innerText = 'امتحان مبادئ التسويق';
+        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
         syncExamRowForUser(currentUser);
         showView('view-exams');
       });
@@ -530,11 +530,11 @@
         document.getElementById('userInput').value = '';
         document.getElementById('passInput').value = '';
         document.getElementById('bottomBar').style.display = 'none';
-        document.getElementById('subHead').innerText = 'أدخل الكود وكلمة المرور لبدء امتحان التسويق';
+        document.getElementById('subHead').innerText = 'لا تملك حساب ؟ أنشئ حساب جديد.';
         showView('view-login');
       });
     })();
   </script>
 </body>
-  </html>
-                                                                         
+        </html>
+    
