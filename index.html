@@ -372,6 +372,33 @@
     var secLeft = 1200;
     var clockTimer = null;
     var currentUser = '';
+    var audioCtx = null;
+
+    function ringSound(kind) {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        var notes = (kind === 'finish') ? [880, 1174.66] : (kind === 'confirm' ? [1244.51] : [1046.5]);
+        var t0 = audioCtx.currentTime;
+        for (var i = 0; i < notes.length; i++) {
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[i], t0 + i * 0.11);
+          gain.gain.setValueAtTime(0.001, t0 + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.18, t0 + i * 0.11 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.11 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t0 + i * 0.11);
+          osc.stop(t0 + i * 0.11 + 0.25);
+        }
+      } catch (e) {}
+    }
 
     function storageKey(u) {
       return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + u.trim();
@@ -448,6 +475,7 @@
         return;
       }
 
+      ringSound('click');
       err.innerText = '';
       currentUser = u;
       showView('view-exams');
@@ -458,6 +486,7 @@
     }
 
     function startQuizNow() {
+      ringSound('click');
       if (hasTakenExam(currentUser)) {
         syncExamRowForUser(currentUser);
         return;
@@ -475,6 +504,7 @@
     }
 
     function prevQ() {
+      ringSound('click');
       if (curIdx > 0) {
         curIdx--;
         renderQ();
@@ -485,11 +515,13 @@
       if (typeof picks[curIdx] !== 'number') {
         document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
       } else {
+        ringSound('confirm');
         document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
       }
     }
 
     function nextQ() {
+      ringSound('click');
       if (curIdx < questions.length - 1) {
         curIdx++;
         renderQ();
@@ -543,6 +575,7 @@
     }
 
     function finishQuiz() {
+      ringSound('finish');
       if (clockTimer) clearInterval(clockTimer);
       var score = 0;
       var wrongNums = [];
@@ -578,29 +611,7 @@
     }
 
     function openDetailsView() {
+      ringSound('click');
       var saved = getSavedScore(currentUser);
       document.getElementById('detUser').innerText = currentUser;
-      document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
-      document.getElementById('subHead').innerText = 'تفاصيل الاختبار والنتيجة';
-      showView('view-details');
-    }
-
-    function backToExams() {
-      document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
-      syncExamRowForUser(currentUser);
-      showView('view-exams');
-    }
-
-    function logoutNow() {
-      if (clockTimer) clearInterval(clockTimer);
-      currentUser = '';
-      document.getElementById('userInput').value = '';
-      document.getElementById('passInput').value = '';
-      document.getElementById('bottomBar').style.display = 'none';
-      document.getElementById('subHead').innerText = 'لا تملك حساب ؟ أنشئ حساب جديد.';
-      showView('view-login');
-    }
-  </script>
-</body>
-  </html>
-  
+      docume
