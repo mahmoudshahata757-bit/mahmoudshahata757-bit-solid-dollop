@@ -68,7 +68,6 @@
       font-size: 0.95rem;
       cursor: pointer;
       color: #ffffff;
-      touch-action: manipulation;
     }
     .btn-cyan { background: #1fb6e8; width: 100%; }
     .btn-blue { background: #1fb6e8; }
@@ -217,7 +216,7 @@
       <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
 
       <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
-      <button type="button" class="btn btn-cyan" id="loginBtn" onclick="loginNow()">دخول</button>
+      <button type="button" class="btn btn-cyan" onclick="loginNow()">دخول</button>
     </div>
   </main>
 
@@ -371,22 +370,22 @@
     var clockTimer = null;
     var currentUser = '';
 
-    function playSafeBell(kind) {
+    function playBell(freq) {
       try {
-        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        var ctx = new AudioContextClass();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var audioCtx = new AC();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.value = (kind === 'finish') ? 880 : (kind === 'confirm' ? 1174.66 : 1046.5);
-        gain.gain.value = 0.08;
+        osc.frequency.value = freq || 1046.5;
+        gain.gain.value = 0.07;
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(audioCtx.destination);
         osc.start();
         setTimeout(function () {
-          try { osc.stop(); ctx.close(); } catch (e) {}
-        }, 180);
+          try { osc.stop(); audioCtx.close(); } catch (e) {}
+        }, 160);
       } catch (e) {}
     }
 
@@ -426,17 +425,16 @@
     }
 
     function showView(id) {
-      var views = ['view-login', 'view-exams', 'view-quiz', 'view-details', 'view-done'];
-      for (var i = 0; i < views.length; i++) {
-        var el = document.getElementById(views[i]);
-        if (el) el.style.display = (views[i] === id) ? 'block' : 'none';
-      }
+      document.getElementById('view-login').style.display = (id === 'view-login') ? 'block' : 'none';
+      document.getElementById('view-exams').style.display = (id === 'view-exams') ? 'block' : 'none';
+      document.getElementById('view-quiz').style.display = (id === 'view-quiz') ? 'block' : 'none';
+      document.getElementById('view-details').style.display = (id === 'view-details') ? 'block' : 'none';
+      document.getElementById('view-done').style.display = (id === 'view-done') ? 'block' : 'none';
     }
 
     function syncExamRowForUser(u) {
       var sb = document.getElementById('startBtn');
       var st = document.getElementById('examState');
-      if (!sb || !st) return;
       if (hasTakenExam(u)) {
         var saved = getSavedScore(u);
         st.innerText = 'مكتمل (' + (saved !== null ? saved : 0) + '/' + questions.length + ')';
@@ -454,32 +452,22 @@
     }
 
     function loginNow() {
-      var uInput = document.getElementById('userInput');
-      var pInput = document.getElementById('passInput');
-      var errEl = document.getElementById('errBox');
-      var u = uInput ? uInput.value.trim() : '';
-      var p = pInput ? pInput.value.trim() : '';
-
-      if (!u) u = 'طالب_اختبار';
-      if (!p) p = '123';
-
-      if (errEl) errEl.innerText = '';
+      var u = (document.getElementById('userInput').value || '').trim() || 'طالب_تجريبي';
+      var p = (document.getElementById('passInput').value || '').trim() || '1234';
       currentUser = u;
 
-      var chip = document.getElementById('userChipBtn');
-      var bar = document.getElementById('bottomBar');
-      var sub = document.getElementById('subHead');
-
-      if (chip) chip.innerText = 'المستخدم: ' + u;
-      if (bar) bar.style.display = 'flex';
-      if (sub) sub.innerText = 'قائمة الاختبارات المتاحة';
+      document.getElementById('view-login').style.display = 'none';
+      document.getElementById('view-exams').style.display = 'block';
+      document.getElementById('userChipBtn').innerText = 'المستخدم: ' + u;
+      document.getElementById('bottomBar').style.display = 'flex';
+      document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
 
       syncExamRowForUser(currentUser);
-      showView('view-exams');
+      playBell(1046.5);
     }
 
     function startQuizNow() {
-      playSafeBell('click');
+      playBell(1046.5);
       if (hasTakenExam(currentUser)) {
         syncExamRowForUser(currentUser);
         return;
@@ -497,7 +485,7 @@
     }
 
     function prevQ() {
-      playSafeBell('click');
+      playBell(987.77);
       if (curIdx > 0) {
         curIdx--;
         renderQ();
@@ -508,13 +496,13 @@
       if (typeof picks[curIdx] !== 'number') {
         document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
       } else {
-        playSafeBell('confirm');
+        playBell(1318.51);
         document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
       }
     }
 
     function nextQ() {
-      playSafeBell('click');
+      playBell(987.77);
       if (curIdx < questions.length - 1) {
         curIdx++;
         renderQ();
@@ -568,7 +556,7 @@
     }
 
     function finishQuiz() {
-      playSafeBell('finish');
+      playBell(880);
       if (clockTimer) clearInterval(clockTimer);
       var score = 0;
       var wrongNums = [];
@@ -604,7 +592,7 @@
     }
 
     function openDetailsView() {
-      playSafeBell('click');
+      playBell(1046.5);
       var saved = getSavedScore(currentUser);
       document.getElementById('detUser').innerText = currentUser;
       document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
@@ -613,14 +601,16 @@
     }
 
     function backToExams() {
-      playSafeBell('click');
+      playBell(1046.5);
       document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
       syncExamRowForUser(currentUser);
       showView('view-exams');
     }
 
     function logoutNow() {
-      playSafeBell('click');
+      playBell(987.77);
       if (clockTimer) clearInterval(clockTimer);
       currentUser = '';
-      document.getElemen
+      document.getElementById('userInput').value = '';
+      document.getElementById('passInput').value = '';
+      document.getElementByI
