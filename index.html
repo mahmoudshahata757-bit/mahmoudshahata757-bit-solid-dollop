@@ -4,6 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>المعهد العالي للعلوم الادارية بجناكليس - منصة الاختبارات الالكترونية</title>
+  <script>
+    var leftSec = 1200;
+    var iv = null;
+    function startTimer20() {
+      if (iv) clearInterval(iv);
+      leftSec = 1200;
+      iv = setInterval(function () {
+        if (leftSec > 0) {
+          leftSec--;
+          var m = Math.floor(leftSec / 60);
+          var s = leftSec % 60;
+          var el = document.getElementById('t20');
+          if (el) el.innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        } else {
+          finishExamNow();
+        }
+      }, 1000);
+    }
+    function getVal(name) {
+      var els = document.getElementsByName(name);
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].checked) return els[i].value;
+      }
+      return '-1';
+    }
+    function finishExamNow() {
+      if (iv) clearInterval(iv);
+      var sc = 0;
+      if (getVal('q1o') === '3') sc++;
+      if (getVal('q2o') === '0') sc++;
+      if (getVal('q3o') === '0') sc++;
+      if (getVal('q4o') === '0') sc++;
+      document.getElementById('scr-exam').style.display = 'none';
+      document.getElementById('scr-done').style.display = 'block';
+      document.getElementById('finalScoreTxt').innerText = 'الدرجة: ' + sc + ' من 4';
+      document.getElementById('mktStatus').innerText = 'مكتمل (' + sc + '/4)';
+      var b = document.getElementById('mktStartBtn');
+      b.dataset.done = '1';
+      b.innerText = 'مغلق';
+      b.style.background = '#52656e';
+    }
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -151,7 +193,7 @@
     }
     .exam-top {
       display: flex;
-      justify-content: flex-end;
+      justify-content: flex-start;
       margin-bottom: 12px;
     }
     .exam-timer {
@@ -185,48 +227,51 @@
       color: #e6f4fa;
       font-size: 0.9rem;
     }
-    .nav-sides {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-    }
-    .btn-side {
-      background: #1e2f37;
-      color: #e6f4fa;
-      border: 1px solid #3c5461;
-      border-radius: 4px;
-      padding: 10px 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .center-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+
+    /* صف الأزرار الثلاثة جنب بعض */
+    .triple-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
       margin-top: 14px;
     }
-    .btn-confirm {
-      width: 180px;
+    .btn-blue {
       background: #1fb6e8;
-      color: #fff;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 6px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-green {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 6px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .finish-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .btn-red {
+      width: 170px;
+      background: #dc2626;
+      color: #ffffff;
       border: none;
       border-radius: 4px;
       padding: 10px;
       font-weight: bold;
+      font-size: 0.9rem;
       cursor: pointer;
     }
-    .btn-finish {
-      width: 180px;
-      background: #9e5874;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      padding: 10px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+
     .user-strip {
       background: #d8dee0;
       padding: 8px 14px;
@@ -365,9 +410,10 @@
         <label class="opt-lbl"><input type="radio" name="q1o" value="1" /> السعر (Price)</label>
         <label class="opt-lbl"><input type="radio" name="q1o" value="2" /> الترويج (Promotion)</label>
         <label class="opt-lbl"><input type="radio" name="q1o" value="3" /> المحاسبة الضريبية</label>
-        <div class="nav-sides">
-          <button type="button" class="btn-side">السابق 1</button>
-          <button type="button" class="btn-side" onclick="document.getElementById('q1').className='q-box';document.getElementById('q2').className='q-box show';document.getElementById('cNote').innerText='';">التالي</button>
+        <div class="triple-row">
+          <button type="button" class="btn-blue">السابق 1</button>
+          <button type="button" class="btn-green" onclick="document.getElementById('cNote').innerText='تم تأكيد إجابة سؤال 1';">تأكيد</button>
+          <button type="button" class="btn-blue" onclick="document.getElementById('q1').className='q-box';document.getElementById('q2').className='q-box show';document.getElementById('cNote').innerText='';">التالي 2</button>
         </div>
       </div>
 
@@ -376,9 +422,10 @@
         <div class="q-title">2. (صح وغلط) يبدأ التسويق الحديث بدراسة حاجات العملاء قبل الإنتاج.</div>
         <label class="opt-lbl"><input type="radio" name="q2o" value="0" /> صح</label>
         <label class="opt-lbl"><input type="radio" name="q2o" value="1" /> غلط</label>
-        <div class="nav-sides">
-          <button type="button" class="btn-side" onclick="document.getElementById('q2').className='q-box';document.getElementById('q1').className='q-box show';document.getElementById('cNote').innerText='';">السابق 2</button>
-          <button type="button" class="btn-side" onclick="document.getElementById('q2').className='q-box';document.getElementById('q3').className='q-box show';document.getElementById('cNote').innerText='';">التالي</button>
+        <div class="triple-row">
+          <button type="button" class="btn-blue" onclick="document.getElementById('q2').className='q-box';document.getElementById('q1').className='q-box show';document.getElementById('cNote').innerText='';">السابق 2</button>
+          <button type="button" class="btn-green" onclick="document.getElementById('cNote').innerText='تم تأكيد إجابة سؤال 2';">تأكيد</button>
+          <button type="button" class="btn-blue" onclick="document.getElementById('q2').className='q-box';document.getElementById('q3').className='q-box show';document.getElementById('cNote').innerText='';">التالي 3</button>
         </div>
       </div>
 
@@ -388,9 +435,10 @@
         <label class="opt-lbl"><input type="radio" name="q3o" value="0" /> تجزئة السوق (Segmentation)</label>
         <label class="opt-lbl"><input type="radio" name="q3o" value="1" /> التسعير الإغراقي</label>
         <label class="opt-lbl"><input type="radio" name="q3o" value="2" /> التصفية الموسمية</label>
-        <div class="nav-sides">
-          <button type="button" class="btn-side" onclick="document.getElementById('q3').className='q-box';document.getElementById('q2').className='q-box show';document.getElementById('cNote').innerText='';">السابق 3</button>
-          <button type="button" class="btn-side" onclick="document.getElementById('q3').className='q-box';document.getElementById('q4').className='q-box show';document.getElementById('cNote').innerText='';">التالي</button>
+        <div class="triple-row">
+          <button type="button" class="btn-blue" onclick="document.getElementById('q3').className='q-box';document.getElementById('q2').className='q-box show';document.getElementById('cNote').innerText='';">السابق 3</button>
+          <button type="button" class="btn-green" onclick="document.getElementById('cNote').innerText='تم تأكيد إجابة سؤال 3';">تأكيد</button>
+          <button type="button" class="btn-blue" onclick="document.getElementById('q3').className='q-box';document.getElementById('q4').className='q-box show';document.getElementById('cNote').innerText='';">التالي 4</button>
         </div>
       </div>
 
@@ -399,22 +447,22 @@
         <div class="q-title">4. (صح وغلط) في مرحلة النضج من دورة حياة المنتج تصل المبيعات إلى ذروتها.</div>
         <label class="opt-lbl"><input type="radio" name="q4o" value="0" /> صح</label>
         <label class="opt-lbl"><input type="radio" name="q4o" value="1" /> غلط</label>
-        <div class="nav-sides">
-          <button type="button" class="btn-side" onclick="document.getElementById('q4').className='q-box';document.getElementById('q3').className='q-box show';document.getElementById('cNote').innerText='';">السابق 4</button>
-          <button type="button" class="btn-side">النهاية</button>
+        <div class="triple-row">
+          <button type="button" class="btn-blue" onclick="document.getElementById('q4').className='q-box';document.getElementById('q3').className='q-box show';document.getElementById('cNote').innerText='';">السابق 4</button>
+          <button type="button" class="btn-green" onclick="document.getElementById('cNote').innerText='تم تأكيد إجابة سؤال 4';">تأكيد</button>
+          <button type="button" class="btn-blue">التالي 4</button>
         </div>
       </div>
 
-      <div id="cNote" style="text-align:center;color:#6ee7b7;font-size:0.84rem;min-height:20px;margin-top:8px;"></div>
+      <div id="cNote" style="text-align:center;color:#4ade80;font-size:0.84rem;min-height:20px;margin-top:8px;"></div>
 
-      <div class="center-actions">
-        <button type="button" class="btn-confirm" onclick="document.getElementById('cNote').innerText='تم تأكيد الإجابة';">تأكيد</button>
-        <button type="button" class="btn-finish" onclick="finishExamNow();">منتهي</button>
+      <div class="finish-wrap">
+        <button type="button" class="btn-red" onclick="finishExamNow();">منتهي</button>
       </div>
     </div>
   </main>
 
-  <!-- 4. بعد الانتهاء (مرة واحدة فقط) -->
+  <!-- 4. بعد الانتهاء -->
   <main class="container" id="scr-done" style="display:none;">
     <div class="dark-panel" style="text-align:center;">
       <div style="color:#1fb6e8;font-size:1.1rem;font-weight:bold;margin-bottom:8px;">تم إنهاء الامتحان</div>
@@ -448,33 +496,4 @@
   </main>
 
   <div class="user-strip" id="strip1">
-    <button type="button" class="logout-btn" onclick="var u=document.getElementById('uInp').value.trim();var p=document.getElementById('pInp').value.trim();if(!u||!p){document.getElementById('loginMsg').innerText='اكتب اسم المستخدم وكلمة المرور';return;}document.getElementById('loginMsg').innerText='';document.getElementById('uBadge').innerText='المستخدم: '+u;document.getElementById('uCodeShow').innerText=u;document.getElementById('menuBtn').style.visibility='visible';document.getElementById('strip1').style.display='none';document.getElementById('strip2').style.display='flex';document.getElementById('headerSub').style.display='none';document.getElementById('headerTitle').innerText='قائمة الاختبارات';document.getElementById('scr-login').style.display='none';document.getElementById('scr-list').style.display='block';">دخول</button>
-  </div>
-
-  <div class="user-strip" id="strip2" style="display:none;">
-    <div class="user-badge" id="uBadge">المستخدم:</div>
-    <button type="button" class="logout-btn" onclick="document.getElementById('menuBtn').style.visibility='hidden';document.getElementById('strip2').style.display='none';document.getElementById('strip1').style.display='flex';document.getElementById('scr-login').style.display='block';document.getElementById('scr-list').style.display='none';document.getElementById('scr-exam').style.display='none';document.getElementById('scr-user').style.display='none';document.getElementById('scr-pass').style.display='none';document.getElementById('scr-done').style.display='none';document.getElementById('headerSub').style.display='block';document.getElementById('headerTitle').innerHTML='المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية';">الخروج</button>
-  </div>
-
-  <div class="lang-bar">
-    <button type="button" class="lang-btn active" onclick="document.documentElement.dir='rtl';">AR</button>
-    <button type="button" class="lang-btn" onclick="document.documentElement.dir='ltr';">EN</button>
-  </div>
-  <footer class="footer-copy">
-    ver. 16.5.0 - Copyright © للحصول علي اسم المستخدم وكلمه المرور<br />
-    IT - وحده تكنولوجيا المعلومات بالمعهد العالي للعلوم الاداريه بجناكليس البحيرة<br />
-    Unit Exam Pass
-  </footer>
-
-  <script>
-    var leftSec = 1200;
-    var iv = null;
-    function startTimer20() {
-      if (iv) clearInterval(iv);
-      leftSec = 1200;
-      iv = setInterval(function () {
-        if (leftSec > 0) {
-          leftSec--;
-          var m = Math.floor(leftSec / 60);
-          var s = leftSec % 60;
-         
+    <button type="button" class="logout-btn" onclick="var u=document.getElementById('uInp').value.trim();var p=document.getElementById('pInp').value.trim();if(!u||!p){document.getElementById('loginMsg').innerText='اكتب اسم المستخدم وكلمة المرور';return;}document.getElementById('loginMsg').innerText='';document.getElementById('uBadge').innerText='المستخدم: '+u;document.getElementById('uCodeShow').innerText=u;document.getElementById('menuBtn').style.visibility='visible';document.getElementById('strip1').style.display='none';document.getElementById('strip2').style.display='flex';document.getElementById('headerSub').style.display='none';docum
