@@ -36,6 +36,8 @@
       margin: 14px auto;
       padding: 0 12px;
       flex: 1;
+      position: relative;
+      z-index: 20;
     }
     .card {
       background: #0e1417;
@@ -68,6 +70,7 @@
       font-size: 0.95rem;
       cursor: pointer;
       color: #ffffff;
+      touch-action: manipulation;
     }
     .btn-cyan { background: #1fb6e8; width: 100%; }
     .btn-blue { background: #1fb6e8; }
@@ -216,7 +219,7 @@
       <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
 
       <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
-      <button type="button" class="btn btn-cyan" onclick="loginNow()">دخول</button>
+      <button type="button" class="btn btn-cyan" id="loginBtn" onclick="loginNow()">دخول</button>
     </div>
   </main>
 
@@ -370,25 +373,6 @@
     var clockTimer = null;
     var currentUser = '';
 
-    function playBell(kind) {
-      try {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        var ctx = new Ctx();
-        var o = ctx.createOscillator();
-        var g = ctx.createGain();
-        o.type = 'sine';
-        o.frequency.value = kind === 'finish' ? 784 : (kind === 'confirm' ? 1244.51 : 1046.5);
-        g.gain.value = 0.08;
-        o.connect(g);
-        g.connect(ctx.destination);
-        o.start();
-        setTimeout(function () {
-          try { o.stop(); ctx.close(); } catch (e) {}
-        }, 140);
-      } catch (e) {}
-    }
-
     function storageKey(u) {
       return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + u.trim();
     }
@@ -471,11 +455,9 @@
       document.getElementById('bottomBar').style.display = 'flex';
       document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
       syncExamRowForUser(currentUser);
-      playBell('click');
     }
 
     function startQuizNow() {
-      playBell('click');
       if (hasTakenExam(currentUser)) {
         syncExamRowForUser(currentUser);
         return;
@@ -493,7 +475,6 @@
     }
 
     function prevQ() {
-      playBell('click');
       if (curIdx > 0) {
         curIdx--;
         renderQ();
@@ -504,13 +485,11 @@
       if (typeof picks[curIdx] !== 'number') {
         document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
       } else {
-        playBell('confirm');
         document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
       }
     }
 
     function nextQ() {
-      playBell('click');
       if (curIdx < questions.length - 1) {
         curIdx++;
         renderQ();
@@ -564,7 +543,6 @@
     }
 
     function finishQuiz() {
-      playBell('finish');
       if (clockTimer) clearInterval(clockTimer);
       var score = 0;
       var wrongNums = [];
@@ -600,7 +578,6 @@
     }
 
     function openDetailsView() {
-      playBell('click');
       var saved = getSavedScore(currentUser);
       document.getElementById('detUser').innerText = currentUser;
       document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
@@ -609,14 +586,21 @@
     }
 
     function backToExams() {
-      playBell('click');
       document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
       syncExamRowForUser(currentUser);
       showView('view-exams');
     }
 
     function logoutNow() {
-      playBell('click');
       if (clockTimer) clearInterval(clockTimer);
       currentUser = '';
-      document.getElementBy
+      document.getElementById('userInput').value = '';
+      document.getElementById('passInput').value = '';
+      document.getElementById('bottomBar').style.display = 'none';
+      document.getElementById('subHead').innerText = 'لا تملك حساب ؟ أنشئ حساب جديد.';
+      showView('view-login');
+    }
+  </script>
+</body>
+  </html>
+  
