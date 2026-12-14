@@ -79,8 +79,8 @@
     }
     .field-box {
       width: 100%;
-      background: #122933;
-      border: 1px solid #1e3f4d;
+      background: #0e1417;
+      border: 1px solid #3c5461;
       border-radius: 4px;
       padding: 10px 12px;
       color: #e6f4fa;
@@ -88,10 +88,7 @@
       outline: none;
       text-align: right;
     }
-    .field-box.login-inp {
-      background: #0e1417;
-      border: 1px solid #3c5461;
-    }
+    .field-box:focus { border-color: #1fb6e8; }
     .btn-cyan {
       width: 100%;
       background: #1fb6e8;
@@ -121,11 +118,18 @@
       border-bottom: 1px solid #22323a;
     }
     td {
-      padding: 12px 6px;
+      padding: 18px 8px;
       border-bottom: 1px solid #1b282e;
-      color: #1fb6e8;
-      line-height: 1.5;
+      color: #8fa4ad;
     }
+    .drawer-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 40;
+      display: none;
+    }
+    .drawer-bg.open { display: block; }
     .drawer {
       position: fixed;
       top: 0;
@@ -215,20 +219,21 @@
 </head>
 <body>
 
+  <div class="drawer-bg" id="drawerBg" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="drawer">
-    <button type="button" style="background:#173642;color:#4dd0ff;border:none;padding:5px 10px;float:left;cursor:pointer;" onclick="document.getElementById('drawer').classList.remove('open')">✕</button>
+    <button type="button" style="background:#173642;color:#4dd0ff;border:none;padding:5px 10px;float:left;cursor:pointer;" onclick="toggleDrawer(false)">✕</button>
     <div style="clear:both; padding-top:14px;">
-      <button type="button" class="drawer-item active" onclick="showScreen('list')">فهرس</button>
-      <button type="button" class="drawer-item" onclick="showScreen('user')">المستخدم</button>
-      <button type="button" class="drawer-item" onclick="showScreen('pass')">تعديل كلمة المرور</button>
+      <button type="button" class="drawer-item active" id="navList" onclick="showScreen('list')">فهرس</button>
+      <button type="button" class="drawer-item" id="navUser" onclick="showScreen('user')">المستخدم</button>
+      <button type="button" class="drawer-item" id="navPass" onclick="showScreen('pass')">تعديل كلمة المرور</button>
       <button type="button" class="drawer-item" onclick="logoutNow()">الخروج</button>
     </div>
   </aside>
 
   <header class="top-banner">
     <div class="top-row">
-      <button type="button" class="menu-btn" id="menuBtn" style="visibility:hidden;" onclick="document.getElementById('drawer').classList.add('open')">☰</button>
-      <div class="clock-txt" id="liveClock">2026-12-14 19:55:00</div>
+      <button type="button" class="menu-btn" id="menuBtn" style="visibility:hidden;" onclick="toggleDrawer(true)">☰</button>
+      <div class="clock-txt" id="liveClock"></div>
     </div>
     <h1 class="main-title" id="headerTitle">
       المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية
@@ -240,19 +245,20 @@
   <main class="container" id="scr-login">
     <div class="dark-panel">
       <div class="field-group">
-        <label class="field-label">اسم المستخدم</label>
-        <input type="text" id="uInp" class="field-box login-inp" value="250980" />
+        <label class="field-label" id="lblUser">اسم المستخدم</label>
+        <input type="text" id="uInp" class="field-box" placeholder="أدخل اسم المستخدم" autocomplete="off" />
       </div>
       <div class="field-group">
-        <label class="field-label">كلمة المرور</label>
-        <input type="password" id="pInp" class="field-box login-inp" value="12345678" />
+        <label class="field-label" id="lblPass">كلمة المرور</label>
+        <input type="password" id="pInp" class="field-box" placeholder="أدخل كلمة المرور" autocomplete="off" />
       </div>
-      <button type="button" class="btn-cyan" onclick="loginNow()">دخول</button>
+      <div id="loginErr" style="color:#f87171;font-size:0.84rem;margin-bottom:10px;text-align:center;"></div>
+      <button type="button" class="btn-cyan" id="btnLoginMain" onclick="loginNow()">دخول</button>
     </div>
     <div class="dark-panel" style="padding:10px;"></div>
   </main>
 
-  <!-- 2. شاشة قائمة الاختبارات -->
+  <!-- 2. شاشة قائمة الاختبارات (جاهزة لإضافة الامتحان لاحقاً) -->
   <main class="container" id="scr-list" style="display:none; max-width:900px;">
     <div class="table-wrap">
       <table>
@@ -265,76 +271,9 @@
             <th>الاجراء</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="examBody">
           <tr>
-            <td>منتصف الترم محاسبة تكاليف مستوي تاني</td>
-            <td>2026-11-18<br/>16:00:00</td>
-            <td>3026-11-19<br/>04:00:00</td>
-            <td>18.000<br/>/<br/>20.000<br/>(90%)</td>
-            <td>مكتمل</td>
-          </tr>
-          <tr>
-            <td>اختبار منتصف الفصل الدراسي الاول 2026-2027 مقرر تحليلات الاعمال</td>
-            <td>2026-11-16<br/>16:00:00</td>
-            <td>3026-11-17<br/>04:00:00</td>
-            <td>20.000<br/>/<br/>20.000<br/>(100%)</td>
-            <td>مكتمل</td>
-          </tr>
-          <tr>
-            <td>اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي الترم الاول 2026-2027</td>
-            <td>2026-11-14<br/>16:00:00</td>
-            <td>3026-11-15<br/>04:00:00</td>
-            <td>19.000<br/>/<br/>20.000<br/>(95%)</td>
-            <td>مكتمل</td>
-          </tr>
-          <tr>
-            <td>اختبار منتصف التيرم لمقرر إدارة اللوجستيات وسلاسل الإمداد_26-27م</td>
-            <td>2026-11-13<br/>16:00:00</td>
-            <td>3026-11-14<br/>04:00:00</td>
-            <td>14.000<br/>/<br/>20.000<br/>(70%)</td>
-            <td>مكتمل</td>
-          </tr>
-          <tr>
-            <td>اختبار منتصف الفصل الدراسي الاول لمقرر مباديء التسويق 2026-2027</td>
-            <td>2026-11-12<br/>16:00:00</td>
-            <td>3026-11-13<br/>04:00:00</td>
-            <td>16.000<br/>/<br/>20.000<br/>(80%)</td>
-            <td>مكتمل</td>
-          </tr>
-          <tr>
-            <td>كويز مقرر تحليلات الاعمال 1</td>
-            <td>2026-10-23<br/>17:35:00</td>
-            <td>3026-10-24<br/>04:00:00</td>
-            <td>9.500<br/>/<br/>10.000<br/>(95%)</td>
-            <td>مكتمل</td>
-          </tr>
-          <tr>
-            <td>كويز إدارة اللوجستيات وسلاسل الإمداد_25-26م</td>
-            <td>2026-10-22<br/>16:00:00</td>
-            <td>3026-10-23<br/>04:00:00</td>
-            <td>10.000<br/>/<br/>10.000<br/>(100%)</td>
-            <td>مكتمل</td>
-          </tr>
-          <tr>
-            <td>كويز 1 محاسبة تكاليف مستوي تاني</td>
-            <td>2026-10-22<br/>16:00:00</td>
-            <td>3026-10-23<br/>04:00:00</td>
-            <td>9.000<br/>/<br/>10.000<br/>(90%)</td>
-            <td>مكتمل</td>
-          </tr>
-          <tr>
-            <td>كويز (1) مبادئ الاقتصاد الجزئي المستوى الثاني 2026-2027</td>
-            <td>2026-10-21<br/>16:00:00</td>
-            <td>3026-10-22<br/>07:00:00</td>
-            <td>10.000<br/>/<br/>10.000<br/>(100%)</td>
-            <td>مكتمل</td>
-          </tr>
-          <tr>
-            <td>الكويز الاول مقرر مباديء التسويق المستوي الثاني 2026-2027</td>
-            <td>2026-10-21<br/>16:00:00</td>
-            <td>3026-10-22<br/>07:00:00</td>
-            <td>9.000<br/>/<br/>10.000<br/>(90%)</td>
-            <td>مكتمل</td>
+            <td colspan="5">لا توجد اختبارات متاحة حالياً</td>
           </tr>
         </tbody>
       </table>
@@ -344,9 +283,8 @@
   <!-- 3. شاشة المستخدم -->
   <main class="container" id="scr-user" style="display:none;">
     <div class="dark-panel">
-      <div style="margin-bottom:10px;">الاسم: <strong style="color:#1fb6e8;">محمود شحاته عزالدين غازي ابراهيم</strong></div>
-      <div style="margin-bottom:12px;">الكود: <strong style="color:#1fb6e8;" id="uCodeLbl">250980</strong></div>
-      <button type="button" style="background:none;border:none;color:#1fb6e8;cursor:pointer;" onclick="showScreen('pass')">• تعديل كلمة المرور</button>
+      <div style="margin-bottom:12px;">المستخدم: <strong style="color:#1fb6e8;" id="uCodeLbl"></strong></div>
+      <button type="button" style="background:none;border:none;color:#1fb6e8;cursor:pointer;font-size:0.9rem;" onclick="showScreen('pass')">• تعديل كلمة المرور</button>
     </div>
   </main>
 
@@ -355,33 +293,37 @@
     <div class="dark-panel">
       <div class="field-group">
         <label class="field-label">كلمة المرور الحالية</label>
-        <input type="password" class="field-box login-inp" />
+        <input type="password" id="oldP" class="field-box" />
       </div>
       <div class="field-group">
         <label class="field-label">كلمة المرور الجديدة</label>
-        <input type="password" class="field-box login-inp" />
+        <input type="password" id="newP1" class="field-box" />
+        <div style="text-align:left;font-size:0.76rem;color:#8fa4ad;margin-top:4px;">(لا يجب أن تقل عن ٨ حروف وارقام)</div>
       </div>
       <div class="field-group">
         <label class="field-label">كلمة المرور الجديدة (اعاده)</label>
-        <input type="password" class="field-box login-inp" />
+        <input type="password" id="newP2" class="field-box" />
       </div>
-      <button type="button" class="btn-cyan" onclick="document.getElementById('pDone').innerText='تم التحديث بنجاح'">تحديث</button>
-      <div id="pDone" style="color:#4ade80;margin-top:8px;text-align:center;"></div>
+      <button type="button" class="btn-cyan" onclick="updatePass()">تحديث</button>
+      <div id="pDone" style="color:#4ade80;margin-top:8px;text-align:center;font-size:0.85rem;"></div>
+    </div>
+    <div class="dark-panel" style="font-size:0.82rem;color:#9eb3bc;">
+      بهذا النموذج تستطيع تعديل كلمة المرور.
     </div>
   </main>
 
   <div class="user-strip" id="strip1">
-    <button type="button" class="logout-btn" onclick="loginNow()">دخول</button>
+    <button type="button" class="logout-btn" id="btnLoginSub" onclick="loginNow()">دخول</button>
   </div>
 
   <div class="user-strip" id="strip2" style="display:none;">
-    <div class="user-badge" id="uBadge">المستخدم: 250980</div>
+    <div class="user-badge" id="uBadge">المستخدم:</div>
     <button type="button" class="logout-btn" onclick="logoutNow()">الخروج</button>
   </div>
 
   <div class="lang-bar">
-    <button type="button" class="lang-btn active">AR</button>
-    <button type="button" class="lang-btn">EN</button>
+    <button type="button" class="lang-btn active" id="btnAR" onclick="setLang('ar')">AR</button>
+    <button type="button" class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
   </div>
   <footer class="footer-copy">
     ver. 16.5.0 - Copyright © للحصول علي اسم المستخدم وكلمه المرور<br />
@@ -390,8 +332,21 @@
   </footer>
 
   <script>
+    function toggleDrawer(open) {
+      document.getElementById('drawer').className = open ? 'drawer open' : 'drawer';
+      document.getElementById('drawerBg').className = open ? 'drawer-bg open' : 'drawer-bg';
+    }
+
     function loginNow() {
-      var code = document.getElementById('uInp').value || '250980';
+      var code = document.getElementById('uInp').value.trim();
+      var pass = document.getElementById('pInp').value.trim();
+      var err = document.getElementById('loginErr');
+
+      if (!code || !pass) {
+        err.innerText = 'من فضلك أدخل اسم المستخدم وكلمة المرور';
+        return;
+      }
+      err.innerText = '';
       document.getElementById('uBadge').innerText = 'المستخدم: ' + code;
       document.getElementById('uCodeLbl').innerText = code;
       document.getElementById('menuBtn').style.visibility = 'visible';
@@ -401,7 +356,9 @@
     }
 
     function logoutNow() {
-      document.getElementById('drawer').classList.remove('open');
+      toggleDrawer(false);
+      document.getElementById('uInp').value = '';
+      document.getElementById('pInp').value = '';
       document.getElementById('menuBtn').style.visibility = 'hidden';
       document.getElementById('strip2').style.display = 'none';
       document.getElementById('strip1').style.display = 'flex';
@@ -414,33 +371,74 @@
     }
 
     function showScreen(s) {
-      document.getElementById('drawer').classList.remove('open');
+      toggleDrawer(false);
       document.getElementById('headerSub').style.display = 'none';
       document.getElementById('scr-login').style.display = 'none';
       document.getElementById('scr-list').style.display = 'none';
       document.getElementById('scr-user').style.display = 'none';
       document.getElementById('scr-pass').style.display = 'none';
 
+      document.getElementById('navList').className = 'drawer-item';
+      document.getElementById('navUser').className = 'drawer-item';
+      document.getElementById('navPass').className = 'drawer-item';
+
       if (s === 'list') {
         document.getElementById('headerTitle').innerText = 'قائمة الاختبارات';
         document.getElementById('scr-list').style.display = 'block';
+        document.getElementById('navList').className = 'drawer-item active';
       } else if (s === 'user') {
         document.getElementById('headerTitle').innerText = 'المستخدم';
         document.getElementById('scr-user').style.display = 'block';
+        document.getElementById('navUser').className = 'drawer-item active';
       } else if (s === 'pass') {
         document.getElementById('headerTitle').innerText = 'تعديل كلمة المرور';
         document.getElementById('scr-pass').style.display = 'block';
+        document.getElementById('navPass').className = 'drawer-item active';
       }
     }
 
-    setInterval(function () {
+    function updatePass() {
+      var p1 = document.getElementById('newP1').value;
+      var p2 = document.getElementById('newP2').value;
+      var msg = document.getElementById('pDone');
+      if (p1.length < 8) {
+        msg.style.color = '#f87171';
+        msg.innerText = 'كلمة المرور يجب ألا تقل عن 8 حروف وأرقام';
+        return;
+      }
+      if (p1 !== p2) {
+        msg.style.color = '#f87171';
+        msg.innerText = 'كلمتا المرور غير متطابقتين';
+        return;
+      }
+      msg.style.color = '#4ade80';
+      msg.innerText = 'تم التحديث بنجاح';
+      document.getElementById('oldP').value = '';
+      document.getElementById('newP1').value = '';
+      document.getElementById('newP2').value = '';
+    }
+
+    function setLang(lang) {
+      var isAr = lang === 'ar';
+      document.getElementById('btnAR').className = isAr ? 'lang-btn active' : 'lang-btn';
+      document.getElementById('btnEN').className = !isAr ? 'lang-btn active' : 'lang-btn';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('lblUser').innerText = isAr ? 'اسم المستخدم' : 'Username';
+      document.getElementById('lblPass').innerText = isAr ? 'كلمة المرور' : 'Password';
+      document.getElementById('btnLoginMain').innerText = isAr ? 'دخول' : 'Login';
+      document.getElementById('btnLoginSub').innerText = isAr ? 'دخول' : 'Login';
+    }
+
+    function tick() {
       var d = new Date();
       var p = function (n) { return n < 10 ? '0' + n : n; };
       document.getElementById('liveClock').innerText =
         d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
         p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
-    }, 1000);
+    }
+    tick();
+    setInterval(tick, 1000);
   </script>
 </body>
-                              </html>
-              
+      </html>
+  
