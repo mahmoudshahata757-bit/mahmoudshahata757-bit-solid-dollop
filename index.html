@@ -284,6 +284,9 @@
 
   <script>
     (function () {
+      // غيّر رقم النسخة (1 -> 2 -> 3...) كل ما تجدد الامتحان ليفتح مرة واحدة للطلاب بالكود
+      var EXAM_VERSION = 1;
+
       var questions = [
         {
           q: '1. أي من التالي ليس من عناصر المزيج التسويقي التقليدي (4Ps)؟',
@@ -369,7 +372,7 @@
       var currentUser = '';
 
       function storageKey(u) {
-        return 'mkt_exam_lock_' + u;
+        return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + u;
       }
 
       function hasTakenExam(u) {
@@ -584,4 +587,4 @@
   </script>
 </body>
   </html>
-    
+        
