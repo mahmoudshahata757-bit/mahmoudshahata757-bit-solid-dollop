@@ -377,22 +377,31 @@
       }
 
       async function sbFetch(path, options) {
-        var opts = options || {};
-        opts.headers = Object.assign({
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
-        }, opts.headers || {});
-        var res = await fetch(SUPABASE_URL + '/rest/v1/' + path, opts);
-        if (!res.ok) throw new Error('SQL request failed');
-        return await res.json();
+        if (!hasSupabaseConfig()) return null;
+        var controller = new AbortController();
+        var timeoutId = setTimeout(function () { controller.abort(); }, 3000);
+        try {
+          var opts = options || {};
+          opts.signal = controller.signal;
+          opts.headers = Object.assign({
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=representation'
+          }, opts.headers || {});
+          var res = await fetch(SUPABASE_URL + '/rest/v1/' + path, opts);
+          clearTimeout(timeoutId);
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (e) {
+          clearTimeout(timeoutId);
+          return null;
+        }
       }
 
-      async function loadQuestionsFromDB() {
+      function syncBackgroundDB(u, p) {
         if (!hasSupabaseConfig()) return;
-        try {
-          var rows = await sbFetch('questions?exam_id=eq.' + EXAM_ID + '&order=question_order.asc');
+        sbFetch('questions?exam_id=eq.' + EXAM_ID + '&order=question_order.asc').then(function (rows) {
           if (Array.isArray(rows) && rows.length > 0) {
             questions = rows.map(function (r) {
               return {
@@ -402,43 +411,32 @@
               };
             });
           }
-        } catch (e) {}
+        });
+        sbFetch('users?on_conflict=student_code', {
+          method: 'POST',
+          headers: { 'Prefer': 'resolution=ignore-duplicates,return=representation' },
+          body: JSON.stringify({ student_code: u, password: p })
+        });
+        sbFetch('exam_attempts?student_code=eq.' + encodeURIComponent(u) + '&exam_id=eq.' + EXAM_ID + '&select=score,total_questions').then(function (rows) {
+          if (Array.isArray(rows) && rows.length > 0) {
+            saveLocalLock(u, rows[0].score);
+            applyRowStatus(true, rows[0].score);
+          }
+        });
       }
 
-      async function recordUserInDB(u, p) {
-        if (!hasSupabaseConfig()) return;
-        try {
-          await sbFetch('users?on_conflict=student_code', {
-            method: 'POST',
-            headers: { 'Prefer': 'resolution=ignore-duplicates,return=representation' },
-            body: JSON.stringify({ student_code: u, password: p })
-          });
-        } catch (e) {}
-      }
-
-      async function getAttemptFromDB(u) {
-        if (!hasSupabaseConfig() || !u) return null;
-        try {
-          var rows = await sbFetch('exam_attempts?student_code=eq.' + encodeURIComponent(u) + '&exam_id=eq.' + EXAM_ID + '&select=score,total_questions');
-          if (Array.isArray(rows) && rows.length > 0) return rows[0];
-        } catch (e) {}
-        return null;
-      }
-
-      async function saveAttemptToDB(u, score) {
+      function saveAttemptToDB(u, score) {
         if (!hasSupabaseConfig() || !u) return;
-        try {
-          await sbFetch('exam_attempts?on_conflict=student_code,exam_id', {
-            method: 'POST',
-            headers: { 'Prefer': 'resolution=ignore-duplicates,return=representation' },
-            body: JSON.stringify({
-              student_code: u,
-              exam_id: EXAM_ID,
-              score: score,
-              total_questions: questions.length
-            })
-          });
-        } catch (e) {}
+        sbFetch('exam_attempts?on_conflict=student_code,exam_id', {
+          method: 'POST',
+          headers: { 'Prefer': 'resolution=ignore-duplicates,return=representation' },
+          body: JSON.stringify({
+            student_code: u,
+            exam_id: EXAM_ID,
+            score: score,
+            total_questions: questions.length
+          })
+        });
       }
 
       function storageKey(u) {
@@ -496,16 +494,8 @@
         }
       }
 
-      async function syncExamRowForUser(u) {
-        var localTaken = hasTakenLocal(u);
-        var localScore = getSavedLocalScore(u);
-        applyRowStatus(localTaken, localScore);
-
-        var dbAttempt = await getAttemptFromDB(u);
-        if (dbAttempt) {
-          saveLocalLock(u, dbAttempt.score);
-          applyRowStatus(true, dbAttempt.score);
-        }
+      function syncExamRowForUser(u) {
+        applyRowStatus(hasTakenLocal(u), getSavedLocalScore(u));
       }
 
       function renderQ() {
@@ -588,18 +578,21 @@
           (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
       }
 
-      async function finishQuiz() {
+      function finishQuiz() {
         if (clockTimer) clearInterval(clockTimer);
         var score = 0;
         for (var i = 0; i < questions.length; i++) {
           if (picks[i] === questions[i].ans) score++;
         }
         saveLocalLock(currentUser, score);
-        await saveAttemptToDB(currentUser, score);
+        saveAttemptToDB(currentUser, score);
         applyRowStatus(true, score);
         document.getElementById('scoreTxt').innerText = 'درجتك: ' + score + ' من ' + questions.length;
         showView('view-done');
       }
 
-      async function openDetailsView() {
-        var saved = get
+      function openDetailsView() {
+        var saved = getSavedLocalScore(currentUser);
+        document.getElementById('detUser').innerText = currentUser;
+        document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
+        document.g
