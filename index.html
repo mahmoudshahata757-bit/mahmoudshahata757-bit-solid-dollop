@@ -216,7 +216,7 @@
       <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
 
       <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
-      <button type="button" class="btn btn-cyan" id="loginBtn">دخول</button>
+      <button type="button" class="btn btn-cyan" onclick="loginNow()">دخول</button>
     </div>
   </main>
 
@@ -234,11 +234,11 @@
         </thead>
         <tbody>
           <tr>
-            <td><span class="exam-link" id="examTitleLink">امتحان مبادئ التسويق</span></td>
+            <td><span class="exam-link" onclick="openDetailsView()">امتحان مبادئ التسويق</span></td>
             <td>2026-12-14<br />16:00:00</td>
             <td>2026-12-15<br />23:59:00</td>
             <td id="examState">متاح (مرة واحدة)</td>
-            <td><button type="button" class="btn btn-blue" id="startBtn">بدء</button></td>
+            <td><button type="button" class="btn btn-blue" id="startBtn" onclick="startQuizNow()">بدء</button></td>
           </tr>
         </tbody>
       </table>
@@ -259,7 +259,7 @@
       <div class="info-row">الدرجة:<div class="info-box" id="detScore"></div></div>
       <div class="info-row">يسمح بالاعاده:<div class="info-box" style="direction:rtl;text-align:right;">لا</div></div>
       <div style="text-align:center;margin-top:12px;">
-        <button type="button" class="btn btn-blue" id="backFromDetailsBtn">العودة لقائمة الاختبارات</button>
+        <button type="button" class="btn btn-blue" onclick="backToExams()">العودة لقائمة الاختبارات</button>
       </div>
     </div>
   </main>
@@ -269,13 +269,13 @@
       <div style="color:#1fb6e8;font-size:1.1rem;font-weight:bold;margin-bottom:8px;">تم إنهاء الامتحان</div>
       <div id="scoreTxt" style="font-size:1rem;margin-bottom:8px;"></div>
       <div style="color:#fda4af;font-size:0.84rem;margin-bottom:14px;">لا يمكن إعادة الامتحان مرة أخرى.</div>
-      <button type="button" class="btn btn-blue" id="backListBtn">العودة للقائمة</button>
+      <button type="button" class="btn btn-blue" onclick="backToExams()">العودة للقائمة</button>
     </div>
   </main>
 
   <div class="bottom-user-bar" id="bottomBar" style="display:none;">
-    <button type="button" class="user-chip" id="userChipBtn">المستخدم:</button>
-    <button type="button" class="exit-btn" id="logoutBtn">الخروج</button>
+    <button type="button" class="user-chip" id="userChipBtn" onclick="openDetailsView()">المستخدم:</button>
+    <button type="button" class="exit-btn" onclick="logoutNow()">الخروج</button>
   </div>
 
   <footer class="foot">
@@ -283,322 +283,340 @@
   </footer>
 
   <script>
-    (function () {
-      var EXAM_VERSION = 2;
-      var SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
+    var EXAM_VERSION = 2;
+    var SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
-      var questions = [
-        {
-          q: '1. أي من التالي ليس من عناصر المزيج التسويقي التقليدي (4Ps)؟',
-          opts: ['المنتج (Product)', 'السعر (Price)', 'الترويج (Promotion)', 'المحاسبة الضريبية'],
-          ans: 3
-        },
-        {
-          q: '2. يبدأ المفهوم التسويقي الحديث بـ:',
-          opts: ['تحديد حاجات ورغبات العملاء قبل الإنتاج', 'إنتاج السلعة أولاً ثم البحث عن مشترٍ', 'تخفيض تكاليف الصيانة فقط', 'التركيز على حجم الإنتاج الكبير'],
-          ans: 0
-        },
-        {
-          q: '3. تقسيم السوق الكلي إلى مجموعات متجانسة من المستهلكين يُسمى:',
-          opts: ['تجزئة السوق (Segmentation)', 'التسعير الإغراقي', 'التصفية الموسمية', 'التكامل الرأسي'],
-          ans: 0
-        },
-        {
-          q: '4. في أي مرحلة من مراحل دورة حياة المنتج تصل المبيعات إلى ذروتها وتشتد المنافسة؟',
-          opts: ['مرحلة النضج (Maturity)', 'مرحلة التقديم (Introduction)', 'مرحلة الفكرة', 'مرحلة الإعدام'],
-          ans: 0
-        },
-        {
-          q: '5. تعتمد قنوات التوزيع غير المباشرة على وجود:',
-          opts: ['وسطاء مثل تجار الجملة والتجزئة', 'البيع المباشر من المصنع للمستهلك فقط', 'إلغاء النقل والتخزين', 'التسعير المجاني'],
-          ans: 0
-        },
-        {
-          q: '6. استراتيجية التسعير التي تعتمد على وضع سعر مرتفع عند تقديم منتج جديد ومبتكر للسوق تُسمى:',
-          opts: ['كشط السوق (Price Skimming)', 'اختراق السوق (Penetration Pricing)', 'التسعير النفسي', 'الخصم التجاري'],
-          ans: 0
-        },
-        {
-          q: '7. أي من الأنشطة التالية يُعد من أدوات المزيج الترويجي؟',
-          opts: ['الإعلان وتنشيط المبيعات', 'تحديد رأس المال', 'إعداد الميزانية العمومية', 'حصر الأصول الثابتة'],
-          ans: 0
-        },
-        {
-          q: '8. المنفعة التي يحققها التسويق من خلال توفير المنتج في المكان المناسب للعميل هي:',
-          opts: ['المنفعة المكانية', 'المنفعة الشكلية', 'المنفعة الزمنية', 'المنفعة الحيازية'],
-          ans: 0
-        },
-        {
-          q: '9. المرحلة التي تبدأ فيها المبيعات في الارتفاع السريع وتظهر فيها الأرباح بعد تقديم المنتج للسوق هي:',
-          opts: ['مرحلة النمو (Growth)', 'مرحلة التدهور (Decline)', 'مرحلة التقديم (Introduction)', 'مرحلة التصفية'],
-          ans: 0
-        },
-        {
-          q: '10. تحليل البيئة الداخلية للشركة لتحديد نقاط القوة والضعف والبيئة الخارجية للفرص والتهديدات يُعرف بـ:',
-          opts: ['تحليل SWOT', 'نقطة التعادل', 'دورة التشغيل', 'الموازنة التقديرية'],
-          ans: 0
-        },
-        {
-          q: '11. اختيار شريحة أو أكثر من السوق لتوجيه الجهود التسويقية نحوها يُسمى:',
-          opts: ['الاستهداف (Targeting)', 'الاحتكار الطبيعي', 'الرقابة المالية', 'الجرد السنوي'],
-          ans: 0
-        },
-        {
-          q: '12. جمع وتسجيل وتحليل البيانات المتعلقة بالمشكلات والفرص التسويقية يُسمى:',
-          opts: ['بحوث التسويق', 'المراجعة الداخلية', 'محاسبة التكاليف', 'تخطيط الإنتاج'],
-          ans: 0
-        },
-        {
-          q: '13. أي من التالي يُعد من عوامل البيئة التسويقية الكلية (PESTEL)؟',
-          opts: ['الظروف الاقتصادية والقانونية', 'مخازن الشركة الداخلية', 'جدول ورديات العمال', 'سجل الحضور اليومي'],
-          ans: 0
-        },
-        {
-          q: '14. السلع الاستهلاكية التي يشتريها المستهلك بشكل متكرر وبأقل مجهود ومقارنة تُسمى:',
-          opts: ['السلع الميسرة (Convenience Goods)', 'سلع التسوق (Shopping Goods)', 'السلع الخاصة (Specialty Goods)', 'السلع الصناعية'],
-          ans: 0
-        },
-        {
-          q: '15. تحديد الصورة الذهنية المميزة للعلامة التجارية في ذهن العميل مقارنة بالمنافسين يُسمى:',
-          opts: ['التمركز الذهني (Positioning)', 'الخصم النقدي', 'الإفلاس التجاري', 'التقادم الفني'],
-          ans: 0
-        }
-      ];
-
-      var curIdx = 0;
-      var picks = [];
-      var secLeft = 1200;
-      var clockTimer = null;
-      var currentUser = '';
-      var bellCtx = null;
-
-      function unlockAudio() {
-        try {
-          var AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return null;
-          if (!bellCtx) bellCtx = new AudioCtx();
-          if (bellCtx.state === 'suspended') {
-            bellCtx.resume();
-          }
-          return bellCtx;
-        } catch (e) {
-          return null;
-        }
+    var questions = [
+      {
+        q: '1. أي من التالي ليس من عناصر المزيج التسويقي التقليدي (4Ps)؟',
+        opts: ['المنتج (Product)', 'السعر (Price)', 'الترويج (Promotion)', 'المحاسبة الضريبية'],
+        ans: 3
+      },
+      {
+        q: '2. يبدأ المفهوم التسويقي الحديث بـ:',
+        opts: ['تحديد حاجات ورغبات العملاء قبل الإنتاج', 'إنتاج السلعة أولاً ثم البحث عن مشترٍ', 'تخفيض تكاليف الصيانة فقط', 'التركيز على حجم الإنتاج الكبير'],
+        ans: 0
+      },
+      {
+        q: '3. تقسيم السوق الكلي إلى مجموعات متجانسة من المستهلكين يُسمى:',
+        opts: ['تجزئة السوق (Segmentation)', 'التسعير الإغراقي', 'التصفية الموسمية', 'التكامل الرأسي'],
+        ans: 0
+      },
+      {
+        q: '4. في أي مرحلة من مراحل دورة حياة المنتج تصل المبيعات إلى ذروتها وتشتد المنافسة؟',
+        opts: ['مرحلة النضج (Maturity)', 'مرحلة التقديم (Introduction)', 'مرحلة الفكرة', 'مرحلة الإعدام'],
+        ans: 0
+      },
+      {
+        q: '5. تعتمد قنوات التوزيع غير المباشرة على وجود:',
+        opts: ['وسطاء مثل تجار الجملة والتجزئة', 'البيع المباشر من المصنع للمستهلك فقط', 'إلغاء النقل والتخزين', 'التسعير المجاني'],
+        ans: 0
+      },
+      {
+        q: '6. استراتيجية التسعير التي تعتمد على وضع سعر مرتفع عند تقديم منتج جديد ومبتكر للسوق تُسمى:',
+        opts: ['كشط السوق (Price Skimming)', 'اختراق السوق (Penetration Pricing)', 'التسعير النفسي', 'الخصم التجاري'],
+        ans: 0
+      },
+      {
+        q: '7. أي من الأنشطة التالية يُعد من أدوات المزيج الترويجي؟',
+        opts: ['الإعلان وتنشيط المبيعات', 'تحديد رأس المال', 'إعداد الميزانية العمومية', 'حصر الأصول الثابتة'],
+        ans: 0
+      },
+      {
+        q: '8. المنفعة التي يحققها التسويق من خلال توفير المنتج في المكان المناسب للعميل هي:',
+        opts: ['المنفعة المكانية', 'المنفعة الشكلية', 'المنفعة الزمنية', 'المنفعة الحيازية'],
+        ans: 0
+      },
+      {
+        q: '9. المرحلة التي تبدأ فيها المبيعات في الارتفاع السريع وتظهر فيها الأرباح بعد تقديم المنتج للسوق هي:',
+        opts: ['مرحلة النمو (Growth)', 'مرحلة التدهور (Decline)', 'مرحلة التقديم (Introduction)', 'مرحلة التصفية'],
+        ans: 0
+      },
+      {
+        q: '10. تحليل البيئة الداخلية للشركة لتحديد نقاط القوة والضعف والبيئة الخارجية للفرص والتهديدات يُعرف بـ:',
+        opts: ['تحليل SWOT', 'نقطة التعادل', 'دورة التشغيل', 'الموازنة التقديرية'],
+        ans: 0
+      },
+      {
+        q: '11. اختيار شريحة أو أكثر من السوق لتوجيه الجهود التسويقية نحوها يُسمى:',
+        opts: ['الاستهداف (Targeting)', 'الاحتكار الطبيعي', 'الرقابة المالية', 'الجرد السنوي'],
+        ans: 0
+      },
+      {
+        q: '12. جمع وتسجيل وتحليل البيانات المتعلقة بالمشكلات والفرص التسويقية يُسمى:',
+        opts: ['بحوث التسويق', 'المراجعة الداخلية', 'محاسبة التكاليف', 'تخطيط الإنتاج'],
+        ans: 0
+      },
+      {
+        q: '13. أي من التالي يُعد من عوامل البيئة التسويقية الكلية (PESTEL)؟',
+        opts: ['الظروف الاقتصادية والقانونية', 'مخازن الشركة الداخلية', 'جدول ورديات العمال', 'سجل الحضور اليومي'],
+        ans: 0
+      },
+      {
+        q: '14. السلع الاستهلاكية التي يشتريها المستهلك بشكل متكرر وبأقل مجهود ومقارنة تُسمى:',
+        opts: ['السلع الميسرة (Convenience Goods)', 'سلع التسوق (Shopping Goods)', 'السلع الخاصة (Specialty Goods)', 'السلع الصناعية'],
+        ans: 0
+      },
+      {
+        q: '15. تحديد الصورة الذهنية المميزة للعلامة التجارية في ذهن العميل مقارنة بالمنافسين يُسمى:',
+        opts: ['التمركز الذهني (Positioning)', 'الخصم النقدي', 'الإفلاس التجاري', 'التقادم الفني'],
+        ans: 0
       }
+    ];
 
-      document.addEventListener('pointerdown', unlockAudio, { passive: true });
-      document.addEventListener('touchstart', unlockAudio, { passive: true });
+    var curIdx = 0;
+    var picks = [];
+    var secLeft = 1200;
+    var clockTimer = null;
+    var currentUser = '';
 
-      function bell(type) {
-        try {
-          var ctx = unlockAudio();
-          if (!ctx) return;
-          var freqs = (type === 'finish') ? [880, 1174.66] : (type === 'confirm' ? [1244.51, 1567.98] : [1174.66]);
-          var baseTime = ctx.currentTime + 0.01;
-          for (var i = 0; i < freqs.length; i++) {
-            var osc = ctx.createOscillator();
-            var gain = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freqs[i], baseTime + i * 0.11);
+    function playBell(kind) {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        var ctx = new Ctx();
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = kind === 'finish' ? 784 : (kind === 'confirm' ? 1244.51 : 1046.5);
+        g.gain.value = 0.08;
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start();
+        setTimeout(function () {
+          try { o.stop(); ctx.close(); } catch (e) {}
+        }, 140);
+      } catch (e) {}
+    }
 
-            gain.gain.setValueAtTime(0.001, baseTime + i * 0.11);
-            gain.gain.exponentialRampToValueAtTime(0.22, baseTime + i * 0.11 + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, baseTime + i * 0.11 + 0.32);
+    function storageKey(u) {
+      return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + u.trim();
+    }
 
-            osc.connect(gain);
-            gain.connect(ctx.destination);
+    function hasTakenExam(u) {
+      if (!u) return false;
+      var k = storageKey(u);
+      try { if (localStorage.getItem(k) !== null) return true; } catch (e) {}
+      try { if (sessionStorage.getItem(k) !== null) return true; } catch (e) {}
+      return false;
+    }
 
-            osc.start(baseTime + i * 0.11);
-            osc.stop(baseTime + i * 0.11 + 0.34);
-          }
-        } catch (e) {}
-      }
+    function getSavedScore(u) {
+      if (!u) return null;
+      var k = storageKey(u);
+      try { var v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+      try { var s = sessionStorage.getItem(k); if (s !== null) return s; } catch (e) {}
+      return null;
+    }
 
-      function storageKey(u) {
-        return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + u.trim();
-      }
+    function saveExamLock(u, score) {
+      if (!u) return;
+      var k = storageKey(u);
+      try { localStorage.setItem(k, String(score)); } catch (e) {}
+      try { sessionStorage.setItem(k, String(score)); } catch (e) {}
+    }
 
-      function hasTakenExam(u) {
-        if (!u) return false;
-        var k = storageKey(u);
-        try { if (localStorage.getItem(k) !== null) return true; } catch (e) {}
-        try { if (sessionStorage.getItem(k) !== null) return true; } catch (e) {}
-        return false;
-      }
-
-      function getSavedScore(u) {
-        if (!u) return null;
-        var k = storageKey(u);
-        try { var v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
-        try { var s = sessionStorage.getItem(k); if (s !== null) return s; } catch (e) {}
-        return null;
-      }
-
-      function saveExamLock(u, score) {
-        if (!u) return;
-        var k = storageKey(u);
-        try { localStorage.setItem(k, String(score)); } catch (e) {}
-        try { sessionStorage.setItem(k, String(score)); } catch (e) {}
-      }
-
-      function sendResultToSheet(payload) {
-        try {
-          fetch(SHEET_WEBAPP_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-        } catch (e) {}
-      }
-
-      function showView(id) {
-        ['view-login', 'view-exams', 'view-quiz', 'view-details', 'view-done'].forEach(function (v) {
-          document.getElementById(v).style.display = (v === id) ? 'block' : 'none';
+    function sendResultToSheet(payload) {
+      try {
+        fetch(SHEET_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
         });
+      } catch (e) {}
+    }
+
+    function showView(id) {
+      document.getElementById('view-login').style.display = (id === 'view-login') ? 'block' : 'none';
+      document.getElementById('view-exams').style.display = (id === 'view-exams') ? 'block' : 'none';
+      document.getElementById('view-quiz').style.display = (id === 'view-quiz') ? 'block' : 'none';
+      document.getElementById('view-details').style.display = (id === 'view-details') ? 'block' : 'none';
+      document.getElementById('view-done').style.display = (id === 'view-done') ? 'block' : 'none';
+    }
+
+    function syncExamRowForUser(u) {
+      var sb = document.getElementById('startBtn');
+      var st = document.getElementById('examState');
+      if (hasTakenExam(u)) {
+        var saved = getSavedScore(u);
+        st.innerText = 'مكتمل (' + (saved !== null ? saved : 0) + '/' + questions.length + ')';
+        sb.disabled = true;
+        sb.innerText = 'مغلق';
+        sb.style.background = '#4b5563';
+        sb.style.cursor = 'not-allowed';
+      } else {
+        st.innerText = 'متاح (مرة واحدة)';
+        sb.disabled = false;
+        sb.innerText = 'بدء';
+        sb.style.background = '#1fb6e8';
+        sb.style.cursor = 'pointer';
+      }
+    }
+
+    function loginNow() {
+      var u = (document.getElementById('userInput').value || '').trim();
+      var p = (document.getElementById('passInput').value || '').trim();
+      var err = document.getElementById('errBox');
+
+      if (!u || !p) {
+        err.innerText = 'من فضلك أدخل كود الطالب وكلمة المرور أولاً';
+        return;
       }
 
-      function syncExamRowForUser(u) {
-        var sb = document.getElementById('startBtn');
-        var st = document.getElementById('examState');
-        if (hasTakenExam(u)) {
-          var saved = getSavedScore(u);
-          st.innerText = 'مكتمل (' + (saved !== null ? saved : 0) + '/' + questions.length + ')';
-          sb.disabled = true;
-          sb.innerText = 'مغلق';
-          sb.style.background = '#4b5563';
-          sb.style.cursor = 'not-allowed';
-        } else {
-          st.innerText = 'متاح (مرة واحدة)';
-          sb.disabled = false;
-          sb.innerText = 'بدء';
-          sb.style.background = '#1fb6e8';
-          sb.style.cursor = 'pointer';
-        }
-      }
+      err.innerText = '';
+      currentUser = u;
+      showView('view-exams');
+      document.getElementById('userChipBtn').innerText = 'المستخدم: ' + u;
+      document.getElementById('bottomBar').style.display = 'flex';
+      document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
+      syncExamRowForUser(currentUser);
+      playBell('click');
+    }
 
-      function renderQ() {
-        var item = questions[curIdx];
-        var nextLabel = (curIdx < questions.length - 1) ? ('التالي ' + (curIdx + 2)) : 'النهاية';
-        var html = '<div class="q-text">' + item.q + '</div>';
-
-        for (var i = 0; i < item.opts.length; i++) {
-          var checked = (picks[curIdx] === i) ? 'checked' : '';
-          html += '<label class="opt"><input type="radio" name="ansOpt" value="' + i + '" ' + checked + ' /><span>' + item.opts[i] + '</span></label>';
-        }
-
-        html += '<div id="confirmMsg" class="note"></div>';
-        html += '<div class="mid-triple-row">' +
-          '<button type="button" class="btn btn-blue" id="prevQBtn">السابق ' + (curIdx + 1) + '</button>' +
-          '<button type="button" class="btn btn-green" id="confirmQBtn">تأكيد</button>' +
-          '<button type="button" class="btn btn-blue" id="nextQBtn">' + nextLabel + '</button>' +
-        '</div>';
-        html += '<div class="finish-under-mid">' +
-          '<button type="button" class="btn btn-red" id="finishQBtn">منتهي</button>' +
-        '</div>';
-
-        document.getElementById('qCard').innerHTML = html;
-
-        var radios = document.getElementsByName('ansOpt');
-        for (var r = 0; r < radios.length; r++) {
-          radios[r].addEventListener('change', function () {
-            bell('click');
-            picks[curIdx] = parseInt(this.value, 10);
-          });
-        }
-
-        document.getElementById('prevQBtn').addEventListener('click', function () {
-          bell('click');
-          if (curIdx > 0) {
-            curIdx--;
-            renderQ();
-          }
-        });
-
-        document.getElementById('confirmQBtn').addEventListener('click', function () {
-          var chosen = null;
-          for (var k = 0; k < radios.length; k++) {
-            if (radios[k].checked) chosen = parseInt(radios[k].value, 10);
-          }
-          if (chosen === null) {
-            document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
-          } else {
-            bell('confirm');
-            picks[curIdx] = chosen;
-            document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
-          }
-        });
-
-        document.getElementById('nextQBtn').addEventListener('click', function () {
-          bell('click');
-          if (curIdx < questions.length - 1) {
-            curIdx++;
-            renderQ();
-          }
-        });
-
-        document.getElementById('finishQBtn').addEventListener('click', finishQuiz);
-      }
-
-      function startTimer() {
-        if (clockTimer) clearInterval(clockTimer);
-        secLeft = 1200;
-        updateTimer();
-        clockTimer = setInterval(function () {
-          if (secLeft > 0) {
-            secLeft--;
-            updateTimer();
-          } else {
-            finishQuiz();
-          }
-        }, 1000);
-      }
-
-      function updateTimer() {
-        var m = Math.floor(secLeft / 60);
-        var s = secLeft % 60;
-        document.getElementById('timerTxt').innerText =
-          (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-      }
-
-      function finishQuiz() {
-        bell('finish');
-        if (clockTimer) clearInterval(clockTimer);
-        var score = 0;
-        var wrongNums = [];
-        var wrongLines = [];
-
-        for (var i = 0; i < questions.length; i++) {
-          if (picks[i] === questions[i].ans) {
-            score++;
-          } else {
-            wrongNums.push(i + 1);
-            var chosenText = (typeof picks[i] === 'number' && questions[i].opts[picks[i]])
-              ? questions[i].opts[picks[i]]
-              : 'لم يُجب';
-            var rightText = questions[i].opts[questions[i].ans];
-            wrongLines.push('س' + (i + 1) + ': [' + chosenText + '] مقابل [' + rightText + ']');
-          }
-        }
-
-        saveExamLock(currentUser, score);
+    function startQuizNow() {
+      playBell('click');
+      if (hasTakenExam(currentUser)) {
         syncExamRowForUser(currentUser);
-        document.getElementById('scoreTxt').innerText = 'درجتك: ' + score + ' من ' + questions.length;
+        return;
+      }
+      curIdx = 0;
+      picks = [];
+      document.getElementById('subHead').innerText = 'امتحان مبادئ التسويق';
+      showView('view-quiz');
+      renderQ();
+      startTimer();
+    }
 
-        sendResultToSheet({
-          version: EXAM_VERSION,
-          studentCode: currentUser,
-          scoreText: score + ' / ' + questions.length,
-          wrongCount: wrongNums.length,
-          wrongNumbers: wrongNums.length ? wrongNums.join('، ') : 'لا يوجد',
-          wrongDetails: wrongLines.length ? wrongLines.join(' | ') : 'إجابات كاملة صحيحة'
-        });
+    function pickOption(val) {
+      picks[curIdx] = val;
+    }
 
-        showView('view-done');
+    function prevQ() {
+      playBell('click');
+      if (curIdx > 0) {
+        curIdx--;
+        renderQ();
+      }
+    }
+
+    function confirmQ() {
+      if (typeof picks[curIdx] !== 'number') {
+        document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
+      } else {
+        playBell('confirm');
+        document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
+      }
+    }
+
+    function nextQ() {
+      playBell('click');
+      if (curIdx < questions.length - 1) {
+        curIdx++;
+        renderQ();
+      }
+    }
+
+    function renderQ() {
+      var item = questions[curIdx];
+      var nextLabel = (curIdx < questions.length - 1) ? ('التالي ' + (curIdx + 2)) : 'النهاية';
+      var html = '<div class="q-text">' + item.q + '</div>';
+
+      for (var i = 0; i < item.opts.length; i++) {
+        var checked = (picks[curIdx] === i) ? 'checked' : '';
+        html += '<label class="opt" onclick="pickOption(' + i + ')">' +
+          '<input type="radio" name="ansOpt" value="' + i + '" ' + checked + ' onchange="pickOption(' + i + ')" />' +
+          '<span>' + item.opts[i] + '</span></label>';
       }
 
-      function openDetailsView() {
-        bell('click');
-        var saved = getSavedScore(currentUser);
-        document.getElementById('detUser').innerText = currentUser;
-        document.getElementById('detScore').inn
+      html += '<div id="confirmMsg" class="note"></div>';
+      html += '<div class="mid-triple-row">' +
+        '<button type="button" class="btn btn-blue" onclick="prevQ()">السابق ' + (curIdx + 1) + '</button>' +
+        '<button type="button" class="btn btn-green" onclick="confirmQ()">تأكيد</button>' +
+        '<button type="button" class="btn btn-blue" onclick="nextQ()">' + nextLabel + '</button>' +
+      '</div>';
+      html += '<div class="finish-under-mid">' +
+        '<button type="button" class="btn btn-red" onclick="finishQuiz()">منتهي</button>' +
+      '</div>';
+
+      document.getElementById('qCard').innerHTML = html;
+    }
+
+    function startTimer() {
+      if (clockTimer) clearInterval(clockTimer);
+      secLeft = 1200;
+      updateTimer();
+      clockTimer = setInterval(function () {
+        if (secLeft > 0) {
+          secLeft--;
+          updateTimer();
+        } else {
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimer() {
+      var m = Math.floor(secLeft / 60);
+      var s = secLeft % 60;
+      document.getElementById('timerTxt').innerText =
+        (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function finishQuiz() {
+      playBell('finish');
+      if (clockTimer) clearInterval(clockTimer);
+      var score = 0;
+      var wrongNums = [];
+      var wrongLines = [];
+
+      for (var i = 0; i < questions.length; i++) {
+        if (picks[i] === questions[i].ans) {
+          score++;
+        } else {
+          wrongNums.push(i + 1);
+          var chosenText = (typeof picks[i] === 'number' && questions[i].opts[picks[i]])
+            ? questions[i].opts[picks[i]]
+            : 'لم يُجب';
+          var rightText = questions[i].opts[questions[i].ans];
+          wrongLines.push('س' + (i + 1) + ': [' + chosenText + '] مقابل [' + rightText + ']');
+        }
+      }
+
+      saveExamLock(currentUser, score);
+      syncExamRowForUser(currentUser);
+      document.getElementById('scoreTxt').innerText = 'درجتك: ' + score + ' من ' + questions.length;
+
+      sendResultToSheet({
+        version: EXAM_VERSION,
+        studentCode: currentUser,
+        scoreText: score + ' / ' + questions.length,
+        wrongCount: wrongNums.length,
+        wrongNumbers: wrongNums.length ? wrongNums.join('، ') : 'لا يوجد',
+        wrongDetails: wrongLines.length ? wrongLines.join(' | ') : 'إجابات كاملة صحيحة'
+      });
+
+      showView('view-done');
+    }
+
+    function openDetailsView() {
+      playBell('click');
+      var saved = getSavedScore(currentUser);
+      document.getElementById('detUser').innerText = currentUser;
+      document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
+      document.getElementById('subHead').innerText = 'تفاصيل الاختبار والنتيجة';
+      showView('view-details');
+    }
+
+    function backToExams() {
+      playBell('click');
+      document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
+      syncExamRowForUser(currentUser);
+      showView('view-exams');
+    }
+
+    function logoutNow() {
+      playBell('click');
+      if (clockTimer) clearInterval(clockTimer);
+      currentUser = '';
+      document.getElementBy
