@@ -1,532 +1,85 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المعهد العالي للعلوم الادارية بجناكليس - منصة الاختبارات الالكترونية</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #172126;
-      color: #e6f4fa;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    .top-bar {
-      background: #1fb6e8;
-      color: #0b1b24;
-      padding: 14px;
-      text-align: center;
-    }
-    .top-bar h1 {
-      font-size: 1.25rem;
-      color: #ffffff;
-      line-height: 1.6;
-      margin-bottom: 4px;
-    }
-    .top-bar p {
-      font-size: 0.82rem;
-      color: #e6f8ff;
-    }
-    .wrap {
-      width: 100%;
-      max-width: 820px;
-      margin: 14px auto;
-      padding: 0 12px;
-      flex: 1;
-    }
-    .card {
-      background: #0e1417;
-      border: 1px solid #22323a;
-      border-radius: 6px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .lbl {
-      display: block;
-      font-size: 0.88rem;
-      color: #b7c9d1;
-      margin-bottom: 6px;
-    }
-    .inp {
-      width: 100%;
-      background: #131d22;
-      border: 1px solid #3c5461;
-      border-radius: 4px;
-      padding: 10px 12px;
-      color: #ffffff;
-      font-size: 0.92rem;
-      margin-bottom: 12px;
-    }
-    .btn {
-      border: none;
-      border-radius: 4px;
-      padding: 10px 12px;
-      font-weight: bold;
-      font-size: 0.88rem;
-      cursor: pointer;
-      color: #ffffff;
-    }
-    .btn-cyan { background: #1fb6e8; width: 100%; }
-    .btn-blue { background: #1fb6e8; }
-    .btn-green { background: #16a34a; }
-    .btn-red { background: #dc2626; width: 170px; }
+-- إنشاء قاعدة البيانات
+CREATE DATABASE IF NOT EXISTS janaklees_exams
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: center;
-      font-size: 0.82rem;
-    }
-    th {
-      background: #090d10;
-      padding: 11px 6px;
-      border-bottom: 1px solid #22323a;
-      color: #cbd9df;
-    }
-    td {
-      padding: 12px 6px;
-      border-bottom: 1px solid #1b282e;
-      line-height: 1.5;
-    }
-    .exam-link {
-      color: #1fb6e8;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: underline;
-    }
+USE janaklees_exams;
 
-    .timer-box {
-      text-align: left;
-      margin-bottom: 10px;
-    }
-    .timer-badge {
-      display: inline-block;
-      background: #122933;
-      border: 1px solid #1fb6e8;
-      color: #7ee0ff;
-      padding: 6px 14px;
-      border-radius: 4px;
-      font-weight: bold;
-      direction: ltr;
-    }
-    .q-text {
-      font-size: 1rem;
-      font-weight: bold;
-      margin-bottom: 12px;
-      line-height: 1.6;
-    }
-    .opt {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #141e24;
-      border: 1px solid #283a44;
-      border-radius: 4px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
+-- 1. جدول الطلاب / المستخدمين
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_code VARCHAR(50) NOT NULL UNIQUE,   -- كود الطالب (مثل 250980)
+  full_name VARCHAR(150) NOT NULL,            -- اسم الطالب
+  password_hash VARCHAR(255) NOT NULL,        -- كلمة المرور المشفرة
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
-    .mid-triple-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .finish-under-mid {
-      display: flex;
-      justify-content: center;
-      margin-top: 10px;
-    }
-    .note {
-      text-align: center;
-      color: #4ade80;
-      font-size: 0.85rem;
-      min-height: 22px;
-      margin-top: 8px;
-    }
-    .info-row {
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-    }
-    .info-box {
-      background: #122933;
-      border: 1px solid #1e3f4d;
-      padding: 9px 12px;
-      border-radius: 4px;
-      text-align: left;
-      direction: ltr;
-      margin-top: 4px;
-      color: #e6f4fa;
-    }
+-- 2. جدول الاختبارات (المواد)
+CREATE TABLE exams (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,                -- اسم الاختبار (امتحان مبادئ التسويق)
+  start_time DATETIME NOT NULL,               -- من
+  end_time DATETIME NOT NULL,                 -- إلى
+  duration_minutes INT NOT NULL DEFAULT 20,   -- مدة الامتحان بالدقائق
+  allow_retake TINYINT(1) NOT NULL DEFAULT 0  -- 0 = لا يسمح بالإعادة
+);
 
-    .bottom-user-bar {
-      background: #d8dee0;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-top: auto;
-    }
-    .user-chip {
-      background: #e9eded;
-      border: 1px solid #7a8b91;
-      color: #1d2b30;
-      padding: 7px 14px;
-      font-size: 0.86rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .exit-btn {
-      background: #9e5874;
-      color: #ffffff;
-      border: none;
-      padding: 7px 16px;
-      font-size: 0.86rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .foot {
-      background: #679c99;
-      color: #0e2423;
-      text-align: center;
-      padding: 10px;
-      font-size: 0.8rem;
-      font-weight: bold;
-    }
-  </style>
-</head>
-<body>
+-- 3. جدول الأسئلة
+CREATE TABLE questions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  exam_id INT NOT NULL,
+  question_order INT NOT NULL,
+  question_type ENUM('mcq', 'tf') NOT NULL,   -- mcq = اختر، tf = صح وغلط
+  question_text TEXT NOT NULL,
+  option_1 VARCHAR(255) NOT NULL,
+  option_2 VARCHAR(255) NOT NULL,
+  option_3 VARCHAR(255) NULL,
+  option_4 VARCHAR(255) NULL,
+  correct_option TINYINT NOT NULL,            -- رقم الإجابة الصحيحة (1 أو 2 أو 3 أو 4)
+  FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE
+);
 
-  <header class="top-bar">
-    <h1 id="mainHead">المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية</h1>
-    <p id="subHead">لا تملك حساب ؟ أنشئ حساب جديد.</p>
-  </header>
+-- 4. جدول محاولات ونتائج الطلاب (يمنع الإعادة نهائياً)
+CREATE TABLE exam_attempts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  exam_id INT NOT NULL,
+  started_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  finished_at DATETIME NULL,
+  score INT NOT NULL DEFAULT 0,
+  total_questions INT NOT NULL DEFAULT 15,
+  status ENUM('in_progress', 'completed') NOT NULL DEFAULT 'completed',
+  UNIQUE KEY unique_user_exam (user_id, exam_id), -- قفل مركزي: ممنوع لنفس الطالب يدخل نفس الامتحان مرتين
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (exam_id) REFERENCES exams(id) ON DELETE CASCADE
+);
 
-  <main class="wrap" id="view-login">
-    <div class="card">
-      <label class="lbl">اسم المستخدم</label>
-      <input type="text" id="userInput" class="inp" placeholder="أدخل اسم المستخدم" />
+-- 5. جدول إجابات الطالب التفصيلية لكل سؤال
+CREATE TABLE student_answers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  attempt_id INT NOT NULL,
+  question_id INT NOT NULL,
+  selected_option TINYINT NULL,
+  is_confirmed TINYINT(1) NOT NULL DEFAULT 0,
+  is_correct TINYINT(1) NOT NULL DEFAULT 0,
+  FOREIGN KEY (attempt_id) REFERENCES exam_attempts(id) ON DELETE CASCADE,
+  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
+);
 
-      <label class="lbl">كلمة المرور</label>
-      <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
+-- ==========================================
+-- بيانات مبدئية جاهزة للتجربة
+-- ==========================================
 
-      <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
-      <button type="button" class="btn btn-cyan" id="loginBtn">دخول</button>
-    </div>
-  </main>
+-- إضافة امتحان مبادئ التسويق
+INSERT INTO exams (id, title, start_time, end_time, duration_minutes, allow_retake)
+VALUES (1, 'امتحان مبادئ التسويق', '2026-12-14 16:00:00', '2026-12-15 23:59:00', 20, 0);
 
-  <main class="wrap" id="view-exams" style="display:none;">
-    <div class="card" style="padding:0;overflow-x:auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>الاختبار</th>
-            <th>من</th>
-            <th>إلى</th>
-            <th>الحالة</th>
-            <th>الإجراء</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="exam-link" id="examTitleLink">امتحان مبادئ التسويق</span></td>
-            <td>2026-12-14<br />16:00:00</td>
-            <td>2026-12-15<br />23:59:00</td>
-            <td id="examState">متاح (مرة واحدة)</td>
-            <td><button type="button" class="btn btn-blue" id="startBtn">بدء</button></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </main>
+-- إضافة طالب تجريبي
+INSERT INTO users (student_code, full_name, password_hash)
+VALUES ('250980', 'محمود شحاته', '123456');
 
-  <main class="wrap" id="view-quiz" style="display:none;">
-    <div class="timer-box">
-      <span class="timer-badge" id="timerTxt">20:00</span>
-    </div>
-    <div class="card" id="qCard"></div>
-  </main>
-
-  <main class="wrap" id="view-details" style="display:none;">
-    <div class="card">
-      <div class="info-row">المستخدم:<div class="info-box" id="detUser"></div></div>
-      <div class="info-row">الاختبار:<div class="info-box" style="direction:rtl;text-align:right;">امتحان مبادئ التسويق</div></div>
-      <div class="info-row">الدرجة:<div class="info-box" id="detScore"></div></div>
-      <div class="info-row">يسمح بالاعاده:<div class="info-box" style="direction:rtl;text-align:right;">لا</div></div>
-      <div style="text-align:center;margin-top:12px;">
-        <button type="button" class="btn btn-blue" id="backFromDetailsBtn">العودة لقائمة الاختبارات</button>
-      </div>
-    </div>
-  </main>
-
-  <main class="wrap" id="view-done" style="display:none;">
-    <div class="card" style="text-align:center;">
-      <div style="color:#1fb6e8;font-size:1.1rem;font-weight:bold;margin-bottom:8px;">تم إنهاء الامتحان</div>
-      <div id="scoreTxt" style="font-size:1rem;margin-bottom:8px;"></div>
-      <div style="color:#fda4af;font-size:0.84rem;margin-bottom:14px;">لا يمكن إعادة الامتحان مرة أخرى.</div>
-      <button type="button" class="btn btn-blue" id="backListBtn">العودة للقائمة</button>
-    </div>
-  </main>
-
-  <div class="bottom-user-bar" id="bottomBar" style="display:none;">
-    <button type="button" class="user-chip" id="userChipBtn">المستخدم:</button>
-    <button type="button" class="exit-btn" id="logoutBtn">الخروج</button>
-  </div>
-
-  <footer class="foot">
-    منصة الاختبارات الإلكترونية — المعهد العالي للعلوم الإدارية بجناكليس
-  </footer>
-
-  <script>
-    (function () {
-      var questions = [
-        {
-          q: '1. (اختر) أي من التالي ليس من عناصر المزيج التسويقي (4Ps)؟',
-          opts: ['المنتج (Product)', 'السعر (Price)', 'الترويج (Promotion)', 'المحاسبة الضريبية'],
-          ans: 3
-        },
-        {
-          q: '2. (صح وغلط) يبدأ التسويق الحديث بدراسة احتياجات العملاء قبل الإنتاج.',
-          opts: ['صح', 'غلط'],
-          ans: 0
-        },
-        {
-          q: '3. (اختر) تقسيم السوق إلى قطاعات متجانسة لخدمة كل شريحة يُسمى:',
-          opts: ['تجزئة السوق (Segmentation)', 'التسعير الإغراقي', 'التصفية الموسمية'],
-          ans: 0
-        },
-        {
-          q: '4. (صح وغلط) في مرحلة النضج من دورة حياة المنتج تصل المبيعات إلى ذروتها.',
-          opts: ['صح', 'غلط'],
-          ans: 0
-        }
-      ];
-
-      var curIdx = 0;
-      var picks = [];
-      var secLeft = 1200;
-      var clockTimer = null;
-      var currentUser = '';
-
-      function storageKey(u) {
-        return 'mkt_exam_lock_' + u;
-      }
-
-      function hasTakenExam(u) {
-        if (!u) return false;
-        try {
-          if (localStorage.getItem(storageKey(u)) !== null) return true;
-        } catch (e) {}
-        try {
-          if (sessionStorage.getItem(storageKey(u)) !== null) return true;
-        } catch (e) {}
-        return false;
-      }
-
-      function getSavedScore(u) {
-        if (!u) return null;
-        try {
-          var v = localStorage.getItem(storageKey(u));
-          if (v !== null) return v;
-        } catch (e) {}
-        try {
-          var s = sessionStorage.getItem(storageKey(u));
-          if (s !== null) return s;
-        } catch (e) {}
-        return null;
-      }
-
-      function saveExamLock(u, score) {
-        if (!u) return;
-        try { localStorage.setItem(storageKey(u), String(score)); } catch (e) {}
-        try { sessionStorage.setItem(storageKey(u), String(score)); } catch (e) {}
-      }
-
-      function showView(id) {
-        ['view-login', 'view-exams', 'view-quiz', 'view-details', 'view-done'].forEach(function (v) {
-          document.getElementById(v).style.display = (v === id) ? 'block' : 'none';
-        });
-      }
-
-      function syncExamRowForUser(u) {
-        var sb = document.getElementById('startBtn');
-        var st = document.getElementById('examState');
-        if (hasTakenExam(u)) {
-          var saved = getSavedScore(u);
-          st.innerText = 'مكتمل (' + (saved !== null ? saved : 0) + '/' + questions.length + ')';
-          sb.disabled = true;
-          sb.innerText = 'مغلق';
-          sb.style.background = '#4b5563';
-          sb.style.cursor = 'not-allowed';
-        } else {
-          st.innerText = 'متاح (مرة واحدة)';
-          sb.disabled = false;
-          sb.innerText = 'بدء';
-          sb.style.background = '#1fb6e8';
-          sb.style.cursor = 'pointer';
-        }
-      }
-
-      function renderQ() {
-        var item = questions[curIdx];
-        var nextLabel = (curIdx < questions.length - 1) ? ('التالي ' + (curIdx + 2)) : 'النهاية';
-        var html = '<div class="q-text">' + item.q + '</div>';
-
-        for (var i = 0; i < item.opts.length; i++) {
-          var checked = (picks[curIdx] === i) ? 'checked' : '';
-          html += '<label class="opt"><input type="radio" name="ansOpt" value="' + i + '" ' + checked + ' /><span>' + item.opts[i] + '</span></label>';
-        }
-
-        html += '<div id="confirmMsg" class="note"></div>';
-        html += '<div class="mid-triple-row">' +
-          '<button type="button" class="btn btn-blue" id="prevQBtn">السابق ' + (curIdx + 1) + '</button>' +
-          '<button type="button" class="btn btn-green" id="confirmQBtn">تأكيد</button>' +
-          '<button type="button" class="btn btn-blue" id="nextQBtn">' + nextLabel + '</button>' +
-        '</div>';
-        html += '<div class="finish-under-mid">' +
-          '<button type="button" class="btn btn-red" id="finishQBtn">منتهي</button>' +
-        '</div>';
-
-        document.getElementById('qCard').innerHTML = html;
-
-        var radios = document.getElementsByName('ansOpt');
-        for (var r = 0; r < radios.length; r++) {
-          radios[r].addEventListener('change', function () {
-            picks[curIdx] = parseInt(this.value, 10);
-          });
-        }
-
-        document.getElementById('prevQBtn').addEventListener('click', function () {
-          if (curIdx > 0) {
-            curIdx--;
-            renderQ();
-          }
-        });
-
-        document.getElementById('confirmQBtn').addEventListener('click', function () {
-          var chosen = null;
-          for (var k = 0; k < radios.length; k++) {
-            if (radios[k].checked) chosen = parseInt(radios[k].value, 10);
-          }
-          if (chosen === null) {
-            document.getElementById('confirmMsg').innerText = 'اختر إجابة أولاً';
-          } else {
-            picks[curIdx] = chosen;
-            document.getElementById('confirmMsg').innerText = 'تم تأكيد إجابة السؤال ' + (curIdx + 1);
-          }
-        });
-
-        document.getElementById('nextQBtn').addEventListener('click', function () {
-          if (curIdx < questions.length - 1) {
-            curIdx++;
-            renderQ();
-          }
-        });
-
-        document.getElementById('finishQBtn').addEventListener('click', finishQuiz);
-      }
-
-      function startTimer() {
-        if (clockTimer) clearInterval(clockTimer);
-        secLeft = 1200;
-        updateTimer();
-        clockTimer = setInterval(function () {
-          if (secLeft > 0) {
-            secLeft--;
-            updateTimer();
-          } else {
-            finishQuiz();
-          }
-        }, 1000);
-      }
-
-      function updateTimer() {
-        var m = Math.floor(secLeft / 60);
-        var s = secLeft % 60;
-        document.getElementById('timerTxt').innerText =
-          (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-      }
-
-      function finishQuiz() {
-        if (clockTimer) clearInterval(clockTimer);
-        var score = 0;
-        for (var i = 0; i < questions.length; i++) {
-          if (picks[i] === questions[i].ans) score++;
-        }
-        saveExamLock(currentUser, score);
-        syncExamRowForUser(currentUser);
-        document.getElementById('scoreTxt').innerText = 'درجتك: ' + score + ' من ' + questions.length;
-        showView('view-done');
-      }
-
-      function openDetailsView() {
-        var saved = getSavedScore(currentUser);
-        document.getElementById('detUser').innerText = currentUser;
-        document.getElementById('detScore').innerText = (saved !== null ? saved : 0) + ' / ' + questions.length;
-        document.getElementById('subHead').innerText = 'تفاصيل الاختبار والنتيجة';
-        showView('view-details');
-      }
-
-      document.getElementById('loginBtn').addEventListener('click', function () {
-        var u = document.getElementById('userInput').value.trim();
-        var p = document.getElementById('passInput').value.trim();
-        if (!u || !p) {
-          document.getElementById('errBox').innerText = 'من فضلك اكتب اسم المستخدم وكلمة المرور';
-          return;
-        }
-        document.getElementById('errBox').innerText = '';
-        currentUser = u;
-        document.getElementById('userChipBtn').innerText = 'المستخدم: ' + u;
-        document.getElementById('bottomBar').style.display = 'flex';
-        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
-        syncExamRowForUser(currentUser);
-        showView('view-exams');
-      });
-
-      document.getElementById('startBtn').addEventListener('click', function () {
-        if (this.disabled || hasTakenExam(currentUser)) {
-          syncExamRowForUser(currentUser);
-          return;
-        }
-        curIdx = 0;
-        picks = [];
-        document.getElementById('subHead').innerText = 'امتحان مبادئ التسويق';
-        showView('view-quiz');
-        renderQ();
-        startTimer();
-      });
-
-      document.getElementById('examTitleLink').addEventListener('click', openDetailsView);
-      document.getElementById('userChipBtn').addEventListener('click', openDetailsView);
-
-      document.getElementById('backFromDetailsBtn').addEventListener('click', function () {
-        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
-        syncExamRowForUser(currentUser);
-        showView('view-exams');
-      });
-
-      document.getElementById('backListBtn').addEventListener('click', function () {
-        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
-        syncExamRowForUser(currentUser);
-        showView('view-exams');
-      });
-
-      document.getElementById('logoutBtn').addEventListener('click', function () {
-        if (clockTimer) clearInterval(clockTimer);
-        currentUser = '';
-        document.getElementById('userInput').value = '';
-        document.getElementById('passInput').value = '';
-        document.getElementById('bottomBar').style.display = 'none';
-        document.getElementById('subHead').innerText = 'لا تملك حساب ؟ أنشئ حساب جديد.';
-        showView('view-login');
-      });
-    })();
-  </script>
-</body>
-  </html>
-        
+-- إضافة أول سؤالين كمثال
+INSERT INTO questions (exam_id, question_order, question_type, question_text, option_1, option_2, option_3, option_4, correct_option)
+VALUES
+(1, 1, 'mcq', 'أي من التالي ليس من عناصر المزيج التسويقي (4Ps)؟', 'المنتج (Product)', 'السعر (Price)', 'الترويج (Promotion)', 'المحاسبة الضريبية', 4),
+(1, 2, 'tf', 'يبدأ التسويق الحديث بدراسة احتياجات العملاء قبل الإنتاج.', 'صح', 'غلط', NULL, NULL, 1);
