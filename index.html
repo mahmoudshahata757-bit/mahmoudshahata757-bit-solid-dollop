@@ -45,7 +45,7 @@
     .main-title {
       text-align: center;
       color: #f3fbff;
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: bold;
       line-height: 1.55;
       margin: 6px 0;
@@ -57,7 +57,7 @@
     }
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 14px 12px;
       flex: 1;
@@ -118,10 +118,179 @@
       border-bottom: 1px solid #22323a;
     }
     td {
-      padding: 18px 8px;
+      padding: 14px 8px;
       border-bottom: 1px solid #1b282e;
-      color: #8fa4ad;
+      color: #d7e3e8;
+      line-height: 1.5;
     }
+    .start-btn {
+      background: #1fb6e8;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 14px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .locked-tag {
+      display: inline-block;
+      background: #2a1822;
+      color: #fda4af;
+      border: 1px solid #9e5874;
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+
+    /* شاشة الامتحان */
+    .exam-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .exam-timer {
+      background: #122933;
+      border: 1px solid #1fb6e8;
+      color: #7ee0ff;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      direction: ltr;
+    }
+    .q-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-num-btn {
+      min-width: 34px;
+      height: 32px;
+      background: #141e23;
+      color: #b7c9d1;
+      border: 1px solid #2c404a;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .q-num-btn.current {
+      background: #1fb6e8;
+      color: #fff;
+      border-color: #1fb6e8;
+    }
+    .q-num-btn.confirmed {
+      background: #143b2c;
+      color: #6ee7b7;
+      border-color: #10b981;
+    }
+    .q-type-badge {
+      display: inline-block;
+      background: #142b36;
+      color: #4dd0ff;
+      border: 1px solid #1e4b5e;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .q-text {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #f3fbff;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+    .opt-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #131c21;
+      border: 1px solid #24353d;
+      border-radius: 4px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      color: #e6f4fa;
+      font-size: 0.9rem;
+    }
+    .opt-item.selected {
+      background: #123140;
+      border-color: #1fb6e8;
+      color: #ffffff;
+      font-weight: bold;
+    }
+    .status-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #6ee7b7;
+      min-height: 20px;
+      margin: 8px 0;
+    }
+
+    /* أزرار التحكم السفلى: السابق (يمين) + رقم السؤال، التالي (شمال)، تأكيد (نص)، منتهي (نص تحته) */
+    .nav-sides {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-prev {
+      background: #1e2f37;
+      color: #e6f4fa;
+      border: 1px solid #3c5461;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-next {
+      background: #1e2f37;
+      color: #e6f4fa;
+      border: 1px solid #3c5461;
+      border-radius: 4px;
+      padding: 10px 18px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .center-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn-confirm {
+      width: 180px;
+      background: #1fb6e8;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-finish {
+      width: 180px;
+      background: #9e5874;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
     .drawer-bg {
       position: fixed;
       inset: 0;
@@ -241,6 +410,7 @@
     <div class="sub-title" id="headerSub">لا تملك حساب ؟ أنشئ حساب جديد.</div>
   </header>
 
+  <!-- 1. تسجيل الدخول -->
   <main class="container" id="scr-login">
     <div class="dark-panel">
       <div class="field-group">
@@ -257,27 +427,60 @@
     <div class="dark-panel" style="padding:10px;"></div>
   </main>
 
+  <!-- 2. قائمة الاختبارات -->
   <main class="container" id="scr-list" style="display:none; max-width:900px;">
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>الاختبار</th>
-            <th>من</th>
-            <th>إلى</th>
+            <th>المدة</th>
             <th>الحالة</th>
             <th>الاجراء</th>
           </tr>
         </thead>
-        <tbody id="examBody">
-          <tr>
-            <td colspan="5">لا توجد اختبارات متاحة حالياً</td>
-          </tr>
-        </tbody>
+        <tbody id="examBody"></tbody>
       </table>
     </div>
   </main>
 
+  <!-- 3. شاشة الامتحان -->
+  <main class="container" id="scr-exam" style="display:none;">
+    <div class="exam-top">
+      <div class="exam-timer" id="examTimer">20:00</div>
+    </div>
+
+    <div class="q-strip" id="qStrip"></div>
+
+    <div class="dark-panel">
+      <div class="q-type-badge" id="qTypeBadge"></div>
+      <div class="q-text" id="qText"></div>
+      <div id="qOptions"></div>
+      <div class="status-note" id="confirmNote"></div>
+
+      <div class="nav-sides">
+        <button type="button" class="btn-prev" id="btnPrev" onclick="prevQ()">السابق 1</button>
+        <button type="button" class="btn-next" id="btnNext" onclick="nextQ()">التالي</button>
+      </div>
+
+      <div class="center-actions">
+        <button type="button" class="btn-confirm" onclick="confirmAnswer()">تأكيد</button>
+        <button type="button" class="btn-finish" onclick="finishExam()">منتهي</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 4. نتيجة الامتحان بعد الانتهاء -->
+  <main class="container" id="scr-result" style="display:none;">
+    <div class="dark-panel" style="text-align:center;">
+      <div style="color:#1fb6e8;font-size:1.15rem;font-weight:bold;margin-bottom:10px;">تم إنهاء الامتحان بنجاح</div>
+      <div id="resSummary" style="font-size:1rem;margin-bottom:10px;color:#fff;"></div>
+      <div style="color:#fda4af;font-size:0.84rem;margin-bottom:16px;">هذا الامتحان يُسمح بأدائه مرة واحدة فقط ولا يمكن إعادته.</div>
+      <button type="button" class="btn-cyan" style="max-width:220px;" onclick="showScreen('list')">العودة لقائمة الاختبارات</button>
+    </div>
+  </main>
+
+  <!-- 5. المستخدم -->
   <main class="container" id="scr-user" style="display:none;">
     <div class="dark-panel">
       <div style="margin-bottom:12px;">المستخدم: <strong style="color:#1fb6e8;" id="uCodeLbl"></strong></div>
@@ -285,6 +488,7 @@
     </div>
   </main>
 
+  <!-- 6. تعديل كلمة المرور -->
   <main class="container" id="scr-pass" style="display:none;">
     <div class="dark-panel">
       <div class="field-group">
@@ -302,9 +506,6 @@
       </div>
       <button type="button" class="btn-cyan" onclick="updatePass()">تحديث</button>
       <div id="pDone" style="color:#4ade80;margin-top:8px;text-align:center;font-size:0.85rem;"></div>
-    </div>
-    <div class="dark-panel" style="font-size:0.82rem;color:#9eb3bc;">
-      بهذا النموذج تستطيع تعديل كلمة المرور.
     </div>
   </main>
 
@@ -328,113 +529,148 @@
   </footer>
 
   <script>
-    function toggleDrawer(open) {
-      document.getElementById('drawer').className = open ? 'drawer open' : 'drawer';
-      document.getElementById('drawerBg').className = open ? 'drawer-bg open' : 'drawer-bg';
+    var marketingQuestions = [
+      {
+        type: 'اختيار من متعدد',
+        q: '1. تشمل عناصر المزيج التسويقي التقليدي (4Ps) كلا مما يلي ما عدا:',
+        opts: ['المنتج (Product)', 'السعر (Price)', 'الترويج (Promotion)', 'المحاسبة الضريبية (Tax Accounting)'],
+        ans: 3
+      },
+      {
+        type: 'صح وغلط',
+        q: '2. يبدأ المفهوم التسويقي الحديث بدراسة احتياجات ورغبات العملاء قبل إنتاج السلعة.',
+        opts: ['صح', 'غلط'],
+        ans: 0
+      },
+      {
+        type: 'اختيار من متعدد',
+        q: '3. تقسيم السوق الكلي إلى قطاعات متجانسة لتقديم عرض مناسب لكل شريحة يُسمى:',
+        opts: ['تجزئة السوق (Segmentation)', 'التسعير الإغراقي', 'المراجعة الداخلية', 'التصفية الموسمية'],
+        ans: 0
+      },
+      {
+        type: 'صح وغلط',
+        q: '4. في مرحلة النضج من دورة حياة المنتج تصل المبيعات إلى ذروتها وتشتد المنافسة.',
+        opts: ['صح', 'غلط'],
+        ans: 0
+      },
+      {
+        type: 'اختيار من متعدد',
+        q: '5. تعتمد قنوات التوزيع غير المباشرة على وجود:',
+        opts: ['وسطاء مثل تجار الجملة والتجزئة', 'البيع المباشر من المصنع للمستهلك فقط', 'إلغاء النقل والتخزين', 'التسعير المجاني'],
+        ans: 0
+      },
+      {
+        type: 'صح وغلط',
+        q: '6. التسعير القائم على القيمة المدركة يركز على تقدير العميل لمنفعة المنتج أكثر من التكلفة فقط.',
+        opts: ['صح', 'غلط'],
+        ans: 0
+      },
+      {
+        type: 'اختيار من متعدد',
+        q: '7. أي من الأنشطة التالية يُعد من أدوات المزيج الترويجي؟',
+        opts: ['الإعلان وتنشيط المبيعات', 'تحديد رأس المال', 'إعداد الميزانية العمومية', 'حصر الأصول الثابتة'],
+        ans: 0
+      },
+      {
+        type: 'صح وغلط',
+        q: '8. الميزة التنافسية تعني تقديم قيمة متميزة للعميل يصعب على المنافسين مجاراتها بسهولة.',
+        opts: ['صح', 'غلط'],
+        ans: 0
+      }
+    ];
+
+    var currentUser = '';
+    var curQ = 0;
+    var selectedAns = [];
+    var confirmedAns = [];
+    var examSeconds = 1200; // 20 دقيقة
+    var timerId = null;
+
+    function isAttemptCompleted(userCode) {
+      return localStorage.getItem('mkt_exam_done_' + userCode) !== null;
     }
 
-    function loginNow() {
-      var code = document.getElementById('uInp').value.trim();
-      var pass = document.getElementById('pInp').value.trim();
-      var err = document.getElementById('loginErr');
+    function getSavedScore(userCode) {
+      return localStorage.getItem('mkt_exam_done_' + userCode);
+    }
 
-      if (!code || !pass) {
-        err.innerText = 'من فضلك أدخل اسم المستخدم وكلمة المرور';
+    function renderExamsList() {
+      var doneScore = getSavedScore(currentUser);
+      var html = '<tr>' +
+        '<td style="color:#1fb6e8;font-weight:bold;">امتحان مبادئ التسويق</td>' +
+        '<td>20 دقيقة</td>';
+
+      if (doneScore !== null) {
+        html += '<td>مكتمل (' + doneScore + ' / ' + marketingQuestions.length + ')</td>' +
+                '<td><span class="locked-tag">تم الأداء (مرة واحدة فقط)</span></td>';
+      } else {
+        html += '<td>لم يبدأ بعد</td>' +
+                '<td><button type="button" class="start-btn" onclick="startMarketingExam()">بدء</button></td>';
+      }
+      html += '</tr>';
+      document.getElementById('examBody').innerHTML = html;
+    }
+
+    function startMarketingExam() {
+      if (isAttemptCompleted(currentUser)) {
+        renderExamsList();
         return;
       }
-      err.innerText = '';
-      document.getElementById('uBadge').innerText = 'المستخدم: ' + code;
-      document.getElementById('uCodeLbl').innerText = code;
-      document.getElementById('menuBtn').style.visibility = 'visible';
-      document.getElementById('strip1').style.display = 'none';
-      document.getElementById('strip2').style.display = 'flex';
-      showScreen('list');
-    }
-
-    function logoutNow() {
-      toggleDrawer(false);
-      document.getElementById('uInp').value = '';
-      document.getElementById('pInp').value = '';
-      document.getElementById('menuBtn').style.visibility = 'hidden';
-      document.getElementById('strip2').style.display = 'none';
-      document.getElementById('strip1').style.display = 'flex';
-      document.getElementById('headerTitle').innerHTML = 'المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية';
-      document.getElementById('headerSub').style.display = 'block';
-      document.getElementById('scr-login').style.display = 'block';
-      document.getElementById('scr-list').style.display = 'none';
-      document.getElementById('scr-user').style.display = 'none';
-      document.getElementById('scr-pass').style.display = 'none';
-    }
-
-    function showScreen(s) {
-      toggleDrawer(false);
+      curQ = 0;
+      selectedAns = [];
+      confirmedAns = [];
+      examSeconds = 1200;
+      document.getElementById('confirmNote').innerText = '';
+      hideAllScreens();
       document.getElementById('headerSub').style.display = 'none';
-      document.getElementById('scr-login').style.display = 'none';
-      document.getElementById('scr-list').style.display = 'none';
-      document.getElementById('scr-user').style.display = 'none';
-      document.getElementById('scr-pass').style.display = 'none';
+      document.getElementById('headerTitle').innerText = 'امتحان مبادئ التسويق';
+      document.getElementById('scr-exam').style.display = 'block';
+      renderQuestion();
+      startExamTimer();
+    }
 
-      document.getElementById('navList').className = 'drawer-item';
-      document.getElementById('navUser').className = 'drawer-item';
-      document.getElementById('navPass').className = 'drawer-item';
+    function startExamTimer() {
+      if (timerId) clearInterval(timerId);
+      updateTimerText();
+      timerId = setInterval(function () {
+        if (examSeconds > 0) {
+          examSeconds--;
+          updateTimerText();
+        } else {
+          finishExam();
+        }
+      }, 1000);
+    }
 
-      if (s === 'list') {
-        document.getElementById('headerTitle').innerText = 'قائمة الاختبارات';
-        document.getElementById('scr-list').style.display = 'block';
-        document.getElementById('navList').className = 'drawer-item active';
-      } else if (s === 'user') {
-        document.getElementById('headerTitle').innerText = 'المستخدم';
-        document.getElementById('scr-user').style.display = 'block';
-        document.getElementById('navUser').className = 'drawer-item active';
-      } else if (s === 'pass') {
-        document.getElementById('headerTitle').innerText = 'تعديل كلمة المرور';
-        document.getElementById('scr-pass').style.display = 'block';
-        document.getElementById('navPass').className = 'drawer-item active';
+    function updateTimerText() {
+      var mins = Math.floor(examSeconds / 60);
+      var secs = examSeconds % 60;
+      document.getElementById('examTimer').innerText =
+        (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+    }
+
+    function renderQuestion() {
+      var qObj = marketingQuestions[curQ];
+      document.getElementById('qTypeBadge').innerText = qObj.type;
+      document.getElementById('qText').innerText = qObj.q;
+
+      // زر السابق على اليمين وبداخله رقم السؤال الحالي
+      document.getElementById('btnPrev').innerText = 'السابق ' + (curQ + 1);
+
+      // شريط أرقام الأسئلة
+      var stripHtml = '';
+      for (var i = 0; i < marketingQuestions.length; i++) {
+        var cls = 'q-num-btn';
+        if (i === curQ) cls += ' current';
+        else if (confirmedAns[i] !== undefined) cls += ' confirmed';
+        stripHtml += '<button type="button" class="' + cls + '" onclick="jumpQ(' + i + ')">' + (i + 1) + '</button>';
       }
-    }
+      document.getElementById('qStrip').innerHTML = stripHtml;
 
-    function updatePass() {
-      var p1 = document.getElementById('newP1').value;
-      var p2 = document.getElementById('newP2').value;
-      var msg = document.getElementById('pDone');
-      if (p1.length < 8) {
-        msg.style.color = '#f87171';
-        msg.innerText = 'كلمة المرور يجب ألا تقل عن 8 حروف وأرقام';
-        return;
-      }
-      if (p1 !== p2) {
-        msg.style.color = '#f87171';
-        msg.innerText = 'كلمتا المرور غير متطابقتين';
-        return;
-      }
-      msg.style.color = '#4ade80';
-      msg.innerText = 'تم التحديث بنجاح';
-      document.getElementById('oldP').value = '';
-      document.getElementById('newP1').value = '';
-      document.getElementById('newP2').value = '';
-    }
-
-    function setLang(lang) {
-      var isAr = lang === 'ar';
-      document.getElementById('btnAR').className = isAr ? 'lang-btn active' : 'lang-btn';
-      document.getElementById('btnEN').className = !isAr ? 'lang-btn active' : 'lang-btn';
-      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-      document.getElementById('lblUser').innerText = isAr ? 'اسم المستخدم' : 'Username';
-      document.getElementById('lblPass').innerText = isAr ? 'كلمة المرور' : 'Password';
-      document.getElementById('btnLoginMain').innerText = isAr ? 'دخول' : 'Login';
-      document.getElementById('btnLoginSub').innerText = isAr ? 'دخول' : 'Login';
-    }
-
-    function tick() {
-      var d = new Date();
-      var p = function (n) { return n < 10 ? '0' + n : n; };
-      document.getElementById('liveClock').innerText =
-        d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
-        p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
-    }
-    tick();
-    setInterval(tick, 1000);
-  </script>
-</body>
-  </html>
-  
+      // الاختيارات
+      var optsHtml = '';
+      for (var j = 0; j < qObj.opts.length; j++) {
+        var isSel = selectedAns[curQ] === j;
+        optsHtml += '<div class="opt-item ' + (isSel ? 'selected' : '') + '" onclick="chooseOpt(' + j + ')">' +
+          '<span>'
