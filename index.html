@@ -1,1 +1,672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المعهد العالي للعلوم الادارية بجناكليس - منصة الاختبارات الالكترونية</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      background: #172126;
+      color: #d7e3e8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
+    /* الهيدر الأزرق العلوي */
+    .top-banner {
+      background: #1fb6e8;
+      color: #0b1b24;
+      padding: 12px 14px 20px;
+      position: relative;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .menu-btn {
+      width: 36px;
+      height: 32px;
+      background: #18a5d6;
+      border: 1px solid #138cb8;
+      border-radius: 4px;
+      color: #0c2330;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .clock-txt {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #0b2430;
+      direction: ltr;
+    }
+    .main-title {
+      text-align: center;
+      color: #f3fbff;
+      font-size: 1.35rem;
+      font-weight: bold;
+      line-height: 1.55;
+      margin: 6px 0;
+    }
+    .sub-title {
+      text-align: center;
+      color: #e0f6ff;
+      font-size: 0.82rem;
+    }
+
+    /* المحتوى الرئيسي */
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 12px;
+      flex: 1;
+    }
+
+    /* البطاقات الداكنة */
+    .dark-panel {
+      background: #0e1417;
+      border: 1px solid #1e2c33;
+      border-radius: 4px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      color: #b7c9d1;
+      margin-bottom: 6px;
+    }
+    .field-box {
+      width: 100%;
+      background: #122933;
+      border: 1px solid #1e3f4d;
+      border-radius: 4px;
+      padding: 10px 12px;
+      color: #e6f4fa;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .field-box.login-inp {
+      background: #0e1417;
+      border: 1px solid #3c5461;
+    }
+    .field-box:focus {
+      border-color: #1fb6e8;
+    }
+
+    .btn-cyan {
+      width: 100%;
+      background: #1fb6e8;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 11px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-cyan.small {
+      width: auto;
+      padding: 8px 18px;
+      font-size: 0.88rem;
+    }
+
+    /* جدول قائمة الاختبارات */
+    .table-wrap {
+      background: #0e1417;
+      border: 1px solid #1f2e35;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+    th {
+      background: #0b1013;
+      color: #cbd9df;
+      padding: 11px 6px;
+      border-bottom: 1px solid #22323a;
+      font-weight: bold;
+    }
+    td {
+      padding: 12px 6px;
+      border-bottom: 1px solid #1b282e;
+      color: #1fb6e8;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+    tr:hover td {
+      background: #131c21;
+    }
+    .exam-link {
+      color: #1fb6e8;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+    .act-pill {
+      background: #173440;
+      color: #7ee0ff;
+      border: 1px solid #1fb6e8;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-block;
+      margin: 2px 0;
+    }
+
+    /* القائمة الجانبية */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 40;
+      display: none;
+    }
+    .drawer-overlay.open {
+      display: block;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 240px;
+      height: 100%;
+      background: #0d1316;
+      border-left: 1px solid #1f2e35;
+      z-index: 50;
+      padding: 14px;
+      transform: translateX(100%);
+      transition: transform 0.2s ease;
+    }
+    .drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-close {
+      background: #173642;
+      color: #4dd0ff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      float: left;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .drawer-item {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      color: #1fb6e8;
+      border: none;
+      padding: 11px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 6px;
+      border-radius: 4px;
+    }
+    .drawer-item.active {
+      background: #141e23;
+      border-right: 3px solid #1fb6e8;
+    }
+
+    /* شريط المستخدم والفوتر المطابق للصورة */
+    .user-strip {
+      background: #d8dee0;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .user-badge {
+      background: #e9eded;
+      border: 1px solid #7a8b91;
+      color: #1d2b30;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .logout-btn {
+      background: #9e5874;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .lang-bar {
+      background: #679c99;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+    .lang-btn {
+      padding: 10px 14px;
+      border: none;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: transparent;
+      color: #0e2423;
+    }
+    .lang-btn.active {
+      background: #f5b915;
+      color: #7d6200;
+    }
+    .footer-copy {
+      background: #9aaeb3;
+      color: #ffde59;
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      font-weight: bold;
+    }
+    .info-note {
+      background: #141d21;
+      border: 1px solid #24353d;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: #b7c9d1;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- القائمة الجانبية -->
+  <div class="drawer-overlay" id="overlay" onclick="toggleMenu(false)"></div>
+  <aside class="drawer" id="drawer">
+    <button type="button" class="drawer-close" onclick="toggleMenu(false)">✕</button>
+    <div style="clear:both; padding-top:14px;">
+      <button type="button" class="drawer-item active" id="nav-list" onclick="goPage('list')">فهرس</button>
+      <button type="button" class="drawer-item" id="nav-user" onclick="goPage('user')">المستخدم</button>
+      <button type="button" class="drawer-item" id="nav-pass" onclick="goPage('pass')">تعديل كلمة المرور</button>
+      <button type="button" class="drawer-item" onclick="doLogout()">الخروج</button>
+    </div>
+  </aside>
+
+  <!-- الهيدر الأزرق -->
+  <header class="top-banner">
+    <div class="top-row">
+      <button type="button" class="menu-btn" id="menuBtn" style="visibility:hidden;" onclick="toggleMenu(true)">☰</button>
+      <div class="clock-txt" id="liveClock">2026-12-14 19:50:06</div>
+    </div>
+    <h1 class="main-title" id="headerTitle">
+      المعهد العالي للعلوم الادارية بجناكليس البحيرة<br />منصه الاختبارات الالكترونية
+    </h1>
+    <div class="sub-title" id="headerSub">لا تملك حساب ؟ أنشئ حساب جديد.</div>
+  </header>
+
+  <!-- صفحة 1: تسجيل الدخول -->
+  <main class="container" id="page-login">
+    <div class="dark-panel">
+      <div class="field-group">
+        <label class="field-label">اسم المستخدم</label>
+        <input type="text" id="loginUser" class="field-box login-inp" value="250980" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">كلمة المرور</label>
+        <input type="password" id="loginPass" class="field-box login-inp" value="12345678" />
+      </div>
+      <button type="button" class="btn-cyan" onclick="doLogin()">دخول</button>
+    </div>
+    <div class="dark-panel" style="padding:10px;"></div>
+  </main>
+
+  <!-- صفحة 2: قائمة الاختبارات -->
+  <main class="container" id="page-list" style="display:none; max-width:900px;">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الاختبار</th>
+            <th>من</th>
+            <th>إلى</th>
+            <th>الحالة</th>
+            <th>الاجراء</th>
+          </tr>
+        </thead>
+        <tbody id="examsTable"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- صفحة 3: تفاصيل الاختبار -->
+  <main class="container" id="page-details" style="display:none;">
+    <div class="dark-panel">
+      <div style="color:#9eb3bc; font-size:0.86rem; margin-bottom:14px;" id="det-type">منتصف الترم</div>
+      <div class="field-group">
+        <label class="field-label">وقت البدء:</label>
+        <div class="field-box" id="det-start">2026-11-18 16:00:00</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">وقت الانتهاء:</label>
+        <div class="field-box" id="det-end">3026-11-19 04:00:00</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">زمن الاختبار:</label>
+        <div class="field-box" id="det-dur">30 دقيقة</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">الدرجة الاساسية:</label>
+        <div class="field-box">1.000</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">درجة الاجابة الخاطئة:</label>
+        <div class="field-box">0.000</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">درجة عدم الاجابة:</label>
+        <div class="field-box">0.000</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">اعلى درجة:</label>
+        <div class="field-box" id="det-max">20.000</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">الدرجات لتمرير الاختبار:</label>
+        <div class="field-box">0.000</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">النتائج للمستخدمين:</label>
+        <div class="field-box">نعم</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">تقارير للمستخدمين:</label>
+        <div class="field-box">لا</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">يسمح بالاعاده:</label>
+        <div class="field-box">لا</div>
+      </div>
+      <div style="text-align:center; margin-top:10px;">
+        <button type="button" class="btn-cyan small" onclick="goPage('list')">&gt; فهرس</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- صفحة 4: نتائج الاختبارات -->
+  <main class="container" id="page-result" style="display:none;">
+    <div class="dark-panel">
+      <div class="field-group">
+        <label class="field-label">المستخدم:</label>
+        <div class="field-box" id="res-user">محمود شحاته عزالدين غازي ابراهيم - 250980</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">الاختبار:</label>
+        <div class="field-box" id="res-exam">منتصف الترم محاسبة تكاليف مستوي تاني</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">وقت البدء:</label>
+        <div class="field-box" id="res-start">2026-11-18 16:08:16</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">وقت الانتهاء:</label>
+        <div class="field-box" id="res-end">2026-11-18 16:35:15</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">زمن الاختبار:</label>
+        <div class="field-box" id="res-dur">00:26:59</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">الدرجات:</label>
+        <div class="field-box" id="res-score">18.000 / 20.000 (90%)</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">صحيح:</label>
+        <div class="field-box" id="res-ok">18 / 20 (90%)</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">خاطئ:</label>
+        <div class="field-box" id="res-bad">2 / 20 (10%)</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">بدون اجابة:</label>
+        <div class="field-box">0 / 20 (0%)</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">غير معروض:</label>
+        <div class="field-box">0 / 20 (0%)</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">غير مقدر:</label>
+        <div class="field-box">0 / 20 (0%)</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">تعليق:</label>
+        <div class="field-box">&nbsp;</div>
+      </div>
+    </div>
+
+    <div style="text-align:left; margin-bottom:10px;">
+      <button type="button" class="btn-cyan small" onclick="goPage('list')">&gt; فهرس</button>
+    </div>
+
+    <div class="info-note">
+      هذه الصفحة تعرض تفاصيل اختبار المستخدم المحدد. البيانات في كل سطر:<br />
+      رقم السؤال. [الدرجة] (معرف المستخدم | توقيت عرض السؤال س س:د د:ث ث| توقيت آخر تعديل س س:د د:ث ث| توقيت الاجابة د د:ث ث)<br />
+      الرمز ® يكون أمام الاجابة الصحيحة، الرمز التالي يكون أمام اجابات المستخدمين 'x'. الزر [اكروبات] لطباعة النتائج في مستند اكروبات.
+    </div>
+  </main>
+
+  <!-- صفحة 5: المستخدم -->
+  <main class="container" id="page-user" style="display:none;">
+    <div class="dark-panel">
+      <div style="margin-bottom:10px; color:#b7c9d1; font-size:0.88rem;">
+        الاسم الكامل: <strong style="color:#1fb6e8;">محمود شحاته عزالدين غازي ابراهيم</strong>
+      </div>
+      <div style="margin-bottom:12px; color:#b7c9d1; font-size:0.88rem;">
+        كود الطالب: <strong style="color:#1fb6e8;" id="profileCode">250980</strong>
+      </div>
+      <button type="button" style="background:none;border:none;color:#1fb6e8;font-size:0.9rem;cursor:pointer;" onclick="goPage('pass')">
+        • تعديل كلمة المرور
+      </button>
+    </div>
+  </main>
+
+  <!-- صفحة 6: تعديل كلمة المرور -->
+  <main class="container" id="page-pass" style="display:none;">
+    <div class="dark-panel">
+      <div class="field-group">
+        <label class="field-label">كلمة المرور الحالية</label>
+        <input type="password" id="oldP" class="field-box login-inp" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">كلمة المرور الجديدة</label>
+        <input type="password" id="newP1" class="field-box login-inp" />
+        <div style="text-align:left; font-size:0.76rem; color:#8fa4ad; margin-top:4px;">(لا يجب أن تقل عن ٨ حروف وارقام)</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">كلمة المرور الجديدة</label>
+        <input type="password" id="newP2" class="field-box login-inp" />
+        <div style="text-align:left; font-size:0.76rem; color:#8fa4ad; margin-top:4px;">(اعاده)</div>
+      </div>
+      <button type="button" class="btn-cyan" onclick="savePass()">تحديث</button>
+      <div id="passMsg" style="margin-top:10px; color:#4ade80; font-size:0.85rem; text-align:center;"></div>
+    </div>
+    <div class="dark-panel" style="font-size:0.82rem; color:#9eb3bc;">
+      بهذا النموذج تستطيع تعديل كلمة المرور.
+    </div>
+  </main>
+
+  <!-- شريط المستخدم قبل تسجيل الدخول -->
+  <div class="user-strip" id="preLoginStrip">
+    <button type="button" class="logout-btn" onclick="doLogin()">دخول</button>
+  </div>
+
+  <!-- شريط المستخدم بعد تسجيل الدخول -->
+  <div class="user-strip" id="postLoginStrip" style="display:none;">
+    <div class="user-badge" id="badgeUser">المستخدم: 250980</div>
+    <button type="button" class="logout-btn" onclick="doLogout()">الخروج</button>
+  </div>
+
+  <!-- شريط اللغة والفوتر -->
+  <div class="lang-bar">
+    <button type="button" class="lang-btn active" id="btnAR" onclick="setLang('ar')">AR</button>
+    <button type="button" class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+  </div>
+  <footer class="footer-copy">
+    ver. 16.5.0 - Copyright © للحصول علي اسم المستخدم وكلمه المرور<br />
+    IT - وحده تكنولوجيا المعلومات بالمعهد العالي للعلوم الاداريه بجناكليس البحيرة<br />
+    Unit Exam Pass
+  </footer>
+
+  <script>
+    var exams = [
+      {
+        title: 'منتصف الترم محاسبة تكاليف مستوي تاني',
+        type: 'منتصف الترم',
+        from: '2026-11-18 16:00:00',
+        to: '3026-11-19 04:00:00',
+        got: '18.000',
+        max: '20.000',
+        pct: '90%',
+        ok: '18 / 20 (90%)',
+        bad: '2 / 20 (10%)',
+        dur: '00:26:59',
+        limit: '30 دقيقة'
+      },
+      {
+        title: 'اختبار منتصف الفصل الدراسي الاول 2026-2027 مقرر تحليلات الاعمال',
+        type: 'منتصف الترم',
+        from: '2026-11-16 16:00:00',
+        to: '3026-11-17 04:00:00',
+        got: '20.000',
+        max: '20.000',
+        pct: '100%',
+        ok: '20 / 20 (100%)',
+        bad: '0 / 20 (0%)',
+        dur: '00:24:10',
+        limit: '30 دقيقة'
+      },
+      {
+        title: 'اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي الترم الاول للعام الجامعي 2026-2027',
+        type: 'منتصف الترم',
+        from: '2026-11-14 16:00:00',
+        to: '3026-11-15 04:00:00',
+        got: '19.000',
+        max: '20.000',
+        pct: '95%',
+        ok: '19 / 20 (95%)',
+        bad: '1 / 20 (5%)',
+        dur: '00:22:40',
+        limit: '30 دقيقة'
+      },
+      {
+        title: 'اختبار منتصف التيرم لمقرر إدارة اللوجستيات وسلاسل الإمداد_26-27م',
+        type: 'منتصف الترم',
+        from: '2026-11-13 16:00:00',
+        to: '3026-11-14 04:00:00',
+        got: '14.000',
+        max: '20.000',
+        pct: '70%',
+        ok: '14 / 20 (70%)',
+        bad: '6 / 20 (30%)',
+        dur: '00:28:12',
+        limit: '30 دقيقة'
+      },
+      {
+        title: 'اختبار منتصف الفصل الدراسي الاول لمقرر مباديء التسويق 2026-2027',
+        type: 'منتصف الترم',
+        from: '2026-11-12 16:00:00',
+        to: '3026-11-13 04:00:00',
+        got: '16.000',
+        max: '20.000',
+        pct: '80%',
+        ok: '16 / 20 (80%)',
+        bad: '4 / 20 (20%)',
+        dur: '00:25:05',
+        limit: '30 دقيقة'
+      },
+      {
+        title: 'كويز مقرر تحليلات الاعمال 1',
+        type: 'كويز',
+        from: '2026-10-23 17:35:00',
+        to: '3026-10-24 04:00:00',
+        got: '9.500',
+        max: '10.000',
+        pct: '95%',
+        ok: '9.5 / 10 (95%)',
+        bad: '0.5 / 10 (5%)',
+        dur: '00:11:30',
+        limit: '15 دقيقة'
+      },
+      {
+        title: 'كويز إدارة اللوجستيات وسلاسل الإمداد_25-26م',
+        type: 'كويز',
+        from: '2026-10-22 16:00:00',
+        to: '3026-10-23 04:00:00',
+        got: '10.000',
+        max: '10.000',
+        pct: '100%',
+        ok: '10 / 10 (100%)',
+        bad: '0 / 10 (0%)',
+        dur: '00:09:45',
+        limit: '15 دقيقة'
+      },
+      {
+        title: 'كويز 1 محاسبة تكاليف مستوي تاني',
+        type: 'كويز',
+        from: '2026-10-22 16:00:00',
+        to: '3026-10-23 04:00:00',
+        got: '9.000',
+        max: '10.000',
+        pct: '90%',
+        ok: '9 / 10 (90%)',
+        bad: '1 / 10 (10%)',
+        dur: '00:12:18',
+        limit: '15 دقيقة'
+      },
+      {
+        title: 'كويز (1) مبادئ الاقتصاد الجزئي المستوى الثاني للعام الجامعي 2026-2027',
+        type: 'كويز',
+        from: '2026-10-21 16:00:00',
+        to: '3026-10-22 07:00:00',
+        got: '10.000',
+        max: '10.000',
+        pct: '100%',
+        ok: '10 / 10 (100%)',
+        bad: '0 / 10 (0%)',
+        dur: '00:10:02',
+        limit: '15 دقيقة'
+      },
+      {
+        title: 'الكويز الاول مقرر مباديء التسويق المستوي الثاني 2026-2027',
+        type: 'كويز',
+        from: '2026-10-21 16:00:00',
+        to: '3026-10-22 07:00:00',
+        got: '9.000',
+        max: '10.000',
+        pct: '90%',
+        ok: '9 / 10 (90%)',
+        bad: '1 / 10 (10%)',
+        dur: '00:11:14',
+        limit: '15 دقيقة'
+      }
+    ];
+
+    var currentUserCode = '250980';
+
+    function updateClock() {
+      var d = new Date
