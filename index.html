@@ -36,6 +36,8 @@
       margin: 14px auto;
       padding: 0 12px;
       flex: 1;
+      position: relative;
+      z-index: 2;
     }
     .card {
       background: #0e1417;
@@ -63,11 +65,12 @@
     .btn {
       border: none;
       border-radius: 4px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       font-weight: bold;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       cursor: pointer;
       color: #ffffff;
+      touch-action: manipulation;
     }
     .btn-cyan { background: #1fb6e8; width: 100%; }
     .btn-blue { background: #1fb6e8; }
@@ -209,11 +212,11 @@
 
   <main class="wrap" id="view-login">
     <div class="card">
-      <label class="lbl">اسم المستخدم</label>
-      <input type="text" id="userInput" class="inp" placeholder="أدخل اسم المستخدم" />
+      <label class="lbl" for="userInput">اسم المستخدم</label>
+      <input type="text" id="userInput" class="inp" placeholder="أدخل اسم المستخدم" autocomplete="username" />
 
-      <label class="lbl">كلمة المرور</label>
-      <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" />
+      <label class="lbl" for="passInput">كلمة المرور</label>
+      <input type="password" id="passInput" class="inp" placeholder="أدخل كلمة المرور" autocomplete="current-password" />
 
       <div id="errBox" style="color:#f87171;font-size:0.84rem;text-align:center;margin-bottom:10px;"></div>
       <button type="button" class="btn btn-cyan" id="loginBtn">دخول</button>
@@ -268,6 +271,7 @@
     <div class="card" style="text-align:center;">
       <div style="color:#1fb6e8;font-size:1.1rem;font-weight:bold;margin-bottom:8px;">تم إنهاء الامتحان</div>
       <div id="scoreTxt" style="font-size:1rem;margin-bottom:8px;"></div>
+      <div id="sheetStatusTxt" style="color:#4ade80;font-size:0.84rem;margin-bottom:8px;">جاري إرسال النتيجة إلى سجل النتائج...</div>
       <div style="color:#fda4af;font-size:0.84rem;margin-bottom:14px;">لا يمكن إعادة الامتحان مرة أخرى.</div>
       <button type="button" class="btn btn-blue" id="backListBtn">العودة للقائمة</button>
     </div>
@@ -284,7 +288,6 @@
 
   <script>
     (function () {
-      // غيّر رقم النسخة (1 -> 2 -> 3...) كل ما تجدد الامتحان ليفتح مرة واحدة للطلاب بالكود
       var EXAM_VERSION = 1;
       var SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
@@ -407,7 +410,9 @@
       }
 
       function sendResultToSheet(payload) {
+        var statusEl = document.getElementById('sheetStatusTxt');
         if (!SHEET_WEBAPP_URL || SHEET_WEBAPP_URL.indexOf('YOUR_GOOGLE_SHEET_WEB_APP_URL') !== -1) {
+          if (statusEl) statusEl.innerText = 'تنبيه: رابط الشيت غير مضبوط.';
           return;
         }
         try {
@@ -416,19 +421,27 @@
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
-          }).catch(function () {});
-        } catch (e) {}
+          }).then(function () {
+            if (statusEl) statusEl.innerText = 'تم إرسال النتيجة إلى جدول النتائج بنجاح.';
+          }).catch(function () {
+            if (statusEl) statusEl.innerText = 'تمت المحاولة؛ راجع جدول النتائج للتأكد.';
+          });
+        } catch (e) {
+          if (statusEl) statusEl.innerText = 'تعذر الإرسال؛ راجع الاتصال بالشبكة.';
+        }
       }
 
       function showView(id) {
         ['view-login', 'view-exams', 'view-quiz', 'view-details', 'view-done'].forEach(function (v) {
-          document.getElementById(v).style.display = (v === id) ? 'block' : 'none';
+          var el = document.getElementById(v);
+          if (el) el.style.display = (v === id) ? 'block' : 'none';
         });
       }
 
       function syncExamRowForUser(u) {
         var sb = document.getElementById('startBtn');
         var st = document.getElementById('examState');
+        if (!sb || !st) return;
         if (hasTakenExam(u)) {
           var saved = getSavedScore(u);
           st.innerText = 'مكتمل (' + (saved !== null ? saved : 0) + '/' + questions.length + ')';
@@ -547,6 +560,7 @@
         saveExamLock(currentUser, score);
         syncExamRowForUser(currentUser);
         document.getElementById('scoreTxt').innerText = 'درجتك: ' + score + ' من ' + questions.length;
+        document.getElementById('sheetStatusTxt').innerText = 'جاري إرسال النتيجة إلى سجل النتائج...';
 
         sendResultToSheet({
           version: EXAM_VERSION,
@@ -568,33 +582,12 @@
         showView('view-details');
       }
 
-      document.getElementById('loginBtn').addEventListener('click', function () {
-        var u = document.getElementById('userInput').value.trim();
-        var p = document.getElementById('passInput').value.trim();
+      function handleLogin() {
+        var userEl = document.getElementById('userInput');
+        var passEl = document.getElementById('passInput');
+        var errEl = document.getElementById('errBox');
+        var u = userEl ? userEl.value.trim() : '';
+        var p = passEl ? passEl.value.trim() : '';
+
         if (!u || !p) {
-          document.getElementById('errBox').innerText = 'من فضلك اكتب اسم المستخدم وكلمة المرور';
-          return;
-        }
-        document.getElementById('errBox').innerText = '';
-        currentUser = u;
-        document.getElementById('userChipBtn').innerText = 'المستخدم: ' + u;
-        document.getElementById('bottomBar').style.display = 'flex';
-        document.getElementById('subHead').innerText = 'قائمة الاختبارات المتاحة';
-        syncExamRowForUser(currentUser);
-        showView('view-exams');
-      });
-
-      document.getElementById('startBtn').addEventListener('click', function () {
-        if (this.disabled || hasTakenExam(currentUser)) {
-          syncExamRowForUser(currentUser);
-          return;
-        }
-        curIdx = 0;
-        picks = [];
-        document.getElementById('subHead').innerText = 'امتحان مبادئ التسويق';
-        showView('view-quiz');
-        renderQ();
-        startTimer();
-      });
-
-      document.getElementById('exam
+          if (errEl) errEl.innerText = 'من فض
