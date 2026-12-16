@@ -4,22 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>MAHMOUD SUPER APP</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: rgba(26,115,232,0.2); }
     body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 92px; }
     a { text-decoration: none; color: inherit; }
 
     .header {
       background: linear-gradient(180deg, #0a3d7a 0%, #0d5c9e 100%);
-      color: white;
-      padding: 20px 16px 26px;
-      border-radius: 0 0 28px 28px;
+      color: white; padding: 20px 16px 26px; border-radius: 0 0 28px 28px;
     }
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 6px 12px; border-radius: 20px; font-size: 13px; margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.18); padding: 6px 12px;
+      border-radius: 20px; font-size: 13px; margin-bottom: 12px;
     }
     .app-title { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
     .slogan { font-size: 19px; font-weight: 700; line-height: 1.4; margin-bottom: 5px; }
@@ -76,23 +75,11 @@
       padding: 10px 12px; border-radius: 12px; font-size: 13px; text-align: center; display: none;
     }
 
-    /* شاشة منصة الامتحانات المستقلة */
-    .exam-page {
-      display: none; padding: 16px; background: #0b1120; color: #f8fafc; min-height: 100vh;
-    }
-    .exam-card {
-      background: #111827; border: 1px solid #1e293b; border-radius: 16px; padding: 16px; max-width: 680px; margin: 0 auto;
-    }
-    .sec-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
-    }
-    .pill {
-      background: #172554; color: #93c5fd; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: bold;
-    }
-    .mini-btn {
-      border: none; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: bold;
-      color: #fff; cursor: pointer; display: inline-block;
-    }
+    .exam-page { display: none; padding: 16px; background: #0b1120; color: #f8fafc; min-height: 100vh; }
+    .exam-card { background: #111827; border: 1px solid #1e293b; border-radius: 16px; padding: 16px; max-width: 680px; margin: 0 auto; }
+    .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .pill { background: #172554; color: #93c5fd; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+    .mini-btn { border: none; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: bold; color: #fff; cursor: pointer; display: inline-block; }
     .m-orange { background: #ea580c; }
     .m-blue { background: #2563eb; }
     .m-green { background: #16a34a; }
@@ -115,13 +102,8 @@
     .err-txt { color: #f87171; font-size: 13px; font-weight: bold; margin-top: 6px; }
     .ok-txt { color: #4ade80; font-size: 13px; font-weight: bold; margin-top: 6px; }
 
-    /* شاشة المحاضرات المنفصلة */
-    .lec-page {
-      display: none; padding: 16px; background: #f5f7fa; min-height: 100vh;
-    }
-    .lec-card {
-      background: #ffffff; border: 1px solid #fed7aa; border-radius: 16px; padding: 16px; max-width: 680px; margin: 0 auto;
-    }
+    .lec-page { display: none; padding: 16px; background: #f5f7fa; min-height: 100vh; }
+    .lec-card { background: #ffffff; border: 1px solid #fed7aa; border-radius: 16px; padding: 16px; max-width: 680px; margin: 0 auto; }
     .lec-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .lec-tab {
       background: #fff7ed; color: #c2410c; border: 1px solid #ea580c;
@@ -138,20 +120,16 @@
       display: flex; justify-content: space-around; padding: 9px 0 12px;
       box-shadow: 0 -2px 15px rgba(0,0,0,0.06); z-index: 100;
     }
-    .nav-item {
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 12px; color: #6b7280;
-    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #6b7280; }
     .nav-item.active { color: #1a73e8; font-weight: bold; }
     .nav-item span { font-size: 20px; }
   </style>
 </head>
 <body>
 
-  <!-- الشاشة الرئيسية للتطبيق -->
   <div id="homeView">
     <div class="header">
-      <div class="badge">نسخة تفاعلية تجريبية 🇪🇬</div>
+      <div class="badge">نسخة v22 • محدثة</div>
       <div class="app-title">MAHMOUD SUPER APP</div>
       <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
       <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
@@ -162,8 +140,8 @@
       </div>
 
       <div class="quick-row">
-        <a href="#exam" class="quick-btn q-exam" onclick="goPage('exam'); return false;">منصة الامتحانات</a>
-        <a href="#lectures" class="quick-btn q-lec" onclick="goPage('lectures'); return false;">محاضرات</a>
+        <a href="#exam" class="quick-btn q-exam" ontouchstart="fastOpen('exam')" onclick="fastOpen('exam'); return false;">منصة الامتحانات</a>
+        <a href="#lectures" class="quick-btn q-lec" ontouchstart="fastOpen('lectures')" onclick="fastOpen('lectures'); return false;">محاضرات</a>
       </div>
     </div>
 
@@ -174,14 +152,14 @@
       </div>
 
       <div class="cards">
-        <a href="#exam" class="card ready" onclick="goPage('exam'); return false;">
+        <a href="#exam" class="card ready" ontouchstart="fastOpen('exam')" onclick="fastOpen('exam'); return false;">
           <div class="card-icon">📚</div>
           <h3>Mahmoud Edu</h3>
           <p>منصة الامتحانات بكود ورقم سري</p>
           <span class="tag-live">شغّال الآن</span>
         </a>
 
-        <a href="#lectures" class="card ready" onclick="goPage('lectures'); return false;">
+        <a href="#lectures" class="card ready" ontouchstart="fastOpen('lectures')" onclick="fastOpen('lectures'); return false;">
           <div class="card-icon">📖</div>
           <h3>محاضرات</h3>
           <p>ملخصات ومواد الفرقة الثانية</p>
@@ -214,12 +192,11 @@
     </div>
   </div>
 
-  <!-- شاشة منصة الامتحانات (تفتح لوحدها عند الضغط على Mahmoud Edu) -->
   <div class="exam-page" id="examView">
     <div class="exam-card">
       <div class="sec-top">
-        <span class="pill" id="examCodePill">منصة الامتحانات</span>
-        <a href="#home" class="mini-btn m-blue" onclick="goPage('home'); return false;">← الرئيسية</a>
+        <span class="pill" id="examCodePill">منصة الامتحانات • v22</span>
+        <a href="#home" class="mini-btn m-blue" ontouchstart="fastOpen('home')" onclick="fastOpen('home'); return false;">← الرئيسية</a>
       </div>
 
       <div id="examLoginBox">
@@ -304,12 +281,11 @@
     </div>
   </div>
 
-  <!-- شاشة المحاضرات المنفصلة تماماً -->
   <div class="lec-page" id="lecView">
     <div class="lec-card">
       <div class="sec-top">
         <b style="color:#c2410c;font-size:16px;">محاضرات الفرقة الثانية — معهد جناكليس</b>
-        <a href="#home" class="mini-btn m-blue" onclick="goPage('home'); return false;">← الرئيسية</a>
+        <a href="#home" class="mini-btn m-blue" ontouchstart="fastOpen('home')" onclick="fastOpen('home'); return false;">← الرئيسية</a>
       </div>
       <div class="lec-tabs" id="lecTabs">
         <button type="button" class="lec-tab active" onclick="pickLec(0, this)">مبادئ التسويق</button>
@@ -323,27 +299,28 @@
   </div>
 
   <div class="bottom-nav">
-    <a href="#home" class="nav-item active" id="navHome" onclick="goPage('home'); return false;">
+    <a href="#home" class="nav-item active" id="navHome" ontouchstart="fastOpen('home')" onclick="fastOpen('home'); return false;">
       <span>🏠</span>
       الرئيسية
     </a>
-    <a href="#exam" class="nav-item" id="navExam" onclick="goPage('exam'); return false;">
+    <a href="#exam" class="nav-item" id="navExam" ontouchstart="fastOpen('exam')" onclick="fastOpen('exam'); return false;">
       <span>📚</span>
       الدراسة
     </a>
-    <a href="#lectures" class="nav-item" id="navLec" onclick="goPage('lectures'); return false;">
+    <a href="#lectures" class="nav-item" id="navLec" ontouchstart="fastOpen('lectures')" onclick="fastOpen('lectures'); return false;">
       <span>📖</span>
       المحاضرات
     </a>
-    <a href="#account" class="nav-item" id="navAcc" onclick="goPage('account'); return false;">
+    <a href="#account" class="nav-item" id="navAcc" ontouchstart="fastOpen('account')" onclick="fastOpen('account'); return false;">
       <span>👤</span>
       حسابي
     </a>
   </div>
 
   <script>
-    var EXAM_VERSION = 21;
+    var EXAM_VERSION = 22;
     var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
+    var lastTapTime = 0;
 
     var lecList = [
       "<b>مبادئ التسويق:</b><br>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.<br>• التسعير: كشط السوق واختراق السوق.",
@@ -376,6 +353,13 @@
     var eIdx = 0, eAns = [], eSec = 1200, eTimer = null;
     document.getElementById('lecContent').innerHTML = lecList[0];
 
+    function fastOpen(page) {
+      var now = new Date().getTime();
+      if (now - lastTapTime < 250) return;
+      lastTapTime = now;
+      goPage(page);
+    }
+
     function setNav(id) {
       document.getElementById('navHome').className = (id === 'home') ? 'nav-item active' : 'nav-item';
       document.getElementById('navExam').className = (id === 'exam') ? 'nav-item active' : 'nav-item';
@@ -400,11 +384,4 @@
       } else if (page === 'lectures') {
         document.getElementById('homeView').style.display = 'none';
         document.getElementById('examView').style.display = 'none';
-        document.getElementById('lecView').style.display = 'block';
-        setNav('lectures');
-      } else if (page === 'account') {
-        document.getElementById('examView').style.display = 'none';
-        document.getElementById('lecView').style.display = 'none';
-        document.getElementById('homeView').style.display = 'block';
-        setNav('account');
-        showNote('الطالب
+        document.getElementById('lecView')
