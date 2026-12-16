@@ -114,7 +114,6 @@ body{background:#F6F7FB;color:#1a1a1a;padding-bottom:90px}
 </div>
 </div></div>
 
-<!-- المحاضرات - كل مادة لوحدها مقفولة، تدوس عليها تفتح -->
 <div id="view-lectures" class="view"><div class="dark">
 <div class="bar"><div><b>منصة المحاضرات - المستوى الثاني</b><br><small>مواد الجدول فقط - 5 مواد • دوس على المادة عشان تفتح</small></div><button onclick="go('home')">✕ خروج</button></div>
 
@@ -180,7 +179,6 @@ body{background:#F6F7FB;color:#1a1a1a;padding-bottom:90px}
 
 <script>
 function go(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-'+name).classList.add('active');window.scrollTo(0,0);if(name==='dash')refreshExamButtons();}
-// المحاضرات: كل مادة لوحدها، تدوس تفتح هي بس والباقي يقفل
 function toggleLec(id){
   var el=document.getElementById(id);
   var wasOpen=el.classList.contains('open');
@@ -216,6 +214,9 @@ function nextQ(){if(picked!==-1)answers[qi]=picked;if(qi<QS.length-1){qi++;showQ
 function finishQuiz(auto){
   if(!auto){if(!confirm('متأكد عايز تنهي الامتحان؟ لو نهيت مش هتعرف تدخل تاني.'))return;}
   clearInterval(timerInt);
+  if(picked!==-1)answers[qi]=picked;
   localStorage.setItem('mahmoud_exam_'+currentKind, 'done');
   var sc=0;for(var i=0;i<QS.length;i++){if(answers[i]===QS[i].a)sc++;}
-  localStorage.setItem('mahmoud_exam_'+currentKi
+  localStorage.setItem('mahmoud_exam_'+currentKind+'_score', sc+'/'+QS.length);
+  var res=document.getElementById('result');
+  res
