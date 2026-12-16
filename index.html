@@ -38,30 +38,30 @@
   <p>النسخة المستقرة — الواجهة + Mahmoud Edu + منصة الامتحانات</p>
   <div class="row-btns">
     <a href="#eduBox" class="btn btn-orange">ملخصات Mahmoud Edu</a>
-    <a href="#examBox" class="btn btn-blue">منصة الامتحانات</a>
+    <a href="#examBox" class="btn btn-blue" onclick="focusExamLogin()">منصة الامتحانات</a>
   </div>
 </div>
 
 <div class="grid2">
+  <div class="box">
+    <b>منصة الامتحانات</b><br>
+    <small>تسويق، لوجستيات، اقتصاد، تحليلات، تكاليف</small><br><br>
+    <a href="#examBox" class="btn btn-green" onclick="focusExamLogin()">افتح الامتحان</a>
+  </div>
   <div class="box">
     <b>Mahmoud Edu</b><br>
     <small>ملخصات وامتحانات الفرقة الثانية</small><br><br>
     <a href="#eduBox" class="btn btn-orange">افتح الملخصات</a>
   </div>
-  <div class="box">
-    <b>منصة الامتحانات</b><br>
-    <small>تسويق، لوجستيات، اقتصاد، تحليلات، تكاليف</small><br><br>
-    <a href="#examBox" class="btn btn-green">افتح الامتحان</a>
-  </div>
 </div>
 
 <div class="grid2">
   <div class="box">
-    <b>Mahmoud Market</b><br>
+    <b>Mahmoud Services</b><br>
     <small>قيد التجهيز</small>
   </div>
   <div class="box">
-    <b>Mahmoud Services</b><br>
+    <b>Mahmoud Market</b><br>
     <small>قيد التجهيز</small>
   </div>
 </div>
@@ -90,17 +90,18 @@
   <div id="pLogin">
     <label>كود الطالب</label>
     <input type="text" id="stCode" placeholder="مثال: 250980">
-    <label>كلمة المرور</label>
-    <input type="password" id="stPass" placeholder="أدخل كلمة المرور">
+    <label>الرقم السري</label>
+    <input type="password" id="stPass" placeholder="أدخل الرقم السري">
     <div class="err" id="loginErr"></div>
     <button type="button" class="btn-orange" style="width:100%;" onclick="doLogin()">دخول المنصة</button>
   </div>
 
   <div id="pLobby" style="display:none;">
-    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <b>قائمة الاختبارات</b>
       <span id="whoCode" style="color:#7dd3fc;"></span>
     </div>
+    <button type="button" class="btn-dark" style="padding:6px 10px;font-size:0.8rem;margin-bottom:8px;" onclick="logoutExam()">تغيير الكود</button>
 
     <div class="card-sub">
       <div>
@@ -168,7 +169,7 @@
 </div>
 
 <script>
-var EXAM_VERSION = 15;
+var EXAM_VERSION = 16;
 var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
 var tabsData = [
@@ -206,16 +207,26 @@ function showTab(i, btn) {
   btn.className = 'btn-tab active';
 }
 
+function focusExamLogin() {
+  document.getElementById('pQuiz').style.display = 'none';
+  document.getElementById('pRes').style.display = 'none';
+  if (!stCode) {
+    document.getElementById('pLobby').style.display = 'none';
+    document.getElementById('pLogin').style.display = 'block';
+  }
+}
+
 function lKey(c) { return 'edu_v' + EXAM_VERSION + '_' + c; }
 
 function doLogin() {
   var c = (document.getElementById('stCode').value || '').trim();
   var p = (document.getElementById('stPass').value || '').trim();
   if (!c || !p) {
-    document.getElementById('loginErr').innerText = 'أدخل كود الطالب وكلمة المرور';
+    document.getElementById('loginErr').innerText = 'أدخل كود الطالب والرقم السري';
     return;
   }
   stCode = c;
+  document.getElementById('loginErr').innerText = '';
   document.getElementById('whoCode').innerText = 'كود: ' + stCode;
   document.getElementById('lobbyErr').innerText = '';
   var done = false;
@@ -223,6 +234,15 @@ function doLogin() {
   document.getElementById('btnStartMkt').innerText = done ? 'تم الأداء' : 'ابدأ';
   document.getElementById('pLogin').style.display = 'none';
   document.getElementById('pLobby').style.display = 'block';
+}
+
+function logoutExam() {
+  stCode = "";
+  document.getElementById('stPass').value = "";
+  document.getElementById('pLobby').style.display = 'none';
+  document.getElementById('pQuiz').style.display = 'none';
+  document.getElementById('pRes').style.display = 'none';
+  document.getElementById('pLogin').style.display = 'block';
 }
 
 function backLobby() {
