@@ -16,7 +16,7 @@
     body {
       background: #f5f7fa;
       color: #1a1a1a;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
     }
 
     .header {
@@ -107,7 +107,7 @@
       color: #fff;
     }
 
-    .q-notes {
+    .q-lec {
       background: #ffffff;
       color: #0a3d7a;
     }
@@ -211,8 +211,8 @@
       display: none;
     }
 
-    /* قسم المنصة والملخصات المدمج داخل الصفحة */
-    .edu-dock {
+    /* قسم منصة الامتحانات المنفصل */
+    .exam-section {
       margin-top: 16px;
       background: #111827;
       color: #f8fafc;
@@ -222,7 +222,18 @@
       display: none;
     }
 
-    .edu-dock-top {
+    /* قسم المحاضرات المنفصل */
+    .lec-section {
+      margin-top: 16px;
+      background: #ffffff;
+      color: #1f2937;
+      border: 1px solid #fed7aa;
+      border-radius: 16px;
+      padding: 14px;
+      display: none;
+    }
+
+    .sec-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -257,7 +268,7 @@
     .m-gray { background: #334155; }
     .m-red { background: #dc2626; }
 
-    .edu-dock input {
+    .exam-section input {
       width: 100%;
       padding: 10px;
       margin: 5px 0 10px;
@@ -268,17 +279,17 @@
       font-size: 14px;
     }
 
-    .sub-tabs {
+    .lec-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 10px;
     }
 
-    .sub-tab {
-      background: #0f172a;
-      color: #cbd5e1;
-      border: 1px solid #334155;
+    .lec-tab {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #ea580c;
       border-radius: 8px;
       padding: 8px 10px;
       font-size: 12px;
@@ -286,20 +297,18 @@
       cursor: pointer;
     }
 
-    .sub-tab.active {
+    .lec-tab.active {
       background: #ea580c;
       color: #fff;
-      border-color: #ea580c;
     }
 
-    .note-panel {
-      background: #0f172a;
-      border: 1px solid #263548;
+    .lec-box {
+      background: #fffaf5;
+      border: 1px solid #fed7aa;
       border-radius: 10px;
       padding: 12px;
-      line-height: 1.8;
+      line-height: 1.85;
       font-size: 13px;
-      margin-bottom: 10px;
     }
 
     .exam-item {
@@ -380,8 +389,8 @@
     </div>
 
     <div class="quick-row">
-      <button type="button" class="quick-btn q-exam" onclick="openPlatform('exam')">منصة الامتحانات</button>
-      <button type="button" class="quick-btn q-notes" onclick="openPlatform('notes')">ملخصات الفرقة الثانية</button>
+      <button type="button" class="quick-btn q-exam" onclick="openExamPlatform()">منصة الامتحانات</button>
+      <button type="button" class="quick-btn q-lec" onclick="openLecturesOnly()">محاضرات</button>
     </div>
   </div>
 
@@ -392,10 +401,17 @@
     </div>
 
     <div class="cards">
-      <div class="card ready" onclick="openPlatform('exam')">
+      <div class="card ready" onclick="openExamPlatform()">
         <div class="card-icon">📚</div>
         <h3>Mahmoud Edu</h3>
-        <p>ملخصات وامتحانات الفرقة الثانية</p>
+        <p>منصة الامتحانات بكود ورقم سري</p>
+        <span class="tag-live">شغّال الآن</span>
+      </div>
+
+      <div class="card ready" onclick="openLecturesOnly()">
+        <div class="card-icon">📖</div>
+        <h3>محاضرات</h3>
+        <p>ملخصات ومواد الفرقة الثانية</p>
         <span class="tag-live">شغّال الآن</span>
       </div>
 
@@ -423,112 +439,107 @@
 
     <div class="status-bar" id="statusBar"></div>
 
-    <!-- منصة الامتحانات والملخصات المدمجة هنا -->
-    <div class="edu-dock" id="eduDock">
-      <div class="edu-dock-top">
-        <span class="pill" id="activeCodePill">الطالب: 250980</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="mini-btn m-orange" onclick="showDockTab('exam')">الامتحانات</button>
-          <button type="button" class="mini-btn m-blue" onclick="showDockTab('notes')">الملخصات</button>
-          <button type="button" class="mini-btn m-gray" onclick="document.getElementById('eduDock').style.display='none'">إغلاق</button>
-        </div>
+    <!-- 1) قسم منصة الامتحانات المنفصل -->
+    <div class="exam-section" id="examSection">
+      <div class="sec-top">
+        <span class="pill" id="examCodePill">منصة الامتحانات • كود: 250980</span>
+        <button type="button" class="mini-btn m-gray" onclick="document.getElementById('examSection').style.display='none'">إغلاق</button>
       </div>
 
-      <!-- دخول كود الطالب والرقم السري -->
-      <div id="dockLogin">
+      <div id="examLoginBox">
         <label style="font-size:13px;font-weight:bold;display:block;">كود الطالب</label>
-        <input type="text" id="stCodeInput" placeholder="أدخل كود الطالب (250980)">
+        <input type="text" id="examCodeIn" placeholder="أدخل كود الطالب (250980)">
         <label style="font-size:13px;font-weight:bold;display:block;">الرقم السري</label>
-        <input type="password" id="stPassInput" placeholder="أدخل الرقم السري">
-        <div class="err-txt" id="dockLoginErr"></div>
-        <button type="button" class="mini-btn m-orange" style="width:100%;padding:10px;margin-top:6px;" onclick="loginDock()">دخول منصة الامتحانات</button>
+        <input type="password" id="examPassIn" placeholder="أدخل الرقم السري">
+        <div class="err-txt" id="examLoginErr"></div>
+        <button type="button" class="mini-btn m-orange" style="width:100%;padding:10px;margin-top:6px;" onclick="loginExamPlatform()">دخول المنصة</button>
       </div>
 
-      <!-- محتوى المنصة بعد الدخول -->
-      <div id="dockMain" style="display:none;">
-        <div id="dockExamArea">
-          <div id="dockLobby">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <b style="color:#7dd3fc;">قائمة الاختبارات</b>
-              <button type="button" class="mini-btn m-red" onclick="logoutDock()">تغيير الكود</button>
-            </div>
-
-            <div class="exam-item">
-              <div>
-                <b>مبادئ التسويق (تجريبي)</b><br>
-                <small style="color:#94a3b8;">الامتحان: 22-12-2026 • مفتوح الآن</small>
-              </div>
-              <button type="button" class="mini-btn m-green" id="dockStartBtn" onclick="startDockQuiz()">ابدأ</button>
-            </div>
-
-            <div class="exam-item">
-              <div>
-                <b>إدارة اللوجستيات وسلاسل الإمداد</b><br>
-                <small style="color:#94a3b8;">الامتحان: 27-12-2026 • يفتح قبلها بـ 8 أيام</small>
-              </div>
-              <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
-            </div>
-
-            <div class="exam-item">
-              <div>
-                <b>مبادئ الاقتصاد الجزئي</b><br>
-                <small style="color:#94a3b8;">الامتحان: 31-12-2026 • يفتح قبلها بـ 8 أيام</small>
-              </div>
-              <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
-            </div>
-
-            <div class="exam-item">
-              <div>
-                <b>تحليلات الأعمال</b><br>
-                <small style="color:#94a3b8;">الامتحان: 05-01-2027 • يفتح قبلها بـ 8 أيام</small>
-              </div>
-              <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
-            </div>
-
-            <div class="exam-item">
-              <div>
-                <b>مبادئ محاسبة التكاليف</b><br>
-                <small style="color:#94a3b8;">الامتحان: 11-01-2027 • يفتح قبلها بـ 8 أيام</small>
-              </div>
-              <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
-            </div>
-
-            <div class="err-txt" id="dockLobbyErr"></div>
-          </div>
-
-          <div id="dockQuiz" style="display:none;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:bold;">
-              <span id="dQNum">سؤال 1 من 15</span>
-              <span id="dQTimer" style="background:#172554;color:#7dd3fc;padding:3px 9px;border-radius:6px;direction:ltr;">20:00</span>
-            </div>
-            <div id="dQBody"></div>
-            <div class="ok-txt" id="dQConfirm"></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;">
-              <button type="button" class="mini-btn m-gray" onclick="moveDQ(-1)">السابق</button>
-              <button type="button" class="mini-btn m-green" onclick="confirmDQ()">تأكيد</button>
-              <button type="button" class="mini-btn m-gray" onclick="moveDQ(1)">التالي</button>
-            </div>
-            <button type="button" class="mini-btn m-red" style="width:100%;padding:10px;margin-top:8px;" onclick="submitDQ()">منتهي</button>
-          </div>
-
-          <div id="dockResult" style="display:none;text-align:center;">
-            <h3 id="dResScore" style="color:#7dd3fc;margin-bottom:6px;"></h3>
-            <div id="dResSheet" class="ok-txt"></div>
-            <button type="button" class="mini-btn m-orange" style="margin-top:12px;" onclick="backDockLobby()">العودة لقائمة الاختبارات</button>
-          </div>
+      <div id="examLobbyBox" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <b style="color:#7dd3fc;">قائمة الاختبارات</b>
+          <button type="button" class="mini-btn m-red" onclick="logoutExamPlatform()">خروج</button>
         </div>
 
-        <div id="dockNotesArea" style="display:none;">
-          <div class="sub-tabs" id="dockNoteTabs">
-            <button type="button" class="sub-tab active" onclick="pickDockNote(0, this)">مبادئ التسويق</button>
-            <button type="button" class="sub-tab" onclick="pickDockNote(1, this)">محاسبة التكاليف</button>
-            <button type="button" class="sub-tab" onclick="pickDockNote(2, this)">الاقتصاد الجزئي</button>
-            <button type="button" class="sub-tab" onclick="pickDockNote(3, this)">تحليلات الأعمال</button>
-            <button type="button" class="sub-tab" onclick="pickDockNote(4, this)">لوجستيات</button>
+        <div class="exam-item">
+          <div>
+            <b>مبادئ التسويق (تجريبي)</b><br>
+            <small style="color:#94a3b8;">الامتحان: 22-12-2026 • مفتوح الآن</small>
           </div>
-          <div class="note-panel" id="dockNoteBox"></div>
+          <button type="button" class="mini-btn m-green" id="examStartBtn" onclick="startExamTest()">ابدأ</button>
         </div>
+
+        <div class="exam-item">
+          <div>
+            <b>إدارة اللوجستيات وسلاسل الإمداد</b><br>
+            <small style="color:#94a3b8;">الامتحان: 27-12-2026 • يفتح قبلها بـ 8 أيام</small>
+          </div>
+          <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
+        </div>
+
+        <div class="exam-item">
+          <div>
+            <b>مبادئ الاقتصاد الجزئي</b><br>
+            <small style="color:#94a3b8;">الامتحان: 31-12-2026 • يفتح قبلها بـ 8 أيام</small>
+          </div>
+          <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
+        </div>
+
+        <div class="exam-item">
+          <div>
+            <b>تحليلات الأعمال</b><br>
+            <small style="color:#94a3b8;">الامتحان: 05-01-2027 • يفتح قبلها بـ 8 أيام</small>
+          </div>
+          <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
+        </div>
+
+        <div class="exam-item">
+          <div>
+            <b>مبادئ محاسبة التكاليف</b><br>
+            <small style="color:#94a3b8;">الامتحان: 11-01-2027 • يفتح قبلها بـ 8 أيام</small>
+          </div>
+          <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
+        </div>
+
+        <div class="err-txt" id="examLobbyErr"></div>
       </div>
+
+      <div id="examQuizBox" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:bold;">
+          <span id="eQNum">سؤال 1 من 15</span>
+          <span id="eQTimer" style="background:#172554;color:#7dd3fc;padding:3px 9px;border-radius:6px;direction:ltr;">20:00</span>
+        </div>
+        <div id="eQBody"></div>
+        <div class="ok-txt" id="eQConfirm"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;">
+          <button type="button" class="mini-btn m-gray" onclick="moveEQ(-1)">السابق</button>
+          <button type="button" class="mini-btn m-green" onclick="confirmEQ()">تأكيد</button>
+          <button type="button" class="mini-btn m-gray" onclick="moveEQ(1)">التالي</button>
+        </div>
+        <button type="button" class="mini-btn m-red" style="width:100%;padding:10px;margin-top:8px;" onclick="submitEQ()">منتهي</button>
+      </div>
+
+      <div id="examResultBox" style="display:none;text-align:center;">
+        <h3 id="eResScore" style="color:#7dd3fc;margin-bottom:6px;"></h3>
+        <div id="eResSheet" class="ok-txt"></div>
+        <button type="button" class="mini-btn m-orange" style="margin-top:12px;" onclick="backExamLobby()">العودة لقائمة الاختبارات</button>
+      </div>
+    </div>
+
+    <!-- 2) قسم المحاضرات المنفصل -->
+    <div class="lec-section" id="lecSection">
+      <div class="sec-top">
+        <b style="color:#c2410c;font-size:15px;">المحاضرات — الفرقة الثانية</b>
+        <button type="button" class="mini-btn m-gray" onclick="document.getElementById('lecSection').style.display='none'">إغلاق</button>
+      </div>
+      <div class="lec-tabs" id="lecTabs">
+        <button type="button" class="lec-tab active" onclick="pickLec(0, this)">مبادئ التسويق</button>
+        <button type="button" class="lec-tab" onclick="pickLec(1, this)">محاسبة التكاليف</button>
+        <button type="button" class="lec-tab" onclick="pickLec(2, this)">الاقتصاد الجزئي</button>
+        <button type="button" class="lec-tab" onclick="pickLec(3, this)">تحليلات الأعمال</button>
+        <button type="button" class="lec-tab" onclick="pickLec(4, this)">لوجستيات</button>
+      </div>
+      <div class="lec-box" id="lecContent"></div>
     </div>
   </div>
 
@@ -552,10 +563,10 @@
   </div>
 
   <script>
-    var EXAM_VERSION = 19;
+    var EXAM_VERSION = 20;
     var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
-    var notesList = [
+    var lecList = [
       "<b>مبادئ التسويق:</b><br>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.<br>• التسعير: كشط السوق واختراق السوق.",
       "<b>محاسبة التكاليف:</b><br>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.<br>• التكاليف الكلية والمتغيرة.",
       "<b>الاقتصاد الجزئي:</b><br>• قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>• مرونة الطلب السعرية.<br>• سلوك المستهلك والإنتاج والتكاليف.",
@@ -581,10 +592,10 @@
       { q: "15. بناء صورة ذهنية مميزة للعلامة التجارية في ذهن العميل يُسمى:", o: ["التمركز الذهني", "الخصم التجاري", "الإفلاس", "التقادم"], a: 0 }
     ];
 
-    var studentCode = "";
-    var loggedIn = false;
-    var dIdx = 0, dAns = [], dSec = 1200, dTimer = null;
-    document.getElementById('dockNoteBox').innerHTML = notesList[0];
+    var examCode = "";
+    var examAuthed = false;
+    var eIdx = 0, eAns = [], eSec = 1200, eTimer = null;
+    document.getElementById('lecContent').innerHTML = lecList[0];
 
     function showNote(txt) {
       var bar = document.getElementById('statusBar');
@@ -592,24 +603,26 @@
       bar.style.display = 'block';
     }
 
-    function openPlatform(mode) {
-      var dock = document.getElementById('eduDock');
-      dock.style.display = 'block';
-      if (!loggedIn) {
-        document.getElementById('dockLogin').style.display = 'block';
-        document.getElementById('dockMain').style.display = 'none';
+    function openExamPlatform() {
+      document.getElementById('lecSection').style.display = 'none';
+      var sec = document.getElementById('examSection');
+      sec.style.display = 'block';
+      if (!examAuthed) {
+        document.getElementById('examLoginBox').style.display = 'block';
+        document.getElementById('examLobbyBox').style.display = 'none';
       } else {
-        document.getElementById('dockLogin').style.display = 'none';
-        document.getElementById('dockMain').style.display = 'block';
-        showDockTab(mode || 'exam');
+        document.getElementById('examLoginBox').style.display = 'none';
+        document.getElementById('examLobbyBox').style.display = 'block';
       }
-      dock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function showDockTab(tab) {
-      document.getElementById('dockExamArea').style.display = (tab === 'exam') ? 'block' : 'none';
-      document.getElementById('dockNotesArea').style.display = (tab === 'notes') ? 'block' : 'none';
+    function openLecturesOnly() {
+      document.getElementById('examSection').style.display = 'none';
+      var sec = document.getElementById('lecSection');
+      sec.style.display = 'block';
+      sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function pickDockNote(i, btn) {
-      documen
+    function pickLec(i, btn) {
+      document.getElementById('lecCont
