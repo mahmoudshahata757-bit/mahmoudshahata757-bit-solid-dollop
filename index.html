@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>MAHMOUD SUPER APP — v31</title>
+  <title>MAHMOUD SUPER APP — v32</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 84px; }
@@ -86,7 +86,7 @@
 <body>
 
   <div class="header">
-    <div class="badge">نسخة v31 • صفحات مستقلة</div>
+    <div class="badge">نسخة v32 • صفحات مستقلة</div>
     <div class="app-title">MAHMOUD SUPER APP</div>
     <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
     <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
@@ -155,33 +155,38 @@
   <script>
     function buildPageHtml(kind) {
       if (kind === 'exams') {
-        return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>منصة الامتحانات</title>
-        <style>body{font-family:Tahoma,Arial,sans-serif;background:#0f172a;color:#f8fafc;padding:18px;max-width:720px;margin:0 auto}
-        .top{background:#0ea5e9;color:#fff;padding:14px;border-radius:12px;margin-bottom:14px;font-weight:800}
-        .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:10px}
-        .badge{display:inline-block;background:#064e3b;color:#6ee7b7;padding:3px 9px;border-radius:8px;font-size:12px;font-weight:bold;margin-top:6px}
-        .lock{display:inline-block;background:#334155;color:#cbd5e1;padding:3px 9px;border-radius:8px;font-size:12px;margin-top:6px}
+        return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>منصة الاختبارات الإلكترونية</title>
+        <style>body{font-family:Tahoma,Arial,sans-serif;background:#0b1220;color:#f8fafc;padding:18px;max-width:720px;margin:0 auto}
+        .top{background:#0ea5e9;color:#fff;padding:14px 16px;border-radius:12px;margin-bottom:14px;font-weight:800;text-align:center}
+        .card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+        .card.open{border-color:#0284c7}
+        .title{font-weight:bold;font-size:14px;margin-bottom:4px}
+        .sub{font-size:12px;color:#94a3b8}
+        .open-b{background:#16a34a;color:#fff;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap}
+        .lock-b{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap}
         </style></head><body>
         <div class="top">منصة الاختبارات الإلكترونية — كود: 250980</div>
-        <div class="card"><b>مبادئ التسويق (تجريبي)</b><br><small>الامتحان: 22-12-2026</small><br><span class="badge">متاح</span></div>
-        <div class="card"><b>إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الامتحان: 27-12-2026</small><br><span class="lock">🔒 مغلق</span></div>
-        <div class="card"><b>مبادئ الاقتصاد الجزئي</b><br><small>الامتحان: 31-12-2026</small><br><span class="lock">🔒 مغلق</span></div>
-        <div class="card"><b>تحليلات الأعمال</b><br><small>الامتحان: 05-01-2027</small><br><span class="lock">🔒 مغلق</span></div>
-        <div class="card"><b>مبادئ محاسبة التكاليف</b><br><small>الامتحان: 11-01-2027</small><br><span class="lock">🔒 مغلق</span></div>
+        <div class="card open"><div><div class="title">مبادئ التسويق (تجريبي)</div><div class="sub">الامتحان: 22-12-2026</div></div><span class="open-b">متاح</span></div>
+        <div class="card"><div><div class="title">إدارة اللوجستيات وسلاسل الإمداد</div><div class="sub">الامتحان: 27-12-2026</div></div><span class="lock-b">🔒 مغلق</span></div>
+        <div class="card"><div><div class="title">مبادئ الاقتصاد الجزئي</div><div class="sub">الامتحان: 31-12-2026</div></div><span class="lock-b">🔒 مغلق</span></div>
+        <div class="card"><div><div class="title">تحليلات الأعمال</div><div class="sub">الامتحان: 05-01-2027</div></div><span class="lock-b">🔒 مغلق</span></div>
+        <div class="card"><div><div class="title">مبادئ محاسبة التكاليف</div><div class="sub">الامتحان: 11-01-2027</div></div><span class="lock-b">🔒 مغلق</span></div>
         </body></html>`;
       }
-      return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>محاضرات الفرقة الثانية</title>
-      <style>body{font-family:Tahoma,Arial,sans-serif;background:#f5f7fa;color:#1a1a1a;padding:18px;max-width:720px;margin:0 auto}
-      .top{background:#0a3d7a;color:#fff;padding:14px;border-radius:12px;margin-bottom:14px;font-weight:800}
-      .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:10px;line-height:1.8}
-      .card b{color:#0a3d7a;display:block;margin-bottom:4px}
+      return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>منصة المحاضرات — الفرقة الثانية</title>
+      <style>body{font-family:Tahoma,Arial,sans-serif;background:#0b1220;color:#f8fafc;padding:18px;max-width:720px;margin:0 auto}
+      .top{background:#0ea5e9;color:#fff;padding:14px 16px;border-radius:12px;margin-bottom:14px;font-weight:800;text-align:center}
+      .sec-lbl{color:#38bdf8;font-size:14px;font-weight:bold;margin-bottom:10px}
+      .card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:14px;margin-bottom:10px;line-height:1.8;font-size:13px}
+      .card b{color:#38bdf8;display:block;margin-bottom:5px;font-size:14px}
       </style></head><body>
-      <div class="top">محاضرات الفرقة الثانية</div>
-      <div class="card"><b>مبادئ التسويق</b>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.</div>
-      <div class="card"><b>محاسبة التكاليف</b>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.</div>
-      <div class="card"><b>مبادئ الاقتصاد الجزئي</b>• قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>• مرونة الطلب السعرية وسلوك المستهلك والإنتاج والتكاليف.</div>
-      <div class="card"><b>تحليلات الأعمال</b>• أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>• بيانات ← معلومات ← معرفة ← قرار، وتحليل الفجوات والجذور.</div>
-      <div class="card"><b>إدارة اللوجستيات وسلاسل الإمداد</b>• الحقوق السبعة، ومخزون الأمان، ونقطة إعادة الطلب، و3PL.</div>
+      <div class="top">منصة المحاضرات — الفرقة الثانية</div>
+      <div class="sec-lbl">مواد الفرقة الثانية المرتبة</div>
+      <div class="card"><b>1. مبادئ التسويق</b>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.</div>
+      <div class="card"><b>2. مبادئ محاسبة التكاليف</b>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.</div>
+      <div class="card"><b>3. مبادئ الاقتصاد الجزئي</b>• قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>• مرونة الطلب السعرية وسلوك المستهلك والإنتاج والتكاليف.</div>
+      <div class="card"><b>4. تحليلات الأعمال</b>• أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>• بيانات ← معلومات ← معرفة ← قرار، وتحليل الفجوات والجذور.</div>
+      <div class="card"><b>5. إدارة اللوجستيات وسلاسل الإمداد</b>• الحقوق السبعة، ومخزون الأمان، ونقطة إعادة الطلب، و3PL.</div>
       </body></html>`;
     }
 
