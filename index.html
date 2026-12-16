@@ -303,7 +303,7 @@
         showNote('اكتب اسم مادة أو قسم للبحث');
         return;
       }
-      if (val.indexOf('تعليم') !== -1 || val.indexOf('امتحان') !== -1 || val.indexOf('تسويق') !== -1 || val.indexOf('edu') !== -1) {
+      if (val.indexOf('تعليم') !== -1 || val.indexOf('امتحان') !== -1 || val.indexOf('تسويق') !== -1 || val.toLowerCase().indexOf('edu') !== -1) {
         window.location.href = 'edu.html';
         return;
       }
@@ -525,7 +525,7 @@
 </div>
 
 <script>
-var EXAM_VERSION = 12;
+var EXAM_VERSION = 13;
 var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
 var data = [
