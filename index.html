@@ -13,7 +13,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
     }
 
     .portal-header {
@@ -68,6 +68,7 @@
       font-weight: bold;
       font-size: 0.9rem;
       color: #1f2937;
+      touch-action: manipulation;
     }
     .subj-tab.active {
       background: #ea580c;
@@ -109,6 +110,7 @@
       font-size: 0.84rem;
       font-weight: bold;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .summary-grid {
@@ -174,6 +176,7 @@
       font-weight: bold;
       font-size: 0.85rem;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .save-status {
       font-size: 0.82rem;
@@ -197,6 +200,7 @@
       font-size: 0.9rem;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
+      touch-action: manipulation;
     }
 
     .float-ai-btn {
@@ -213,6 +217,7 @@
       font-size: 0.88rem;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      touch-action: manipulation;
     }
 
     .ai-drawer {
@@ -296,6 +301,7 @@
       font-weight: bold;
       cursor: pointer;
       font-size: 0.82rem;
+      touch-action: manipulation;
     }
 
     .top-bar {
@@ -485,20 +491,18 @@
   </header>
 
   <div class="container">
-    <!-- أزرار المواد الخمس -->
     <div class="subjects-nav">
-      <button type="button" class="subj-tab active" id="tab-0" onclick="switchSubj(0)">مبادئ التسويق</button>
-      <button type="button" class="subj-tab" id="tab-1" onclick="switchSubj(1)">مبادئ محاسبة التكاليف</button>
-      <button type="button" class="subj-tab" id="tab-2" onclick="switchSubj(2)">مبادئ الاقتصاد الجزئي</button>
-      <button type="button" class="subj-tab" id="tab-3" onclick="switchSubj(3)">تحليلات الأعمال</button>
-      <button type="button" class="subj-tab" id="tab-4" onclick="switchSubj(4)">لوجستيات</button>
+      <button type="button" class="subj-tab active" id="tab-0">مبادئ التسويق</button>
+      <button type="button" class="subj-tab" id="tab-1">مبادئ محاسبة التكاليف</button>
+      <button type="button" class="subj-tab" id="tab-2">مبادئ الاقتصاد الجزئي</button>
+      <button type="button" class="subj-tab" id="tab-3">تحليلات الأعمال</button>
+      <button type="button" class="subj-tab" id="tab-4">لوجستيات</button>
     </div>
 
-    <!-- 1. مبادئ التسويق -->
     <div class="subject-panel active" id="panel-0">
       <div class="panel-head">
         <h2>ملخص مادة: مبادئ التسويق</h2>
-        <button type="button" class="quick-exam-pill" onclick="openExamModal()">دخول امتحان المادة ↗</button>
+        <button type="button" class="quick-exam-pill" id="quickExam-0">دخول امتحان المادة ↗</button>
       </div>
       <div class="summary-grid">
         <div class="sum-box">
@@ -521,16 +525,15 @@
       <div class="notes-area-box">
         <label for="note-0">ملخصاتك وملاحظاتك لمادة (مبادئ التسويق):</label>
         <textarea id="note-0" class="notes-textarea" placeholder="اكتب ملخصك هنا..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(0, 'مبادئ التسويق')">حفظ الملخص</button>
+        <button type="button" class="save-note-btn" id="saveBtn-0">حفظ الملخص</button>
         <span class="save-status" id="st-0"></span>
       </div>
     </div>
 
-    <!-- 2. مبادئ محاسبة التكاليف -->
     <div class="subject-panel" id="panel-1">
       <div class="panel-head">
         <h2>ملخص مادة: مبادئ محاسبة التكاليف</h2>
-        <button type="button" class="quick-exam-pill" onclick="openExamModal()">فتح منصة الامتحانات ↗</button>
+        <button type="button" class="quick-exam-pill" id="quickExam-1">فتح منصة الامتحانات ↗</button>
       </div>
       <div class="summary-grid">
         <div class="sum-box">
@@ -553,16 +556,15 @@
       <div class="notes-area-box">
         <label for="note-1">ملخصاتك وملاحظاتك لمادة (مبادئ محاسبة التكاليف):</label>
         <textarea id="note-1" class="notes-textarea" placeholder="اكتب ملخصك هنا..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(1, 'مبادئ محاسبة التكاليف')">حفظ الملخص</button>
+        <button type="button" class="save-note-btn" id="saveBtn-1">حفظ الملخص</button>
         <span class="save-status" id="st-1"></span>
       </div>
     </div>
 
-    <!-- 3. مبادئ الاقتصاد الجزئي -->
     <div class="subject-panel" id="panel-2">
       <div class="panel-head">
         <h2>ملخص مادة: مبادئ الاقتصاد الجزئي</h2>
-        <button type="button" class="quick-exam-pill" onclick="openExamModal()">فتح منصة الامتحانات ↗</button>
+        <button type="button" class="quick-exam-pill" id="quickExam-2">فتح منصة الامتحانات ↗</button>
       </div>
       <div class="summary-grid">
         <div class="sum-box">
@@ -585,16 +587,15 @@
       <div class="notes-area-box">
         <label for="note-2">ملخصاتك وملاحظاتك لمادة (مبادئ الاقتصاد الجزئي):</label>
         <textarea id="note-2" class="notes-textarea" placeholder="اكتب ملخصك هنا..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(2, 'مبادئ الاقتصاد الجزئي')">حفظ الملخص</button>
+        <button type="button" class="save-note-btn" id="saveBtn-2">حفظ الملخص</button>
         <span class="save-status" id="st-2"></span>
       </div>
     </div>
 
-    <!-- 4. تحليلات الأعمال -->
     <div class="subject-panel" id="panel-3">
       <div class="panel-head">
         <h2>ملخص مادة: تحليلات الأعمال</h2>
-        <button type="button" class="quick-exam-pill" onclick="openExamModal()">فتح منصة الامتحانات ↗</button>
+        <button type="button" class="quick-exam-pill" id="quickExam-3">فتح منصة الامتحانات ↗</button>
       </div>
       <div class="summary-grid">
         <div class="sum-box">
@@ -617,16 +618,15 @@
       <div class="notes-area-box">
         <label for="note-3">ملخصاتك وملاحظاتك لمادة (تحليلات الأعمال):</label>
         <textarea id="note-3" class="notes-textarea" placeholder="اكتب ملخصك هنا..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(3, 'تحليلات الأعمال')">حفظ الملخص</button>
+        <button type="button" class="save-note-btn" id="saveBtn-3">حفظ الملخص</button>
         <span class="save-status" id="st-3"></span>
       </div>
     </div>
 
-    <!-- 5. لوجستيات -->
     <div class="subject-panel" id="panel-4">
       <div class="panel-head">
         <h2>ملخص مادة: لوجستيات</h2>
-        <button type="button" class="quick-exam-pill" onclick="openExamModal()">فتح منصة الامتحانات ↗</button>
+        <button type="button" class="quick-exam-pill" id="quickExam-4">فتح منصة الامتحانات ↗</button>
       </div>
       <div class="summary-grid">
         <div class="sum-box">
@@ -649,23 +649,25 @@
       <div class="notes-area-box">
         <label for="note-4">ملخصاتك وملاحظاتك لمادة (لوجستيات):</label>
         <textarea id="note-4" class="notes-textarea" placeholder="اكتب ملخصك هنا..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(4, 'لوجستيات')">حفظ الملخص</button>
+        <button type="button" class="save-note-btn" id="saveBtn-4">حفظ الملخص</button>
         <span class="save-status" id="st-4"></span>
       </div>
     </div>
   </div>
 
-  <!-- زر عائم لمنصة الامتحانات -->
-  <button type="button" class="float-exam-btn" onclick="openExamModal()">📝 منصة الامتحانات</button>
+  <button type="button" class="float-exam-btn" id="floatExamBtn">📝 منصة الامتحانات</button>
+  <button type="button" class="float-ai-btn" id="floatAiBtn">🤖 مساعد AI</button>
 
-  <!-- زر عائم لركن الذكاء الاصطناعي -->
-  <button type="button" class="float-ai-btn" onclick="toggleAiDrawer()">🤖 مساعد AI</button>
-
-  <!-- قائمة الذكاء الاصطناعي المستقلة -->
   <div class="ai-drawer" id="aiDrawer">
     <div class="ai-drawer-head">
       <span>اختر منصة الذكاء الاصطناعي</span>
-      <button type="button" onclick="toggleAiDrawer()" style="background:none;border:none;font-weight:bold;cursor:pointer;color:#c2410c;">✕</button>
+      <button type="button" id="closeAiDrawerBtn" style="background:none;border:none;font-weight:bold;cursor:pointer;color:#c2410c;">✕</button>
     </div>
     <a class="ai-link-item" href="https://gemini.google.com/" target="_blank" rel="noopener"><span>Gemini (جيميني)</span><span>↗</span></a>
     <a class="ai-link-item" href="https://chatgpt.com/" target="_blank" rel="noopener"><span>ChatGPT</span><span>↗</span></a>
+    <a class="ai-link-item" href="https://claude.ai/" target="_blank" rel="noopener"><span>Claude (كلود)</span><span>↗</span></a>
+    <a class="ai-link-item" href="https://www.meta.ai/" target="_blank" rel="noopener"><span>Meta AI</span><span>↗</span></a>
+    <a class="ai-link-item" href="https://chat.deepseek.com/" target="_blank" rel="noopener"><span>DeepSeek</span><span>↗</span></a>
+  </div>
+
+  <div class="exam-modal-overlay" i
