@@ -1,186 +1,158 @@
 <!DOCTYPE html>
-<!-- تطبيق محمود - التحديث رقم 13 - v13.0 - بطاقات احترافية - كل بطاقة ليها زرارها -->
+<!-- تطبيق محمود - التحديث رقم 14 - v14.0 - أزرق غامق -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>تطبيق محمود v13.0</title>
+<title>تطبيق محمود v14.0 - أزرق غامق</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
-body{background:linear-gradient(180deg,#DBEAFE,#EEF2FF,#F5F3FF,#FEF3C7);color:#111827;padding-bottom:20px}
+body{background:#0000A0;color:#fff;padding-bottom:20px}
 a{text-decoration:none}
 .view{display:none}
 .view:target{display:block}
 body:not(:has(.view:target)) #view-home{display:block}
-@keyframes moveGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes shineMove{0%{left:-40%}100%{left:110%}}
-@keyframes glowPulse{0%,100%{box-shadow:0 0 12px rgba(250,204,21,.7)}50%{box-shadow:0 0 26px rgba(250,204,21,1)}}
-.header{background:linear-gradient(135deg,#020617,#0A3D7A,#0891B2,#7C3AED,#B45309,#0A3D7A);background-size:300% 300%;animation:moveGrad 9s ease infinite;color:#fff;padding:18px 16px 28px;border-radius:0 0 34px 34px;position:relative;overflow:hidden;border-bottom:2px solid rgba(250,204,21,.6)}
-.header:before{content:"";position:absolute;width:320px;height:320px;background:radial-gradient(circle,rgba(250,204,21,.5),transparent 65%);top:-120px;left:-60px}
-.header:after{content:"";position:absolute;width:260px;height:260px;background:radial-gradient(circle,rgba(56,189,248,.55),transparent 65%);bottom:-100px;right:-40px}
-.glass-shine{position:absolute;top:0;left:-40%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:shineMove 3.5s ease-in-out infinite;pointer-events:none}
-.toprow{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-.logo{width:56px;height:56px;background:linear-gradient(135deg,#FACC15,#F59E0B,#FDE68A);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:#111827;box-shadow:0 0 22px rgba(250,204,21,.8);border:2px solid rgba(255,255,255,.8);animation:glowPulse 2.5s ease infinite}
-.crown{background:rgba(0,0,0,.35);backdrop-filter:blur(8px);border:1px solid rgba(250,204,21,.9);color:#FDE68A;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:bold}
-.badge{display:inline-block;background:linear-gradient(90deg,#FACC15,#FFF7CC,#FACC15);background-size:200% 100%;animation:moveGrad 3s linear infinite;color:#111827;padding:9px 15px;border-radius:20px;font-size:13px;font-weight:bold;margin:14px 0 10px;position:relative;z-index:2}
-.header h1{font-size:31px;position:relative;z-index:2}.header p{font-size:14px;margin:8px 0 14px;line-height:1.8;position:relative;z-index:2}
-.search{display:flex;background:rgba(255,255,255,.97);border-radius:16px;overflow:hidden;position:relative;z-index:2}.search input{flex:1;border:0;padding:15px;outline:0;font-size:14px;background:transparent}.search a{background:linear-gradient(135deg,#1D4ED8,#0EA5E9);color:#fff;padding:15px 20px;font-weight:bold;display:block}
-.quick{display:flex;gap:10px;margin-top:12px;position:relative;z-index:2}.quick a{flex:1;padding:15px;border-radius:14px;font-weight:bold;font-size:14px;text-align:center}
-.q1{background:linear-gradient(135deg,#EA580C,#F97316);color:#fff}.q2{background:rgba(255,255,255,.97);color:#0A3D7A}
-.stats{display:flex;gap:10px;margin:14px 16px 0}.stats div{flex:1;background:rgba(255,255,255,.6);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.95);border-radius:18px;padding:13px;text-align:center}.stats b{display:block;font-size:22px;color:#0A3D7A}.stats span{font-size:12px;color:#6b7280}
-.container{padding:16px}
+/* هيدر أزرق غامق */
+.header{background:#000080;padding:14px 14px 18px;border-bottom:3px solid #000060;position:sticky;top:0;z-index:10}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.menu{width:42px;height:42px;background:#1A1A9A;border-radius:6px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:9px}
+.menu span{display:block;height:4px;background:#fff;border-radius:2px}
+.logo{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(180deg,#fff,#7CC4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.search-ic{width:42px;height:42px;background:#1A1A9A;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.subhead{text-align:center;font-size:12px;color:#E0E0FF;margin-top:4px}
+.icons{display:flex;justify-content:space-around;background:#000080;padding:12px 6px;border-top:1px solid #1A1A9A;border-bottom:1px solid #1A1A9A}
+.icons span{font-size:22px}
+.hero{padding:16px 14px 6px}
+.hero h1{font-size:29px;line-height:1.4}
+.hero h1 b{color:#FFD700}
+.hero p{font-size:14px;line-height:1.8;color:#D0D0FF;margin-top:8px}
+.badge{display:inline-block;background:#FFD700;color:#000;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:12px}
+.search{display:flex;background:#fff;border-radius:10px;overflow:hidden;margin:14px 14px 0}
+.search input{flex:1;border:0;padding:14px;outline:0;font-size:14px}
+.search a{background:#0A6CFF;color:#fff;padding:14px 18px;font-weight:bold;display:block}
+.quick{display:flex;gap:10px;margin:12px 14px 0}
+.quick a{flex:1;padding:15px;border-radius:12px;font-weight:bold;font-size:14px;text-align:center}
+.q1{background:#FF6A00;color:#fff}.q2{background:#fff;color:#000080}
+.stats{display:flex;gap:10px;margin:14px}
+.stats div{flex:1;background:#fff;color:#000080;border-radius:14px;padding:12px;text-align:center}
+.stats b{display:block;font-size:21px}.stats span{font-size:12px;color:#666}
+.container{padding:0 14px 14px}
+.sec-title{color:#FFD700;font-weight:bold;font-size:16px;margin:6px 0 10px;display:flex;justify-content:space-between}
+.sec-title small{color:#fff;font-weight:normal;font-size:12px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:rgba(255,255,255,.62);backdrop-filter:blur(16px);border-radius:25px;padding:20px 12px;text-align:center;border:1px solid rgba(255,255,255,.98);display:block;color:#111827;position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0EA5E9,#7C3AED,#FACC15,#F97316);background-size:200% 100%;animation:moveGrad 3s linear infinite}
-.card b{display:block;margin:9px 0 4px;font-size:16px}.card small{color:#6b7280;line-height:1.6}
-.tag{display:inline-block;margin-top:9px;padding:5px 11px;border-radius:10px;font-size:11px;font-weight:bold}.green{background:#DCFCE7;color:#15803D}.gray{background:#F3F4F6;color:#6b7280}.gold{background:linear-gradient(90deg,#FEF3C7,#FDE68A);color:#92400E;border:1px solid #FACC15}
-.dark{background:#020617;color:#f8fafc;min-height:100vh;padding:16px}
-.sky{background:linear-gradient(135deg,#0EA5E9,#7C3AED,#B45309);background-size:200% 200%;animation:moveGrad 6s ease infinite;color:#fff;padding:26px 16px 36px;text-align:center;border-radius:0 0 22px 22px}
-.sky h2{line-height:1.7;font-size:18px}
-.login{background:rgba(15,23,42,.96);margin:-18px 16px 0;border-radius:18px;padding:22px 16px;border:1px solid rgba(250,204,21,.35)}
-.lbl{display:block;font-size:13px;color:#CBD5E1;margin-bottom:6px;font-weight:bold}
-.inp{width:100%;background:#020617;border:1px solid #334155;border-radius:10px;padding:14px;color:#fff;margin-bottom:6px;outline:0;font-size:15px}
-.inp:focus{border-color:#FACC15}
-.pass-wrap{position:relative}.eye{position:absolute;left:8px;top:9px;background:#1E293B;color:#fff;border:0;padding:6px 10px;border-radius:8px;font-size:13px}
-.big{display:block;width:100%;background:linear-gradient(135deg,#0EA5E9,#0284C7);color:#fff;padding:16px;border-radius:13px;font-weight:bold;font-size:15px;text-align:center;border:0;cursor:pointer}
+.card{background:#fff;color:#111;border-radius:16px;padding:18px 10px;text-align:center;display:block}
+.card b{display:block;margin:8px 0 4px;font-size:15px}.card small{color:#666;line-height:1.6}
+.tag{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:bold}.green{background:#DCFCE7;color:#15803D}.gray{background:#F3F4F6;color:#666}.gold{background:#FEF3C7;color:#92400E}
+.dark{background:#0000A0;min-height:100vh;padding:14px}
+.sky{background:#000080;padding:22px 14px;text-align:center;border-radius:12px;border:1px solid #1A1A9A}
+.sky h2{line-height:1.7;font-size:17px;color:#fff}
+.sky h2 b{color:#FFD700}
+.login{background:#000033;border:1px solid #FFD700;margin:14px 0;border-radius:14px;padding:20px 14px}
+.lbl{display:block;font-size:13px;color:#E0E0FF;margin-bottom:6px;font-weight:bold}
+.inp{width:100%;background:#00001A;border:1px solid #333399;border-radius:10px;padding:14px;color:#fff;margin-bottom:6px;outline:0;font-size:15px}
+.inp:focus{border-color:#FFD700}
+.pass-wrap{position:relative}.eye{position:absolute;left:8px;top:9px;background:#1A1A9A;color:#fff;border:0;padding:6px 10px;border-radius:8px}
+.big{display:block;width:100%;background:#0A6CFF;color:#fff;padding:16px;border-radius:12px;font-weight:bold;font-size:15px;text-align:center;border:0}
 .big:disabled{opacity:.5}
-.big-white{display:block;width:100%;background:#fff;color:#0A3D7A;padding:14px;border-radius:13px;font-weight:bold;margin-top:8px;text-align:center}
+.big-white{display:block;width:100%;background:#fff;color:#000080;padding:14px;border-radius:12px;font-weight:bold;margin-top:8px;text-align:center}
 .big-red{display:block;width:100%;background:#DC2626;color:#fff;padding:14px;border-radius:12px;font-weight:bold;margin-top:10px;text-align:center}
-.bar{background:linear-gradient(135deg,#0EA5E9,#7C3AED);color:#fff;padding:15px;border-radius:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar{background:#000080;color:#fff;padding:14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #1A1A9A}
 .bar a{background:#DC2626;color:#fff;padding:9px 14px;border-radius:9px;font-weight:bold}
-/* بطاقات الامتحانات الاحترافية - v13 */
+/* بطاقات بيضاء على أزرق */
 .exam-grid{display:flex;flex-direction:column;gap:14px;margin-top:14px}
-.exam-card{display:block;background:linear-gradient(135deg,#FFFFFF,#F8FAFC);color:#111827;border-radius:20px;padding:0;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.18);border:1px solid #E2E8F0;position:relative}
-.exam-card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0EA5E9,#7C3AED,#FACC15)}
-.exam-card.locked{opacity:.92}
+.exam-card{display:block;background:#fff;color:#111;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.exam-card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:#FFD700}
 .exam-top{display:flex;gap:12px;padding:16px 14px 0;align-items:flex-start}
-.exam-icon{width:56px;height:56px;min-width:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.exam-icon{width:56px;height:56px;min-width:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px}
 .i1{background:#FEF3C7}.i2{background:#DBEAFE}.i3{background:#DCFCE7}.i4{background:#EDE9FE}.i5{background:#FCE7F3}
-.exam-top b{font-size:16px;line-height:1.5}.exam-top small{color:#6B7280;line-height:1.7;font-size:12px}
+.exam-top b{font-size:16px;line-height:1.5}.exam-top small{color:#666;line-height:1.7;font-size:12px}
 .exam-meta{display:flex;gap:8px;padding:12px 14px;flex-wrap:wrap}
 .meta{font-size:11px;font-weight:bold;background:#F1F5F9;color:#334155;padding:6px 10px;border-radius:20px}
 .meta.time{background:#FEF3C7;color:#92400E}.meta.q{background:#DBEAFE;color:#1E40AF}
 .exam-action{padding:0 14px 14px}
-.btn-exam{display:block;text-align:center;padding:14px;border-radius:13px;font-weight:bold;font-size:14px;color:#fff;background:linear-gradient(135deg,#16A34A,#15803D)}
-.btn-exam.trial{background:linear-gradient(135deg,#0EA5E9,#0284C7)}
-.btn-locked{display:block;text-align:center;padding:14px;border-radius:13px;font-weight:bold;font-size:14px;color:#94A3B8;background:#F1F5F9;border:1px dashed #CBD5E1}
+.btn-exam{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:bold;font-size:14px;color:#fff;background:#16A34A}
+.btn-exam.trial{background:#0A6CFF}
+.btn-locked{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:bold;font-size:14px;color:#888;background:#F1F5F9;border:1px dashed #CBD5E1}
 .status{position:absolute;top:12px;left:12px;font-size:11px;font-weight:bold;padding:5px 10px;border-radius:20px}
-.st-open{background:#DCFCE7;color:#15803D}.st-lock{background:#F1F5F9;color:#64748B;border:1px solid #E2E8F0}.st-done{background:#FEE2E2;color:#B91C1C}
-.qbox{background:#0F172A;border:1px solid #1E293B;border-radius:16px;padding:17px;margin:12px 0}
-.opt{display:block;width:100%;text-align:right;background:#1E293B;color:#fff;border:1px solid #334155;padding:14px;border-radius:11px;margin:8px 0;font-size:14px}
-.opt.sel{background:#0EA5E9;border-color:#0EA5E9}
-.opt.confirmed{background:#16A34A;border-color:#16A34A}
-.btns{display:flex;gap:8px;margin-top:12px}.btns a{flex:1;padding:15px;border-radius:13px;font-weight:bold;color:#fff;font-size:14px;text-align:center;display:block}
-.prev{background:#64748B}.confirm{background:#16A34A}.next{background:#0EA5E9}
-details.lec{background:#0F172A;border:1px solid #1E293B;border-radius:17px;margin:11px 0;overflow:hidden}
-details.lec summary{padding:17px;list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.st-open{background:#DCFCE7;color:#15803D}.st-lock{background:#F1F5F9;color:#64748B}
+.qbox{background:#000033;border:1px solid #333399;border-radius:14px;padding:16px;margin:12px 0}
+.opt{display:block;width:100%;text-align:right;background:#000080;color:#fff;border:1px solid #333399;padding:14px;border-radius:11px;margin:8px 0;font-size:14px}
+.opt.sel{background:#0A6CFF}.opt.confirmed{background:#16A34A}
+.btns{display:flex;gap:8px;margin-top:12px}.btns a{flex:1;padding:15px;border-radius:12px;font-weight:bold;color:#fff;font-size:14px;text-align:center;display:block}
+.prev{background:#64748B}.confirm{background:#16A34A}.next{background:#0A6CFF}
+details.lec{background:#000033;border:1px solid #333399;border-radius:14px;margin:11px 0;overflow:hidden}
+details.lec summary{padding:16px;list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
 details.lec summary::-webkit-details-marker{display:none}
-details.lec summary b{color:#fff;font-size:15px}details.lec summary small{color:#94A3B8}
-details.lec .lec-body{padding:0 16px 17px;line-height:1.9;color:#E2E8F0}
-details.lec .lec-body h4{color:#38BDF8;margin:12px 0 4px}
-details.lec .lec-body .box{background:#020617;border:1px solid #1E293B;border-radius:13px;padding:13px;margin-top:11px}
-.nav{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:14px 0;margin-top:16px;border-radius:18px}
-.nav a{text-align:center;font-size:12px;font-weight:bold;color:#6b7280;padding:7px 15px;border-radius:12px}.nav a.active{color:#1A73E8;background:#EFF6FF}
-.note{background:rgba(255,251,235,.88);border:1px solid #FDE68A;color:#92400E;padding:14px;border-radius:14px;font-size:13px;line-height:1.8;margin:12px 0}
+details.lec summary b{color:#fff;font-size:15px}details.lec summary small{color:#B0B0FF}
+details.lec .lec-body{padding:0 16px 16px;line-height:1.9;color:#E0E0FF}
+details.lec .lec-body h4{color:#FFD700;margin:12px 0 4px}
+details.lec .lec-body .box{background:#00001A;border:1px solid #333399;border-radius:12px;padding:12px;margin-top:11px}
+.nav{background:#fff;display:flex;justify-content:space-around;padding:13px 0;margin-top:14px;border-radius:14px}
+.nav a{text-align:center;font-size:12px;font-weight:bold;color:#666;padding:7px 14px;border-radius:10px}.nav a.active{color:#000080;background:#EFF6FF}
+.note{background:#FFF7CC;border:1px solid #FFD700;color:#92400E;padding:13px;border-radius:12px;font-size:13px;line-height:1.8;margin:12px 0}
 </style>
 </head>
 <body>
 
 <div id="view-home" class="view">
-<div class="header"><div class="glass-shine"></div>
-<div class="toprow"><div class="logo">M</div><div class="crown">♾️ إنفينيتي - فوق الترا</div></div>
-<div class="badge">⭐ التحديث رقم 13 - v13.0 - بطاقات احترافية ⭐</div>
-<h1>تطبيق محمود ♾️</h1>
-<p>كل ما تحتاجه.. في مكان واحد<br>تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</p>
+<div class="header"><div class="topbar"><div class="menu"><span></span><span></span><span></span></div><div class="logo">MAHMOUD</div><div class="search-ic">🔍</div></div><div class="subhead">تطبيق محمود - تعليم وخدمات وسوق</div></div>
+<div class="icons"><span>📷</span><span>❤️</span><span>🤖</span><span>🎮</span><span>👤</span><span>⚙️</span></div>
+<div class="hero"><h1>تطبيق <b>محمود</b><br>التحديث رقم 14 - <b>v14.0</b></h1><p>كل ما تحتاجه.. في مكان واحد<br>تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</p><span class="badge">⭐ أزرق غامق - إنفينيتي ⭐</span></div>
 <div class="search"><input placeholder="ابحث عن مادة..."><a href="#view-exams">بحث</a></div>
 <div class="quick"><a class="q1" href="#view-exams">📚 منصة الامتحانات</a><a class="q2" href="#view-lectures">📖 محاضرات</a></div>
-</div>
 <div class="stats"><div><b>5</b><span>مواد فقط</span></div><div><b>5</b><span>امتحانات</span></div><div><b>2</b><span>متاح الآن</span></div></div>
 <div class="container">
-<div style="display:flex;justify-content:space-between;margin-bottom:12px"><b>اكتشف خدمات محمود</b><small style="color:#6b7280">اضغط على القسم لفتحه</small></div>
+<div class="sec-title">اكتشف خدمات محمود <small>اضغط على القسم لفتحه</small></div>
 <div class="cards">
 <a class="card" href="#view-exams"><div style="font-size:32px">📚</div><b>التعليم</b><small>منصة الامتحانات بكود ورقم سري</small><br><span class="tag green">● شغّال الآن</span></a>
 <a class="card" href="#view-lectures"><div style="font-size:32px">📖</div><b>محاضرات</b><small>مواد الجدول فقط - 5 مواد</small><br><span class="tag green">● شغّال الآن</span></a>
 <a class="card" href="#view-home"><div style="font-size:32px">🔧</div><b>الخدمات</b><small>صيانة وخدمات منزلية</small><br><span class="tag gray">قريباً</span></a>
 <a class="card" href="#view-home"><div style="font-size:32px">🛍️</div><b>السوق</b><small>تسوق ومنتجات ومتاجر</small><br><span class="tag gold">⭐ قريباً</span></a>
 </div>
-<div class="note">♾️ <b>إنفينيتي - v13.0 - بطاقات احترافية</b><br>✅ كل امتحان بطاقة لوحدها، والزرار جواها ومستحيل يتجمد.<br>✅ الدخول حقيقي، الكود الغلط مش بيدخل.<br>⚠️ الامتحان مرة واحدة بس.</div>
+<div class="note"><b>أزرق غامق - v14.0</b><br>✅ خلفية أزرق غامق + عناوين صفراء + نص أبيض.<br>✅ الدخول حقيقي، الكود الغلط مش بيدخل.<br>⚠️ الامتحان مرة واحدة بس.</div>
 <div class="nav"><a href="#view-home" class="active">🏠<br>الرئيسية</a><a href="#view-exams">📚<br>الامتحانات</a><a href="#view-lectures">📖<br>المحاضرات</a></div>
 </div>
 </div>
 
 <div id="view-exams" class="view"><div class="dark">
-<div class="sky"><h2>المعهد العالي للعلوم الادارية بجناكليس<br>البحيرة - منصة الاختبارات الالكترونية</h2><p style="margin-top:8px;font-size:13px">دخول حقيقي بالكود والرقم السري - v13.0 بطاقات احترافية</p></div>
+<div class="sky"><h2>المعهد العالي للعلوم الادارية بجناكليس<br><b>البحيرة - منصة الاختبارات الالكترونية</b></h2><p style="margin-top:8px;font-size:13px;color:#D0D0FF">دخول حقيقي بالكود والرقم السري - v14.0 أزرق غامق</p></div>
 <div class="login">
 <label class="lbl">كود الطالب / اسم المستخدم</label><input class="inp" id="uCode" placeholder="أدخل كود الطالب" autocomplete="off" value="">
 <label class="lbl">الرقم السري / كلمة المرور</label><div class="pass-wrap"><input class="inp" id="uPass" type="password" placeholder="أدخل الرقم السري" autocomplete="off" value="" style="padding-left:52px"><button type="button" class="eye" onclick="togglePass()">👁️</button></div>
-<div id="errTxt" style="color:#F87171;font-size:13px;margin:8px 0 10px;font-weight:bold;min-height:18px"></div>
+<div id="errTxt" style="color:#FF8080;font-size:13px;margin:8px 0 10px;font-weight:bold;min-height:18px"></div>
 <div id="okTxt" style="color:#4ADE80;font-size:13px;margin-bottom:10px;font-weight:bold"></div>
 <button type="button" class="big" id="loginBtn" onclick="doLogin()">دخول 🔒</button>
-<button type="button" onclick="forgetMe()" style="background:transparent;border:0;color:#94A3B8;font-size:12px;margin-top:10px;width:100%">نسيت الكود؟ امسح بيانات الدخول المحفوظة على جهازي</button>
-<p style="font-size:11px;color:#94A3B8;text-align:center;margin-top:8px">الخانات فاضية - اكتب كودك ورقمك، هيتحفظ على موبايلك بس ومش هيظهر لأي حد • v13.0</p>
+<button type="button" onclick="forgetMe()" style="background:transparent;border:0;color:#B0B0FF;font-size:12px;margin-top:10px;width:100%">نسيت الكود؟ امسح بيانات الدخول المحفوظة على جهازي</button>
+<p style="font-size:11px;color:#B0B0FF;text-align:center;margin-top:8px">الخانات فاضية - اكتب كودك ورقمك، هيتحفظ على موبايلك بس ومش هيظهر لأي حد • v14.0</p>
 </div>
 <a class="big-white" href="#view-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="view-dash" class="view"><div class="dark">
-<div class="bar"><div><b>منصة الاختبارات الإلكترونية ♾️</b><br><small>المستوى الثاني - v13.0 • دوس على البطاقة عشان تدخل</small></div><a href="#view-exams">✕ خروج</a></div>
-
+<div class="bar"><div><b>منصة الاختبارات الإلكترونية</b><br><small>المستوى الثاني - v14.0 • دوس على البطاقة عشان تدخل</small></div><a href="#view-exams">✕ خروج</a></div>
 <div class="exam-grid">
-<!-- بطاقة 1 - التسويق -->
 <a class="exam-card" href="#view-quiz" onclick="return startQuiz('real')">
 <span class="status st-open">● متاح الآن</span>
 <div class="exam-top"><div class="exam-icon i1">📈</div><div><b>مبادئ التسويق</b><br><small>الثلاثاء 22-12-2026 • المستوى الثاني</small></div></div>
 <div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span><span class="meta">مرة واحدة فقط</span></div>
 <div class="exam-action"><span class="btn-exam">ابدأ الامتحان الآن →</span></div>
 </a>
-
-<!-- بطاقة 2 - تجريبي -->
 <a class="exam-card" href="#view-quiz" onclick="return startQuiz('trial')">
 <span class="status st-open">● متاح للتدريب</span>
 <div class="exam-top"><div class="exam-icon i2">🧪</div><div><b>مبادئ التسويق (تجريبي)</b><br><small>للتدريب قبل الامتحان الحقيقي</small></div></div>
 <div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span><span class="meta">للتدريب</span></div>
 <div class="exam-action"><span class="btn-exam trial">ابدأ الامتحان التجريبي →</span></div>
 </a>
-
-<!-- بطاقة 3 -->
-<div class="exam-card locked">
-<span class="status st-lock">🔒 مغلق</span>
-<div class="exam-top"><div class="exam-icon i3">🚚</div><div><b>إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد 27-12-2026 • يفتح حسب الجدول</small></div></div>
-<div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span></div>
-<div class="exam-action"><span class="btn-locked">🔒 يفتح يوم الأحد 27-12-2026</span></div>
+<div class="exam-card"><span class="status st-lock">🔒 مغلق</span><div class="exam-top"><div class="exam-icon i3">🚚</div><div><b>إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد 27-12-2026 • يفتح حسب الجدول</small></div></div><div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span></div><div class="exam-action"><span class="btn-locked">🔒 يفتح يوم الأحد 27-12-2026</span></div></div>
+<div class="exam-card"><span class="status st-lock">🔒 مغلق</span><div class="exam-top"><div class="exam-icon i4">📊</div><div><b>مبادئ الاقتصاد الجزئي</b><br><small>الخميس 31-12-2026 • يفتح حسب الجدول</small></div></div><div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span></div><div class="exam-action"><span class="btn-locked">🔒 يفتح يوم الخميس 31-12-2026</span></div></div>
+<div class="exam-card"><span class="status st-lock">🔒 مغلق</span><div class="exam-top"><div class="exam-icon i5">💼</div><div><b>تحليلات الأعمال</b><br><small>الثلاثاء 05-01-2027 • يفتح حسب الجدول</small></div></div><div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span></div><div class="exam-action"><span class="btn-locked">🔒 يفتح يوم الثلاثاء 05-01-2027</span></div></div>
+<div class="exam-card"><span class="status st-lock">🔒 مغلق</span><div class="exam-top"><div class="exam-icon i2">🧾</div><div><b>مبادئ محاسبة التكاليف</b><br><small>الاثنين 11-01-2027 • يفتح حسب الجدول</small></div></div><div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span></div><div class="exam-action"><span class="btn-locked">🔒 يفتح يوم الاثنين 11-01-2027</span></div></div>
 </div>
-
-<!-- بطاقة 4 -->
-<div class="exam-card locked">
-<span class="status st-lock">🔒 مغلق</span>
-<div class="exam-top"><div class="exam-icon i4">📊</div><div><b>مبادئ الاقتصاد الجزئي</b><br><small>الخميس 31-12-2026 • يفتح حسب الجدول</small></div></div>
-<div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span></div>
-<div class="exam-action"><span class="btn-locked">🔒 يفتح يوم الخميس 31-12-2026</span></div>
-</div>
-
-<!-- بطاقة 5 -->
-<div class="exam-card locked">
-<span class="status st-lock">🔒 مغلق</span>
-<div class="exam-top"><div class="exam-icon i5">💼</div><div><b>تحليلات الأعمال</b><br><small>الثلاثاء 05-01-2027 • يفتح حسب الجدول</small></div></div>
-<div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span></div>
-<div class="exam-action"><span class="btn-locked">🔒 يفتح يوم الثلاثاء 05-01-2027</span></div>
-</div>
-
-<!-- بطاقة 6 -->
-<div class="exam-card locked">
-<span class="status st-lock">🔒 مغلق</span>
-<div class="exam-top"><div class="exam-icon i2">🧾</div><div><b>مبادئ محاسبة التكاليف</b><br><small>الاثنين 11-01-2027 • يفتح حسب الجدول</small></div></div>
-<div class="exam-meta"><span class="meta q">20 سؤال</span><span class="meta time">⏱ 25 دقيقة</span></div>
-<div class="exam-action"><span class="btn-locked">🔒 يفتح يوم الاثنين 11-01-2027</span></div>
-</div>
-</div>
-
 <a class="big-white" href="#view-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="view-quiz" class="view"><div class="dark">
-<div class="bar"><div><b id="quizTitle">مبادئ التسويق - امتحان</b><br><small><span id="qnum">السؤال 1 من 20</span> • الوقت: <span id="timer">25:00</span> • v13.0</small></div><a href="#view-dash">✕ خروج</a></div>
+<div class="bar"><div><b id="quizTitle">مبادئ التسويق - امتحان</b><br><small><span id="qnum">السؤال 1 من 20</span> • الوقت: <span id="timer">25:00</span> • v14.0</small></div><a href="#view-dash">✕ خروج</a></div>
 <div class="qbox"><h3 id="qtext" style="line-height:1.8"></h3><div id="opts"></div>
 <div class="btns">
 <a class="prev" href="javascript:void(0)" onclick="prevQ()">→ السابق</a>
@@ -193,9 +165,43 @@ details.lec .lec-body .box{background:#020617;border:1px solid #1E293B;border-ra
 </div></div>
 
 <div id="view-lectures" class="view"><div class="dark">
-<div class="bar"><div><b>منصة المحاضرات - المستوى الثاني ♾️</b><br><small>v13.0 • دوس على المادة عشان تفتح</small></div><a href="#view-home">✕ خروج</a></div>
-<details class="lec"><summary><div><b>📚 1. مبادئ التسويق</b><br><small>الثلاثاء 22-12-2026 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#38BDF8">‹</span></summary><div class="lec-body"><h4>المزيج التسويقي 4Ps</h4>• المنتج، السعر، المكان، الترويج<h4>STP</h4>• تجزئة، استهداف، تمركز<h4>دورة حياة المنتج</h4>• تقديم، نمو، نضج، تدهور<div class="box">💡 مثال: شركة موبايلات بتقسم السوق (شباب / رجال أعمال)، وتستهدف الشباب، وتتمركز إنها الأرخص والأسرع.</div></div></details>
-<details class="lec"><summary><div><b>🚚 2. إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد 27-12-2026 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#38BDF8">‹</span></summary><div class="lec-body"><h4>الحقوق السبعة</h4>• المنتج الصح، الكمية الصح، المكان الصح، الوقت الصح، الحالة الصح، السعر الصح، العميل الصح<h4>المخزون</h4>• مخزون الأمان + نقطة إعادة الطلب<h4>3PL</h4>• شركة طرف تالت بتشيل الشحن والتخزين مكانك<div class="box">💡 مثال: لو بتبيع 10 قطع في اليوم، ومدة التوريد 3 أيام، نقطة إعادة الطلب = 30 قطعة.</div></div></details>
-<details class="lec"><summary><div><b>📈 3. مبادئ الاقتصاد الجزئي</b><br><small>الخميس 31-12-2026 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#38BDF8">‹</span></summary><div class="lec-body"><h4>قانون الطلب والعرض</h4>• الطلب عكسي مع السعر، العرض طردي مع السعر<h4>التوازن</h4>• السعر اللي عنده الطلب = العرض<h4>مرونة الطلب</h4>• لو السعر زاد 10% والكمية قلت أكتر من 10% يبقى مرن<div class="box">💡 مثال: لو سعر القهوة زاد، الناس هتقلل شربها وتروح للشاي.</div></div></details>
-<details class="lec"><summary><div><b>📊 4. تحليلات الأعمال</b><br><small>الثلاثاء 05-01-2027 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#38BDF8">‹</span></summary><div class="lec-body"><h4>أنواع التحليل</h4>• وصفية، تشخيصية، تنبؤية، إرشادية<h4>سلسلة القيمة</h4>• بيانات ← معلومات ← معرفة ← قرار<h4>تحليل الفجوات</h4>• الوضع الحالي VS الوضع المطلوب<div class="box">💡 مثال: المبيعات نزلت (وصفي)، عشان السعر غالي (تشخيصي)، هتنزل أكتر (تنبؤي)، خفض السعر (إرشادي).</div></div></details>
-<details class="lec"><summary><div><b>🧾 5. مبادئ محاسبة التكاليف</b><br><small>الاثنين 11-01-2027 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#38BDF8">‹</span></summary><div class="lec-body"><h4>التكلفة الأولية</h4>• مواد مباشرة + أجور مباشرة<h4>تكلفة التحويل</h4>• أجور مباشرة + تكاليف غير مباشرة<h4>نقطة التعادل</
+<div class="bar"><div><b>منصة المحاضرات - المستوى الثاني</b><br><small>v14.0 • دوس على المادة عشان تفتح</small></div><a href="#view-home">✕ خروج</a></div>
+<details class="lec"><summary><div><b>📚 1. مبادئ التسويق</b><br><small>الثلاثاء 22-12-2026 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>المزيج التسويقي 4Ps</h4>• المنتج، السعر، المكان، الترويج<h4>STP</h4>• تجزئة، استهداف، تمركز<h4>دورة حياة المنتج</h4>• تقديم، نمو، نضج، تدهور<div class="box">💡 مثال: شركة موبايلات بتقسم السوق (شباب / رجال أعمال)، وتستهدف الشباب، وتتمركز إنها الأرخص والأسرع.</div></div></details>
+<details class="lec"><summary><div><b>🚚 2. إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد 27-12-2026 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>الحقوق السبعة</h4>• المنتج الصح، الكمية الصح، المكان الصح، الوقت الصح، الحالة الصح، السعر الصح، العميل الصح<h4>المخزون</h4>• مخزون الأمان + نقطة إعادة الطلب<h4>3PL</h4>• شركة طرف تالت بتشيل الشحن والتخزين مكانك<div class="box">💡 مثال: لو بتبيع 10 قطع في اليوم، ومدة التوريد 3 أيام، نقطة إعادة الطلب = 30 قطعة.</div></div></details>
+<details class="lec"><summary><div><b>📈 3. مبادئ الاقتصاد الجزئي</b><br><small>الخميس 31-12-2026 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>قانون الطلب والعرض</h4>• الطلب عكسي مع السعر، العرض طردي مع السعر<h4>التوازن</h4>• السعر اللي عنده الطلب = العرض<h4>مرونة الطلب</h4>• لو السعر زاد 10% والكمية قلت أكتر من 10% يبقى مرن<div class="box">💡 مثال: لو سعر القهوة زاد، الناس هتقلل شربها وتروح للشاي.</div></div></details>
+<details class="lec"><summary><div><b>📊 4. تحليلات الأعمال</b><br><small>الثلاثاء 05-01-2027 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>أنواع التحليل</h4>• وصفية، تشخيصية، تنبؤية، إرشادية<h4>سلسلة القيمة</h4>• بيانات ← معلومات ← معرفة ← قرار<h4>تحليل الفجوات</h4>• الوضع الحالي VS الوضع المطلوب<div class="box">💡 مثال: المبيعات نزلت (وصفي)، عشان السعر غالي (تشخيصي)، هتنزل أكتر (تنبؤي)، خفض السعر (إرشادي).</div></div></details>
+<details class="lec"><summary><div><b>🧾 5. مبادئ محاسبة التكاليف</b><br><small>الاثنين 11-01-2027 • دوس عشان تفتح</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>التكلفة الأولية</h4>• مواد مباشرة + أجور مباشرة<h4>تكلفة التحويل</h4>• أجور مباشرة + تكاليف غير مباشرة<h4>نقطة التعادل</h4>• تكاليف ثابتة ÷ هامش المساهمة<div class="box">💡 مثال: تكاليف ثابتة 10000، وسعر البيع 50، والتكلفة المتغيرة 30، نقطة التعادل = 10000 ÷ 20 = 500 وحدة.</div></div></details>
+<a class="big-white" href="#view-home">← رجوع للرئيسية</a>
+</div></div>
+
+<script>
+function togglePass(){var p=document.getElementById('uPass');p.type=p.type==='password'?'text':'password';}
+function getSaved(){try{return JSON.parse(localStorage.getItem('mahmoud_login')||'null')}catch(e){return null}}
+var tries=0, lockedUntil=0;
+function doLogin(){
+  var c=document.getElementById('uCode').value.trim();
+  var p=document.getElementById('uPass').value.trim();
+  var err=document.getElementById('errTxt'); var ok=document.getElementById('okTxt');
+  err.textContent=''; ok.textContent='';
+  if(Date.now()<lockedUntil){err.textContent='اتقفل 30 ثانية عشان غلطت 3 مرات، استنى شوية ⏳';return;}
+  if(!c||!p){err.textContent='من فضلك أدخل الكود والرقم السري، مينفعش تدخل فاضي ❌';return;}
+  if(c.length<3){err.textContent='الكود قصير أوي، اكتب كودك كامل ❌';return;}
+  if(p.length<3){err.textContent='الرقم السري قصير أوي ❌';return;}
+  var saved=getSaved();
+  if(!saved){
+    try{localStorage.setItem('mahmoud_login',JSON.stringify({c:c,p:p}));}catch(e){}
+    ok.textContent='✅ تم حفظ كودك ورقمك على موبايلك بس، ومش ظاهر لأي حد. أهلاً بيك!';
+    setTimeout(function(){location.hash='#view-dash';},500);
+    return;
+  }
+  if(c===saved.c && p===saved.p){
+    ok.textContent='✅ صح، أهلاً بيك يا محمود!';
+    tries=0;
+    setTimeout(function(){location.hash='#view-dash';},400);
+  } else {
+    tries++;
+    if(tries>=3){lockedUntil=Date.now()+30000;document.getElementById('loginBtn').disabled=true;setTimeout(function(){document.getElementById('loginBtn').disabled=false;tries=0;},30000);err.textContent='❌ غلط 3 مرات، اتقفل 30 ثانية. الكود أو الرقم السري غلط.';}
+    else {err.textContent='❌ الكود أو الرقم السري غلط، حاول تاني. محاولة '+tries+' من 3';}
+  }
+}
+function forgetMe(){if(confirm('هتمسح الكود المحفوظ 
