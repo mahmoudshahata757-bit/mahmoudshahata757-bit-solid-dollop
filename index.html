@@ -4,9 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
+  <meta name="theme-color" content="#ea580c" />
+  <link rel="manifest" href="manifest.json" />
   <title>البوابة الأكاديمية المتكاملة | الفرقة الثانية</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: Tahoma, Arial, sans-serif;
       background: #fffaf5;
@@ -14,13 +21,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 105px;
-    }
-
-    .state-radio, .state-check {
-      position: fixed;
-      opacity: 0;
-      pointer-events: none;
+      padding-bottom: 110px;
     }
 
     .portal-header {
@@ -29,6 +30,7 @@
       padding: 18px 16px;
       text-align: center;
     }
+
     .portal-badge {
       display: inline-block;
       background: #fff1e6;
@@ -40,12 +42,14 @@
       font-weight: bold;
       margin-bottom: 8px;
     }
+
     .portal-header h1 {
       font-size: 1.3rem;
       color: #c2410c;
       margin-bottom: 6px;
       line-height: 1.5;
     }
+
     .portal-header p {
       font-size: 0.86rem;
       color: #6b7280;
@@ -65,8 +69,8 @@
       gap: 10px;
       margin-bottom: 16px;
     }
+
     .subj-tab {
-      display: block;
       background: #ffffff;
       border: 1.5px solid #fde6d2;
       border-radius: 10px;
@@ -76,14 +80,10 @@
       font-weight: bold;
       font-size: 0.9rem;
       color: #1f2937;
-      user-select: none;
+      touch-action: manipulation;
     }
 
-    #r-subj-0:checked ~ .container .subjects-nav label[for="r-subj-0"],
-    #r-subj-1:checked ~ .container .subjects-nav label[for="r-subj-1"],
-    #r-subj-2:checked ~ .container .subjects-nav label[for="r-subj-2"],
-    #r-subj-3:checked ~ .container .subjects-nav label[for="r-subj-3"],
-    #r-subj-4:checked ~ .container .subjects-nav label[for="r-subj-4"] {
+    .subj-tab.active {
       background: #ea580c;
       color: #ffffff;
       border-color: #ea580c;
@@ -97,11 +97,7 @@
       display: none;
     }
 
-    #r-subj-0:checked ~ .container #panel-0,
-    #r-subj-1:checked ~ .container #panel-1,
-    #r-subj-2:checked ~ .container #panel-2,
-    #r-subj-3:checked ~ .container #panel-3,
-    #r-subj-4:checked ~ .container #panel-4 {
+    .subject-panel.active {
       display: block;
     }
 
@@ -115,12 +111,13 @@
       margin-bottom: 14px;
       border-bottom: 1.5px solid #fff1e6;
     }
+
     .panel-head h2 {
       font-size: 1.15rem;
       color: #c2410c;
     }
+
     .quick-exam-pill {
-      display: inline-block;
       background: #fff1e6;
       color: #c2410c;
       border: 1px solid #fed7aa;
@@ -129,6 +126,7 @@
       font-size: 0.84rem;
       font-weight: bold;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .summary-grid {
@@ -137,6 +135,7 @@
       gap: 14px;
       margin-bottom: 16px;
     }
+
     .sum-box {
       background: #fffcf9;
       border: 1px solid #fde6d2;
@@ -144,17 +143,20 @@
       border-radius: 8px;
       padding: 14px;
     }
+
     .sum-box h3 {
       font-size: 0.96rem;
       color: #c2410c;
       margin-bottom: 8px;
     }
+
     .sum-box ul {
       padding-right: 18px;
       font-size: 0.86rem;
       line-height: 1.7;
       color: #374151;
     }
+
     .sum-box li {
       margin-bottom: 6px;
     }
@@ -165,6 +167,7 @@
       border-radius: 10px;
       padding: 14px;
     }
+
     .notes-area-box label {
       display: block;
       font-weight: bold;
@@ -172,9 +175,10 @@
       color: #c2410c;
       margin-bottom: 8px;
     }
+
     .notes-textarea {
       width: 100%;
-      min-height: 100px;
+      min-height: 95px;
       border: 1px solid #fed7aa;
       border-radius: 8px;
       padding: 10px;
@@ -185,6 +189,7 @@
       margin-bottom: 8px;
       resize: vertical;
     }
+
     .save-note-btn {
       background: #ea580c;
       color: #ffffff;
@@ -194,7 +199,9 @@
       font-weight: bold;
       font-size: 0.85rem;
       cursor: pointer;
+      touch-action: manipulation;
     }
+
     .save-status {
       font-size: 0.82rem;
       color: #15803d;
@@ -202,21 +209,12 @@
       font-weight: bold;
     }
 
-    /* شريط الأزرار العائمة الثابت في الأسفل */
-    .floating-dock {
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      z-index: 1000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      pointer-events: none;
-    }
+    /* الأزرار العائمة في الأسفل */
     .float-exam-btn {
-      pointer-events: auto;
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 9999;
       background: #ea580c;
       color: #ffffff;
       border: 2px solid #ffffff;
@@ -226,10 +224,14 @@
       font-size: 0.9rem;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(234, 88, 12, 0.38);
-      user-select: none;
+      touch-action: manipulation;
     }
+
     .float-ai-btn {
-      pointer-events: auto;
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 9999;
       background: #ffffff;
       color: #c2410c;
       border: 2px solid #ea580c;
@@ -239,26 +241,27 @@
       font-size: 0.88rem;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
-      user-select: none;
+      touch-action: manipulation;
     }
 
-    /* قائمة الذكاء الاصطناعي العائمة */
     .ai-drawer {
       position: fixed;
       bottom: 74px;
-      left: 14px;
+      left: 16px;
       width: 260px;
       background: #ffffff;
       border: 1.5px solid #fed7aa;
       border-radius: 12px;
       padding: 12px;
-      z-index: 1050;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+      z-index: 10000;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
       display: none;
     }
-    #chk-ai:checked ~ .ai-drawer {
+
+    .ai-drawer.open {
       display: block;
     }
+
     .ai-drawer-head {
       display: flex;
       justify-content: space-between;
@@ -270,6 +273,7 @@
       margin-bottom: 8px;
       border-bottom: 1px solid #fff1e6;
     }
+
     .ai-link-item {
       display: flex;
       justify-content: space-between;
@@ -289,13 +293,14 @@
     .exam-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 15, 18, 0.9);
-      z-index: 1200;
+      background: rgba(10, 15, 18, 0.92);
+      z-index: 10001;
       display: none;
       overflow-y: auto;
       padding: 10px;
     }
-    #chk-exam:checked ~ .exam-modal-overlay {
+
+    .exam-modal-overlay.open {
       display: block;
     }
 
@@ -312,6 +317,7 @@
       flex-direction: column;
       min-height: 82vh;
     }
+
     .exam-close-strip {
       background: #0b1215;
       padding: 8px 14px;
@@ -322,15 +328,17 @@
       font-size: 0.82rem;
       color: #94a3b8;
     }
+
     .close-modal-btn {
-      display: inline-block;
       background: #dc2626;
       color: #ffffff;
+      border: none;
       border-radius: 4px;
       padding: 5px 12px;
       font-weight: bold;
       cursor: pointer;
       font-size: 0.82rem;
+      touch-action: manipulation;
     }
 
     .top-bar {
@@ -339,16 +347,19 @@
       padding: 14px;
       text-align: center;
     }
+
     .top-bar h1 {
       font-size: 1.2rem;
       color: #ffffff;
       line-height: 1.6;
       margin-bottom: 4px;
     }
+
     .top-bar p {
       font-size: 0.82rem;
       color: #e6f8ff;
     }
+
     .wrap {
       width: 100%;
       max-width: 800px;
@@ -356,6 +367,7 @@
       padding: 0 12px;
       flex: 1;
     }
+
     .card {
       background: #0e1417;
       border: 1px solid #22323a;
@@ -363,12 +375,14 @@
       padding: 16px;
       margin-bottom: 14px;
     }
+
     .lbl {
       display: block;
       font-size: 0.88rem;
       color: #b7c9d1;
       margin-bottom: 6px;
     }
+
     .inp {
       width: 100%;
       background: #131d22;
@@ -379,6 +393,7 @@
       font-size: 0.92rem;
       margin-bottom: 12px;
     }
+
     .btn {
       border: none;
       border-radius: 4px;
@@ -387,11 +402,26 @@
       font-size: 0.95rem;
       cursor: pointer;
       color: #ffffff;
+      touch-action: manipulation;
     }
-    .btn-cyan { background: #1fb6e8; width: 100%; }
-    .btn-blue { background: #1fb6e8; }
-    .btn-green { background: #16a34a; }
-    .btn-red { background: #dc2626; width: 170px; }
+
+    .btn-cyan {
+      background: #1fb6e8;
+      width: 100%;
+    }
+
+    .btn-blue {
+      background: #1fb6e8;
+    }
+
+    .btn-green {
+      background: #16a34a;
+    }
+
+    .btn-red {
+      background: #dc2626;
+      width: 170px;
+    }
 
     .exam-shell table {
       width: 100%;
@@ -399,24 +429,32 @@
       text-align: center;
       font-size: 0.82rem;
     }
+
     .exam-shell th {
       background: #090d10;
       padding: 11px 6px;
       border-bottom: 1px solid #22323a;
       color: #cbd9df;
     }
+
     .exam-shell td {
       padding: 12px 6px;
       border-bottom: 1px solid #1b282e;
       line-height: 1.5;
     }
+
     .exam-link {
       color: #1fb6e8;
       font-weight: bold;
       cursor: pointer;
       text-decoration: underline;
     }
-    .timer-box { text-align: left; margin-bottom: 10px; }
+
+    .timer-box {
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
     .timer-badge {
       display: inline-block;
       background: #122933;
@@ -427,12 +465,14 @@
       font-weight: bold;
       direction: ltr;
     }
+
     .q-text {
       font-size: 1rem;
       font-weight: bold;
       margin-bottom: 12px;
       line-height: 1.6;
     }
+
     .opt {
       display: flex;
       align-items: center;
@@ -444,17 +484,20 @@
       margin-bottom: 8px;
       cursor: pointer;
     }
+
     .mid-triple-row {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
       margin-top: 14px;
     }
+
     .finish-under-mid {
       display: flex;
       justify-content: center;
       margin-top: 10px;
     }
+
     .note {
       text-align: center;
       color: #4ade80;
@@ -462,7 +505,12 @@
       min-height: 22px;
       margin-top: 8px;
     }
-    .info-row { margin-bottom: 10px; font-size: 0.9rem; }
+
+    .info-row {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
     .info-box {
       background: #122933;
       border: 1px solid #1e3f4d;
@@ -473,6 +521,7 @@
       margin-top: 4px;
       color: #e6f4fa;
     }
+
     .bottom-user-bar {
       background: #d8dee0;
       padding: 10px 14px;
@@ -482,6 +531,7 @@
       gap: 10px;
       margin-top: auto;
     }
+
     .user-chip {
       background: #e9eded;
       border: 1px solid #7a8b91;
@@ -491,6 +541,7 @@
       font-weight: bold;
       cursor: pointer;
     }
+
     .exit-btn {
       background: #9e5874;
       color: #ffffff;
@@ -500,6 +551,7 @@
       font-weight: bold;
       cursor: pointer;
     }
+
     .foot {
       background: #679c99;
       color: #0e2423;
@@ -512,15 +564,6 @@
 </head>
 <body>
 
-  <input type="radio" name="subjTab" id="r-subj-0" class="state-radio" checked />
-  <input type="radio" name="subjTab" id="r-subj-1" class="state-radio" />
-  <input type="radio" name="subjTab" id="r-subj-2" class="state-radio" />
-  <input type="radio" name="subjTab" id="r-subj-3" class="state-radio" />
-  <input type="radio" name="subjTab" id="r-subj-4" class="state-radio" />
-
-  <input type="checkbox" id="chk-exam" class="state-check" />
-  <input type="checkbox" id="chk-ai" class="state-check" />
-
   <header class="portal-header">
     <span class="portal-badge">الفرقة الثانية — المعهد العالي للعلوم الإدارية بجناكليس</span>
     <h1>البوابة الأكاديمية الشاملة للملخصات والاختبارات</h1>
@@ -529,43 +572,43 @@
 
   <div class="container">
     <div class="subjects-nav">
-      <label for="r-subj-0" class="subj-tab">مبادئ التسويق</label>
-      <label for="r-subj-1" class="subj-tab">مبادئ محاسبة التكاليف</label>
-      <label for="r-subj-2" class="subj-tab">مبادئ الاقتصاد الجزئي</label>
-      <label for="r-subj-3" class="subj-tab">تحليلات الأعمال</label>
-      <label for="r-subj-4" class="subj-tab">لوجستيات</label>
+      <button type="button" class="subj-tab active" id="tab-0" onclick="selectSubject(0)">مبادئ التسويق</button>
+      <button type="button" class="subj-tab" id="tab-1" onclick="selectSubject(1)">مبادئ محاسبة التكاليف</button>
+      <button type="button" class="subj-tab" id="tab-2" onclick="selectSubject(2)">مبادئ الاقتصاد الجزئي</button>
+      <button type="button" class="subj-tab" id="tab-3" onclick="selectSubject(3)">تحليلات الأعمال</button>
+      <button type="button" class="subj-tab" id="tab-4" onclick="selectSubject(4)">لوجستيات</button>
     </div>
 
     <!-- 1. مبادئ التسويق -->
-    <div class="subject-panel" id="panel-0">
+    <div class="subject-panel active" id="panel-0">
       <div class="panel-head">
         <h2>ملخص شامل: مبادئ التسويق</h2>
-        <label for="chk-exam" class="quick-exam-pill">دخول امتحان المادة ↗</label>
+        <button type="button" class="quick-exam-pill" onclick="openExamOverlay()">دخول امتحان المادة ↗</button>
       </div>
       <div class="summary-grid">
         <div class="sum-box">
           <h3>المدخل والمزيج التسويقي (4Ps)</h3>
           <ul>
             <li>التسويق نشاط إداري واجتماعي يهدف لإشباع حاجات ورغبات العملاء وتحقيق قيمة متبادلة.</li>
-            <li>الفرق الجوهري: المفهوم البيعي يبدأ من المصنع ويضغط للبيع، بينما المفهوم التسويقي يبدأ بدراسة السوق والعميل قبل الإنتاج.</li>
-            <li>المزيج التسويقي: المنتج (الجودة، العلامة، التغليف)، السعر (المرونة، القيمة)، المكان/التوزيع (القنوات والوسطاء)، الترويج (الإعلان، البيع الشخصي، تنشيط المبيعات، العلاقات العامة).</li>
-            <li>المنافع الأربع: شكلية (تحويل المواد)، مكانية (النقل)، زمنية (التخزين)، حيازية (انتقال الملكية).</li>
+            <li>المفهوم التسويقي الحديث يبدأ بدراسة السوق والعميل قبل الإنتاج، بعكس المفهوم البيعي الذي يبدأ من المصنع.</li>
+            <li>عناصر المزيج التسويقي: المنتج (Product)، السعر (Price)، التوزيع/المكان (Place)، والترويج (Promotion).</li>
+            <li>المنافع التسويقية الأربع: شكلية (تحويل المواد)، مكانية (النقل)، زمنية (التخزين)، وحيازية (انتقال الملكية).</li>
           </ul>
         </div>
         <div class="sum-box">
           <h3>السوق، دورة حياة المنتج، والتسعير</h3>
           <ul>
-            <li>مراحل التعامل مع السوق: تجزئة السوق (Segmentation) ← استهداف الشرائح (Targeting) ← التمركز الذهني (Positioning).</li>
-            <li>البيئة الكلية (PESTEL): العوامل السياسية، الاقتصادية، الاجتماعية، التكنولوجية، البيئية، والقانونية.</li>
-            <li>دورة حياة المنتج: التقديم (مبيعات منخفضة/خسائر أو تكلفة عالية)، النمو (ارتفاع سريع وظهور الأرباح)، النضج (ذروة المبيعات واشتداد المنافسة)، التدهور (انخفاض المبيعات).</li>
-            <li>سياسات التسعير: كشط السوق لمنتج جديد ذي ميزة تنافسية عالية، واختراق السوق بسعر منخفض لجذب قاعدة واسعة بسرعة.</li>
+            <li>التعامل مع السوق يمر بـ: تجزئة السوق (Segmentation) ← الاستهداف (Targeting) ← التمركز الذهني (Positioning).</li>
+            <li>البيئة التسويقية الكلية (PESTEL): السياسية، الاقتصادية، الاجتماعية، التكنولوجية، البيئية، والقانونية.</li>
+            <li>مراحل دورة حياة المنتج: التقديم، النمو، النضج (ذروة المبيعات واشتداد المنافسة)، ثم التدهور.</li>
+            <li>كشط السوق: سعر مرتفع لمنتج جديد مبتكر؛ اختراق السوق: سعر منخفض لجذب قاعدة واسعة بسرعة.</li>
           </ul>
         </div>
       </div>
       <div class="notes-area-box">
-        <label for="note-0">إضافة وتعديل ملخصاتك الشخصية لمادة (مبادئ التسويق):</label>
-        <textarea id="note-0" class="notes-textarea" placeholder="اكتب هنا ملخصات المحاضرات أو العناصر المهمة..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(0, 'مبادئ التسويق')">حفظ الملخص</button>
+        <label for="note-0">ملخصاتك وملاحظاتك لمادة (مبادئ التسويق):</label>
+        <textarea id="note-0" class="notes-textarea" placeholder="اكتب هنا ملخصات المحاضرات أو النقاط المهمة..."></textarea>
+        <button type="button" class="save-note-btn" onclick="saveSubjectNote(0, 'مبادئ التسويق')">حفظ الملخص</button>
         <span class="save-status" id="st-0"></span>
       </div>
     </div>
@@ -574,32 +617,32 @@
     <div class="subject-panel" id="panel-1">
       <div class="panel-head">
         <h2>ملخص شامل: مبادئ محاسبة التكاليف</h2>
-        <label for="chk-exam" class="quick-exam-pill">فتح منصة الامتحانات ↗</label>
+        <button type="button" class="quick-exam-pill" onclick="openExamOverlay()">فتح منصة الامتحانات ↗</button>
       </div>
       <div class="summary-grid">
         <div class="sum-box">
           <h3>التبويب وسلوك التكلفة والمعادلات</h3>
           <ul>
             <li>التكلفة الأولية (Prime Cost) = المواد المباشرة + الأجور المباشرة + المصروفات المباشرة.</li>
-            <li>تكلفة التحويل / التشكيل (Conversion Cost) = الأجور المباشرة + التكاليف الصناعية غير المباشرة (ص.غ.م).</li>
-            <li>سلوك التكلفة: التكلفة المتغيرة إجماليها يتغير طردياً مع النشاط وتكلفة الوحدة ثابتة؛ التكلفة الثابتة إجماليها ثابت في المدى الملائم وتكلفة الوحدة تتناقص بزيادة النشاط.</li>
-            <li>التكلفة المختلطة (شبه المتغيرة) = تكلفة ثابتة + تكلفة متغيرة، وتُفصل بطرق مثل: الحد الأعلى والأدنى أو الانحدار/المربعات الصغرى.</li>
+            <li>تكلفة التحويل / التشكيل (Conversion Cost) = الأجور المباشرة + التكاليف الصناعية غير المباشرة.</li>
+            <li>التكلفة المتغيرة إجماليها يتغير مع حجم النشاط وتكلفة الوحدة ثابتة؛ التكلفة الثابتة إجماليها ثابت في المدى الملائم وتكلفة الوحدة تتناقص بزيادة النشاط.</li>
+            <li>التكلفة المختلطة تضم جزءاً ثابتاً وجزءاً متغيراً، وتُفصل بطرق مثل الحد الأعلى والأدنى أو الانحدار.</li>
           </ul>
         </div>
         <div class="sum-box">
           <h3>نظريات التحميل وتقييم المخزون</h3>
           <ul>
-            <li>النظرية الكلية (الإجمالية): تحمّل الإنتاج بكافة التكاليف الصناعية (مباشرة وغير مباشرة، ثابتة ومتغيرة).</li>
-            <li>النظرية المتغيرة (الحدية): تحمّل الإنتاج بالتكاليف الصناعية المتغيرة فقط، وتُعامل التكلفة الصناعية الثابتة كتكلفة فترة تُرحّل لقائمة الدخل.</li>
+            <li>النظرية الكلية تحمّل الإنتاج بكافة التكاليف الصناعية (مباشرة وغير مباشرة، ثابتة ومتغيرة).</li>
+            <li>النظرية المتغيرة تحمّل الإنتاج بالتكاليف الصناعية المتغيرة فقط وتعتبر الثابتة أعباء فترة تُرحّل لقائمة الدخل.</li>
             <li>تسعير المنصرف من المخزون: الوارد أولاً صادر أولاً (FIFO)، أو المتوسط المرجح (Weighted Average).</li>
-            <li>توزيع التكاليف غير المباشرة: يتم عبر معدلات تحميل مناسبة (ساعات عمل مباشر، ساعات تشغيل آلات، أو تكلفة مباشرة).</li>
+            <li>توزيع التكاليف غير المباشرة يتم عبر معدلات تحميل مناسبة مثل ساعات العمل أو ساعات تشغيل الآلات.</li>
           </ul>
         </div>
       </div>
       <div class="notes-area-box">
-        <label for="note-1">إضافة وتعديل ملخصاتك الشخصية لمادة (مبادئ محاسبة التكاليف):</label>
+        <label for="note-1">ملخصاتك وملاحظاتك لمادة (مبادئ محاسبة التكاليف):</label>
         <textarea id="note-1" class="notes-textarea" placeholder="اكتب هنا القوانين والمسائل والملخصات..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(1, 'مبادئ محاسبة التكاليف')">حفظ الملخص</button>
+        <button type="button" class="save-note-btn" onclick="saveSubjectNote(1, 'مبادئ محاسبة التكاليف')">حفظ الملخص</button>
         <span class="save-status" id="st-1"></span>
       </div>
     </div>
@@ -608,32 +651,32 @@
     <div class="subject-panel" id="panel-2">
       <div class="panel-head">
         <h2>ملخص شامل: مبادئ الاقتصاد الجزئي</h2>
-        <label for="chk-exam" class="quick-exam-pill">فتح منصة الامتحانات ↗</label>
+        <button type="button" class="quick-exam-pill" onclick="openExamOverlay()">فتح منصة الامتحانات ↗</button>
       </div>
       <div class="summary-grid">
         <div class="sum-box">
           <h3>الندرة، الطلب والعرض، والتوازن</h3>
           <ul>
-            <li>الندرة وحرية الاختيار: محدودية الموارد مقابل تعدد الحاجات، مما يخلق تكلفة الفرصة البديلة ومنحنى إمكانيات الإنتاج (PPC).</li>
-            <li>قانون الطلب: علاقة عكسية بين سعر السلعة والكمية المطلوبة منها (مع ثبات العوامل الأخرى)، وتنتقل المنحنيات بتغير الدخل أو الأذواق أو أسعار البدائل والمكملات.</li>
+            <li>الندرة وحرية الاختيار: محدودية الموارد أمام تعدد الحاجات، مما يخلق تكلفة الفرصة البديلة ومنحنى إمكانيات الإنتاج (PPC).</li>
+            <li>قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة مع ثبات العوامل الأخرى.</li>
             <li>قانون العرض: علاقة طردية بين السعر والكمية المعروضة، ويتأثر بتكاليف الإنتاج والتقنية والضرائب والدعم.</li>
-            <li>توازن السوق: يتحقق عندما تتساوى الكمية المطلوبة مع الكمية المعروضة عند السعر التوازني.</li>
+            <li>توازن السوق: يتحقق عند تساوي الكمية المطلوبة مع الكمية المعروضة عند السعر التوازني.</li>
           </ul>
         </div>
         <div class="sum-box">
           <h3>المرونات، سلوك المستهلك، والإنتاج والتكاليف</h3>
           <ul>
-            <li>مرونة الطلب السعرية = نسبة التغير في الكمية المطلوبة ÷ نسبة التغير في السعر (مرن &gt; 1، غير مرن &lt; 1، متكافئ = 1).</li>
-            <li>سلوك المستهلك: المنفعة الحدية تتناقص بزيادة الوحدات، والتوازن يتحقق بتساوي المعدل الحدي للإحلال (MRS) مع نسبة الأسعار ضمن خط الميزانية.</li>
-            <li>مراحل الإنتاج: تزايد الغلة ثم تناقص الغلة (يتقاطع الناتج الحدي MP مع المتوسط AP عند أقصى قيمة للمتوسط).</li>
-            <li>التكاليف قصيرة وطويلة الأجل: التكلفة الحدية (MC) تقطع متوسط التكلفة المتغيرة (AVC) ومتوسط التكلفة الكلية (ATC) عند أدنى نقطة لهما، وLRAC يمثل منحنى التكلفة في الأجل الطويل.</li>
+            <li>مرونة الطلب السعرية = نسبة التغير في الكمية المطلوبة ÷ نسبة التغير في السعر.</li>
+            <li>قانون تناقص المنفعة الحدية، ويتحقق توازن المستهلك بتساوي المعدل الحدي للإحلال (MRS) مع نسبة الأسعار ضمن خط الميزانية.</li>
+            <li>مراحل الإنتاج: تزايد الغلة ثم تناقص الغلة (يتقاطع MP مع AP عند أقصى قيمة للمتوسط).</li>
+            <li>التكاليف: التكلفة الحدية (MC) تقطع متوسط التكلفة المتغيرة (AVC) ومتوسط التكلفة الكلية (ATC) عند أدنى نقطة لهما، وLRAC يمثل التكلفة طويلة الأجل.</li>
           </ul>
         </div>
       </div>
       <div class="notes-area-box">
-        <label for="note-2">إضافة وتعديل ملخصاتك الشخصية لمادة (مبادئ الاقتصاد الجزئي):</label>
+        <label for="note-2">ملخصاتك وملاحظاتك لمادة (مبادئ الاقتصاد الجزئي):</label>
         <textarea id="note-2" class="notes-textarea" placeholder="اكتب هنا القوانين والرسوم والملخصات..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(2, 'مبادئ الاقتصاد الجزئي')">حفظ الملخص</button>
+        <button type="button" class="save-note-btn" onclick="saveSubjectNote(2, 'مبادئ الاقتصاد الجزئي')">حفظ الملخص</button>
         <span class="save-status" id="st-2"></span>
       </div>
     </div>
@@ -642,10 +685,28 @@
     <div class="subject-panel" id="panel-3">
       <div class="panel-head">
         <h2>ملخص شامل: تحليلات الأعمال</h2>
-        <label for="chk-exam" class="quick-exam-pill">فتح منصة الامتحانات ↗</label>
+        <button type="button" class="quick-exam-pill" onclick="openExamOverlay()">فتح منصة الامتحانات ↗</button>
       </div>
       <div class="summary-grid">
         <div class="sum-box">
           <h3>المفاهيم، المتطلبات، وأصحاب المصلحة</h3>
           <ul>
-            <li>تحليل الأعمال يربط بين احتياجات الأ
+            <li>تحليل الأعمال يربط بين احتياجات الأعمال والحلول التقنية والتشغيلية لتحقيق قيمة حقيقية.</li>
+            <li>المتطلبات الوظيفية (Functional): تحدد ما يفعله النظام أو العملية (مخرجات، وظائف، قواعد عمل).</li>
+            <li>المتطلبات غير الوظيفية (Non-Functional): تحدد جودة الأداء مثل السرعة، الأمان، سهولة الاستخدام، والموثوقية.</li>
+            <li>أصحاب المصلحة (Stakeholders): كل جهة أو فرد يتأثر بالمشروع أو يؤثر فيه، ويتم تصنيفهم حسب التأثير والاهتمام.</li>
+          </ul>
+        </div>
+        <div class="sum-box">
+          <h3>مستويات التحليل، تحليل الفجوات، والبيانات</h3>
+          <ul>
+            <li>مستويات التحليل: استراتيجي، تكتيكي/إداري، تشغيلي، وتقني.</li>
+            <li>تحليل الفجوات (Gap Analysis) وتحليل الجذور (Root Cause Analysis) لتحديد السبب الحقيقي للمشكلة.</li>
+            <li>أنواع التحليلات: وصفي (ماذا حدث)، تشخيصي (لماذا حدث)، تنبؤي (ماذا سيحدث)، وتوجيهي (ماذا نفعل).</li>
+            <li>تجهيز البيانات وتنظيفها وبناء مؤشرات الأداء الرئيسية (KPIs) ولوحات المعلومات لدعم القرار.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notes-area-box">
+        <label for="note-3">ملخصاتك وملاحظاتك لمادة (تحليلات الأعمال):</label>
+        <textarea id="note-3" class="notes-textarea"
