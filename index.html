@@ -45,12 +45,6 @@
   .sub-card.locked { opacity: 0.65; cursor: not-allowed; }
   .badge-open { background: #15803d; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; }
   .badge-lock { background: #374151; color: #fca5a5; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; }
-
-  /* بطاقة تفاصيل النتيجة بأسلوب تقرير الاختبار */
-  .report-box { background: #141e24; border: 1px solid #283a44; border-radius: 8px; padding: 12px; margin-top: 10px; text-align: right; font-size: 0.9rem; line-height: 1.8; }
-  .report-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #1f2e37; }
-  .report-row:last-child { border-bottom: none; }
-  .report-val { color: #7ee0ff; font-weight: bold; }
 </style>
 </head>
 <body>
@@ -118,7 +112,7 @@
       <div class="sub-card open" onclick="enterMarketing()">
         <div>
           <b>مبادئ التسويق (تجريبي)</b><br>
-          <small style="color:#9ca3af;">الامتحان: 22-12-2026 • مفتوح كتجريبي • 20 دقيقة</small>
+          <small style="color:#9ca3af;">الامتحان: 22-12-2026 • مفتوح كتجريبي</small>
         </div>
         <span class="badge-open" id="mktBadge">متاح ◀</span>
       </div>
@@ -174,17 +168,15 @@
     </div>
 
     <div id="stepResult" style="display:none;text-align:center;">
-      <h3 style="color:#1fb6e8;margin:4px 0 8px;">نتائج الاختبار</h3>
-      <div class="report-box" id="reportDetails"></div>
+      <h3 id="resScore" style="color:#7ee0ff;margin:8px 0;"></h3>
       <div id="resSheet" class="msg-ok"></div>
-      <button type="button" class="b1" style="width:100%;padding:10px;color:#fff;border:none;border-radius:6px;font-weight:bold;margin-top:12px;" onclick="showStep('lobby')">فهرس الاختبارات</button>
-      <button type="button" class="b2" style="width:100%;padding:10px;color:#fff;border:none;border-radius:6px;font-weight:bold;margin-top:8px;" onclick="closeExam()">العودة للملخصات</button>
+      <button type="button" class="b1" style="width:100%;padding:10px;color:#fff;border:none;border-radius:6px;font-weight:bold;margin-top:14px;" onclick="closeExam()">العودة للملخصات</button>
     </div>
   </div>
 </div>
 
 <script>
-var EXAM_VERSION = 7;
+var EXAM_VERSION = 8;
 var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
 var data = [
@@ -341,31 +333,40 @@ function confirmQuestion() {
 function submitExam() {
   if (timerRef) clearInterval(timerRef);
   var score = 0;
-  var unanswered = 0;
   var wrongDetails = [];
   for (var i = 0; i < questions.length; i++) {
     if (answers[i] === questions[i].a) {
       score++;
     } else {
-      if (typeof answers[i] !== 'number') unanswered++;
       var chosen = (typeof answers[i] === 'number') ? questions[i].o[answers[i]] : 'لم يُجب';
       wrongDetails.push('س' + (i + 1) + ': [' + chosen + '] الصح: [' + questions[i].o[questions[i].a] + ']');
     }
   }
-  var wrongCount = questions.length - score;
-  var pct = Math.round((score / questions.length) * 100);
   try { localStorage.setItem(lockKey(studentId), String(score)); } catch (e) {}
 
   showStep('result');
-  document.getElementById('reportDetails').innerHTML =
-    '<div class="report-row"><span>المستخدم:</span><span class="report-val">' + studentId + '</span></div>' +
-    '<div class="report-row"><span>الاختبار:</span><span class="report-val">مبادئ التسويق (تجريبي)</span></div>' +
-    '<div class="report-row"><span>الدرجات:</span><span class="report-val">' + score + ' / ' + questions.length + ' (' + pct + '%)</span></div>' +
-    '<div class="report-row"><span>صحيح:</span><span class="report-val">' + score + ' / ' + questions.length + '</span></div>' +
-    '<div class="report-row"><span>خاطئ / بدون إجابة:</span><span class="report-val">' + wrongCount + ' / ' + unanswered + '</span></div>';
-
+  document.getElementById('resScore').innerText = 'درجتك: ' + score + ' من ' + questions.length;
   document.getElementById('resSheet').innerText = 'جاري إرسال النتيجة...';
 
   try {
     fetch(SHEET_URL, {
-    
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        version: EXAM_VERSION,
+        studentCode: studentId,
+        score: score + '/' + questions.length,
+        scoreText: score + ' / ' + questions.length,
+        wrongCount: questions.length - score,
+        wrongDetails: wrongDetails.join(' | ')
+      })
+    });
+    document.getElementById('resSheet').innerText = 'تم إرسال النتيجة وتسجيل المحاولة ✓';
+  } catch (e) {
+    document.getElementById('resSheet').innerText = 'تم حفظ درجتك على الجهاز.';
+  }
+}
+</script>
+</body>
+</html>
