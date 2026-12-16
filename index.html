@@ -17,23 +17,30 @@
   .b1 { background: #ea580c; }
   .b2 { background: #1f2937; }
   .b3 { background: #15803d; }
+
+  /* نافذة الذكاء الاصطناعي (روابط المواقع فقط) */
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); padding: 14px; z-index: 999; overflow-y: auto; }
-  .modal-box { background: #fff; border-radius: 10px; padding: 16px; max-width: 520px; margin: 18px auto; line-height: 1.7; }
-  .modal-box a { display: block; padding: 10px; margin: 6px 0; background: #fffaf5; border: 1px solid #fed7aa; border-radius: 6px; text-decoration: none; color: #1f2937; font-weight: bold; }
-  input, textarea.chat-in { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
+  .modal-box { background: #fff; border-radius: 10px; padding: 16px; max-width: 520px; margin: 24px auto; line-height: 1.7; }
+  .modal-box a { display: block; padding: 11px 12px; margin: 7px 0; background: #fffaf5; border: 1px solid #fed7aa; border-radius: 8px; text-decoration: none; color: #1f2937; font-weight: bold; }
+  .modal-box a small { display: block; color: #6b7280; font-weight: normal; direction: ltr; text-align: right; }
+
+  /* منصة الامتحانات كشاشة مستقلة ومنفصلة */
+  .exam-page { display: none; position: fixed; inset: 0; background: #172126; color: #e6f4fa; z-index: 1200; overflow-y: auto; padding: 14px; }
+  .exam-header { background: #1fb6e8; color: #fff; padding: 14px; border-radius: 8px; text-align: center; margin-bottom: 14px; position: relative; }
+  .exam-header h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .exam-header p { margin: 0; font-size: 0.85rem; color: #e6f8ff; }
+  .close-exam-top { position: absolute; top: 10px; left: 10px; background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-weight: bold; cursor: pointer; }
+  .exam-panel { max-width: 680px; margin: 0 auto; background: #0e1417; border: 1px solid #22323a; border-radius: 8px; padding: 16px; }
+  .exam-panel input { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #3c5461; border-radius: 6px; box-sizing: border-box; font-family: inherit; background: #131d22; color: #fff; }
   .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: bold; }
-  .timer { background: #fff1e6; color: #c2410c; border: 1px solid #fed7aa; padding: 4px 10px; border-radius: 6px; direction: ltr; }
-  .opt-item { display: block; padding: 10px 12px; margin: 7px 0; border: 1px solid #e5e7eb; border-radius: 8px; background: #fffaf5; cursor: pointer; }
+  .timer { background: #122933; color: #7ee0ff; border: 1px solid #1fb6e8; padding: 4px 10px; border-radius: 6px; direction: ltr; }
+  .opt-item { display: block; padding: 10px 12px; margin: 7px 0; border: 1px solid #283a44; border-radius: 8px; background: #141e24; cursor: pointer; }
   .opt-item input { width: auto; margin: 0 0 0 8px; }
   .nav-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 12px; }
   .nav-grid button, .finish-btn { padding: 10px; border: none; border-radius: 6px; font-weight: bold; color: #fff; cursor: pointer; touch-action: manipulation; }
   .finish-btn { width: 100%; margin-top: 8px; background: #dc2626; }
-  .msg-err { color: #dc2626; font-size: 0.88rem; font-weight: bold; margin-bottom: 8px; }
-  .msg-ok { color: #15803d; font-size: 0.9rem; font-weight: bold; margin-top: 8px; }
-  .chat-log { max-height: 220px; overflow-y: auto; background: #fffaf5; border: 1px solid #fed7aa; border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 0.92rem; }
-  .chat-msg { margin-bottom: 8px; padding: 8px 10px; border-radius: 8px; }
-  .chat-user { background: #fff1e6; color: #c2410c; font-weight: bold; }
-  .chat-bot { background: #f3f4f6; color: #1f2937; }
+  .msg-err { color: #f87171; font-size: 0.88rem; font-weight: bold; margin-bottom: 8px; }
+  .msg-ok { color: #4ade80; font-size: 0.9rem; font-weight: bold; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -64,33 +71,31 @@
 <div class="modal" id="aiModal">
   <div class="modal-box">
     <div class="top-row">
-      <span>ركن الذكاء الاصطناعي (شات سريع)</span>
+      <span>اختر منصة الذكاء الاصطناعي</span>
       <button type="button" onclick="document.getElementById('aiModal').style.display='none'">إغلاق ✕</button>
     </div>
-    <div class="chat-log" id="chatLog">
-      <div class="chat-msg chat-bot">أهلاً بك! اكتب سؤالك في المادة الحالية أو اختر منصة خارجية من الأسفل.</div>
-    </div>
-    <textarea class="chat-in" id="chatInput" rows="2" placeholder="اكتب سؤالك هنا..."></textarea>
-    <button type="button" class="b1" style="width:100%;padding:10px;color:#fff;border:none;border-radius:6px;font-weight:bold;" onclick="sendQuickChat()">إرسال في الشات</button>
-    <div style="margin-top:10px;font-size:0.85rem;color:#6b7280;">روابط مباشرة للمنصات:</div>
-    <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
-    <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
-    <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
-    <a href="https://www.meta.ai/" target="_blank" rel="noopener">Meta AI</a>
-    <a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
+    <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini<small>gemini.google.com</small></a>
+    <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT<small>chatgpt.com</small></a>
+    <a href="https://claude.ai/" target="_blank" rel="noopener">Claude<small>claude.ai</small></a>
+    <a href="https://www.meta.ai/" target="_blank" rel="noopener">Meta AI<small>meta.ai</small></a>
+    <a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek<small>chat.deepseek.com</small></a>
   </div>
 </div>
 
-<div class="modal" id="examModal">
-  <div class="modal-box">
-    <div class="top-row">
-      <span>امتحان مبادئ التسويق (15 سؤال)</span>
-      <button type="button" onclick="closeExam()">إغلاق ✕</button>
-    </div>
+<!-- شاشة منصة الامتحانات المنفصلة -->
+<div class="exam-page" id="examPage">
+  <div class="exam-header">
+    <button type="button" class="close-exam-top" onclick="closeExam()">خروج ✕</button>
+    <h3>منصة الاختبارات الإلكترونية</h3>
+    <p>المعهد العالي للعلوم الإدارية بجناكليس</p>
+  </div>
 
+  <div class="exam-panel">
     <div id="stepLogin">
-      <input type="text" id="stCode" placeholder="كود الطالب">
-      <input type="password" id="stPass" placeholder="كلمة المرور">
+      <label style="display:block;margin-bottom:4px;">كود الطالب</label>
+      <input type="text" id="stCode" placeholder="أدخل كود الطالب">
+      <label style="display:block;margin-bottom:4px;">كلمة المرور</label>
+      <input type="password" id="stPass" placeholder="أدخل كلمة المرور">
       <div class="msg-err" id="loginErr"></div>
       <button type="button" class="b1" style="width:100%;padding:11px;color:#fff;border:none;border-radius:6px;font-weight:bold;" onclick="startExam()">دخول وبدء الامتحان</button>
     </div>
@@ -111,9 +116,9 @@
     </div>
 
     <div id="stepResult" style="display:none;text-align:center;">
-      <h3 id="resScore" style="color:#c2410c;margin:8px 0;"></h3>
+      <h3 id="resScore" style="color:#7ee0ff;margin:8px 0;"></h3>
       <div id="resSheet" class="msg-ok"></div>
-      <button type="button" class="b1" style="width:100%;padding:10px;color:#fff;border:none;border-radius:6px;font-weight:bold;margin-top:12px;" onclick="closeExam()">العودة للملخصات</button>
+      <button type="button" class="b1" style="width:100%;padding:10px;color:#fff;border:none;border-radius:6px;font-weight:bold;margin-top:14px;" onclick="closeExam()">العودة للملخصات</button>
     </div>
   </div>
 </div>
@@ -161,28 +166,17 @@ function showTab(i, btn) {
   btn.className = 'active';
 }
 
-function sendQuickChat() {
-  var inp = document.getElementById('chatInput');
-  var log = document.getElementById('chatLog');
-  var txt = (inp.value || '').trim();
-  if (!txt) return;
-  log.innerHTML += '<div class="chat-msg chat-user">' + txt.replace(/</g, '&lt;') + '</div>';
-  log.innerHTML += '<div class="chat-msg chat-bot">تم تسجيل سؤالك في الشات؛ للحصول على إجابة تحليلية مفصلة أو حل مسائل، يمكنك فتح Gemini أو ChatGPT أو Claude من الروابط بالأسفل.</div>';
-  inp.value = '';
-  log.scrollTop = log.scrollHeight;
-}
-
 function openExam() {
   document.getElementById('loginErr').innerText = '';
   document.getElementById('stepLogin').style.display = 'block';
   document.getElementById('stepQuiz').style.display = 'none';
   document.getElementById('stepResult').style.display = 'none';
-  document.getElementById('examModal').style.display = 'block';
+  document.getElementById('examPage').style.display = 'block';
 }
 
 function closeExam() {
   if (timerRef) clearInterval(timerRef);
-  document.getElementById('examModal').style.display = 'none';
+  document.getElementById('examPage').style.display = 'none';
 }
 
 function lockKey(code) {
