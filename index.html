@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>MAHMOUD SUPER APP — v24</title>
+  <title>MAHMOUD SUPER APP — v25</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 92px; }
@@ -31,15 +31,15 @@
     .search-box input {
       flex: 1; border: none; padding: 13px 14px; font-size: 14px; outline: none; direction: rtl;
     }
-    .search-box button {
-      background: #1a73e8; color: white; border: none; padding: 0 18px;
-      font-size: 14px; font-weight: bold; cursor: pointer;
+    .search-box a.search-go {
+      background: #1a73e8; color: white; padding: 0 18px;
+      font-size: 14px; font-weight: bold; display: flex; align-items: center;
     }
 
     .quick-row { display: flex; gap: 8px; margin-top: 12px; }
     .quick-btn {
       flex: 1; border-radius: 11px; padding: 12px; font-size: 14px;
-      font-weight: bold; text-align: center; display: block; cursor: pointer; border: none;
+      font-weight: bold; text-align: center; display: block;
     }
     .q-exam { background: #ea580c; color: #fff; }
     .q-lec { background: #ffffff; color: #0a3d7a; }
@@ -52,7 +52,7 @@
     .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .card {
       background: white; border-radius: 16px; padding: 18px 12px; text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eef2f7; display: block; cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eef2f7; display: block;
     }
     .card.ready { border: 1.5px solid #1a73e8; }
     .card-icon {
@@ -66,58 +66,29 @@
       font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 10px;
     }
 
-    .exam-box-wrap {
-      margin-top: 18px; background: #111827; color: #f8fafc;
-      border: 2px solid #ea580c; border-radius: 16px; padding: 16px;
-    }
-    .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .pill { background: #172554; color: #93c5fd; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: bold; }
-    .mini-btn { border: none; border-radius: 8px; padding: 10px 13px; font-size: 13px; font-weight: bold; color: #fff; cursor: pointer; display: inline-block; }
-    .m-orange { background: #ea580c; }
-    .m-blue { background: #2563eb; }
-    .m-green { background: #16a34a; }
-    .m-gray { background: #334155; }
-    .m-red { background: #dc2626; }
-
-    .exam-box-wrap input {
-      width: 100%; padding: 11px; margin: 5px 0 12px; border-radius: 8px;
-      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px;
-    }
-    .exam-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: #0f172a; border: 1px solid #263548; border-radius: 10px; padding: 11px 12px; margin: 8px 0;
-    }
-    .opt-row {
-      display: block; background: #0f172a; border: 1px solid #334155;
-      border-radius: 9px; padding: 10px; margin: 7px 0; cursor: pointer;
-    }
-    .opt-row input { width: auto; margin: 0 0 0 8px; }
-    .err-txt { color: #f87171; font-size: 13px; font-weight: bold; margin-top: 6px; }
-    .ok-txt { color: #4ade80; font-size: 13px; font-weight: bold; margin-top: 6px; }
-
     .lec-box-wrap {
       margin-top: 18px; background: #ffffff; color: #1a1a1a;
       border: 2px solid #0a3d7a; border-radius: 16px; padding: 16px;
     }
-    .lec-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .lec-tab {
-      background: #fff7ed; color: #c2410c; border: 1px solid #ea580c;
-      border-radius: 8px; padding: 9px 11px; font-size: 12px; font-weight: bold; cursor: pointer;
-    }
-    .lec-tab.active { background: #ea580c; color: #fff; }
-    .lec-content {
+    .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .mini-btn { border: none; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: bold; color: #fff; display: inline-block; }
+    .m-blue { background: #2563eb; }
+
+    .subj-block {
       background: #fffaf5; border: 1px solid #fed7aa; border-radius: 10px;
-      padding: 14px; line-height: 1.85; font-size: 14px;
+      padding: 12px; line-height: 1.8; font-size: 13px; margin-bottom: 10px;
     }
+    .subj-block b { color: #c2410c; display: block; margin-bottom: 4px; font-size: 14px; }
 
     .extra-box-wrap {
       margin-top: 18px; background: #ffffff; color: #1a1a1a;
-      border: 2px solid #1a73e8; border-radius: 16px; padding: 16px; display: none;
+      border: 2px solid #1a73e8; border-radius: 16px; padding: 16px;
     }
-    .extra-list {
-      margin-top: 10px; background: #f8fafc; border: 1px solid #e2e8f0;
-      border-radius: 10px; padding: 12px; line-height: 1.8; font-size: 13px;
+    .extra-item {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 12px; line-height: 1.8; font-size: 13px; margin-bottom: 10px;
     }
+    .extra-item b { color: #0a3d7a; display: block; margin-bottom: 4px; font-size: 14px; }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: white;
@@ -132,18 +103,18 @@
 <body id="topPage">
 
   <div class="header">
-    <div class="badge" id="jsBadge">نسخة v24 • جاهز</div>
+    <div class="badge">نسخة v25 • روابط مباشرة</div>
     <div class="app-title">MAHMOUD SUPER APP</div>
     <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
     <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
 
     <div class="search-box">
       <input type="text" placeholder="ابحث عن قسم أو مادة..." id="searchInput" />
-      <a href="#lecSection" style="background:#1a73e8;color:#fff;padding:0 18px;display:flex;align-items:center;font-size:14px;font-weight:bold;">بحث</a>
+      <a href="#lecSection" class="search-go">بحث</a>
     </div>
 
     <div class="quick-row">
-      <button type="button" class="quick-btn q-exam" onclick="openExamInNewTab()">منصة الامتحانات (تبويب جديد)</button>
+      <a href="https://mahmoudshahata757-bit.github.io/logistics-exam/" target="_blank" rel="noopener noreferrer" class="quick-btn q-exam">منصة الامتحانات (متصفح تاني)</a>
       <a href="#lecSection" class="quick-btn q-lec">محاضرات</a>
     </div>
   </div>
@@ -155,12 +126,12 @@
     </div>
 
     <div class="cards">
-      <div class="card ready" onclick="openExamInNewTab()">
+      <a href="https://mahmoudshahata757-bit.github.io/logistics-exam/" target="_blank" rel="noopener noreferrer" class="card ready">
         <div class="card-icon">📚</div>
         <h3>Mahmoud Edu</h3>
-        <p>يفتح منصة الامتحانات في صفحة جديدة</p>
+        <p>يفتح منصة الامتحانات في متصفح تاني</p>
         <span class="tag-live">شغّال الآن</span>
-      </div>
+      </a>
 
       <a href="#lecSection" class="card ready">
         <div class="card-icon">📖</div>
@@ -169,21 +140,21 @@
         <span class="tag-live">شغّال الآن</span>
       </a>
 
-      <a href="#extraSection" class="card ready" onclick="openExtraSection('services')">
+      <a href="#extraSection" class="card ready">
         <div class="card-icon">🔧</div>
         <h3>Mahmoud Services</h3>
         <p>صيانة وخدمات منزلية</p>
         <span class="tag-live">شغّال الآن</span>
       </a>
 
-      <a href="#extraSection" class="card ready" onclick="openExtraSection('market')">
+      <a href="#extraSection" class="card ready">
         <div class="card-icon">🛍️</div>
         <h3>Mahmoud Market</h3>
         <p>تسوق ومنتجات ومتاجر</p>
         <span class="tag-live">شغّال الآن</span>
       </a>
 
-      <a href="#extraSection" class="card ready" onclick="openExtraSection('jobs')">
+      <a href="#extraSection" class="card ready">
         <div class="card-icon">💼</div>
         <h3>Mahmoud Jobs</h3>
         <p>فرص تدريب ووظائف</p>
@@ -191,117 +162,66 @@
       </a>
     </div>
 
-    <!-- قسم الأقسام الإضافية الشغّالة -->
-    <div class="extra-box-wrap" id="extraSection">
-      <div class="sec-top">
-        <b id="extraTitle" style="color:#0a3d7a;font-size:16px;">خدمات محمود</b>
-        <a href="#topPage" class="mini-btn m-blue">↑ لأعلى</a>
-      </div>
-      <div class="extra-list" id="extraBody"></div>
-    </div>
-
-    <!-- منصة الامتحانات (كود + رقم سري) -->
-    <div class="exam-box-wrap" id="examSection">
-      <div class="sec-top">
-        <span class="pill" id="examCodePill">منصة الامتحانات • كود: 250980</span>
-        <a href="#topPage" class="mini-btn m-blue">↑ لأعلى</a>
-      </div>
-
-      <div id="examLoginBox">
-        <h3 style="margin-bottom:10px;color:#7dd3fc;">دخول منصة الامتحانات</h3>
-        <label style="font-size:13px;font-weight:bold;display:block;">كود الطالب</label>
-        <input type="text" id="examCodeIn" placeholder="أدخل كود الطالب (250980)">
-        <label style="font-size:13px;font-weight:bold;display:block;">الرقم السري</label>
-        <input type="password" id="examPassIn" placeholder="أدخل الرقم السري">
-        <div class="err-txt" id="examLoginErr"></div>
-        <button type="button" class="mini-btn m-orange" style="width:100%;padding:12px;margin-top:6px;" onclick="loginExamPlatform()">دخول المنصة</button>
-      </div>
-
-      <div id="examLobbyBox" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <b style="color:#7dd3fc;font-size:16px;">قائمة الاختبارات</b>
-          <button type="button" class="mini-btn m-red" onclick="logoutExamPlatform()">خروج</button>
-        </div>
-
-        <div class="exam-item">
-          <div>
-            <b>مبادئ التسويق (تجريبي)</b><br>
-            <small style="color:#94a3b8;">الامتحان: 22-12-2026 • مفتوح الآن</small>
-          </div>
-          <button type="button" class="mini-btn m-green" id="examStartBtn" onclick="startExamTest()">ابدأ</button>
-        </div>
-
-        <div class="exam-item">
-          <div>
-            <b>إدارة اللوجستيات وسلاسل الإمداد</b><br>
-            <small style="color:#94a3b8;">الامتحان: 27-12-2026 • يفتح قبلها بـ 8 أيام</small>
-          </div>
-          <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
-        </div>
-
-        <div class="exam-item">
-          <div>
-            <b>مبادئ الاقتصاد الجزئي</b><br>
-            <small style="color:#94a3b8;">الامتحان: 31-12-2026 • يفتح قبلها بـ 8 أيام</small>
-          </div>
-          <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
-        </div>
-
-        <div class="exam-item">
-          <div>
-            <b>تحليلات الأعمال</b><br>
-            <small style="color:#94a3b8;">الامتحان: 05-01-2027 • يفتح قبلها بـ 8 أيام</small>
-          </div>
-          <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
-        </div>
-
-        <div class="exam-item">
-          <div>
-            <b>مبادئ محاسبة التكاليف</b><br>
-            <small style="color:#94a3b8;">الامتحان: 11-01-2027 • يفتح قبلها بـ 8 أيام</small>
-          </div>
-          <span style="color:#fca5a5;font-size:12px;font-weight:bold;">🔒 مغلق</span>
-        </div>
-
-        <div class="err-txt" id="examLobbyErr"></div>
-      </div>
-
-      <div id="examQuizBox" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:bold;">
-          <span id="eQNum">سؤال 1 من 15</span>
-          <span id="eQTimer" style="background:#172554;color:#7dd3fc;padding:4px 10px;border-radius:6px;direction:ltr;">20:00</span>
-        </div>
-        <div id="eQBody"></div>
-        <div class="ok-txt" id="eQConfirm"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;">
-          <button type="button" class="mini-btn m-gray" onclick="moveEQ(-1)">السابق</button>
-          <button type="button" class="mini-btn m-green" onclick="confirmEQ()">تأكيد</button>
-          <button type="button" class="mini-btn m-gray" onclick="moveEQ(1)">التالي</button>
-        </div>
-        <button type="button" class="mini-btn m-red" style="width:100%;padding:11px;margin-top:8px;" onclick="submitEQ()">منتهي</button>
-      </div>
-
-      <div id="examResultBox" style="display:none;text-align:center;">
-        <h3 id="eResScore" style="color:#7dd3fc;margin-bottom:8px;"></h3>
-        <div id="eResSheet" class="ok-txt"></div>
-        <button type="button" class="mini-btn m-orange" style="margin-top:14px;" onclick="backExamLobby()">العودة لقائمة الاختبارات</button>
-      </div>
-    </div>
-
-    <!-- قسم المحاضرات المنفصل -->
+    <!-- قسم المحاضرات المنفصل عن الامتحانات -->
     <div class="lec-box-wrap" id="lecSection">
       <div class="sec-top">
         <b style="color:#c2410c;font-size:16px;">محاضرات الفرقة الثانية — منفصلة عن الامتحانات</b>
         <a href="#topPage" class="mini-btn m-blue">↑ لأعلى</a>
       </div>
-      <div class="lec-tabs" id="lecTabs">
-        <button type="button" class="lec-tab active" onclick="pickLec(0, this)">مبادئ التسويق</button>
-        <button type="button" class="lec-tab" onclick="pickLec(1, this)">محاسبة التكاليف</button>
-        <button type="button" class="lec-tab" onclick="pickLec(2, this)">الاقتصاد الجزئي</button>
-        <button type="button" class="lec-tab" onclick="pickLec(3, this)">تحليلات الأعمال</button>
-        <button type="button" class="lec-tab" onclick="pickLec(4, this)">لوجستيات</button>
+
+      <div class="subj-block">
+        <b>مبادئ التسويق</b>
+        • المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>
+        • STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>
+        • دورة حياة المنتج: التقديم، النمو، النضج، التدهور.
       </div>
-      <div class="lec-content" id="lecContent"></div>
+
+      <div class="subj-block">
+        <b>محاسبة التكاليف</b>
+        • التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>
+        • تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>
+        • نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.
+      </div>
+
+      <div class="subj-block">
+        <b>الاقتصاد الجزئي</b>
+        • قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>
+        • مرونة الطلب السعرية وسلوك المستهلك والإنتاج والتكاليف.
+      </div>
+
+      <div class="subj-block">
+        <b>تحليلات الأعمال</b>
+        • أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>
+        • بيانات ← معلومات ← معرفة ← قرار، وتحليل الفجوات والجذور.
+      </div>
+
+      <div class="subj-block">
+        <b>لوجستيات</b>
+        • الحقوق السبعة، ومخزون الأمان، ونقطة إعادة الطلب، و3PL.
+      </div>
+    </div>
+
+    <!-- الأقسام الشغّالة اللي تحت -->
+    <div class="extra-box-wrap" id="extraSection">
+      <div class="sec-top">
+        <b style="color:#0a3d7a;font-size:16px;">الأقسام الشغّالة — خدمات ومتجر ووظائف</b>
+        <a href="#topPage" class="mini-btn m-blue">↑ لأعلى</a>
+      </div>
+
+      <div class="extra-item">
+        <b>Mahmoud Services</b>
+        • دعم فني وصيانة أجهزة ومساعدة في إعداد الملفات والمطبوعات الدراسية.
+      </div>
+
+      <div class="extra-item">
+        <b>Mahmoud Market</b>
+        • ملخصات مراجعة نهائية للفرقة الثانية وملفات منظمة لكل مادة.
+      </div>
+
+      <div class="extra-item">
+        <b>Mahmoud Jobs</b>
+        • تدريبات وفرص عمل مناسبة لطلاب التجارة وإدارة الأعمال.
+      </div>
     </div>
   </div>
 
@@ -311,7 +231,7 @@
       <span>🏠</span>
       الرئيسية
     </a>
-    <a href="#examSection" class="nav-item" onclick="openExamInNewTab(); return false;">
+    <a href="https://mahmoudshahata757-bit.github.io/logistics-exam/" target="_blank" rel="noopener noreferrer" class="nav-item">
       <span>📚</span>
       الامتحانات
     </a>
@@ -321,82 +241,5 @@
     </a>
   </div>
 
-  <script>
-    var EXAM_VERSION = 24;
-    var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
-
-    var lecList = [
-      "<b>مبادئ التسويق:</b><br>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.<br>• التسعير: كشط السوق واختراق السوق.",
-      "<b>محاسبة التكاليف:</b><br>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.<br>• التكاليف الكلية والمتغيرة.",
-      "<b>الاقتصاد الجزئي:</b><br>• قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>• مرونة الطلب السعرية.<br>• سلوك المستهلك والإنتاج والتكاليف.",
-      "<b>تحليلات الأعمال:</b><br>• أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>• بيانات ← معلومات ← معرفة ← قرار.<br>• المتطلبات الوظيفية وغير الوظيفية وتحليل الفجوات والجذور.",
-      "<b>لوجستيات:</b><br>• الحقوق السبعة.<br>• 3PL ومخزون الأمان ونقطة إعادة الطلب.<br>• اللوجستيات العكسية وإدارة سلاسل الإمداد."
-    ];
-
-    var quizBank = [
-      { q: "1. أي من التالي ليس من عناصر المزيج التسويقي التقليدي (4Ps)؟", o: ["المنتج", "السعر", "الترويج", "المحاسبة الضريبية"], a: 3 },
-      { q: "2. يبدأ المفهوم التسويقي الحديث بـ:", o: ["تحديد حاجات ورغبات العملاء قبل الإنتاج", "الإنتاج أولاً ثم البحث عن مشترٍ", "تخفيض تكاليف الصيانة فقط", "زيادة المخزون فقط"], a: 0 },
-      { q: "3. تقسيم السوق إلى مجموعات متجانسة يُسمى:", o: ["تجزئة السوق", "التسعير الإغراقي", "التصفية", "الجرد السنوي"], a: 0 },
-      { q: "4. في أي مرحلة من دورة حياة المنتج تصل المبيعات إلى ذروتها؟", o: ["مرحلة النضج", "مرحلة التقديم", "مرحلة الفكرة", "مرحلة التدهور"], a: 0 },
-      { q: "5. قنوات التوزيع غير المباشرة تعتمد على:", o: ["وسطاء مثل تجار الجملة والتجزئة", "البيع المباشر من المصنع فقط", "إلغاء النقل والتخزين", "التسعير المجاني"], a: 0 },
-      { q: "6. وضع سعر مرتفع عند تقديم منتج جديد ومبتكر يُسمى:", o: ["كشط السوق", "اختراق السوق", "الخصم النقدي", "التسعير الموسمي"], a: 0 },
-      { q: "7. أي من التالي من أدوات المزيج الترويجي؟", o: ["الإعلان وتنشيط المبيعات", "تحديد رأس المال", "الميزانية العمومية", "حصر الأصول"], a: 0 },
-      { q: "8. توفير المنتج في المكان المناسب للعميل يحقق:", o: ["المنفعة المكانية", "المنفعة الشكلية", "المنفعة الزمنية", "المنفعة الحيازية"], a: 0 },
-      { q: "9. المرحلة التي تنمو فيها المبيعات بسرعة وتبدأ الأرباح في الارتفاع هي:", o: ["مرحلة النمو", "مرحلة التدهور", "مرحلة التقديم", "مرحلة الإعدام"], a: 0 },
-      { q: "10. تحليل نقاط القوة والضعف والفرص والتهديدات يُسمى:", o: ["تحليل SWOT", "نقطة التعادل", "دورة التشغيل", "الموازنة"], a: 0 },
-      { q: "11. اختيار شريحة أو أكثر من السوق لتوجيه الجهود نحوها يُسمى:", o: ["الاستهداف", "الاحتكار", "الرقابة المالية", "الجرد"], a: 0 },
-      { q: "12. جمع وتحليل البيانات حول المشكلات والفرص التسويقية يُسمى:", o: ["بحوث التسويق", "المراجعة الداخلية", "محاسبة التكاليف", "تخطيط الإنتاج"], a: 0 },
-      { q: "13. من عوامل البيئة التسويقية الكلية:", o: ["الظروف الاقتصادية والقانونية", "مخازن الشركة فقط", "جدول الورديات", "الحضور اليومي"], a: 0 },
-      { q: "14. السلع التي تُشترى بشكل متكرر وبأقل مجهود تُسمى:", o: ["السلع الميسرة", "السلع الخاصة", "السلع الصناعية", "السلع الرأسمالية"], a: 0 },
-      { q: "15. بناء صورة ذهنية مميزة للعلامة التجارية في ذهن العميل يُسمى:", o: ["التمركز الذهني", "الخصم التجاري", "الإفلاس", "التقادم"], a: 0 }
-    ];
-
-    var examCode = "250980";
-    var eIdx = 0, eAns = [], eSec = 1200, eTimer = null;
-    document.getElementById('lecContent').innerHTML = lecList[0];
-    document.getElementById('jsBadge').innerText = 'نسخة v24 • JS شغّال';
-
-    function openExamInNewTab() {
-      var baseUrl = window.location.href.split('#')[0];
-      var w = window.open(baseUrl + '#examSection', '_blank');
-      if (!w) {
-        window.location.hash = 'examSection';
-      }
-    }
-
-    function openExtraSection(type) {
-      var box = document.getElementById('extraSection');
-      var title = document.getElementById('extraTitle');
-      var body = document.getElementById('extraBody');
-      box.style.display = 'block';
-      if (type === 'services') {
-        title.innerText = 'Mahmoud Services — خدمات وصيانة';
-        body.innerHTML = '• صيانة أجهزة وموبايلات وحسابات دراسية.<br>• طباعة وتصوير ملخصات وملفات PDF جاهزة للامتحان.';
-      } else if (type === 'market') {
-        title.innerText = 'Mahmoud Market — المتجر والمنتجات';
-        body.innerHTML = '• مذكرات الفرقة الثانية وملخصات المواد (تسويق، تكاليف، اقتصاد، تحليلات، لوجستيات).<br>• أدوات دراسية ومراجعات نهائية.';
-      } else {
-        title.innerText = 'Mahmoud Jobs — فرص تدريب ووظائف';
-        body.innerHTML = '• تدريبات عملية في المحاسبة وتحليل البيانات واللوجستيات والتسويق.<br>• فرص عمل مناسبة لطلاب التجارة والإدارة.';
-      }
-    }
-
-    function pickLec(i, btn) {
-      document.getElementById('lecContent').innerHTML = lecList[i];
-      var list = document.getElementById('lecTabs').getElementsByTagName('button');
-      for (var x = 0; x < list.length; x++) list[x].className = 'lec-tab';
-      btn.className = 'lec-tab active';
-    }
-
-    function eLockKey(c) { return 'msa_exam_only_v' + EXAM_VERSION + '_' + c; }
-
-    function loginExamPlatform() {
-      var c = (document.getElementById('examCodeIn').value || '').trim();
-      var p = (document.getElementById('examPassIn').value || '').trim();
-      if (!c || !p) {
-        document.getElementById('examLoginErr').innerText = 'أدخل كود الطالب والرقم السري';
-        return;
-      }
-      examCode = c;
-      document.getElementById('examLoginErr').innerText = '';
-      document.getElementById('examCodePill').innerText = 'منصة الامتحانات • كود: ' 
+</body>
+</html>
