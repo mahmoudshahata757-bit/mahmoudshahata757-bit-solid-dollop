@@ -151,3 +151,201 @@
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>MAHMOUD SUPER APP — v31</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 84px; }
+    a { text-decoration: none; color: inherit; }
+
+    .header {
+      background: linear-gradient(180deg, #0a3d7a 0%, #0d5c9e 100%);
+      color: white; padding: 20px 16px 26px; border-radius: 0 0 28px 28px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.18); padding: 6px 12px;
+      border-radius: 20px; font-size: 13px; margin-bottom: 12px;
+    }
+    .app-title { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .slogan { font-size: 19px; font-weight: 700; line-height: 1.4; margin-bottom: 5px; }
+    .sub-slogan { font-size: 13px; opacity: 0.92; margin-bottom: 14px; }
+
+    .search-box {
+      display: flex; background: white; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .search-box input {
+      flex: 1; border: none; padding: 13px 14px; font-size: 14px; outline: none; direction: rtl;
+    }
+    .search-box button {
+      background: #1a73e8; color: white; border: none; padding: 0 18px;
+      font-size: 14px; font-weight: bold; cursor: pointer;
+    }
+
+    .quick-row { display: flex; gap: 8px; margin-top: 12px; }
+    .quick-btn {
+      flex: 1; border-radius: 11px; padding: 12px; font-size: 14px;
+      font-weight: bold; text-align: center; display: block; cursor: pointer; border: none;
+    }
+    .q-exam { background: #ea580c; color: #fff; }
+    .q-lec { background: #ffffff; color: #0a3d7a; }
+
+    .container { padding: 18px 16px 0; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .section-title { font-size: 17px; font-weight: bold; }
+    .section-hint { font-size: 12px; color: #6b7280; }
+
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card {
+      background: white; border-radius: 16px; padding: 18px 12px; text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eef2f7; display: block; cursor: pointer;
+    }
+    .card.ready { border: 1.5px solid #1a73e8; }
+    .card-icon {
+      width: 50px; height: 50px; background: #eef4ff; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 24px;
+    }
+    .card h3 { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
+    .card p { font-size: 12px; color: #6b7280; line-height: 1.4; }
+    .tag-live {
+      display: inline-block; margin-top: 7px; background: #dcfce7; color: #15803d;
+      font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 10px;
+    }
+    .tag-soon {
+      display: inline-block; margin-top: 7px; background: #f3f4f6; color: #6b7280;
+      font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: white;
+      display: flex; justify-content: space-around; padding: 9px 0 12px;
+      box-shadow: 0 -2px 15px rgba(0,0,0,0.06); z-index: 100;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 12px; color: #6b7280; font-weight: bold; cursor: pointer;
+    }
+    .nav-item.active { color: #1a73e8; }
+    .nav-item span { font-size: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="badge">نسخة v31 • صفحات مستقلة</div>
+    <div class="app-title">MAHMOUD SUPER APP</div>
+    <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
+    <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
+
+    <div class="search-box">
+      <input type="text" placeholder="ابحث عن قسم أو مادة..." id="qSearch" />
+      <button type="button" onclick="openTab('lectures')">بحث</button>
+    </div>
+
+    <div class="quick-row">
+      <button type="button" class="quick-btn q-exam" onclick="openTab('exams')">منصة الامتحانات</button>
+      <button type="button" class="quick-btn q-lec" onclick="openTab('lectures')">محاضرات</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title">اكتشف خدمات محمود</div>
+      <div class="section-hint">اضغط على القسم لفتحه</div>
+    </div>
+
+    <div class="cards">
+      <div class="card ready" onclick="openTab('exams')">
+        <div class="card-icon">📚</div>
+        <h3>Mahmoud Edu</h3>
+        <p>يفتح منصة الامتحانات في صفحة تانية</p>
+        <span class="tag-live">شغّال الآن</span>
+      </div>
+
+      <div class="card ready" onclick="openTab('lectures')">
+        <div class="card-icon">📖</div>
+        <h3>محاضرات</h3>
+        <p>يفتح المحاضرات في صفحة تانية</p>
+        <span class="tag-live">شغّال الآن</span>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔧</div>
+        <h3>Mahmoud Services</h3>
+        <p>صيانة وخدمات منزلية</p>
+        <span class="tag-soon">قريباً</span>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🛍️</div>
+        <h3>Mahmoud Market</h3>
+        <p>تسوق ومنتجات ومتاجر</p>
+        <span class="tag-soon">قريباً</span>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <h3>Mahmoud Jobs</h3>
+        <p>فرص تدريب ووظائف</p>
+        <span class="tag-soon">قريباً</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="#" class="nav-item active"><span>🏠</span>الرئيسية</a>
+    <span class="nav-item" onclick="openTab('exams')"><span>📚</span>الامتحانات</span>
+    <span class="nav-item" onclick="openTab('lectures')"><span>📖</span>المحاضرات</span>
+  </div>
+
+  <script>
+    function buildPageHtml(kind) {
+      if (kind === 'exams') {
+        return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>منصة الامتحانات</title>
+        <style>body{font-family:Tahoma,Arial,sans-serif;background:#0f172a;color:#f8fafc;padding:18px;max-width:720px;margin:0 auto}
+        .top{background:#0ea5e9;color:#fff;padding:14px;border-radius:12px;margin-bottom:14px;font-weight:800}
+        .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:10px}
+        .badge{display:inline-block;background:#064e3b;color:#6ee7b7;padding:3px 9px;border-radius:8px;font-size:12px;font-weight:bold;margin-top:6px}
+        .lock{display:inline-block;background:#334155;color:#cbd5e1;padding:3px 9px;border-radius:8px;font-size:12px;margin-top:6px}
+        </style></head><body>
+        <div class="top">منصة الاختبارات الإلكترونية — كود: 250980</div>
+        <div class="card"><b>مبادئ التسويق (تجريبي)</b><br><small>الامتحان: 22-12-2026</small><br><span class="badge">متاح</span></div>
+        <div class="card"><b>إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الامتحان: 27-12-2026</small><br><span class="lock">🔒 مغلق</span></div>
+        <div class="card"><b>مبادئ الاقتصاد الجزئي</b><br><small>الامتحان: 31-12-2026</small><br><span class="lock">🔒 مغلق</span></div>
+        <div class="card"><b>تحليلات الأعمال</b><br><small>الامتحان: 05-01-2027</small><br><span class="lock">🔒 مغلق</span></div>
+        <div class="card"><b>مبادئ محاسبة التكاليف</b><br><small>الامتحان: 11-01-2027</small><br><span class="lock">🔒 مغلق</span></div>
+        </body></html>`;
+      }
+      return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>محاضرات الفرقة الثانية</title>
+      <style>body{font-family:Tahoma,Arial,sans-serif;background:#f5f7fa;color:#1a1a1a;padding:18px;max-width:720px;margin:0 auto}
+      .top{background:#0a3d7a;color:#fff;padding:14px;border-radius:12px;margin-bottom:14px;font-weight:800}
+      .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:10px;line-height:1.8}
+      .card b{color:#0a3d7a;display:block;margin-bottom:4px}
+      </style></head><body>
+      <div class="top">محاضرات الفرقة الثانية</div>
+      <div class="card"><b>مبادئ التسويق</b>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.</div>
+      <div class="card"><b>محاسبة التكاليف</b>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.</div>
+      <div class="card"><b>مبادئ الاقتصاد الجزئي</b>• قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>• مرونة الطلب السعرية وسلوك المستهلك والإنتاج والتكاليف.</div>
+      <div class="card"><b>تحليلات الأعمال</b>• أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>• بيانات ← معلومات ← معرفة ← قرار، وتحليل الفجوات والجذور.</div>
+      <div class="card"><b>إدارة اللوجستيات وسلاسل الإمداد</b>• الحقوق السبعة، ومخزون الأمان، ونقطة إعادة الطلب، و3PL.</div>
+      </body></html>`;
+    }
+
+    function openTab(kind) {
+      var blob = new Blob([buildPageHtml(kind)], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var win = window.open(url, '_blank');
+      if (!win) {
+        window.location.href = url;
+      }
+    }
+  </script>
+</body>
+</html>
