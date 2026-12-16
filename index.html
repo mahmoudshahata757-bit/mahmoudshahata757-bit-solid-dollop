@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>MAHMOUD SUPER APP — v33</title>
+  <title>MAHMOUD SUPER APP — v34</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 84px; }
@@ -86,7 +86,7 @@
 <body>
 
   <div class="header">
-    <div class="badge">نسخة v33 • صفحات مستقلة</div>
+    <div class="badge">نسخة v34 • صفحات مستقلة</div>
     <div class="app-title">MAHMOUD SUPER APP</div>
     <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
     <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
@@ -175,11 +175,18 @@
         '.card.open{border-color:#0284c7}' +
         '.title{font-weight:bold;font-size:14px;margin-bottom:4px}' +
         '.sub{font-size:12px;color:#94a3b8}' +
-        '.open-b{background:#16a34a;color:#fff;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap}' +
+        '.open-b{background:#16a34a;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap;cursor:pointer}' +
         '.lock-b{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap}' +
+        '.exam-run{display:none;padding:16px;max-width:720px;margin:0 auto}' +
+        '.q-card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:14px;margin-bottom:12px}' +
+        '.q-txt{font-weight:bold;font-size:14px;margin-bottom:10px;line-height:1.6}' +
+        '.opt{display:block;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:9px 11px;margin-bottom:7px;font-size:13px;cursor:pointer}' +
+        '.opt input{margin-left:8px}' +
+        '.sub-exam{width:100%;background:#16a34a;color:#fff;border:none;border-radius:9px;padding:12px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:6px}' +
+        '.res-box{background:#111827;border:1px solid #0284c7;border-radius:12px;padding:16px;text-align:center;margin-top:12px;display:none}' +
         '</style></head><body>' +
         '<div id="loginView">' +
-          '<div class="sky-head"><div class="dt" id="nowDt">2026-12-16 20:40:00</div><h1>المعهد العالي للعلوم الادارية بجناكليس<br>البحيرة منصة الاختبارات الالكترونية</h1><p>أدخل كود الطالب والرقم السري للدخول</p></div>' +
+          '<div class="sky-head"><div class="dt">2026-12-16 20:45:00</div><h1>المعهد العالي للعلوم الادارية بجناكليس<br>البحيرة منصة الاختبارات الالكترونية</h1><p>أدخل كود الطالب والرقم السري للدخول</p></div>' +
           '<div class="login-box">' +
             '<label class="lbl">كود الطالب / اسم المستخدم</label>' +
             '<input class="inp" id="uCode" type="text" placeholder="250980" value="250980">' +
@@ -191,15 +198,29 @@
         '</div>' +
         '<div class="dash" id="dashView">' +
           '<div class="top-bar"><span id="userBanner">منصة الاختبارات الإلكترونية — كود: 250980</span><button class="out-btn" type="button" onclick="exitDash()">خروج ✕</button></div>' +
-          '<div class="card open"><div><div class="title">مبادئ التسويق (تجريبي)</div><div class="sub">الامتحان: 22-12-2026</div></div><span class="open-b">متاح</span></div>' +
+          '<div class="card open"><div><div class="title">مبادئ التسويق (تجريبي)</div><div class="sub">الامتحان: 22-12-2026</div></div><button class="open-b" type="button" onclick="startMktExam()">متاح</button></div>' +
           '<div class="card"><div><div class="title">إدارة اللوجستيات وسلاسل الإمداد</div><div class="sub">الامتحان: 27-12-2026</div></div><span class="lock-b">🔒 مغلق</span></div>' +
           '<div class="card"><div><div class="title">مبادئ الاقتصاد الجزئي</div><div class="sub">الامتحان: 31-12-2026</div></div><span class="lock-b">🔒 مغلق</span></div>' +
           '<div class="card"><div><div class="title">تحليلات الأعمال</div><div class="sub">الامتحان: 05-01-2027</div></div><span class="lock-b">🔒 مغلق</span></div>' +
           '<div class="card"><div><div class="title">مبادئ محاسبة التكاليف</div><div class="sub">الامتحان: 11-01-2027</div></div><span class="lock-b">🔒 مغلق</span></div>' +
         '</div>' +
+        '<div class="exam-run" id="mktExamView">' +
+          '<div class="top-bar"><span>اختبار مبادئ التسويق (تجريبي)</span><button class="out-btn" type="button" onclick="backToList()">رجوع للقائمة</button></div>' +
+          '<div id="qsBox"></div>' +
+          '<button class="sub-exam" type="button" onclick="gradeMkt()">تسليم الامتحان</button>' +
+          '<div class="res-box" id="mktResBox"></div>' +
+        '</div>' +
         '<script>' +
-        'function enterDash(){var c=document.getElementById("uCode").value.trim();var p=document.getElementById("uPass").value.trim();if(!c||!p){document.getElementById("errTxt").innerText="من فضلك أدخل الكود والرقم السري";return;}document.getElementById("errTxt").innerText="";document.getElementById("userBanner").innerText="منصة الاختبارات الإلكترونية — كود: "+c;document.getElementById("loginView").style.display="none";document.getElementById("dashView").style.display="block";}' +
-        'function exitDash(){document.getElementById("dashView").style.display="none";document.getElementById("loginView").style.display="block";}' +
+        'var mktQs=[' +
+          '{q:"1. أي من التالي من عناصر المزيج التسويقي (4Ps)؟",o:["التسعير","الميزانية العمومية","الجرد السنوي","الضرائب"],a:0},' +
+          '{q:"2. تقسيم السوق إلى مجموعات متجانسة يُسمى:",o:["تجزئة السوق","التصفية","الإفلاس","المراجعة"],a:0},' +
+          '{q:"3. بناء صورة ذهنية مميزة للعلامة التجارية يُسمى:",o:["التمركز الذهني","الخصم النقدي","التقادم","الحصر"],a:0}' +
+        '];' +
+        'function enterDash(){var c=document.getElementById("uCode").value.trim();var p=document.getElementById("uPass").value.trim();if(!c||!p){document.getElementById("errTxt").innerText="من فضلك أدخل الكود والرقم السري";return;}document.getElementById("errTxt").innerText="";document.getElementById("userBanner").innerText="منصة الاختبارات الإلكترونية — كود: "+c;document.getElementById("loginView").style.display="none";document.getElementById("mktExamView").style.display="none";document.getElementById("dashView").style.display="block";}' +
+        'function exitDash(){document.getElementById("dashView").style.display="none";document.getElementById("mktExamView").style.display="none";document.getElementById("loginView").style.display="block";}' +
+        'function startMktExam(){document.getElementById("dashView").style.display="none";document.getElementById("mktResBox").style.display="none";var h="";for(var i=0;i<mktQs.length;i++){h+="<div class=\\"q-card\\"><div class=\\"q-txt\\">"+mktQs[i].q+"</div>";for(var j=0;j<mktQs[i].o.length;j++){h+="<label class=\\"opt\\"><input type=\\"radio\\" name=\\"mq"+i+\\" value=\\""+j+"\\">"+mktQs[i].o[j]+"</label>";}h+="</div>";}document.getElementById("qsBox").innerHTML=h;document.getElementById("mktExamView").style.display="block";}' +
+        'function backToList(){document.getElementById("mktExamView").style.display="none";document.getElementById("dashView").style.display="block";}' +
+        'function gradeMkt(){var sc=0;for(var i=0;i<mktQs.length;i++){var sel=document.querySelector("input[name=\\"mq"+i+"\\"]:checked");if(sel&&parseInt(sel.value,10)===mktQs[i].a)sc++;}var box=document.getElementById("mktResBox");box.style.display="block";box.innerHTML="<h3 style=\\"color:#38bdf8;margin-bottom:6px\\">نتيجتك: "+sc+" من "+mktQs.length+"</h3><p style=\\"font-size:13px;color:#cbd5e1\\">تم احتساب الدرجة بنجاح</p>";}' +
         '<\/script></body></html>';
       }
       return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>منصة المحاضرات — الفرقة الثانية</title>' +
