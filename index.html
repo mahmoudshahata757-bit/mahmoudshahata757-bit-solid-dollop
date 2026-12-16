@@ -7,66 +7,9 @@
 <title>منصة محمود للاختبارات — Mahmoud Edu</title>
 <style>
   * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-  body { margin: 0; background: #0b1120; color: #f8fafc; min-height: 100vh; }
+  body { margin: 0; background: #0b1120; color: #f8fafc; min-height: 100vh; padding: 14px 14px 36px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
 
-  /* شاشة الدخول الكاملة التلقائية */
-  #gateScreen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    background: radial-gradient(circle at top, #1e3a8a 0%, #0b1120 65%);
-  }
-  .gate-card {
-    width: 100%;
-    max-width: 410px;
-    background: #111827;
-    border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 24px 20px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  }
-  .gate-badge {
-    display: inline-block;
-    background: #1d4ed8;
-    color: #eff6ff;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 4px 10px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-  }
-  .gate-card h1 { margin: 0 0 6px; font-size: 1.3rem; color: #fff; }
-  .gate-card p { margin: 0 0 16px; font-size: 0.85rem; color: #94a3b8; }
-  .gate-card label { display: block; font-size: 0.88rem; margin-bottom: 5px; color: #e2e8f0; font-weight: bold; }
-  .gate-card input {
-    width: 100%;
-    padding: 11px 12px;
-    margin-bottom: 12px;
-    border-radius: 9px;
-    border: 1px solid #475569;
-    background: #0f172a;
-    color: #fff;
-    font-size: 0.95rem;
-  }
-  .btn-enter {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 9px;
-    background: #ea580c;
-    color: #fff;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .err { color: #f87171; font-size: 0.86rem; font-weight: bold; min-height: 20px; margin-bottom: 8px; }
-  .ok { color: #4ade80; font-size: 0.9rem; font-weight: bold; margin-top: 8px; }
-
-  /* منصة الامتحانات بعد الدخول */
-  #portalScreen { display: none; padding: 14px 14px 36px; max-width: 720px; margin: 0 auto; }
   .topbar {
     display: flex;
     flex-wrap: wrap;
@@ -79,8 +22,9 @@
     border-radius: 12px;
     margin-bottom: 14px;
   }
-  .student-pill { background: #172554; color: #93c5fd; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; }
+  .student-pill { background: #172554; color: #93c5fd; padding: 6px 12px; border-radius: 8px; font-size: 0.88rem; font-weight: bold; }
   .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
   button { padding: 9px 13px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; touch-action: manipulation; }
   .b-orange { background: #ea580c; color: #fff; }
   .b-blue { background: #2563eb; color: #fff; }
@@ -95,6 +39,8 @@
     padding: 16px;
     margin-bottom: 14px;
   }
+  h2 { margin: 0 0 12px; font-size: 1.1rem; color: #f8fafc; }
+
   .exam-row {
     display: flex;
     justify-content: space-between;
@@ -106,7 +52,7 @@
     padding: 12px;
     margin: 9px 0;
   }
-  .locked-txt { color: #fca5a5; font-size: 0.85rem; font-weight: bold; }
+  .locked-txt { color: #fca5a5; font-size: 0.85rem; font-weight: bold; white-space: nowrap; }
 
   .tab-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
   .tab-btn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; }
@@ -132,46 +78,63 @@
     border: 1px solid #1d4ed8;
     border-radius: 12px;
     padding: 14px;
-    line-height: 1.75;
+    line-height: 1.8;
   }
+
+  .auth-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .auth-box label { display: block; font-size: 0.88rem; margin-bottom: 5px; color: #e2e8f0; font-weight: bold; }
+  .auth-box input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #111827;
+    color: #fff;
+    font-size: 0.95rem;
+  }
+
+  .err { color: #f87171; font-size: 0.86rem; font-weight: bold; margin-top: 8px; }
+  .ok { color: #4ade80; font-size: 0.9rem; font-weight: bold; margin-top: 8px; }
 </style>
 </head>
 <body>
 
-<!-- 1) شاشة الدخول التلقائية (تفتح لوحدها أولاً) -->
-<div id="gateScreen">
-  <div class="gate-card">
-    <div class="gate-badge">MAHMOUD SUPER APP • EDU</div>
-    <h1>دخول منصة الامتحانات</h1>
-    <p>معهد جناكليس — الفرقة الثانية</p>
-
-    <label for="inCode">كود الطالب</label>
-    <input type="text" id="inCode" placeholder="أدخل كود الطالب (مثال: 250980)" autocomplete="username">
-
-    <label for="inPass">الرقم السري</label>
-    <input type="password" id="inPass" placeholder="أدخل الرقم السري" autocomplete="current-password">
-
-    <div class="err" id="gateErr"></div>
-    <button type="button" class="btn-enter" onclick="enterPortal()">دخول المنصة</button>
-  </div>
-</div>
-
-<!-- 2) المنصة بعد تسجيل الدخول -->
-<div id="portalScreen">
+<div class="wrap">
   <div class="topbar">
-    <span class="student-pill" id="pillStudent">كود الطالب: -</span>
+    <span class="student-pill" id="pillStudent">كود الطالب: 250980</span>
     <div class="top-actions">
       <button type="button" class="b-orange" onclick="switchView('exams')">الامتحانات</button>
       <button type="button" class="b-blue" onclick="switchView('notes')">الملخصات</button>
       <button type="button" class="b-gray" onclick="switchView('app')">التطبيق</button>
-      <button type="button" class="b-red" onclick="logoutPortal()">خروج</button>
+      <button type="button" class="b-red" onclick="toggleAuthBox()">دخول / خروج</button>
     </div>
   </div>
 
-  <!-- تبويب الامتحانات -->
+  <!-- مربع الكود والرقم السري عند الحاجة أو بعد الخروج -->
+  <div class="auth-box" id="authBox" style="display:none;">
+    <h2 style="margin:0 0 10px;font-size:1rem;color:#7dd3fc;">تأكيد كود الطالب والرقم السري</h2>
+    <label for="inCode">كود الطالب</label>
+    <input type="text" id="inCode" value="250980" placeholder="أدخل كود الطالب">
+    <label for="inPass">الرقم السري</label>
+    <input type="password" id="inPass" placeholder="أدخل الرقم السري">
+    <div class="err" id="authErr"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="b-green" onclick="confirmAuth()">تأكيد الدخول</button>
+      <button type="button" class="b-gray" onclick="document.getElementById('authBox').style.display='none'">إخفاء</button>
+    </div>
+  </div>
+
+  <!-- قسم الامتحانات -->
   <div class="panel" id="viewExams">
     <div id="lobbyBox">
-      <h2 style="margin:0 0 10px;font-size:1.1rem;color:#7dd3fc;">قائمة الاختبارات</h2>
+      <h2>قائمة الاختبارات</h2>
 
       <div class="exam-row">
         <div>
@@ -238,9 +201,9 @@
     </div>
   </div>
 
-  <!-- تبويب الملخصات -->
+  <!-- قسم الملخصات -->
   <div class="panel" id="viewNotes" style="display:none;">
-    <h2 style="margin:0 0 10px;font-size:1.1rem;color:#fdba74;">ملخصات الفرقة الثانية — معهد جناكليس</h2>
+    <h2 style="color:#fdba74;">ملخصات الفرقة الثانية — معهد جناكليس</h2>
     <div class="tab-bar" id="noteTabs">
       <button type="button" class="tab-btn active" onclick="pickNote(0, this)">مبادئ التسويق</button>
       <button type="button" class="tab-btn" onclick="pickNote(1, this)">محاسبة التكاليف</button>
@@ -251,11 +214,11 @@
     <div class="sum-box" id="noteBox"></div>
   </div>
 
-  <!-- تبويب التطبيق الرئيسي -->
+  <!-- قسم التطبيق -->
   <div class="panel" id="viewApp" style="display:none;">
-    <h2 style="margin:0 0 10px;font-size:1.1rem;color:#93c5fd;">MAHMOUD SUPER APP</h2>
+    <h2 style="color:#93c5fd;">MAHMOUD SUPER APP</h2>
     <div class="super-card">
-      <b>المالك:</b> محمود شحاته • <b>كود الطالب:</b> 250980<br>
+      <b>المالك:</b> محمود شحاته • <b>كود الطالب:</b> <span id="appCodeText">250980</span><br>
       <b>الأقسام:</b> Mahmoud Edu (شغّال) • Mahmoud Market (قريباً) • Mahmoud Services (قريباً) • Mahmoud Jobs (قريباً)<br><br>
       <button type="button" class="b-orange" onclick="switchView('exams')">الذهاب إلى منصة الامتحانات</button>
     </div>
@@ -263,7 +226,7 @@
 </div>
 
 <script>
-var EXAM_VERSION = 17;
+var EXAM_VERSION = 18;
 var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
 var notes = [
@@ -292,33 +255,30 @@ var qs = [
   { q: "15. بناء صورة ذهنية مميزة للعلامة التجارية في ذهن العميل يُسمى:", o: ["التمركز الذهني", "الخصم التجاري", "الإفلاس", "التقادم"], a: 0 }
 ];
 
-var code = "", cur = 0, picks = [], leftSec = 1200, clockId = null;
+var code = "250980", cur = 0, picks = [], leftSec = 1200, clockId = null;
 document.getElementById('noteBox').innerHTML = notes[0];
+refreshStartBtn();
 
 function lockKey(c) { return 'msa_exam_v' + EXAM_VERSION + '_' + c; }
 
-function enterPortal() {
+function toggleAuthBox() {
+  var box = document.getElementById('authBox');
+  box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+}
+
+function confirmAuth() {
   var c = (document.getElementById('inCode').value || '').trim();
   var p = (document.getElementById('inPass').value || '').trim();
   if (!c || !p) {
-    document.getElementById('gateErr').innerText = 'من فضلك أدخل كود الطالب والرقم السري';
+    document.getElementById('authErr').innerText = 'أدخل كود الطالب والرقم السري';
     return;
   }
   code = c;
-  document.getElementById('gateErr').innerText = '';
+  document.getElementById('authErr').innerText = '';
   document.getElementById('pillStudent').innerText = 'كود الطالب: ' + code;
-  document.getElementById('gateScreen').style.display = 'none';
-  document.getElementById('portalScreen').style.display = 'block';
+  document.getElementById('appCodeText').innerText = code;
+  document.getElementById('authBox').style.display = 'none';
   refreshStartBtn();
-  switchView('exams');
-}
-
-function logoutPortal() {
-  if (clockId) clearInterval(clockId);
-  code = "";
-  document.getElementById('inPass').value = "";
-  document.getElementById('portalScreen').style.display = 'none';
-  document.getElementById('gateScreen').style.display = 'flex';
 }
 
 function refreshStartBtn() {
