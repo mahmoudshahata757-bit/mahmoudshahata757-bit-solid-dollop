@@ -17,11 +17,10 @@
   .b1 { background: #ea580c; }
   .b2 { background: #1f2937; }
   .b3 { background: #15803d; }
-  .b4 { background: #dc2626; }
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); padding: 14px; z-index: 999; overflow-y: auto; }
   .modal-box { background: #fff; border-radius: 10px; padding: 16px; max-width: 520px; margin: 18px auto; line-height: 1.7; }
   .modal-box a { display: block; padding: 10px; margin: 6px 0; background: #fffaf5; border: 1px solid #fed7aa; border-radius: 6px; text-decoration: none; color: #1f2937; font-weight: bold; }
-  input { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
+  input, textarea.chat-in { width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
   .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: bold; }
   .timer { background: #fff1e6; color: #c2410c; border: 1px solid #fed7aa; padding: 4px 10px; border-radius: 6px; direction: ltr; }
   .opt-item { display: block; padding: 10px 12px; margin: 7px 0; border: 1px solid #e5e7eb; border-radius: 8px; background: #fffaf5; cursor: pointer; }
@@ -31,6 +30,10 @@
   .finish-btn { width: 100%; margin-top: 8px; background: #dc2626; }
   .msg-err { color: #dc2626; font-size: 0.88rem; font-weight: bold; margin-bottom: 8px; }
   .msg-ok { color: #15803d; font-size: 0.9rem; font-weight: bold; margin-top: 8px; }
+  .chat-log { max-height: 220px; overflow-y: auto; background: #fffaf5; border: 1px solid #fed7aa; border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 0.92rem; }
+  .chat-msg { margin-bottom: 8px; padding: 8px 10px; border-radius: 8px; }
+  .chat-user { background: #fff1e6; color: #c2410c; font-weight: bold; }
+  .chat-bot { background: #f3f4f6; color: #1f2937; }
 </style>
 </head>
 <body>
@@ -60,13 +63,21 @@
 
 <div class="modal" id="aiModal">
   <div class="modal-box">
-    <b>اختر منصة الذكاء الاصطناعي</b>
+    <div class="top-row">
+      <span>ركن الذكاء الاصطناعي (شات سريع)</span>
+      <button type="button" onclick="document.getElementById('aiModal').style.display='none'">إغلاق ✕</button>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="chat-msg chat-bot">أهلاً بك! اكتب سؤالك في المادة الحالية أو اختر منصة خارجية من الأسفل.</div>
+    </div>
+    <textarea class="chat-in" id="chatInput" rows="2" placeholder="اكتب سؤالك هنا..."></textarea>
+    <button type="button" class="b1" style="width:100%;padding:10px;color:#fff;border:none;border-radius:6px;font-weight:bold;" onclick="sendQuickChat()">إرسال في الشات</button>
+    <div style="margin-top:10px;font-size:0.85rem;color:#6b7280;">روابط مباشرة للمنصات:</div>
     <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
     <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
     <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
     <a href="https://www.meta.ai/" target="_blank" rel="noopener">Meta AI</a>
     <a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
-    <button type="button" onclick="document.getElementById('aiModal').style.display='none'" style="width:100%;padding:10px;margin-top:8px;">إغلاق</button>
   </div>
 </div>
 
@@ -78,7 +89,7 @@
     </div>
 
     <div id="stepLogin">
-      <input type="text" id="stCode" placeholder="كود الطالب (مثال: 250980)">
+      <input type="text" id="stCode" placeholder="كود الطالب">
       <input type="password" id="stPass" placeholder="كلمة المرور">
       <div class="msg-err" id="loginErr"></div>
       <button type="button" class="b1" style="width:100%;padding:11px;color:#fff;border:none;border-radius:6px;font-weight:bold;" onclick="startExam()">دخول وبدء الامتحان</button>
@@ -148,6 +159,17 @@ function showTab(i, btn) {
   var all = document.getElementById('tabs').getElementsByTagName('button');
   for (var x = 0; x < all.length; x++) all[x].className = '';
   btn.className = 'active';
+}
+
+function sendQuickChat() {
+  var inp = document.getElementById('chatInput');
+  var log = document.getElementById('chatLog');
+  var txt = (inp.value || '').trim();
+  if (!txt) return;
+  log.innerHTML += '<div class="chat-msg chat-user">' + txt.replace(/</g, '&lt;') + '</div>';
+  log.innerHTML += '<div class="chat-msg chat-bot">تم تسجيل سؤالك في الشات؛ للحصول على إجابة تحليلية مفصلة أو حل مسائل، يمكنك فتح Gemini أو ChatGPT أو Claude من الروابط بالأسفل.</div>';
+  inp.value = '';
+  log.scrollTop = log.scrollHeight;
 }
 
 function openExam() {
