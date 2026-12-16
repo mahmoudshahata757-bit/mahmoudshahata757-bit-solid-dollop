@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>MAHMOUD SUPER APP — v27</title>
+  <title>MAHMOUD SUPER APP — v28</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 84px; }
@@ -70,28 +70,92 @@
       font-size: 11px; padding: 2px 8px; border-radius: 10px;
     }
 
-    /* صفحة مستقلة للامتحانات أو المحاضرات عند الفتح */
-    .solo-view {
-      display: none; padding: 16px; max-width: 720px; margin: 0 auto;
+    /* صفحة الامتحانات المستقلة بنمط الصورة */
+    .solo-view { display: none; padding: 16px; max-width: 720px; margin: 0 auto; }
+    .exam-shell {
+      background: #0b1220; color: #f8fafc; border-radius: 16px;
+      padding: 16px; border: 1px solid #1e293b;
     }
-    .solo-top {
+    .exam-banner {
+      background: #0ea5e9; color: #ffffff; border-radius: 12px;
+      padding: 14px; margin-bottom: 14px;
+    }
+    .banner-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .exit-btn {
+      background: #ef4444; color: #fff; border: none; border-radius: 8px;
+      padding: 7px 12px; font-size: 12px; font-weight: bold; cursor: pointer;
+    }
+    .home-sm-btn {
+      background: #0a3d7a; color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: bold; cursor: pointer;
+    }
+    .exam-banner h2 { font-size: 16px; font-weight: 800; }
+    .exam-banner p { font-size: 12px; opacity: 0.95; margin-top: 4px; }
+
+    .login-card {
+      background: #111827; border: 1px solid #263548; border-radius: 12px; padding: 16px;
+    }
+    .login-card label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #e2e8f0; }
+    .login-card input {
+      width: 100%; padding: 11px; margin-bottom: 12px; border-radius: 8px;
+      border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 14px;
+    }
+    .btn-primary {
+      width: 100%; background: #ea580c; color: #fff; border: none; border-radius: 9px;
+      padding: 12px; font-size: 14px; font-weight: bold; cursor: pointer;
+    }
+
+    .lobby-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #1e293b;
+    }
+    .code-badge { color: #38bdf8; font-weight: bold; font-size: 14px; }
+    .list-title { font-weight: bold; font-size: 15px; }
+
+    .ex-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: #111827; border: 1px solid #1e293b; border-radius: 12px;
+      padding: 13px; margin-bottom: 10px;
+    }
+    .ex-row.open-row { border-color: #0284c7; }
+    .ex-title { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+    .ex-sub { font-size: 12px; color: #94a3b8; }
+
+    .st-btn {
+      min-width: 78px; padding: 9px 10px; border-radius: 8px; border: none;
+      font-size: 12px; font-weight: bold; text-align: center; cursor: pointer;
+    }
+    .st-start { background: #16a34a; color: #fff; }
+    .st-done { background: #1e293b; color: #fbbf24; border: 1px solid #334155; }
+    .st-lock { background: #1e293b; color: #94a3b8; border: 1px solid #334155; cursor: default; }
+
+    .opt-box {
+      display: block; background: #111827; border: 1px solid #334155;
+      border-radius: 9px; padding: 10px; margin: 7px 0; cursor: pointer; font-size: 13px;
+    }
+    .opt-box input { margin-left: 8px; }
+    .mini-act {
+      border: none; border-radius: 8px; padding: 10px; font-size: 13px;
+      font-weight: bold; color: #fff; cursor: pointer;
+    }
+    .c-gray { background: #334155; }
+    .c-green { background: #16a34a; }
+    .c-red { background: #dc2626; }
+    .c-orange { background: #ea580c; }
+    .err-msg { color: #f87171; font-size: 12px; font-weight: bold; margin-top: 6px; }
+    .ok-msg { color: #4ade80; font-size: 12px; font-weight: bold; margin-top: 6px; }
+
+    /* صفحة المحاضرات المستقلة */
+    .lec-top {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: #0a3d7a; color: #fff; padding: 14px 16px; border-radius: 14px; margin-bottom: 14px;
     }
-    .back-btn {
-      background: #ea580c; color: #fff; border: none; border-radius: 8px;
-      padding: 8px 14px; font-size: 13px; font-weight: bold; cursor: pointer;
-    }
-    .box-card {
+    .lec-card {
       background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
       padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
-    .box-card b { color: #0a3d7a; display: block; margin-bottom: 6px; font-size: 15px; }
-    .box-card p { font-size: 13px; color: #334155; line-height: 1.75; }
-    .score-tag {
-      display: inline-block; margin-top: 6px; background: #dcfce7; color: #15803d;
-      padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: bold;
-    }
+    .lec-card b { color: #0a3d7a; display: block; margin-bottom: 6px; font-size: 15px; }
+    .lec-card p { font-size: 13px; color: #334155; line-height: 1.75; }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: white;
@@ -108,10 +172,10 @@
 </head>
 <body>
 
-  <!-- الصفحة الرئيسية بالواجهة الأصلية -->
+  <!-- الواجهة الرئيسية -->
   <div id="homeView">
     <div class="header">
-      <div class="badge">نسخة v27 • محدثة</div>
+      <div class="badge">نسخة v28 • محدثة</div>
       <div class="app-title">MAHMOUD SUPER APP</div>
       <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
       <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
@@ -174,69 +238,131 @@
 
   <!-- صفحة منصة الامتحانات المستقلة -->
   <div class="solo-view" id="examsView">
-    <div class="solo-top">
-      <b>منصة الاختبارات الإلكترونية — 250980</b>
-      <button type="button" class="back-btn" onclick="openSolo('home')">الرئيسية</button>
-    </div>
+    <div class="exam-shell">
+      <div class="exam-banner">
+        <div class="banner-row">
+          <h2>منصة الاختبارات الإلكترونية</h2>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="exit-btn" id="topExitBtn" onclick="doLogout()" style="display:none;">خروج ✕</button>
+            <button type="button" class="home-sm-btn" onclick="openSolo('home')">الرئيسية</button>
+          </div>
+        </div>
+        <p>المعهد العالي للعلوم الإدارية بجناكليس</p>
+      </div>
 
-    <div class="box-card">
-      <b>بيانات الطالب</b>
-      <p>محمود شحاته عزالدين غازي ابراهيم — كود: 250980<br>المعهد العالي للعلوم الإدارية بجناكليس - البحيرة</p>
-    </div>
+      <!-- 1. دخول بكود ورقم سري -->
+      <div class="login-card" id="loginScreen">
+        <label>كود الطالب</label>
+        <input type="text" id="stuCodeInput" placeholder="أدخل كود الطالب (250980)" />
+        <label>الرقم السري</label>
+        <input type="password" id="stuPassInput" placeholder="أدخل الرقم السري" />
+        <div class="err-msg" id="loginErrMsg"></div>
+        <button type="button" class="btn-primary" onclick="doLogin()">دخول المنصة</button>
+      </div>
 
-    <div class="box-card">
-      <b>منتصف الترم محاسبة تكاليف مستوي ثاني</b>
-      <p>من: 16:00:00 2026-11-18 — إلى: 04:00:00 2026-11-19<br>زمن الاختبار: 30 دقيقة • صحيح: 18 • خاطئ: 2 • بدون إجابة: 0</p>
-      <span class="score-tag">18.000 / 20.000 (90%)</span>
-    </div>
+      <!-- 2. قائمة الاختبارات بعد الدخول -->
+      <div id="lobbyScreen" style="display:none;">
+        <div class="lobby-top">
+          <span class="code-badge" id="activeCodeLabel">كود: 250980</span>
+          <span class="list-title">قائمة الاختبارات</span>
+        </div>
 
-    <div class="box-card">
-      <b>اختبار منتصف الفصل الدراسي الأول 2026-2027 مقرر تحليلات الاعمال</b>
-      <p>من: 16:00:00 2026-11-16 — إلى: 04:00:00 2026-11-17</p>
-      <span class="score-tag">20.000 / 20.000 (100%)</span>
-    </div>
+        <div class="ex-row open-row">
+          <div>
+            <div class="ex-title">مبادئ التسويق (تجريبي)</div>
+            <div class="ex-sub">الامتحان: 22-12-2026 • مفتوح كتجريبي</div>
+          </div>
+          <button type="button" class="st-btn st-start" id="mktStartBtn" onclick="openQuiz()">ابدأ</button>
+        </div>
 
-    <div class="box-card">
-      <b>اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي الترم الأول 2026-2027</b>
-      <p>من: 16:00:00 2026-11-14 — إلى: 04:00:00 2026-11-15</p>
-      <span class="score-tag">19.000 / 20.000 (95%)</span>
-    </div>
+        <div class="ex-row">
+          <div>
+            <div class="ex-title">إدارة اللوجستيات وسلاسل الإمداد</div>
+            <div class="ex-sub">الامتحان: 27-12-2026 • يفتح قبلها بـ 8 أيام</div>
+          </div>
+          <span class="st-btn st-lock">🔒 مغلق</span>
+        </div>
 
-    <div class="box-card">
-      <b>اختبار منتصف التيرم لمقرر إدارة اللوجستيات وسلاسل الإمداد_26-27م</b>
-      <p>من: 16:00:00 2026-11-13 — إلى: 04:00:00 2026-11-14</p>
-      <span class="score-tag">14.000 / 20.000 (70%)</span>
+        <div class="ex-row">
+          <div>
+            <div class="ex-title">مبادئ الاقتصاد الجزئي</div>
+            <div class="ex-sub">الامتحان: 31-12-2026 • يفتح قبلها بـ 8 أيام</div>
+          </div>
+          <span class="st-btn st-lock">🔒 مغلق</span>
+        </div>
+
+        <div class="ex-row">
+          <div>
+            <div class="ex-title">تحليلات الأعمال</div>
+            <div class="ex-sub">الامتحان: 05-01-2027 • يفتح قبلها بـ 8 أيام</div>
+          </div>
+          <span class="st-btn st-lock">🔒 مغلق</span>
+        </div>
+
+        <div class="ex-row">
+          <div>
+            <div class="ex-title">مبادئ محاسبة التكاليف</div>
+            <div class="ex-sub">الامتحان: 11-01-2027 • يفتح قبلها بـ 8 أيام</div>
+          </div>
+          <span class="st-btn st-lock">🔒 مغلق</span>
+        </div>
+
+        <div class="err-msg" id="lobbyErrMsg"></div>
+      </div>
+
+      <!-- 3. شاشة الاختبار -->
+      <div id="quizScreen" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:bold;font-size:13px;">
+          <span id="qCounter">سؤال 1 من 15</span>
+          <span id="qClock" style="background:#172554;color:#38bdf8;padding:4px 10px;border-radius:6px;direction:ltr;">20:00</span>
+        </div>
+        <div id="qArea"></div>
+        <div class="ok-msg" id="qConfMsg"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;">
+          <button type="button" class="mini-act c-gray" onclick="stepQ(-1)">السابق</button>
+          <button type="button" class="mini-act c-green" onclick="confQ()">تأكيد</button>
+          <button type="button" class="mini-act c-gray" onclick="stepQ(1)">التالي</button>
+        </div>
+        <button type="button" class="mini-act c-red" style="width:100%;margin-top:8px;padding:11px;" onclick="finishQ()">منتهي</button>
+      </div>
+
+      <!-- 4. شاشة النتيجة -->
+      <div id="resultScreen" style="display:none;text-align:center;padding:10px 0;">
+        <h3 id="finalScoreTxt" style="color:#38bdf8;margin-bottom:8px;"></h3>
+        <div id="sheetSendTxt" class="ok-msg"></div>
+        <button type="button" class="mini-act c-orange" style="margin-top:14px;" onclick="backToLobby()">العودة لقائمة الاختبارات</button>
+      </div>
     </div>
   </div>
 
   <!-- صفحة المحاضرات المستقلة -->
   <div class="solo-view" id="lecturesView">
-    <div class="solo-top">
+    <div class="lec-top">
       <b>منصة المحاضرات — الفرقة الثانية</b>
-      <button type="button" class="back-btn" onclick="openSolo('home')">الرئيسية</button>
+      <button type="button" class="home-sm-btn" onclick="openSolo('home')">الرئيسية</button>
     </div>
 
-    <div class="box-card">
+    <div class="lec-card">
       <b>مبادئ التسويق</b>
       <p>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.</p>
     </div>
 
-    <div class="box-card">
+    <div class="lec-card">
       <b>محاسبة التكاليف</b>
       <p>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.</p>
     </div>
 
-    <div class="box-card">
+    <div class="lec-card">
       <b>مبادئ الاقتصاد الجزئي</b>
       <p>• قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>• مرونة الطلب السعرية وسلوك المستهلك والإنتاج والتكاليف.</p>
     </div>
 
-    <div class="box-card">
+    <div class="lec-card">
       <b>تحليلات الأعمال</b>
       <p>• أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>• بيانات ← معلومات ← معرفة ← قرار، وتحليل الفجوات والجذور.</p>
     </div>
 
-    <div class="box-card">
+    <div class="lec-card">
       <b>إدارة اللوجستيات وسلاسل الإمداد</b>
       <p>• الحقوق السبعة، ومخزون الأمان، ونقطة إعادة الطلب، و3PL.</p>
     </div>
@@ -259,6 +385,30 @@
   </div>
 
   <script>
+    var EXAM_VERSION = 28;
+    var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
+
+    var bank = [
+      { q: "1. أي من التالي ليس من عناصر المزيج التسويقي التقليدي (4Ps)؟", o: ["المنتج", "السعر", "الترويج", "المحاسبة الضريبية"], a: 3 },
+      { q: "2. يبدأ المفهوم التسويقي الحديث بـ:", o: ["تحديد حاجات ورغبات العملاء قبل الإنتاج", "الإنتاج أولاً ثم البحث عن مشترٍ", "تخفيض تكاليف الصيانة فقط", "زيادة المخزون فقط"], a: 0 },
+      { q: "3. تقسيم السوق إلى مجموعات متجانسة يُسمى:", o: ["تجزئة السوق", "التسعير الإغراقي", "التصفية", "الجرد السنوي"], a: 0 },
+      { q: "4. في أي مرحلة من دورة حياة المنتج تصل المبيعات إلى ذروتها؟", o: ["مرحلة النضج", "مرحلة التقديم", "مرحلة الفكرة", "مرحلة التدهور"], a: 0 },
+      { q: "5. قنوات التوزيع غير المباشرة تعتمد على:", o: ["وسطاء مثل تجار الجملة والتجزئة", "البيع المباشر من المصنع فقط", "إلغاء النقل والتخزين", "التسعير المجاني"], a: 0 },
+      { q: "6. وضع سعر مرتفع عند تقديم منتج جديد ومبتكر يُسمى:", o: ["كشط السوق", "اختراق السوق", "الخصم النقدي", "التسعير الموسمي"], a: 0 },
+      { q: "7. أي من التالي من أدوات المزيج الترويجي؟", o: ["الإعلان وتنشيط المبيعات", "تحديد رأس المال", "الميزانية العمومية", "حصر الأصول"], a: 0 },
+      { q: "8. توفير المنتج في المكان المناسب للعميل يحقق:", o: ["المنفعة المكانية", "المنفعة الشكلية", "المنفعة الزمنية", "المنفعة الحيازية"], a: 0 },
+      { q: "9. المرحلة التي تنمو فيها المبيعات بسرعة وتبدأ الأرباح في الارتفاع هي:", o: ["مرحلة النمو", "مرحلة التدهور", "مرحلة التقديم", "مرحلة الإعدام"], a: 0 },
+      { q: "10. تحليل نقاط القوة والضعف والفرص والتهديدات يُسمى:", o: ["تحليل SWOT", "نقطة التعادل", "دورة التشغيل", "الموازنة"], a: 0 },
+      { q: "11. اختيار شريحة أو أكثر من السوق لتوجيه الجهود نحوها يُسمى:", o: ["الاستهداف", "الاحتكار", "الرقابة المالية", "الجرد"], a: 0 },
+      { q: "12. جمع وتحليل البيانات حول المشكلات والفرص التسويقية يُسمى:", o: ["بحوث التسويق", "المراجعة الداخلية", "محاسبة التكاليف", "تخطيط الإنتاج"], a: 0 },
+      { q: "13. من عوامل البيئة التسويقية الكلية:", o: ["الظروف الاقتصادية والقانونية", "مخازن الشركة فقط", "جدول الورديات", "الحضور اليومي"], a: 0 },
+      { q: "14. السلع التي تُشترى بشكل متكرر وبأقل مجهود تُسمى:", o: ["السلع الميسرة", "السلع الخاصة", "السلع الصناعية", "السلع الرأسمالية"], a: 0 },
+      { q: "15. بناء صورة ذهنية مميزة للعلامة التجارية في ذهن العميل يُسمى:", o: ["التمركز الذهني", "الخصم التجاري", "الإفلاس", "التقادم"], a: 0 }
+    ];
+
+    var curCode = "250980";
+    var qIdx = 0, qAns = [], qSec = 1200, qInt = null;
+
     function openSolo(page) {
       document.getElementById('homeView').style.display = (page === 'home') ? 'block' : 'none';
       document.getElementById('examsView').style.display = (page === 'exams') ? 'block' : 'none';
@@ -269,6 +419,19 @@
       document.getElementById('navLec').className = 'nav-item' + (page === 'lectures' ? ' active' : '');
       window.scrollTo(0, 0);
     }
-  </script>
-</body>
-</html>
+
+    function lockKey(c) { return 'msa_v' + EXAM_VERSION + '_done_' + c; }
+
+    function doLogin() {
+      var c = (document.getElementById('stuCodeInput').value || '').trim();
+      var p = (document.getElementById('stuPassInput').value || '').trim();
+      if (!c || !p) {
+        document.getElementById('loginErrMsg').innerText = 'أدخل كود الطالب والرقم السري';
+        return;
+      }
+      curCode = c;
+      document.getElementById('loginErrMsg').innerText = '';
+      document.getElementById('activeCodeLabel').innerText = 'كود: ' + curCode;
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('quizScreen').style.display = 'none';
+      document.getEleme
