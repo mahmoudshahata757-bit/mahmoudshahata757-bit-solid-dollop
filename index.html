@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>MAHMOUD SUPER APP</title>
+  <title>MAHMOUD SUPER APP — v23</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: rgba(26,115,232,0.2); }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 92px; }
     a { text-decoration: none; color: inherit; }
 
@@ -38,7 +38,7 @@
 
     .quick-row { display: flex; gap: 8px; margin-top: 12px; }
     .quick-btn {
-      flex: 1; border-radius: 11px; padding: 11px 12px; font-size: 13px;
+      flex: 1; border-radius: 11px; padding: 12px; font-size: 14px;
       font-weight: bold; text-align: center; display: block;
     }
     .q-exam { background: #ea580c; color: #fff; }
@@ -70,23 +70,21 @@
       font-size: 11px; padding: 2px 8px; border-radius: 10px;
     }
 
-    .status-bar {
-      margin-top: 14px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
-      padding: 10px 12px; border-radius: 12px; font-size: 13px; text-align: center; display: none;
+    /* قسم منصة الامتحانات */
+    .exam-box-wrap {
+      margin-top: 18px; background: #111827; color: #f8fafc;
+      border: 2px solid #ea580c; border-radius: 16px; padding: 16px;
     }
-
-    .exam-page { display: none; padding: 16px; background: #0b1120; color: #f8fafc; min-height: 100vh; }
-    .exam-card { background: #111827; border: 1px solid #1e293b; border-radius: 16px; padding: 16px; max-width: 680px; margin: 0 auto; }
-    .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .sec-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .pill { background: #172554; color: #93c5fd; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: bold; }
-    .mini-btn { border: none; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: bold; color: #fff; cursor: pointer; display: inline-block; }
+    .mini-btn { border: none; border-radius: 8px; padding: 10px 13px; font-size: 13px; font-weight: bold; color: #fff; cursor: pointer; display: inline-block; }
     .m-orange { background: #ea580c; }
     .m-blue { background: #2563eb; }
     .m-green { background: #16a34a; }
     .m-gray { background: #334155; }
     .m-red { background: #dc2626; }
 
-    .exam-card input {
+    .exam-box-wrap input {
       width: 100%; padding: 11px; margin: 5px 0 12px; border-radius: 8px;
       border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px;
     }
@@ -102,15 +100,18 @@
     .err-txt { color: #f87171; font-size: 13px; font-weight: bold; margin-top: 6px; }
     .ok-txt { color: #4ade80; font-size: 13px; font-weight: bold; margin-top: 6px; }
 
-    .lec-page { display: none; padding: 16px; background: #f5f7fa; min-height: 100vh; }
-    .lec-card { background: #ffffff; border: 1px solid #fed7aa; border-radius: 16px; padding: 16px; max-width: 680px; margin: 0 auto; }
+    /* قسم المحاضرات المنفصل */
+    .lec-box-wrap {
+      margin-top: 18px; background: #ffffff; color: #1a1a1a;
+      border: 2px solid #0a3d7a; border-radius: 16px; padding: 16px;
+    }
     .lec-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .lec-tab {
       background: #fff7ed; color: #c2410c; border: 1px solid #ea580c;
-      border-radius: 8px; padding: 8px 11px; font-size: 12px; font-weight: bold; cursor: pointer;
+      border-radius: 8px; padding: 9px 11px; font-size: 12px; font-weight: bold; cursor: pointer;
     }
     .lec-tab.active { background: #ea580c; color: #fff; }
-    .lec-box {
+    .lec-content {
       background: #fffaf5; border: 1px solid #fed7aa; border-radius: 10px;
       padding: 14px; line-height: 1.85; font-size: 14px;
     }
@@ -125,82 +126,77 @@
     .nav-item span { font-size: 20px; }
   </style>
 </head>
-<body>
+<body id="topPage">
 
-  <div id="homeView">
-    <div class="header">
-      <div class="badge">نسخة v22 • محدثة</div>
-      <div class="app-title">MAHMOUD SUPER APP</div>
-      <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
-      <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
+  <div class="header">
+    <div class="badge" id="jsBadge">نسخة v23 • جاهز</div>
+    <div class="app-title">MAHMOUD SUPER APP</div>
+    <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
+    <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
 
-      <div class="search-box">
-        <input type="text" placeholder="ابحث عن قسم أو مادة..." id="searchInput" />
-        <button type="button" onclick="doSearch()">بحث</button>
-      </div>
-
-      <div class="quick-row">
-        <a href="#exam" class="quick-btn q-exam" ontouchstart="fastOpen('exam')" onclick="fastOpen('exam'); return false;">منصة الامتحانات</a>
-        <a href="#lectures" class="quick-btn q-lec" ontouchstart="fastOpen('lectures')" onclick="fastOpen('lectures'); return false;">محاضرات</a>
-      </div>
+    <div class="search-box">
+      <input type="text" placeholder="ابحث عن قسم أو مادة..." id="searchInput" />
+      <a href="#lecSection" style="background:#1a73e8;color:#fff;padding:0 18px;display:flex;align-items:center;font-size:14px;font-weight:bold;">بحث</a>
     </div>
 
-    <div class="container">
-      <div class="section-header">
-        <div class="section-title">اكتشف خدمات محمود</div>
-        <div class="section-hint">اضغط على القسم لفتحه</div>
-      </div>
-
-      <div class="cards">
-        <a href="#exam" class="card ready" ontouchstart="fastOpen('exam')" onclick="fastOpen('exam'); return false;">
-          <div class="card-icon">📚</div>
-          <h3>Mahmoud Edu</h3>
-          <p>منصة الامتحانات بكود ورقم سري</p>
-          <span class="tag-live">شغّال الآن</span>
-        </a>
-
-        <a href="#lectures" class="card ready" ontouchstart="fastOpen('lectures')" onclick="fastOpen('lectures'); return false;">
-          <div class="card-icon">📖</div>
-          <h3>محاضرات</h3>
-          <p>ملخصات ومواد الفرقة الثانية</p>
-          <span class="tag-live">شغّال الآن</span>
-        </a>
-
-        <a href="#market" class="card" onclick="openSection('market'); return false;">
-          <div class="card-icon">🛍️</div>
-          <h3>Mahmoud Market</h3>
-          <p>تسوق ومنتجات ومتاجر</p>
-          <span class="tag-soon">قريباً</span>
-        </a>
-
-        <a href="#services" class="card" onclick="openSection('services'); return false;">
-          <div class="card-icon">🔧</div>
-          <h3>Mahmoud Services</h3>
-          <p>صيانة وخدمات منزلية</p>
-          <span class="tag-soon">قريباً</span>
-        </a>
-
-        <a href="#jobs" class="card" onclick="openSection('jobs'); return false;">
-          <div class="card-icon">💼</div>
-          <h3>Mahmoud Jobs</h3>
-          <p>فرص تدريب ووظائف</p>
-          <span class="tag-soon">قريباً</span>
-        </a>
-      </div>
-
-      <div class="status-bar" id="statusBar"></div>
+    <div class="quick-row">
+      <a href="#examSection" class="quick-btn q-exam">منصة الامتحانات</a>
+      <a href="#lecSection" class="quick-btn q-lec">محاضرات</a>
     </div>
   </div>
 
-  <div class="exam-page" id="examView">
-    <div class="exam-card">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title">اكتشف خدمات محمود</div>
+      <div class="section-hint">اضغط على القسم لفتحه</div>
+    </div>
+
+    <div class="cards">
+      <a href="#examSection" class="card ready">
+        <div class="card-icon">📚</div>
+        <h3>Mahmoud Edu</h3>
+        <p>منصة الامتحانات بكود ورقم سري</p>
+        <span class="tag-live">شغّال الآن</span>
+      </a>
+
+      <a href="#lecSection" class="card ready">
+        <div class="card-icon">📖</div>
+        <h3>محاضرات</h3>
+        <p>ملخصات ومواد الفرقة الثانية</p>
+        <span class="tag-live">شغّال الآن</span>
+      </a>
+
+      <a href="#examSection" class="card">
+        <div class="card-icon">🛍️</div>
+        <h3>Mahmoud Market</h3>
+        <p>تسوق ومنتجات ومتاجر</p>
+        <span class="tag-soon">قريباً</span>
+      </a>
+
+      <a href="#lecSection" class="card">
+        <div class="card-icon">🔧</div>
+        <h3>Mahmoud Services</h3>
+        <p>صيانة وخدمات منزلية</p>
+        <span class="tag-soon">قريباً</span>
+      </a>
+
+      <a href="#examSection" class="card">
+        <div class="card-icon">💼</div>
+        <h3>Mahmoud Jobs</h3>
+        <p>فرص تدريب ووظائف</p>
+        <span class="tag-soon">قريباً</span>
+      </a>
+    </div>
+
+    <!-- منصة الامتحانات (كود + رقم سري) -->
+    <div class="exam-box-wrap" id="examSection">
       <div class="sec-top">
-        <span class="pill" id="examCodePill">منصة الامتحانات • v22</span>
-        <a href="#home" class="mini-btn m-blue" ontouchstart="fastOpen('home')" onclick="fastOpen('home'); return false;">← الرئيسية</a>
+        <span class="pill" id="examCodePill">منصة الامتحانات • كود: 250980</span>
+        <a href="#topPage" class="mini-btn m-blue">↑ لأعلى</a>
       </div>
 
       <div id="examLoginBox">
-        <h3 style="margin-bottom:12px;color:#7dd3fc;">تسجيل دخول الطالب</h3>
+        <h3 style="margin-bottom:10px;color:#7dd3fc;">دخول منصة الامتحانات</h3>
         <label style="font-size:13px;font-weight:bold;display:block;">كود الطالب</label>
         <input type="text" id="examCodeIn" placeholder="أدخل كود الطالب (250980)">
         <label style="font-size:13px;font-weight:bold;display:block;">الرقم السري</label>
@@ -279,13 +275,12 @@
         <button type="button" class="mini-btn m-orange" style="margin-top:14px;" onclick="backExamLobby()">العودة لقائمة الاختبارات</button>
       </div>
     </div>
-  </div>
 
-  <div class="lec-page" id="lecView">
-    <div class="lec-card">
+    <!-- قسم المحاضرات المنفصل -->
+    <div class="lec-box-wrap" id="lecSection">
       <div class="sec-top">
-        <b style="color:#c2410c;font-size:16px;">محاضرات الفرقة الثانية — معهد جناكليس</b>
-        <a href="#home" class="mini-btn m-blue" ontouchstart="fastOpen('home')" onclick="fastOpen('home'); return false;">← الرئيسية</a>
+        <b style="color:#c2410c;font-size:16px;">محاضرات الفرقة الثانية — منفصلة عن الامتحانات</b>
+        <a href="#topPage" class="mini-btn m-blue">↑ لأعلى</a>
       </div>
       <div class="lec-tabs" id="lecTabs">
         <button type="button" class="lec-tab active" onclick="pickLec(0, this)">مبادئ التسويق</button>
@@ -294,33 +289,32 @@
         <button type="button" class="lec-tab" onclick="pickLec(3, this)">تحليلات الأعمال</button>
         <button type="button" class="lec-tab" onclick="pickLec(4, this)">لوجستيات</button>
       </div>
-      <div class="lec-box" id="lecContent"></div>
+      <div class="lec-content" id="lecContent"></div>
     </div>
   </div>
 
   <div class="bottom-nav">
-    <a href="#home" class="nav-item active" id="navHome" ontouchstart="fastOpen('home')" onclick="fastOpen('home'); return false;">
+    <a href="#topPage" class="nav-item active">
       <span>🏠</span>
       الرئيسية
     </a>
-    <a href="#exam" class="nav-item" id="navExam" ontouchstart="fastOpen('exam')" onclick="fastOpen('exam'); return false;">
+    <a href="#examSection" class="nav-item">
       <span>📚</span>
-      الدراسة
+      الامتحانات
     </a>
-    <a href="#lectures" class="nav-item" id="navLec" ontouchstart="fastOpen('lectures')" onclick="fastOpen('lectures'); return false;">
+    <a href="#lecSection" class="nav-item">
       <span>📖</span>
       المحاضرات
     </a>
-    <a href="#account" class="nav-item" id="navAcc" ontouchstart="fastOpen('account')" onclick="fastOpen('account'); return false;">
+    <a href="#examSection" class="nav-item">
       <span>👤</span>
       حسابي
     </a>
   </div>
 
   <script>
-    var EXAM_VERSION = 22;
+    var EXAM_VERSION = 23;
     var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
-    var lastTapTime = 0;
 
     var lecList = [
       "<b>مبادئ التسويق:</b><br>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.<br>• التسعير: كشط السوق واختراق السوق.",
@@ -348,40 +342,69 @@
       { q: "15. بناء صورة ذهنية مميزة للعلامة التجارية في ذهن العميل يُسمى:", o: ["التمركز الذهني", "الخصم التجاري", "الإفلاس", "التقادم"], a: 0 }
     ];
 
-    var examCode = "";
-    var examAuthed = false;
+    var examCode = "250980";
     var eIdx = 0, eAns = [], eSec = 1200, eTimer = null;
     document.getElementById('lecContent').innerHTML = lecList[0];
+    document.getElementById('jsBadge').innerText = 'نسخة v23 • JS شغّال';
 
-    function fastOpen(page) {
-      var now = new Date().getTime();
-      if (now - lastTapTime < 250) return;
-      lastTapTime = now;
-      goPage(page);
+    function pickLec(i, btn) {
+      document.getElementById('lecContent').innerHTML = lecList[i];
+      var list = document.getElementById('lecTabs').getElementsByTagName('button');
+      for (var x = 0; x < list.length; x++) list[x].className = 'lec-tab';
+      btn.className = 'lec-tab active';
     }
 
-    function setNav(id) {
-      document.getElementById('navHome').className = (id === 'home') ? 'nav-item active' : 'nav-item';
-      document.getElementById('navExam').className = (id === 'exam') ? 'nav-item active' : 'nav-item';
-      document.getElementById('navLec').className = (id === 'lectures') ? 'nav-item active' : 'nav-item';
-      document.getElementById('navAcc').className = (id === 'account') ? 'nav-item active' : 'nav-item';
+    function eLockKey(c) { return 'msa_exam_only_v' + EXAM_VERSION + '_' + c; }
+
+    function loginExamPlatform() {
+      var c = (document.getElementById('examCodeIn').value || '').trim();
+      var p = (document.getElementById('examPassIn').value || '').trim();
+      if (!c || !p) {
+        document.getElementById('examLoginErr').innerText = 'أدخل كود الطالب والرقم السري';
+        return;
+      }
+      examCode = c;
+      document.getElementById('examLoginErr').innerText = '';
+      document.getElementById('examCodePill').innerText = 'منصة الامتحانات • كود: ' + examCode;
+      document.getElementById('examLoginBox').style.display = 'none';
+      document.getElementById('examQuizBox').style.display = 'none';
+      document.getElementById('examResultBox').style.display = 'none';
+      document.getElementById('examLobbyBox').style.display = 'block';
+      refreshExamStartBtn();
     }
 
-    function goPage(page) {
-      window.scrollTo(0, 0);
-      if (page === 'exam') {
-        document.getElementById('homeView').style.display = 'none';
-        document.getElementById('lecView').style.display = 'none';
-        document.getElementById('examView').style.display = 'block';
-        setNav('exam');
-        if (!examAuthed) {
-          document.getElementById('examLoginBox').style.display = 'block';
-          document.getElementById('examLobbyBox').style.display = 'none';
-        } else {
-          document.getElementById('examLoginBox').style.display = 'none';
-          document.getElementById('examLobbyBox').style.display = 'block';
-        }
-      } else if (page === 'lectures') {
-        document.getElementById('homeView').style.display = 'none';
-        document.getElementById('examView').style.display = 'none';
-        document.getElementById('lecView')
+    function logoutExamPlatform() {
+      if (eTimer) clearInterval(eTimer);
+      document.getElementById('examPassIn').value = '';
+      document.getElementById('examLobbyBox').style.display = 'none';
+      document.getElementById('examQuizBox').style.display = 'none';
+      document.getElementById('examResultBox').style.display = 'none';
+      document.getElementById('examLoginBox').style.display = 'block';
+    }
+
+    function refreshExamStartBtn() {
+      var done = false;
+      try { done = (localStorage.getItem(eLockKey(examCode)) !== null); } catch (e) {}
+      document.getElementById('examStartBtn').innerText = done ? 'تم الأداء' : 'ابدأ';
+    }
+
+    function backExamLobby() {
+      document.getElementById('examResultBox').style.display = 'none';
+      document.getElementById('examQuizBox').style.display = 'none';
+      document.getElementById('examLobbyBox').style.display = 'block';
+      refreshExamStartBtn();
+    }
+
+    function startExamTest() {
+      var done = false;
+      try { done = (localStorage.getItem(eLockKey(examCode)) !== null); } catch (e) {}
+      if (done) {
+        document.getElementById('examLobbyErr').innerText = 'تم أداء هذا الامتحان مسبقاً بهذا الكود.';
+        return;
+      }
+      document.getElementById('examLobbyErr').innerText = '';
+      eIdx = 0; eAns = []; eSec = 1200;
+      document.getElementById('examLobbyBox').style.display = 'none';
+      document.getElementById('examResultBox').style.display = 'none';
+      document.getElementById('examQuizBox').style.display = 'block';
+    
