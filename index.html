@@ -40,8 +40,14 @@ body{background:#F6F7FB;color:#1a1a1a;padding-bottom:90px}
 .opt.confirmed{background:#16A34A;border-color:#16A34A}
 .btns{display:flex;gap:8px;margin-top:12px}.btns button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:bold;color:#fff}
 .prev{background:#64748B}.confirm{background:#16A34A}.next{background:#0EA5E9}
-.lec{background:#111827;border:1px solid #1E293B;border-radius:16px;padding:16px;margin:10px 0;line-height:1.9}
-.lec b{color:#38BDF8}
+.lec{background:#111827;border:1px solid #1E293B;border-radius:16px;padding:0;margin:10px 0;overflow:hidden}
+.lec-head{padding:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.lec-head b{color:#fff;font-size:15px}.lec-head small{color:#94A3B8}.lec-head .arrow{font-size:22px;color:#38BDF8;transition:.2s}
+.lec.open .lec-head .arrow{transform:rotate(-90deg)}
+.lec-body{display:none;padding:0 16px 16px;line-height:1.9;color:#E2E8F0}
+.lec.open .lec-body{display:block}
+.lec-body h4{color:#38BDF8;margin:10px 0 4px}
+.lec-body .box{background:#0F172A;border:1px solid #1E293B;border-radius:12px;padding:12px;margin-top:8px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;box-shadow:0 -2px 15px rgba(0,0,0,.07);z-index:50}
 .nav span{cursor:pointer;text-align:center;font-size:12px;font-weight:bold;color:#6b7280}.nav span.active{color:#1A73E8}
 .note{background:#FEF3C7;color:#92400E;padding:12px;border-radius:12px;font-size:13px;line-height:1.7;margin:12px 0}
@@ -108,13 +114,60 @@ body{background:#F6F7FB;color:#1a1a1a;padding-bottom:90px}
 </div>
 </div></div>
 
+<!-- المحاضرات - كل مادة لوحدها مقفولة، تدوس عليها تفتح -->
 <div id="view-lectures" class="view"><div class="dark">
-<div class="bar"><div><b>منصة المحاضرات - المستوى الثاني</b><br><small>مواد الجدول فقط - 5 مواد</small></div><button onclick="go('home')">✕ خروج</button></div>
-<div class="lec"><b>1. مبادئ التسويق - الثلاثاء 22-12-2026</b><br>• المزيج التسويقي 4Ps: المنتج، السعر، المكان، الترويج<br>• STP: تجزئة، استهداف، تمركز<br>• دورة حياة المنتج: تقديم، نمو، نضج، تدهور</div>
-<div class="lec"><b>2. إدارة اللوجستيات وسلاسل الإمداد - الأحد 27-12-2026</b><br>• الحقوق السبعة<br>• مخزون الأمان ونقطة إعادة الطلب<br>• 3PL</div>
-<div class="lec"><b>3. مبادئ الاقتصاد الجزئي - الخميس 31-12-2026</b><br>• قانون الطلب عكسي والعرض طردي<br>• التوازن ومرونة الطلب<br>• سلوك المستهلك والإنتاج والتكاليف</div>
-<div class="lec"><b>4. تحليلات الأعمال - الثلاثاء 05-01-2027</b><br>• وصفية، تشخيصية، تنبؤية، إرشادية<br>• بيانات ← معلومات ← معرفة ← قرار<br>• تحليل الفجوات والجذور</div>
-<div class="lec"><b>5. مبادئ محاسبة التكاليف - الاثنين 11-01-2027</b><br>• التكلفة الأولية = مواد مباشرة + أجور مباشرة<br>• تكلفة التحويل = أجور مباشرة + تكاليف غير مباشرة<br>• نقطة التعادل = تكاليف ثابتة ÷ هامش المساهمة</div>
+<div class="bar"><div><b>منصة المحاضرات - المستوى الثاني</b><br><small>مواد الجدول فقط - 5 مواد • دوس على المادة عشان تفتح</small></div><button onclick="go('home')">✕ خروج</button></div>
+
+<div class="lec" id="lec1">
+<div class="lec-head" onclick="toggleLec('lec1')"><div><b>📚 1. مبادئ التسويق</b><br><small>الثلاثاء 22-12-2026 • دوس عشان تفتح</small></div><span class="arrow">‹</span></div>
+<div class="lec-body">
+<h4>المزيج التسويقي 4Ps</h4>• المنتج، السعر، المكان، الترويج
+<h4>STP</h4>• تجزئة، استهداف، تمركز
+<h4>دورة حياة المنتج</h4>• تقديم، نمو، نضج، تدهور
+<div class="box">💡 مثال: شركة موبايلات بتعمل تجزئة للسوق (شباب / رجال أعمال)، وتستهدف الشباب، وتتمركز إنها "الأرخص والأسرع".</div>
+</div>
+</div>
+
+<div class="lec" id="lec2">
+<div class="lec-head" onclick="toggleLec('lec2')"><div><b>🚚 2. إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد 27-12-2026 • دوس عشان تفتح</small></div><span class="arrow">‹</span></div>
+<div class="lec-body">
+<h4>الحقوق السبعة</h4>• المنتج الصح، الكمية الصح، المكان الصح، الوقت الصح، الحالة الصح، السعر الصح، العميل الصح
+<h4>المخزون</h4>• مخزون الأمان + نقطة إعادة الطلب
+<h4>3PL</h4>• شركة طرف تالت بتشيل الشحن والتخزين مكانك
+<div class="box">💡 مثال: لو بتبيع 10 قطع في اليوم، ومدة التوريد 3 أيام، نقطة إعادة الطلب = 30 قطعة.</div>
+</div>
+</div>
+
+<div class="lec" id="lec3">
+<div class="lec-head" onclick="toggleLec('lec3')"><div><b>📈 3. مبادئ الاقتصاد الجزئي</b><br><small>الخميس 31-12-2026 • دوس عشان تفتح</small></div><span class="arrow">‹</span></div>
+<div class="lec-body">
+<h4>قانون الطلب والعرض</h4>• الطلب عكسي مع السعر، العرض طردي مع السعر
+<h4>التوازن</h4>• السعر اللي عنده الطلب = العرض
+<h4>مرونة الطلب</h4>• لو السعر زاد 10% والكمية قلت أكتر من 10% يبقى مرن
+<div class="box">💡 مثال: لو سعر القهوة زاد، الناس هتقلل شربها وتروح للشاي.</div>
+</div>
+</div>
+
+<div class="lec" id="lec4">
+<div class="lec-head" onclick="toggleLec('lec4')"><div><b>📊 4. تحليلات الأعمال</b><br><small>الثلاثاء 05-01-2027 • دوس عشان تفتح</small></div><span class="arrow">‹</span></div>
+<div class="lec-body">
+<h4>أنواع التحليل</h4>• وصفية، تشخيصية، تنبؤية، إرشادية
+<h4>سلسلة القيمة</h4>• بيانات ← معلومات ← معرفة ← قرار
+<h4>تحليل الفجوات</h4>• الوضع الحالي VS الوضع المطلوب
+<div class="box">💡 مثال: المبيعات نزلت (وصفي)، عشان السعر غالي (تشخيصي)، هتنزل أكتر (تنبؤي)، خفض السعر (إرشادي).</div>
+</div>
+</div>
+
+<div class="lec" id="lec5">
+<div class="lec-head" onclick="toggleLec('lec5')"><div><b>🧾 5. مبادئ محاسبة التكاليف</b><br><small>الاثنين 11-01-2027 • دوس عشان تفتح</small></div><span class="arrow">‹</span></div>
+<div class="lec-body">
+<h4>التكلفة الأولية</h4>• مواد مباشرة + أجور مباشرة
+<h4>تكلفة التحويل</h4>• أجور مباشرة + تكاليف غير مباشرة
+<h4>نقطة التعادل</h4>• تكاليف ثابتة ÷ هامش المساهمة
+<div class="box">💡 مثال: تكاليف ثابتة 10000، وسعر البيع 50، والتكلفة المتغيرة 30، نقطة التعادل = 10000 ÷ 20 = 500 وحدة.</div>
+</div>
+</div>
+
 <button class="big-white" onclick="go('home')">← رجوع للرئيسية</button>
 </div></div>
 
@@ -127,9 +180,15 @@ body{background:#F6F7FB;color:#1a1a1a;padding-bottom:90px}
 
 <script>
 function go(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-'+name).classList.add('active');window.scrollTo(0,0);if(name==='dash')refreshExamButtons();}
+// المحاضرات: كل مادة لوحدها، تدوس تفتح هي بس والباقي يقفل
+function toggleLec(id){
+  var el=document.getElementById(id);
+  var wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.lec').forEach(function(l){l.classList.remove('open')});
+  if(!wasOpen) el.classList.add('open');
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function enterDash(){var c=document.getElementById('uCode').value.trim();var p=document.getElementById('uPass').value.trim();if(!c||!p){document.getElementById('errTxt').innerText='من فضلك أدخل الكود والرقم السري';return;}document.getElementById('errTxt').innerText='';go('dash');}
-
-// ===== الامتحان مرة واحدة بس =====
 var currentKind = 'real';
 function isDone(kind){return localStorage.getItem('mahmoud_exam_'+kind)==='done';}
 function refreshExamButtons(){
@@ -157,17 +216,6 @@ function nextQ(){if(picked!==-1)answers[qi]=picked;if(qi<QS.length-1){qi++;showQ
 function finishQuiz(auto){
   if(!auto){if(!confirm('متأكد عايز تنهي الامتحان؟ لو نهيت مش هتعرف تدخل تاني.'))return;}
   clearInterval(timerInt);
-  // قفل الامتحان نهائياً - مرة واحدة بس
   localStorage.setItem('mahmoud_exam_'+currentKind, 'done');
-  localStorage.setItem('mahmoud_exam_'+currentKind+'_score', JSON.stringify({score: 0, date: new Date().toISOString()}));
   var sc=0;for(var i=0;i<QS.length;i++){if(answers[i]===QS[i].a)sc++;}
-  localStorage.setItem('mahmoud_exam_'+currentKind+'_score', sc);
-  var r=document.getElementById('result');r.style.display='block';
-  r.innerHTML='<h2>✅ خلصت الامتحان!</h2><p style="margin:10px 0;font-size:22px">درجتك: '+sc+' من '+QS.length+'</p><p>'+(sc>=10?'عاش يا وحش 🔥':'ذاكر تاني وهتظبط 💪')+'</p><p style="font-size:13px;margin-top:8px">⚠️ الامتحان ده اتقفل، مش هتعرف تدخل تاني.</p><button class="big-white" onclick="go(\'dash\')">رجوع للمنصة</button>';
-  document.getElementById('opts').innerHTML='';document.getElementById('qtext').textContent='تم إنهاء الامتحان - لا يمكن الدخول مرة أخرى';
-  refreshExamButtons();
-}
-refreshExamButtons();
-</script>
-</body>
-                                                                                                     </html>
+  localStorage.setItem('mahmoud_exam_'+currentKi
