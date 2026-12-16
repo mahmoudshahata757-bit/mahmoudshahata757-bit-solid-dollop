@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>MAHMOUD SUPER APP — v29</title>
+  <title>MAHMOUD SUPER APP — v30</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 88px; }
+    body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 84px; }
     a { text-decoration: none; color: inherit; }
 
     .header {
@@ -70,60 +70,6 @@
       font-size: 11px; padding: 2px 8px; border-radius: 10px;
     }
 
-    /* قسم منصة الامتحانات */
-    .exam-box {
-      margin-top: 20px; background: #0b1220; color: #f8fafc;
-      border-radius: 16px; padding: 16px; border: 1px solid #1e293b;
-    }
-    .exam-head {
-      background: #0ea5e9; color: #fff; border-radius: 12px;
-      padding: 13px 14px; margin-bottom: 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
-    .top-link {
-      background: #0a3d7a; color: #fff; padding: 6px 11px;
-      border-radius: 8px; font-size: 12px; font-weight: bold;
-    }
-    .login-box {
-      background: #111827; border: 1px solid #263548; border-radius: 12px;
-      padding: 14px; margin-bottom: 14px;
-    }
-    .login-box label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; }
-    .login-box input {
-      width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px;
-      border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 14px;
-    }
-    .login-go {
-      display: block; text-align: center; background: #ea580c; color: #fff;
-      padding: 11px; border-radius: 8px; font-weight: bold; font-size: 14px;
-    }
-
-    .ex-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: #111827; border: 1px solid #1e293b; border-radius: 12px;
-      padding: 12px; margin-bottom: 10px;
-    }
-    .ex-item.open { border-color: #0284c7; }
-    .ex-title { font-weight: bold; font-size: 14px; margin-bottom: 3px; }
-    .ex-sub { font-size: 12px; color: #94a3b8; }
-    .badge-st {
-      min-width: 76px; text-align: center; padding: 8px 10px;
-      border-radius: 8px; font-size: 12px; font-weight: bold;
-    }
-    .b-open { background: #16a34a; color: #fff; }
-    .b-lock { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
-
-    /* قسم المحاضرات */
-    .lec-box {
-      margin-top: 18px; background: #ffffff; border: 2px solid #0a3d7a;
-      border-radius: 16px; padding: 16px;
-    }
-    .lec-item {
-      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;
-      padding: 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.75;
-    }
-    .lec-item b { color: #0a3d7a; display: block; margin-bottom: 4px; font-size: 14px; }
-
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: white;
       display: flex; justify-content: space-around; padding: 9px 0 12px;
@@ -134,22 +80,22 @@
     .nav-item span { font-size: 20px; }
   </style>
 </head>
-<body id="topPage">
+<body>
 
   <div class="header">
-    <div class="badge">نسخة v29 • روابط مباشرة</div>
+    <div class="badge">نسخة v30 • جاهز</div>
     <div class="app-title">MAHMOUD SUPER APP</div>
     <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
     <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
 
     <div class="search-box">
       <input type="text" placeholder="ابحث عن قسم أو مادة..." />
-      <a href="#lecSection" class="go-btn">بحث</a>
+      <a href="lectures.html" target="_blank" rel="noopener noreferrer" class="go-btn">بحث</a>
     </div>
 
     <div class="quick-row">
-      <a href="#examSection" class="quick-btn q-exam">منصة الامتحانات</a>
-      <a href="#lecSection" class="quick-btn q-lec">محاضرات</a>
+      <a href="exams.html" target="_blank" rel="noopener noreferrer" class="quick-btn q-exam">منصة الامتحانات</a>
+      <a href="lectures.html" target="_blank" rel="noopener noreferrer" class="quick-btn q-lec">محاضرات</a>
     </div>
   </div>
 
@@ -160,17 +106,17 @@
     </div>
 
     <div class="cards">
-      <a href="#examSection" class="card ready">
+      <a href="exams.html" target="_blank" rel="noopener noreferrer" class="card ready">
         <div class="card-icon">📚</div>
         <h3>Mahmoud Edu</h3>
-        <p>منصة الامتحانات بكود ورقم سري</p>
+        <p>يفتح منصة الامتحانات في صفحة تانية</p>
         <span class="tag-live">شغّال الآن</span>
       </a>
 
-      <a href="#lecSection" class="card ready">
+      <a href="lectures.html" target="_blank" rel="noopener noreferrer" class="card ready">
         <div class="card-icon">📖</div>
         <h3>محاضرات</h3>
-        <p>ملخصات ومواد الفرقة الثانية</p>
+        <p>يفتح المحاضرات في صفحة تانية</p>
         <span class="tag-live">شغّال الآن</span>
       </a>
 
@@ -195,118 +141,12 @@
         <span class="tag-soon">قريباً</span>
       </div>
     </div>
-
-    <!-- منصة الامتحانات -->
-    <div class="exam-box" id="examSection">
-      <div class="exam-head">
-        <div>
-          <div style="font-weight:800;font-size:15px;">منصة الاختبارات الإلكترونية</div>
-          <div style="font-size:12px;opacity:0.95;">المعهد العالي للعلوم الإدارية بجناكليس • كود: 250980</div>
-        </div>
-        <a href="#topPage" class="top-link">↑ لأعلى</a>
-      </div>
-
-      <div class="login-box">
-        <label>كود الطالب</label>
-        <input type="text" placeholder="أدخل كود الطالب (250980)" />
-        <label>الرقم السري</label>
-        <input type="password" placeholder="أدخل الرقم السري" />
-        <a href="#examList" class="login-go">دخول المنصة</a>
-      </div>
-
-      <div id="examList">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <b style="color:#38bdf8;font-size:14px;">كود: 250980</b>
-          <b style="font-size:14px;">قائمة الاختبارات</b>
-        </div>
-
-        <div class="ex-item open">
-          <div>
-            <div class="ex-title">مبادئ التسويق (تجريبي)</div>
-            <div class="ex-sub">الامتحان: 22-12-2026 • مفتوح كتجريبي</div>
-          </div>
-          <a href="#lecSection" class="badge-st b-open">ابدأ</a>
-        </div>
-
-        <div class="ex-item">
-          <div>
-            <div class="ex-title">إدارة اللوجستيات وسلاسل الإمداد</div>
-            <div class="ex-sub">الامتحان: 27-12-2026 • يفتح قبلها بـ 8 أيام</div>
-          </div>
-          <span class="badge-st b-lock">🔒 مغلق</span>
-        </div>
-
-        <div class="ex-item">
-          <div>
-            <div class="ex-title">مبادئ الاقتصاد الجزئي</div>
-            <div class="ex-sub">الامتحان: 31-12-2026 • يفتح قبلها بـ 8 أيام</div>
-          </div>
-          <span class="badge-st b-lock">🔒 مغلق</span>
-        </div>
-
-        <div class="ex-item">
-          <div>
-            <div class="ex-title">تحليلات الأعمال</div>
-            <div class="ex-sub">الامتحان: 05-01-2027 • يفتح قبلها بـ 8 أيام</div>
-          </div>
-          <span class="badge-st b-lock">🔒 مغلق</span>
-        </div>
-
-        <div class="ex-item">
-          <div>
-            <div class="ex-title">مبادئ محاسبة التكاليف</div>
-            <div class="ex-sub">الامتحان: 11-01-2027 • يفتح قبلها بـ 8 أيام</div>
-          </div>
-          <span class="badge-st b-lock">🔒 مغلق</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- المحاضرات -->
-    <div class="lec-box" id="lecSection">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <b style="color:#0a3d7a;font-size:16px;">محاضرات الفرقة الثانية</b>
-        <a href="#topPage" class="top-link">↑ لأعلى</a>
-      </div>
-
-      <div class="lec-item">
-        <b>مبادئ التسويق</b>
-        • المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>
-        • STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>
-        • دورة حياة المنتج: التقديم، النمو، النضج، التدهور.
-      </div>
-
-      <div class="lec-item">
-        <b>محاسبة التكاليف</b>
-        • التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>
-        • تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>
-        • نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.
-      </div>
-
-      <div class="lec-item">
-        <b>مبادئ الاقتصاد الجزئي</b>
-        • قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>
-        • مرونة الطلب السعرية وسلوك المستهلك والإنتاج والتكاليف.
-      </div>
-
-      <div class="lec-item">
-        <b>تحليلات الأعمال</b>
-        • أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>
-        • بيانات ← معلومات ← معرفة ← قرار، وتحليل الفجوات والجذور.
-      </div>
-
-      <div class="lec-item">
-        <b>إدارة اللوجستيات وسلاسل الإمداد</b>
-        • الحقوق السبعة، ومخزون الأمان، ونقطة إعادة الطلب، و3PL.
-      </div>
-    </div>
   </div>
 
-  <!-- الشريط السفلي بدون حسابي -->
   <div class="bottom-nav">
-    <a href="#topPage" class="nav-item active"><span>🏠</span>الرئيسية</a>
-    <a href="#examSection" class="nav-item"><span>📚</span>الامتحانات</a>
-    <a href="#lecSection" class="nav-item"><span>📖</span>المحاضرات</a>
+    <a href="index.html" class="nav-item active"><span>🏠</span>الرئيسية</a>
+    <a href="exams.html" target="_blank" rel="noopener noreferrer" class="nav-item"><span>📚</span>الامتحانات</a>
+    <a href="lectures.html" target="_blank" rel="noopener noreferrer" class="nav-item"><span>📖</span>المحاضرات</a>
   </div>
 
 </body>
