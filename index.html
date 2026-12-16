@@ -4,175 +4,269 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google" content="notranslate">
-<title>MAHMOUD SUPER APP & Edu</title>
+<title>منصة محمود للاختبارات — Mahmoud Edu</title>
 <style>
-  body { font-family: Tahoma, Arial, sans-serif; background: #f5f7fa; color: #1a1a1a; margin: 0; padding: 14px; }
-  .hero { background: #0a3d7a; color: #fff; padding: 18px; border-radius: 14px; margin-bottom: 14px; }
-  .hero h1 { margin: 0 0 6px; font-size: 1.3rem; }
-  .hero p { margin: 0 0 12px; font-size: 0.9rem; color: #dbeafe; }
-  .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-  button, a.btn { padding: 10px 14px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.92rem; text-decoration: none; display: inline-block; touch-action: manipulation; }
-  .btn-blue { background: #1a73e8; color: #fff; }
-  .btn-orange { background: #ea580c; color: #fff; }
-  .btn-dark { background: #1f2937; color: #fff; }
-  .btn-green { background: #15803d; color: #fff; }
-  .btn-tab { background: #fff; color: #c2410c; border: 1px solid #ea580c; }
-  .btn-tab.active { background: #ea580c; color: #fff; }
+  * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+  body { margin: 0; background: #0b1120; color: #f8fafc; min-height: 100vh; }
 
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .box { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; line-height: 1.8; margin-bottom: 14px; }
+  /* شاشة الدخول الكاملة التلقائية */
+  #gateScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: radial-gradient(circle at top, #1e3a8a 0%, #0b1120 65%);
+  }
+  .gate-card {
+    width: 100%;
+    max-width: 410px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .gate-badge {
+    display: inline-block;
+    background: #1d4ed8;
+    color: #eff6ff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .gate-card h1 { margin: 0 0 6px; font-size: 1.3rem; color: #fff; }
+  .gate-card p { margin: 0 0 16px; font-size: 0.85rem; color: #94a3b8; }
+  .gate-card label { display: block; font-size: 0.88rem; margin-bottom: 5px; color: #e2e8f0; font-weight: bold; }
+  .gate-card input {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.95rem;
+  }
+  .btn-enter {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #ea580c;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .err { color: #f87171; font-size: 0.86rem; font-weight: bold; min-height: 20px; margin-bottom: 8px; }
+  .ok { color: #4ade80; font-size: 0.9rem; font-weight: bold; margin-top: 8px; }
 
-  .exam-wrap { background: #111827; color: #f9fafb; border: 1px solid #374151; border-radius: 12px; padding: 14px; margin-top: 14px; }
-  .exam-wrap input { width: 100%; padding: 10px; margin: 6px 0 10px; border-radius: 7px; border: 1px solid #4b5563; background: #1f2937; color: #fff; box-sizing: border-box; font-family: inherit; }
-  .opt { display: block; padding: 10px; margin: 6px 0; background: #1f2937; border: 1px solid #374151; border-radius: 8px; cursor: pointer; }
-  .opt input { width: auto; margin: 0 0 0 8px; }
-  .ok { color: #4ade80; font-weight: bold; margin-top: 8px; }
-  .err { color: #f87171; font-weight: bold; margin-top: 8px; }
-  .card-sub { background: #1f2937; border: 1px solid #374151; border-radius: 8px; padding: 10px 12px; margin: 8px 0; display: flex; justify-content: space-between; align-items: center; }
+  /* منصة الامتحانات بعد الدخول */
+  #portalScreen { display: none; padding: 14px 14px 36px; max-width: 720px; margin: 0 auto; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #111827;
+    border: 1px solid #1e293b;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .student-pill { background: #172554; color: #93c5fd; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { padding: 9px 13px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem; touch-action: manipulation; }
+  .b-orange { background: #ea580c; color: #fff; }
+  .b-blue { background: #2563eb; color: #fff; }
+  .b-green { background: #16a34a; color: #fff; }
+  .b-gray { background: #334155; color: #fff; }
+  .b-red { background: #dc2626; color: #fff; }
+
+  .panel {
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .exam-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #0f172a;
+    border: 1px solid #263548;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 9px 0;
+  }
+  .locked-txt { color: #fca5a5; font-size: 0.85rem; font-weight: bold; }
+
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .tab-btn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; }
+  .tab-btn.active { background: #ea580c; color: #fff; border-color: #ea580c; }
+  .sum-box { background: #0f172a; border: 1px solid #263548; border-radius: 10px; padding: 14px; line-height: 1.85; color: #e2e8f0; }
+
+  .opt {
+    display: block;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin: 7px 0;
+    cursor: pointer;
+  }
+  .opt input { margin-left: 8px; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: bold; }
+  .timer { background: #172554; color: #7dd3fc; padding: 4px 10px; border-radius: 7px; direction: ltr; }
+  .q-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+
+  .super-card {
+    background: #0f172a;
+    border: 1px solid #1d4ed8;
+    border-radius: 12px;
+    padding: 14px;
+    line-height: 1.75;
+  }
 </style>
 </head>
 <body>
 
-<div class="hero">
-  <h1>MAHMOUD SUPER APP</h1>
-  <p>النسخة المستقرة — الواجهة + Mahmoud Edu + منصة الامتحانات</p>
-  <div class="row-btns">
-    <a href="#eduBox" class="btn btn-orange">ملخصات Mahmoud Edu</a>
-    <a href="#examBox" class="btn btn-blue" onclick="focusExamLogin()">منصة الامتحانات</a>
+<!-- 1) شاشة الدخول التلقائية (تفتح لوحدها أولاً) -->
+<div id="gateScreen">
+  <div class="gate-card">
+    <div class="gate-badge">MAHMOUD SUPER APP • EDU</div>
+    <h1>دخول منصة الامتحانات</h1>
+    <p>معهد جناكليس — الفرقة الثانية</p>
+
+    <label for="inCode">كود الطالب</label>
+    <input type="text" id="inCode" placeholder="أدخل كود الطالب (مثال: 250980)" autocomplete="username">
+
+    <label for="inPass">الرقم السري</label>
+    <input type="password" id="inPass" placeholder="أدخل الرقم السري" autocomplete="current-password">
+
+    <div class="err" id="gateErr"></div>
+    <button type="button" class="btn-enter" onclick="enterPortal()">دخول المنصة</button>
   </div>
 </div>
 
-<div class="grid2">
-  <div class="box">
-    <b>منصة الامتحانات</b><br>
-    <small>تسويق، لوجستيات، اقتصاد، تحليلات، تكاليف</small><br><br>
-    <a href="#examBox" class="btn btn-green" onclick="focusExamLogin()">افتح الامتحان</a>
-  </div>
-  <div class="box">
-    <b>Mahmoud Edu</b><br>
-    <small>ملخصات وامتحانات الفرقة الثانية</small><br><br>
-    <a href="#eduBox" class="btn btn-orange">افتح الملخصات</a>
-  </div>
-</div>
-
-<div class="grid2">
-  <div class="box">
-    <b>Mahmoud Services</b><br>
-    <small>قيد التجهيز</small>
-  </div>
-  <div class="box">
-    <b>Mahmoud Market</b><br>
-    <small>قيد التجهيز</small>
-  </div>
-</div>
-
-<div class="box" id="eduBox">
-  <h3 style="margin:0 0 10px;color:#c2410c;">ملخصات الفرقة الثانية — معهد جناكليس</h3>
-  <div class="row-btns" id="tabs">
-    <button type="button" class="btn-tab active" onclick="showTab(0, this)">مبادئ التسويق</button>
-    <button type="button" class="btn-tab" onclick="showTab(1, this)">محاسبة التكاليف</button>
-    <button type="button" class="btn-tab" onclick="showTab(2, this)">الاقتصاد الجزئي</button>
-    <button type="button" class="btn-tab" onclick="showTab(3, this)">تحليلات الأعمال</button>
-    <button type="button" class="btn-tab" onclick="showTab(4, this)">لوجستيات</button>
-  </div>
-  <div id="tabContent">
-    <b>مبادئ التسويق:</b><br>
-    • المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>
-    • STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>
-    • دورة حياة المنتج: التقديم، النمو، النضج، التدهور.<br>
-    • التسعير: كشط السوق واختراق السوق.
-  </div>
-</div>
-
-<div class="exam-wrap" id="examBox">
-  <h3 style="margin:0 0 10px;color:#7dd3fc;">منصة الاختبارات الإلكترونية</h3>
-
-  <div id="pLogin">
-    <label>كود الطالب</label>
-    <input type="text" id="stCode" placeholder="مثال: 250980">
-    <label>الرقم السري</label>
-    <input type="password" id="stPass" placeholder="أدخل الرقم السري">
-    <div class="err" id="loginErr"></div>
-    <button type="button" class="btn-orange" style="width:100%;" onclick="doLogin()">دخول المنصة</button>
-  </div>
-
-  <div id="pLobby" style="display:none;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <b>قائمة الاختبارات</b>
-      <span id="whoCode" style="color:#7dd3fc;"></span>
+<!-- 2) المنصة بعد تسجيل الدخول -->
+<div id="portalScreen">
+  <div class="topbar">
+    <span class="student-pill" id="pillStudent">كود الطالب: -</span>
+    <div class="top-actions">
+      <button type="button" class="b-orange" onclick="switchView('exams')">الامتحانات</button>
+      <button type="button" class="b-blue" onclick="switchView('notes')">الملخصات</button>
+      <button type="button" class="b-gray" onclick="switchView('app')">التطبيق</button>
+      <button type="button" class="b-red" onclick="logoutPortal()">خروج</button>
     </div>
-    <button type="button" class="btn-dark" style="padding:6px 10px;font-size:0.8rem;margin-bottom:8px;" onclick="logoutExam()">تغيير الكود</button>
+  </div>
 
-    <div class="card-sub">
-      <div>
-        <b>مبادئ التسويق (تجريبي)</b><br>
-        <small style="color:#9ca3af;">الامتحان: 22-12-2026 • مفتوح كتجريبي</small>
+  <!-- تبويب الامتحانات -->
+  <div class="panel" id="viewExams">
+    <div id="lobbyBox">
+      <h2 style="margin:0 0 10px;font-size:1.1rem;color:#7dd3fc;">قائمة الاختبارات</h2>
+
+      <div class="exam-row">
+        <div>
+          <b>مبادئ التسويق (تجريبي)</b><br>
+          <small style="color:#94a3b8;">موعد الامتحان: 22-12-2026 • متاح الآن</small>
+        </div>
+        <button type="button" class="b-green" id="startBtn" onclick="startQuiz()">ابدأ</button>
       </div>
-      <button type="button" class="btn-green" id="btnStartMkt" onclick="startMkt()">ابدأ</button>
-    </div>
 
-    <div class="card-sub">
-      <div>
-        <b>إدارة اللوجستيات وسلاسل الإمداد</b><br>
-        <small style="color:#9ca3af;">الامتحان: 27-12-2026 • يفتح قبلها بـ 8 أيام</small>
+      <div class="exam-row">
+        <div>
+          <b>إدارة اللوجستيات وسلاسل الإمداد</b><br>
+          <small style="color:#94a3b8;">موعد الامتحان: 27-12-2026 • يفتح قبلها بـ 8 أيام</small>
+        </div>
+        <span class="locked-txt">🔒 مغلق</span>
       </div>
-      <span style="color:#fca5a5;font-weight:bold;">🔒 مغلق</span>
-    </div>
 
-    <div class="card-sub">
-      <div>
-        <b>مبادئ الاقتصاد الجزئي</b><br>
-        <small style="color:#9ca3af;">الامتحان: 31-12-2026 • يفتح قبلها بـ 8 أيام</small>
+      <div class="exam-row">
+        <div>
+          <b>مبادئ الاقتصاد الجزئي</b><br>
+          <small style="color:#94a3b8;">موعد الامتحان: 31-12-2026 • يفتح قبلها بـ 8 أيام</small>
+        </div>
+        <span class="locked-txt">🔒 مغلق</span>
       </div>
-      <span style="color:#fca5a5;font-weight:bold;">🔒 مغلق</span>
-    </div>
 
-    <div class="card-sub">
-      <div>
-        <b>تحليلات الأعمال</b><br>
-        <small style="color:#9ca3af;">الامتحان: 05-01-2027 • يفتح قبلها بـ 8 أيام</small>
+      <div class="exam-row">
+        <div>
+          <b>تحليلات الأعمال</b><br>
+          <small style="color:#94a3b8;">موعد الامتحان: 05-01-2027 • يفتح قبلها بـ 8 أيام</small>
+        </div>
+        <span class="locked-txt">🔒 مغلق</span>
       </div>
-      <span style="color:#fca5a5;font-weight:bold;">🔒 مغلق</span>
-    </div>
 
-    <div class="card-sub">
-      <div>
-        <b>مبادئ محاسبة التكاليف</b><br>
-        <small style="color:#9ca3af;">الامتحان: 11-01-2027 • يفتح قبلها بـ 8 أيام</small>
+      <div class="exam-row">
+        <div>
+          <b>مبادئ محاسبة التكاليف</b><br>
+          <small style="color:#94a3b8;">موعد الامتحان: 11-01-2027 • يفتح قبلها بـ 8 أيام</small>
+        </div>
+        <span class="locked-txt">🔒 مغلق</span>
       </div>
-      <span style="color:#fca5a5;font-weight:bold;">🔒 مغلق</span>
+
+      <div class="err" id="lobbyErr"></div>
     </div>
 
-    <div class="err" id="lobbyErr"></div>
+    <div id="quizBox" style="display:none;">
+      <div class="q-head">
+        <span id="qCounter">سؤال 1 من 15</span>
+        <span class="timer" id="qClock">20:00</span>
+      </div>
+      <div id="qBody"></div>
+      <div class="ok" id="qConfirmMsg"></div>
+      <div class="q-nav">
+        <button type="button" class="b-gray" onclick="moveQ(-1)">السابق</button>
+        <button type="button" class="b-green" onclick="confirmQ()">تأكيد</button>
+        <button type="button" class="b-gray" onclick="moveQ(1)">التالي</button>
+      </div>
+      <button type="button" class="b-red" style="width:100%;margin-top:8px;" onclick="submitQuiz()">منتهي</button>
+    </div>
+
+    <div id="resultBox" style="display:none;text-align:center;">
+      <h2 id="resScore" style="color:#7dd3fc;margin:6px 0;"></h2>
+      <div id="resSheet" class="ok"></div>
+      <button type="button" class="b-orange" style="margin-top:14px;" onclick="backToLobby()">العودة لقائمة الاختبارات</button>
+    </div>
   </div>
 
-  <div id="pQuiz" style="display:none;">
-    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-weight:bold;">
-      <span id="qNum">سؤال 1 من 15</span>
-      <span id="qClock" style="color:#7dd3fc;direction:ltr;">20:00</span>
+  <!-- تبويب الملخصات -->
+  <div class="panel" id="viewNotes" style="display:none;">
+    <h2 style="margin:0 0 10px;font-size:1.1rem;color:#fdba74;">ملخصات الفرقة الثانية — معهد جناكليس</h2>
+    <div class="tab-bar" id="noteTabs">
+      <button type="button" class="tab-btn active" onclick="pickNote(0, this)">مبادئ التسويق</button>
+      <button type="button" class="tab-btn" onclick="pickNote(1, this)">محاسبة التكاليف</button>
+      <button type="button" class="tab-btn" onclick="pickNote(2, this)">الاقتصاد الجزئي</button>
+      <button type="button" class="tab-btn" onclick="pickNote(3, this)">تحليلات الأعمال</button>
+      <button type="button" class="tab-btn" onclick="pickNote(4, this)">لوجستيات</button>
     </div>
-    <div id="qBox"></div>
-    <div class="ok" id="qMsg"></div>
-    <div class="row-btns">
-      <button type="button" class="btn-dark" onclick="prevQ()">السابق</button>
-      <button type="button" class="btn-green" onclick="confQ()">تأكيد</button>
-      <button type="button" class="btn-dark" onclick="nextQ()">التالي</button>
-    </div>
-    <button type="button" class="btn-orange" style="width:100%;" onclick="finishQ()">منتهي</button>
+    <div class="sum-box" id="noteBox"></div>
   </div>
 
-  <div id="pRes" style="display:none;text-align:center;">
-    <h3 id="resTitle" style="color:#7dd3fc;"></h3>
-    <div id="resSheet" class="ok"></div>
-    <button type="button" class="btn-blue" style="margin-top:12px;" onclick="backLobby()">العودة للقائمة</button>
+  <!-- تبويب التطبيق الرئيسي -->
+  <div class="panel" id="viewApp" style="display:none;">
+    <h2 style="margin:0 0 10px;font-size:1.1rem;color:#93c5fd;">MAHMOUD SUPER APP</h2>
+    <div class="super-card">
+      <b>المالك:</b> محمود شحاته • <b>كود الطالب:</b> 250980<br>
+      <b>الأقسام:</b> Mahmoud Edu (شغّال) • Mahmoud Market (قريباً) • Mahmoud Services (قريباً) • Mahmoud Jobs (قريباً)<br><br>
+      <button type="button" class="b-orange" onclick="switchView('exams')">الذهاب إلى منصة الامتحانات</button>
+    </div>
   </div>
 </div>
 
 <script>
-var EXAM_VERSION = 16;
+var EXAM_VERSION = 17;
 var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
-var tabsData = [
+var notes = [
   "<b>مبادئ التسويق:</b><br>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.<br>• التسعير: كشط السوق واختراق السوق.",
   "<b>محاسبة التكاليف:</b><br>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.<br>• التكاليف الكلية والمتغيرة.",
   "<b>الاقتصاد الجزئي:</b><br>• قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>• مرونة الطلب السعرية.<br>• سلوك المستهلك والإنتاج والتكاليف.",
@@ -198,112 +292,127 @@ var qs = [
   { q: "15. بناء صورة ذهنية مميزة للعلامة التجارية في ذهن العميل يُسمى:", o: ["التمركز الذهني", "الخصم التجاري", "الإفلاس", "التقادم"], a: 0 }
 ];
 
-var idx = 0, ans = [], stCode = "", sec = 1200, tmr = null;
+var code = "", cur = 0, picks = [], leftSec = 1200, clockId = null;
+document.getElementById('noteBox').innerHTML = notes[0];
 
-function showTab(i, btn) {
-  document.getElementById('tabContent').innerHTML = tabsData[i];
-  var bs = document.getElementById('tabs').getElementsByTagName('button');
-  for (var x = 0; x < bs.length; x++) bs[x].className = 'btn-tab';
-  btn.className = 'btn-tab active';
-}
+function lockKey(c) { return 'msa_exam_v' + EXAM_VERSION + '_' + c; }
 
-function focusExamLogin() {
-  document.getElementById('pQuiz').style.display = 'none';
-  document.getElementById('pRes').style.display = 'none';
-  if (!stCode) {
-    document.getElementById('pLobby').style.display = 'none';
-    document.getElementById('pLogin').style.display = 'block';
-  }
-}
-
-function lKey(c) { return 'edu_v' + EXAM_VERSION + '_' + c; }
-
-function doLogin() {
-  var c = (document.getElementById('stCode').value || '').trim();
-  var p = (document.getElementById('stPass').value || '').trim();
+function enterPortal() {
+  var c = (document.getElementById('inCode').value || '').trim();
+  var p = (document.getElementById('inPass').value || '').trim();
   if (!c || !p) {
-    document.getElementById('loginErr').innerText = 'أدخل كود الطالب والرقم السري';
+    document.getElementById('gateErr').innerText = 'من فضلك أدخل كود الطالب والرقم السري';
     return;
   }
-  stCode = c;
-  document.getElementById('loginErr').innerText = '';
-  document.getElementById('whoCode').innerText = 'كود: ' + stCode;
-  document.getElementById('lobbyErr').innerText = '';
+  code = c;
+  document.getElementById('gateErr').innerText = '';
+  document.getElementById('pillStudent').innerText = 'كود الطالب: ' + code;
+  document.getElementById('gateScreen').style.display = 'none';
+  document.getElementById('portalScreen').style.display = 'block';
+  refreshStartBtn();
+  switchView('exams');
+}
+
+function logoutPortal() {
+  if (clockId) clearInterval(clockId);
+  code = "";
+  document.getElementById('inPass').value = "";
+  document.getElementById('portalScreen').style.display = 'none';
+  document.getElementById('gateScreen').style.display = 'flex';
+}
+
+function refreshStartBtn() {
   var done = false;
-  try { done = (localStorage.getItem(lKey(stCode)) !== null); } catch (e) {}
-  document.getElementById('btnStartMkt').innerText = done ? 'تم الأداء' : 'ابدأ';
-  document.getElementById('pLogin').style.display = 'none';
-  document.getElementById('pLobby').style.display = 'block';
+  try { done = (localStorage.getItem(lockKey(code)) !== null); } catch (e) {}
+  document.getElementById('startBtn').innerText = done ? 'تم الأداء' : 'ابدأ';
 }
 
-function logoutExam() {
-  stCode = "";
-  document.getElementById('stPass').value = "";
-  document.getElementById('pLobby').style.display = 'none';
-  document.getElementById('pQuiz').style.display = 'none';
-  document.getElementById('pRes').style.display = 'none';
-  document.getElementById('pLogin').style.display = 'block';
+function switchView(name) {
+  document.getElementById('viewExams').style.display = (name === 'exams') ? 'block' : 'none';
+  document.getElementById('viewNotes').style.display = (name === 'notes') ? 'block' : 'none';
+  document.getElementById('viewApp').style.display = (name === 'app') ? 'block' : 'none';
 }
 
-function backLobby() {
-  document.getElementById('pRes').style.display = 'none';
-  document.getElementById('pLobby').style.display = 'block';
+function pickNote(i, btn) {
+  document.getElementById('noteBox').innerHTML = notes[i];
+  var list = document.getElementById('noteTabs').getElementsByTagName('button');
+  for (var x = 0; x < list.length; x++) list[x].className = 'tab-btn';
+  btn.className = 'tab-btn active';
 }
 
-function startMkt() {
+function backToLobby() {
+  document.getElementById('resultBox').style.display = 'none';
+  document.getElementById('quizBox').style.display = 'none';
+  document.getElementById('lobbyBox').style.display = 'block';
+  refreshStartBtn();
+}
+
+function startQuiz() {
   var done = false;
-  try { done = (localStorage.getItem(lKey(stCode)) !== null); } catch (e) {}
+  try { done = (localStorage.getItem(lockKey(code)) !== null); } catch (e) {}
   if (done) {
-    document.getElementById('lobbyErr').innerText = 'تم أداء هذا الامتحان مسبقاً بهذا الكود.';
+    document.getElementById('lobbyErr').innerText = 'تم أداء هذا الامتحان مسبقاً بكود ' + code + '.';
     return;
   }
-  idx = 0; ans = []; sec = 1200;
-  document.getElementById('pLobby').style.display = 'none';
-  document.getElementById('pQuiz').style.display = 'block';
-  drawQ();
-  if (tmr) clearInterval(tmr);
-  tmr = setInterval(function () {
-    if (sec > 0) { sec--; showClock(); } else { finishQ(); }
-  }, 1000);
-  showClock();
+  document.getElementById('lobbyErr').innerText = '';
+  cur = 0;
+  picks = [];
+  leftSec = 1200;
+  document.getElementById('lobbyBox').style.display = 'none';
+  document.getElementById('resultBox').style.display = 'none';
+  document.getElementById('quizBox').style.display = 'block';
+  renderQuestion();
+  startClock();
 }
 
-function showClock() {
-  var m = Math.floor(sec / 60), s = sec % 60;
+function startClock() {
+  if (clockId) clearInterval(clockId);
+  paintClock();
+  clockId = setInterval(function () {
+    if (leftSec > 0) { leftSec--; paintClock(); }
+    else submitQuiz();
+  }, 1000);
+}
+
+function paintClock() {
+  var m = Math.floor(leftSec / 60), s = leftSec % 60;
   document.getElementById('qClock').innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
 }
 
-function drawQ() {
-  var item = qs[idx];
-  document.getElementById('qNum').innerText = 'سؤال ' + (idx + 1) + ' من ' + qs.length;
-  document.getElementById('qMsg').innerText = '';
+function renderQuestion() {
+  var item = qs[cur];
+  document.getElementById('qCounter').innerText = 'سؤال ' + (cur + 1) + ' من ' + qs.length;
+  document.getElementById('qConfirmMsg').innerText = '';
   var h = '<p><b>' + item.q + '</b></p>';
   for (var i = 0; i < item.o.length; i++) {
-    var ck = (ans[idx] === i) ? 'checked' : '';
-    h += '<label class="opt"><input type="radio" name="optq" ' + ck + ' onclick="ans[' + idx + ']=' + i + '"> ' + item.o[i] + '</label>';
+    var ch = (picks[cur] === i) ? 'checked' : '';
+    h += '<label class="opt"><input type="radio" name="ans" ' + ch + ' onclick="picks[' + cur + ']=' + i + '"> ' + item.o[i] + '</label>';
   }
-  document.getElementById('qBox').innerHTML = h;
+  document.getElementById('qBody').innerHTML = h;
 }
 
-function prevQ() { if (idx > 0) { idx--; drawQ(); } }
-function nextQ() { if (idx < qs.length - 1) { idx++; drawQ(); } }
-function confQ() {
-  document.getElementById('qMsg').innerText = (typeof ans[idx] === 'number')
-    ? 'تم تأكيد إجابة السؤال ' + (idx + 1)
+function moveQ(step) {
+  var next = cur + step;
+  if (next >= 0 && next < qs.length) { cur = next; renderQuestion(); }
+}
+
+function confirmQ() {
+  document.getElementById('qConfirmMsg').innerText = (typeof picks[cur] === 'number')
+    ? 'تم تأكيد إجابة السؤال ' + (cur + 1)
     : 'اختر إجابة أولاً';
 }
 
-function finishQ() {
-  if (tmr) clearInterval(tmr);
-  var sc = 0, wrong = [];
+function submitQuiz() {
+  if (clockId) clearInterval(clockId);
+  var score = 0, wrong = [];
   for (var i = 0; i < qs.length; i++) {
-    if (ans[i] === qs[i].a) sc++;
-    else wrong.push('س' + (i + 1) + ': [' + (typeof ans[i] === 'number' ? qs[i].o[ans[i]] : 'لم يُجب') + '] الصح: [' + qs[i].o[qs[i].a] + ']');
+    if (picks[i] === qs[i].a) score++;
+    else wrong.push('س' + (i + 1) + ': [' + (typeof picks[i] === 'number' ? qs[i].o[picks[i]] : 'لم يُجب') + '] الصح: [' + qs[i].o[qs[i].a] + ']');
   }
-  try { localStorage.setItem(lKey(stCode), String(sc)); } catch (e) {}
-  document.getElementById('pQuiz').style.display = 'none';
-  document.getElementById('pRes').style.display = 'block';
-  document.getElementById('resTitle').innerText = 'درجتك: ' + sc + ' من ' + qs.length;
+  try { localStorage.setItem(lockKey(code), String(score)); } catch (e) {}
+  document.getElementById('quizBox').style.display = 'none';
+  document.getElementById('resultBox').style.display = 'block';
+  document.getElementById('resScore').innerText = 'درجتك: ' + score + ' من ' + qs.length;
   document.getElementById('resSheet').innerText = 'جاري إرسال النتيجة...';
   try {
     fetch(SHEET_URL, {
@@ -312,10 +421,10 @@ function finishQ() {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         version: EXAM_VERSION,
-        studentCode: stCode,
-        score: sc + '/' + qs.length,
-        scoreText: sc + ' / ' + qs.length,
-        wrongCount: qs.length - sc,
+        studentCode: code,
+        score: score + '/' + qs.length,
+        scoreText: score + ' / ' + qs.length,
+        wrongCount: qs.length - score,
         wrongDetails: wrong.join(' | ')
       })
     });
