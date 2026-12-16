@@ -5,220 +5,270 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>MAHMOUD SUPER APP — v26</title>
+  <title>MAHMOUD SUPER APP — v27</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; padding-bottom: 84px; }
+    body { background: #f5f7fa; color: #1a1a1a; padding-bottom: 84px; }
     a { text-decoration: none; color: inherit; }
 
-    .topbar {
-      background: #0ea5e9; color: #ffffff; padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    .header {
+      background: linear-gradient(180deg, #0a3d7a 0%, #0d5c9e 100%);
+      color: white; padding: 20px 16px 26px; border-radius: 0 0 28px 28px;
     }
-    .topbar .brand { font-weight: 800; font-size: 16px; }
-    .topbar .ver { background: rgba(15, 23, 42, 0.25); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
-
-    .hero {
-      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
-      padding: 18px 16px 22px; border-radius: 0 0 24px 24px;
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.18); padding: 6px 12px;
+      border-radius: 20px; font-size: 13px; margin-bottom: 12px;
     }
-    .hero h1 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
-    .hero p { font-size: 13px; opacity: 0.95; margin-bottom: 14px; }
+    .app-title { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .slogan { font-size: 19px; font-weight: 700; line-height: 1.4; margin-bottom: 5px; }
+    .sub-slogan { font-size: 13px; opacity: 0.92; margin-bottom: 14px; }
 
-    .actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-link {
-      display: block; text-align: center; padding: 12px 10px; border-radius: 10px;
-      font-weight: bold; font-size: 13px;
+    .search-box {
+      display: flex; background: white; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     }
-    .btn-exam { background: #0f172a; color: #38bdf8; border: 1px solid #38bdf8; }
-    .btn-lec { background: #ffffff; color: #0369a1; }
-
-    .wrap { padding: 16px; max-width: 760px; margin: 0 auto; }
-    .panel {
-      background: #1e293b; border: 1px solid #334155; border-radius: 14px;
-      padding: 16px; margin-bottom: 16px;
+    .search-box input {
+      flex: 1; border: none; padding: 13px 14px; font-size: 14px; outline: none; direction: rtl;
     }
-    .panel-title { color: #38bdf8; font-size: 16px; font-weight: 800; margin-bottom: 12px; }
-    .sub-head { color: #e2e8f0; font-size: 14px; font-weight: bold; margin: 14px 0 8px; }
+    .search-box button {
+      background: #1a73e8; color: white; border: none; padding: 0 18px;
+      font-size: 14px; font-weight: bold; cursor: pointer;
+    }
 
-    .field-box {
-      background: #0f172a; border: 1px solid #334155; border-radius: 8px;
-      padding: 10px 12px; margin-bottom: 10px; font-size: 13px;
+    .quick-row { display: flex; gap: 8px; margin-top: 12px; }
+    .quick-btn {
+      flex: 1; border-radius: 11px; padding: 12px; font-size: 14px;
+      font-weight: bold; text-align: center; display: block; cursor: pointer; border: none;
+    }
+    .q-exam { background: #ea580c; color: #fff; }
+    .q-lec { background: #ffffff; color: #0a3d7a; }
+
+    .container { padding: 18px 16px 0; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .section-title { font-size: 17px; font-weight: bold; }
+    .section-hint { font-size: 12px; color: #6b7280; }
+
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card {
+      background: white; border-radius: 16px; padding: 18px 12px; text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #eef2f7; display: block; cursor: pointer;
+    }
+    .card.ready { border: 1.5px solid #1a73e8; }
+    .card-icon {
+      width: 50px; height: 50px; background: #eef4ff; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 24px;
+    }
+    .card h3 { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
+    .card p { font-size: 12px; color: #6b7280; line-height: 1.4; }
+    .tag-live {
+      display: inline-block; margin-top: 7px; background: #dcfce7; color: #15803d;
+      font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 10px;
+    }
+    .tag-soon {
+      display: inline-block; margin-top: 7px; background: #f3f4f6; color: #6b7280;
+      font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    }
+
+    /* صفحة مستقلة للامتحانات أو المحاضرات عند الفتح */
+    .solo-view {
+      display: none; padding: 16px; max-width: 720px; margin: 0 auto;
+    }
+    .solo-top {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #0a3d7a; color: #fff; padding: 14px 16px; border-radius: 14px; margin-bottom: 14px;
     }
-    .field-label { color: #94a3b8; font-size: 12px; }
-    .field-val { color: #f8fafc; font-weight: bold; text-align: left; }
-
-    .exam-card {
-      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
-      padding: 12px; margin-bottom: 10px;
+    .back-btn {
+      background: #ea580c; color: #fff; border: none; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; font-weight: bold; cursor: pointer;
     }
-    .exam-name { color: #38bdf8; font-weight: bold; font-size: 14px; margin-bottom: 6px; }
-    .exam-meta { font-size: 12px; color: #cbd5e1; line-height: 1.7; }
-    .score-pill {
-      display: inline-block; margin-top: 6px; background: #064e3b; color: #6ee7b7;
-      padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: bold;
+    .box-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
-
-    .lec-panel {
-      background: #ffffff; color: #0f172a; border: 2px solid #0284c7;
-      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    .box-card b { color: #0a3d7a; display: block; margin-bottom: 6px; font-size: 15px; }
+    .box-card p { font-size: 13px; color: #334155; line-height: 1.75; }
+    .score-tag {
+      display: inline-block; margin-top: 6px; background: #dcfce7; color: #15803d;
+      padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: bold;
     }
-    .lec-panel .panel-title { color: #0369a1; }
-    .lec-card {
-      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;
-      padding: 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.8;
-    }
-    .lec-card b { color: #0369a1; display: block; margin-bottom: 4px; font-size: 14px; }
-
-    .extra-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .extra-card {
-      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
-      padding: 12px; font-size: 13px; line-height: 1.75;
-    }
-    .extra-card b { color: #38bdf8; display: block; margin-bottom: 3px; }
 
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b;
-      border-top: 1px solid #334155; display: flex; justify-content: space-around;
-      padding: 10px 0; z-index: 100;
+      position: fixed; bottom: 0; left: 0; right: 0; background: white;
+      display: flex; justify-content: space-around; padding: 9px 0 12px;
+      box-shadow: 0 -2px 15px rgba(0,0,0,0.06); z-index: 100;
     }
-    .nav-a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: #e2e8f0; font-weight: bold; }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 12px; color: #6b7280; background: none; border: none; cursor: pointer;
+    }
+    .nav-item.active { color: #1a73e8; font-weight: bold; }
+    .nav-item span { font-size: 20px; }
   </style>
 </head>
-<body id="top">
+<body>
 
-  <div class="topbar">
-    <span class="brand">MAHMOUD SUPER APP</span>
-    <span class="ver">نسخة v26 • بدون 404</span>
+  <!-- الصفحة الرئيسية بالواجهة الأصلية -->
+  <div id="homeView">
+    <div class="header">
+      <div class="badge">نسخة v27 • محدثة</div>
+      <div class="app-title">MAHMOUD SUPER APP</div>
+      <div class="slogan">كل ما تحتاجه.. في مكان واحد</div>
+      <div class="sub-slogan">تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</div>
+
+      <div class="search-box">
+        <input type="text" placeholder="ابحث عن قسم أو مادة..." id="searchInput" />
+        <button type="button" onclick="openSolo('lectures')">بحث</button>
+      </div>
+
+      <div class="quick-row">
+        <button type="button" class="quick-btn q-exam" onclick="openSolo('exams')">منصة الامتحانات</button>
+        <button type="button" class="quick-btn q-lec" onclick="openSolo('lectures')">محاضرات</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">اكتشف خدمات محمود</div>
+        <div class="section-hint">اضغط على القسم لفتحه</div>
+      </div>
+
+      <div class="cards">
+        <div class="card ready" onclick="openSolo('exams')">
+          <div class="card-icon">📚</div>
+          <h3>Mahmoud Edu</h3>
+          <p>منصة الامتحانات بكود ورقم سري</p>
+          <span class="tag-live">شغّال الآن</span>
+        </div>
+
+        <div class="card ready" onclick="openSolo('lectures')">
+          <div class="card-icon">📖</div>
+          <h3>محاضرات</h3>
+          <p>ملخصات ومواد الفرقة الثانية</p>
+          <span class="tag-live">شغّال الآن</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔧</div>
+          <h3>Mahmoud Services</h3>
+          <p>صيانة وخدمات منزلية</p>
+          <span class="tag-soon">قريباً</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛍️</div>
+          <h3>Mahmoud Market</h3>
+          <p>تسوق ومنتجات ومتاجر</p>
+          <span class="tag-soon">قريباً</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💼</div>
+          <h3>Mahmoud Jobs</h3>
+          <p>فرص تدريب ووظائف</p>
+          <span class="tag-soon">قريباً</span>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="hero">
-    <h1>المعهد العالي للعلوم الإدارية بجناكليس — البحيرة</h1>
-    <p>منصة الاختبارات الإلكترونية ومحاضرات الفرقة الثانية — الطالب: محمود شحاته عزالدين غازي ابراهيم (250980)</p>
-    <div class="actions-row">
-      <a href="#exam-platform" target="_blank" rel="noopener noreferrer" class="btn-link btn-exam">منصة الامتحانات (صفحة مستقلة)</a>
-      <a href="#lectures-platform" target="_blank" rel="noopener noreferrer" class="btn-link btn-lec">منصة المحاضرات (صفحة مستقلة)</a>
+  <!-- صفحة منصة الامتحانات المستقلة -->
+  <div class="solo-view" id="examsView">
+    <div class="solo-top">
+      <b>منصة الاختبارات الإلكترونية — 250980</b>
+      <button type="button" class="back-btn" onclick="openSolo('home')">الرئيسية</button>
+    </div>
+
+    <div class="box-card">
+      <b>بيانات الطالب</b>
+      <p>محمود شحاته عزالدين غازي ابراهيم — كود: 250980<br>المعهد العالي للعلوم الإدارية بجناكليس - البحيرة</p>
+    </div>
+
+    <div class="box-card">
+      <b>منتصف الترم محاسبة تكاليف مستوي ثاني</b>
+      <p>من: 16:00:00 2026-11-18 — إلى: 04:00:00 2026-11-19<br>زمن الاختبار: 30 دقيقة • صحيح: 18 • خاطئ: 2 • بدون إجابة: 0</p>
+      <span class="score-tag">18.000 / 20.000 (90%)</span>
+    </div>
+
+    <div class="box-card">
+      <b>اختبار منتصف الفصل الدراسي الأول 2026-2027 مقرر تحليلات الاعمال</b>
+      <p>من: 16:00:00 2026-11-16 — إلى: 04:00:00 2026-11-17</p>
+      <span class="score-tag">20.000 / 20.000 (100%)</span>
+    </div>
+
+    <div class="box-card">
+      <b>اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي الترم الأول 2026-2027</b>
+      <p>من: 16:00:00 2026-11-14 — إلى: 04:00:00 2026-11-15</p>
+      <span class="score-tag">19.000 / 20.000 (95%)</span>
+    </div>
+
+    <div class="box-card">
+      <b>اختبار منتصف التيرم لمقرر إدارة اللوجستيات وسلاسل الإمداد_26-27م</b>
+      <p>من: 16:00:00 2026-11-13 — إلى: 04:00:00 2026-11-14</p>
+      <span class="score-tag">14.000 / 20.000 (70%)</span>
     </div>
   </div>
 
-  <div class="wrap">
-
-    <!-- قسم المحاضرات في صفحة/رابط مستقل لوحده -->
-    <div class="lec-panel" id="lectures-platform">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div class="panel-title" style="margin:0;">منصة المحاضرات — الفرقة الثانية</div>
-        <a href="#top" style="background:#0284c7;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold;">↑ لأعلى</a>
-      </div>
-
-      <div class="lec-card">
-        <b>مبادئ التسويق</b>
-        • المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>
-        • STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>
-        • دورة حياة المنتج: التقديم، النمو، النضج، التدهور.
-      </div>
-
-      <div class="lec-card">
-        <b>محاسبة التكاليف</b>
-        • التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>
-        • تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>
-        • نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.
-      </div>
-
-      <div class="lec-card">
-        <b>مبادئ الاقتصاد الجزئي</b>
-        • قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>
-        • مرونة الطلب السعرية وسلوك المستهلك والإنتاج والتكاليف.
-      </div>
-
-      <div class="lec-card">
-        <b>تحليلات الأعمال</b>
-        • أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>
-        • بيانات ← معلومات ← معرفة ← قرار، وتحليل الفجوات والجذور.
-      </div>
-
-      <div class="lec-card">
-        <b>إدارة اللوجستيات وسلاسل الإمداد</b>
-        • الحقوق السبعة، ومخزون الأمان، ونقطة إعادة الطلب، و3PL.
-      </div>
+  <!-- صفحة المحاضرات المستقلة -->
+  <div class="solo-view" id="lecturesView">
+    <div class="solo-top">
+      <b>منصة المحاضرات — الفرقة الثانية</b>
+      <button type="button" class="back-btn" onclick="openSolo('home')">الرئيسية</button>
     </div>
 
-    <!-- قسم منصة الامتحانات وتفاصيلها ونتائجها -->
-    <div class="panel" id="exam-platform">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div class="panel-title" style="margin:0;">منصة الاختبارات الإلكترونية</div>
-        <a href="#top" style="background:#0284c7;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold;">↑ لأعلى</a>
-      </div>
-
-      <div class="field-box">
-        <span class="field-label">المستخدم</span>
-        <span class="field-val">محمود شحاته عزالدين غازي ابراهيم - 250980</span>
-      </div>
-
-      <div class="sub-head">قائمة الاختبارات</div>
-
-      <div class="exam-card">
-        <div class="exam-name">منتصف الترم محاسبة تكاليف مستوي ثاني</div>
-        <div class="exam-meta">
-          من: 16:00:00 2026-11-18 • إلى: 04:00:00 2026-11-19<br>
-          زمن الاختبار: 30 دقيقة • الدرجة الأساسية: 1.000 • أعلى درجة: 20.000<br>
-          درجة الإجابة الخاطئة: 0.000 • عدم الإجابة: 0.000 • النتائج للمستخدمين: نعم • تقارير للمستخدمين: لا • يسمح بالإعادة: لا
-        </div>
-        <span class="score-pill">18.000 / 20.000 (90%) • صحيح 18 • خاطئ 2 • بدون إجابة 0</span>
-      </div>
-
-      <div class="exam-card">
-        <div class="exam-name">اختبار منتصف الفصل الدراسي الأول 2026-2027 مقرر تحليلات الاعمال</div>
-        <div class="exam-meta">من: 16:00:00 2026-11-16 • إلى: 04:00:00 2026-11-17</div>
-        <span class="score-pill">20.000 / 20.000 (100%)</span>
-      </div>
-
-      <div class="exam-card">
-        <div class="exam-name">اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي الترم الأول للعام الجامعي 2026-2027</div>
-        <div class="exam-meta">من: 16:00:00 2026-11-14 • إلى: 04:00:00 2026-11-15</div>
-        <span class="score-pill">19.000 / 20.000 (95%)</span>
-      </div>
-
-      <div class="exam-card">
-        <div class="exam-name">اختبار منتصف التيرم لمقرر إدارة اللوجستيات وسلاسل الإمداد_26-27م</div>
-        <div class="exam-meta">من: 16:00:00 2026-11-13 • إلى: 04:00:00 2026-11-14</div>
-        <span class="score-pill">14.000 / 20.000 (70%)</span>
-      </div>
-
-      <div class="sub-head">تفاصيل آخر نتيجة مسجلة</div>
-      <div class="field-box"><span class="field-label">وقت البدء</span><span class="field-val">16:08:16 2026-11-18</span></div>
-      <div class="field-box"><span class="field-label">وقت الانتهاء</span><span class="field-val">16:35:15 2026-11-18</span></div>
-      <div class="field-box"><span class="field-label">زمن الاختبار</span><span class="field-val">00:26:59</span></div>
-      <div class="field-box"><span class="field-label">صحيح / خاطئ / بدون إجابة</span><span class="field-val">18 (90%) • 2 (10%) • 0 (0%)</span></div>
-      <div class="field-box"><span class="field-label">غير معروض / غير مقدر</span><span class="field-val">0 (0%) • 0 (0%)</span></div>
+    <div class="box-card">
+      <b>مبادئ التسويق</b>
+      <p>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.</p>
     </div>
 
-    <!-- الأقسام الشغّالة الأخرى -->
-    <div class="panel" id="more-sections">
-      <div class="panel-title">أقسام إضافية شغّالة</div>
-      <div class="extra-grid">
-        <div class="extra-card">
-          <b>Mahmoud Services</b>
-          خدمات دعم وطباعة وتنظيم ملفات المواد الدراسية.
-        </div>
-        <div class="extra-card">
-          <b>Mahmoud Market</b>
-          ملخصات ومراجعات الفرقة الثانية للمعهد العالي للعلوم الإدارية بجناكليس.
-        </div>
-        <div class="extra-card">
-          <b>Mahmoud Jobs</b>
-          فرص تدريب وتأهيل عملي في المحاسبة والإدارة وتحليلات الأعمال واللوجستيات.
-        </div>
-      </div>
+    <div class="box-card">
+      <b>محاسبة التكاليف</b>
+      <p>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.</p>
     </div>
 
+    <div class="box-card">
+      <b>مبادئ الاقتصاد الجزئي</b>
+      <p>• قانون الطلب (عكسي) وقانون العرض (طردي) والتوازن.<br>• مرونة الطلب السعرية وسلوك المستهلك والإنتاج والتكاليف.</p>
+    </div>
+
+    <div class="box-card">
+      <b>تحليلات الأعمال</b>
+      <p>• أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>• بيانات ← معلومات ← معرفة ← قرار، وتحليل الفجوات والجذور.</p>
+    </div>
+
+    <div class="box-card">
+      <b>إدارة اللوجستيات وسلاسل الإمداد</b>
+      <p>• الحقوق السبعة، ومخزون الأمان، ونقطة إعادة الطلب، و3PL.</p>
+    </div>
   </div>
 
+  <!-- الشريط السفلي بدون حسابي -->
   <div class="bottom-nav">
-    <a href="#top" class="nav-a"><span>🏠</span>الرئيسية</a>
-    <a href="#exam-platform" target="_blank" rel="noopener noreferrer" class="nav-a"><span>📝</span>الامتحانات</a>
-    <a href="#lectures-platform" target="_blank" rel="noopener noreferrer" class="nav-a"><span>📖</span>المحاضرات</a>
+    <button type="button" class="nav-item active" id="navHome" onclick="openSolo('home')">
+      <span>🏠</span>
+      الرئيسية
+    </button>
+    <button type="button" class="nav-item" id="navExams" onclick="openSolo('exams')">
+      <span>📚</span>
+      الامتحانات
+    </button>
+    <button type="button" class="nav-item" id="navLec" onclick="openSolo('lectures')">
+      <span>📖</span>
+      المحاضرات
+    </button>
   </div>
 
+  <script>
+    function openSolo(page) {
+      document.getElementById('homeView').style.display = (page === 'home') ? 'block' : 'none';
+      document.getElementById('examsView').style.display = (page === 'exams') ? 'block' : 'none';
+      document.getElementById('lecturesView').style.display = (page === 'lectures') ? 'block' : 'none';
+
+      document.getElementById('navHome').className = 'nav-item' + (page === 'home' ? ' active' : '');
+      document.getElementById('navExams').className = 'nav-item' + (page === 'exams' ? ' active' : '');
+      document.getElementById('navLec').className = 'nav-item' + (page === 'lectures' ? ' active' : '');
+      window.scrollTo(0, 0);
+    }
+  </script>
 </body>
 </html>
