@@ -18,13 +18,11 @@
   .b2 { background: #1f2937; }
   .b3 { background: #15803d; }
 
-  /* نافذة الذكاء الاصطناعي */
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); padding: 14px; z-index: 999; overflow-y: auto; }
   .modal-box { background: #fff; border-radius: 10px; padding: 16px; max-width: 520px; margin: 24px auto; line-height: 1.7; }
   .modal-box a { display: block; padding: 11px 12px; margin: 7px 0; background: #fffaf5; border: 1px solid #fed7aa; border-radius: 8px; text-decoration: none; color: #1f2937; font-weight: bold; }
   .modal-box a small { display: block; color: #6b7280; font-weight: normal; direction: ltr; text-align: right; }
 
-  /* منصة الامتحانات المنفصلة */
   .exam-page { display: none; position: fixed; inset: 0; background: #172126; color: #e6f4fa; z-index: 1200; overflow-y: auto; padding: 14px; }
   .exam-header { background: #1fb6e8; color: #fff; padding: 14px; border-radius: 8px; text-align: center; margin-bottom: 14px; position: relative; }
   .exam-header h3 { margin: 0 0 4px; font-size: 1.1rem; }
@@ -42,12 +40,11 @@
   .msg-err { color: #f87171; font-size: 0.88rem; font-weight: bold; margin: 6px 0; }
   .msg-ok { color: #4ade80; font-size: 0.9rem; font-weight: bold; margin-top: 8px; }
 
-  /* بطاقات المواد جوه المنصة (مفتوح / مغلق) */
   .sub-card { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; margin: 9px 0; border-radius: 8px; border: 1px solid #283a44; background: #141e24; }
   .sub-card.open { border-color: #1fb6e8; cursor: pointer; }
-  .sub-card.locked { opacity: 0.6; cursor: not-allowed; }
-  .badge-open { background: #15803d; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: bold; }
-  .badge-lock { background: #374151; color: #fca5a5; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: bold; }
+  .sub-card.locked { opacity: 0.65; cursor: not-allowed; }
+  .badge-open { background: #15803d; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; }
+  .badge-lock { background: #374151; color: #fca5a5; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: bold; }
 </style>
 </head>
 <body>
@@ -89,16 +86,14 @@
   </div>
 </div>
 
-<!-- شاشة منصة الامتحانات المنفصلة -->
 <div class="exam-page" id="examPage">
   <div class="exam-header">
     <button type="button" class="close-exam-top" onclick="closeExam()">خروج ✕</button>
     <h3>منصة الاختبارات الإلكترونية</h3>
-    <p>المعهد العالي للعلوم الإدارية بجناكليس</p>
+    <p>المعهد العالي للعلوم الإدارية بجناكليس — جدول نهائي الفصل الأول</p>
   </div>
 
   <div class="exam-panel">
-    <!-- الخطوة 1: تسجيل الدخول -->
     <div id="stepLogin">
       <label style="display:block;margin-bottom:4px;">كود الطالب</label>
       <input type="text" id="stCode" placeholder="أدخل كود الطالب">
@@ -108,57 +103,15 @@
       <button type="button" class="b1" style="width:100%;padding:11px;color:#fff;border:none;border-radius:6px;font-weight:bold;" onclick="loginToLobby()">دخول المنصة</button>
     </div>
 
-    <!-- الخطوة 2: قائمة الامتحانات (مفتوح / مغلق) -->
     <div id="stepLobby" style="display:none;">
       <div class="top-row">
-        <span>اختر الاختبار المتاح</span>
+        <span>قائمة الاختبارات حسب الجدول</span>
         <span id="welcomeCode" style="color:#7ee0ff;font-size:0.9rem;"></span>
       </div>
-
-      <div class="sub-card open" onclick="enterMarketingExam()">
-        <div>
-          <b>مبادئ التسويق</b><br>
-          <small style="color:#9ca3af;">15 سؤال • 20 دقيقة</small>
-        </div>
-        <span class="badge-open" id="mktBadge">متاح الآن ◀</span>
-      </div>
-
-      <div class="sub-card locked" onclick="showLockedMsg('مبادئ محاسبة التكاليف')">
-        <div>
-          <b>مبادئ محاسبة التكاليف</b><br>
-          <small style="color:#9ca3af;">لم يبدأ موعد الاختبار بعد</small>
-        </div>
-        <span class="badge-lock">🔒 مغلق</span>
-      </div>
-
-      <div class="sub-card locked" onclick="showLockedMsg('مبادئ الاقتصاد الجزئي')">
-        <div>
-          <b>مبادئ الاقتصاد الجزئي</b><br>
-          <small style="color:#9ca3af;">لم يبدأ موعد الاختبار بعد</small>
-        </div>
-        <span class="badge-lock">🔒 مغلق</span>
-      </div>
-
-      <div class="sub-card locked" onclick="showLockedMsg('تحليلات الأعمال')">
-        <div>
-          <b>تحليلات الأعمال</b><br>
-          <small style="color:#9ca3af;">لم يبدأ موعد الاختبار بعد</small>
-        </div>
-        <span class="badge-lock">🔒 مغلق</span>
-      </div>
-
-      <div class="sub-card locked" onclick="showLockedMsg('لوجستيات')">
-        <div>
-          <b>لوجستيات</b><br>
-          <small style="color:#9ca3af;">لم يبدأ موعد الاختبار بعد</small>
-        </div>
-        <span class="badge-lock">🔒 مغلق</span>
-      </div>
-
+      <div id="lobbyCards"></div>
       <div class="msg-err" id="lobbyMsg"></div>
     </div>
 
-    <!-- الخطوة 3: الأسئلة -->
     <div id="stepQuiz" style="display:none;">
       <div class="top-row">
         <span id="qCounter">سؤال 1 من 15</span>
@@ -174,7 +127,6 @@
       <button type="button" class="finish-btn" onclick="submitExam()">منتهي</button>
     </div>
 
-    <!-- الخطوة 4: النتيجة -->
     <div id="stepResult" style="display:none;text-align:center;">
       <h3 id="resScore" style="color:#7ee0ff;margin:8px 0;"></h3>
       <div id="resSheet" class="msg-ok"></div>
@@ -184,15 +136,47 @@
 </div>
 
 <script>
-var EXAM_VERSION = 3;
+var EXAM_VERSION = 4;
 var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
+/* جدول امتحانات نهاية الفصل الأول (المستوى الثاني) مع الفتح قبل الامتحان بـ 8 أيام */
+var SCHEDULE = [
+  { id: 'mk', name: 'مبادئ التسويق', examDate: '2026-12-22', trialOpen: true },
+  { id: 'lg', name: 'إدارة اللوجستيات وسلاسل الإمداد', examDate: '2026-12-27', trialOpen: false },
+  { id: 'mi', name: 'مبادئ الاقتصاد الجزئي', examDate: '2026-12-31', trialOpen: false },
+  { id: 'ba', name: 'تحليلات الأعمال', examDate: '2027-01-05', trialOpen: false },
+  { id: 'ca', name: 'مبادئ محاسبة التكاليف', examDate: '2027-01-11', trialOpen: false }
+];
+
+function getOpenDateStr(examDateStr) {
+  var parts = examDateStr.split('-');
+  var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  d.setDate(d.getDate() - 8);
+  var y = d.getFullYear();
+  var m = String(d.getMonth() + 1).padStart(2, '0');
+  var day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
+function getTodayStr() {
+  var now = new Date();
+  var y = now.getFullYear();
+  var m = String(now.getMonth() + 1).padStart(2, '0');
+  var day = String(now.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
+function isSubjectOpen(item) {
+  if (item.trialOpen) return true;
+  return getTodayStr() >= getOpenDateStr(item.examDate);
+}
+
 var data = [
-  "<b>مبادئ التسويق:</b><br>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.<br>• التسعير: كشط السوق (سعر مرتفع مبدئياً) واختراق السوق (سعر منخفض للانتشار السريع).",
-  "<b>محاسبة التكاليف:</b><br>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.<br>• نظرية التكاليف الكلية تحمّل المنتج بكل التكاليف الصناعية، والمتغيرة تحمّله بالمتغيرة فقط.",
-  "<b>الاقتصاد الجزئي:</b><br>• قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة.<br>• قانون العرض: علاقة طردية بين السعر والكمية المعروضة.<br>• التوازن: تساوي الكمية المطلوبة مع المعروضة.<br>• مرونة الطلب السعرية = نسبة التغير في الكمية ÷ نسبة التغير في السعر.",
-  "<b>تحليلات الأعمال:</b><br>• أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>• المسار: بيانات ← معلومات ← معرفة ← قرار.<br>• المتطلبات الوظيفية تحدد ما يفعله النظام، وغير الوظيفية تحدد الأداء والأمان.<br>• تحليل الفجوات وتحليل الجذور لتحديد أسباب المشكلات.",
-  "<b>لوجستيات:</b><br>• الحقوق السبعة: المنتج، الكمية، الحالة، المكان، الوقت، العميل، التكلفة الصحيحة.<br>• 3PL: طرف ثالث للخدمات اللوجستية.<br>• مخزون الأمان: احتياطي لمواجهة تقلبات الطلب أو تأخر التوريد.<br>• اللوجستيات العكسية: إدارة المرتجعات وإعادة التدوير."
+  "<b>مبادئ التسويق (امتحان 22-12-2026):</b><br>• المزيج التسويقي (4Ps): المنتج، السعر، المكان، الترويج.<br>• STP: تجزئة السوق، الاستهداف، التمركز الذهني.<br>• دورة حياة المنتج: التقديم، النمو، النضج، التدهور.<br>• التسعير: كشط السوق (سعر مرتفع مبدئياً) واختراق السوق (سعر منخفض للانتشار السريع).",
+  "<b>مبادئ محاسبة التكاليف (امتحان 11-01-2027):</b><br>• التكلفة الأولية = مواد مباشرة + أجور مباشرة.<br>• تكلفة التحويل = أجور مباشرة + تكاليف صناعية غير مباشرة.<br>• نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة للوحدة.<br>• نظرية التكاليف الكلية تحمّل المنتج بكل التكاليف الصناعية، والمتغيرة تحمّله بالمتغيرة فقط.",
+  "<b>مبادئ الاقتصاد الجزئي (امتحان 31-12-2026):</b><br>• قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة.<br>• قانون العرض: علاقة طردية بين السعر والكمية المعروضة.<br>• التوازن: تساوي الكمية المطلوبة مع المعروضة.<br>• مرونة الطلب السعرية = نسبة التغير في الكمية ÷ نسبة التغير في السعر.",
+  "<b>تحليلات الأعمال (امتحان 05-01-2027):</b><br>• أنواع التحليلات: وصفية، تشخيصية، تنبؤية، إرشادية.<br>• المسار: بيانات ← معلومات ← معرفة ← قرار.<br>• المتطلبات الوظيفية تحدد ما يفعله النظام، وغير الوظيفية تحدد الأداء والأمان.<br>• تحليل الفجوات وتحليل الجذور لتحديد أسباب المشكلات.",
+  "<b>إدارة اللوجستيات وسلاسل الإمداد (امتحان 27-12-2026):</b><br>• الحقوق السبعة: المنتج، الكمية، الحالة، المكان، الوقت، العميل، التكلفة الصحيحة.<br>• 3PL: طرف ثالث للخدمات اللوجستية.<br>• مخزون الأمان: احتياطي لمواجهة تقلبات الطلب أو تأخر التوريد.<br>• اللوجستيات العكسية: إدارة المرتجعات وإعادة التدوير."
 ];
 
 var questions = [
@@ -216,6 +200,7 @@ var questions = [
 var curQ = 0;
 var answers = [];
 var studentId = "";
+var activeExamName = "";
 var secondsLeft = 1200;
 var timerRef = null;
 
@@ -244,8 +229,33 @@ function closeExam() {
   document.getElementById('examPage').style.display = 'none';
 }
 
-function lockKey(code) {
-  return 'mkt_exam_v' + EXAM_VERSION + '_lock_' + code;
+function lockKey(code, examId) {
+  return 'exam_v' + EXAM_VERSION + '_' + examId + '_lock_' + code;
+}
+
+function renderLobbyCards() {
+  var wrap = document.getElementById('lobbyCards');
+  var html = '';
+  for (var i = 0; i < SCHEDULE.length; i++) {
+    var item = SCHEDULE[i];
+    var openNow = isSubjectOpen(item);
+    var openAt = getOpenDateStr(item.examDate);
+    var taken = false;
+    try { taken = (localStorage.getItem(lockKey(studentId, item.id)) !== null); } catch (e) {}
+
+    if (openNow) {
+      var tag = item.trialOpen ? 'تجريبي مفتوح' : ('يفتح قبل الامتحان بـ 8 أيام (' + openAt + ')');
+      var badge = taken ? '<span class="badge-lock">🔒 تم الأداء</span>' : '<span class="badge-open">متاح ◀</span>';
+      html += '<div class="sub-card open" onclick="enterSubjectExam(\'' + item.id + '\', \'' + item.name + '\')">' +
+        '<div><b>' + item.name + '</b><br><small style="color:#9ca3af;">الامتحان: ' + item.examDate + ' • ' + tag + '</small></div>' +
+        badge + '</div>';
+    } else {
+      html += '<div class="sub-card locked" onclick="showLockedSubject(\'' + item.name + '\', \'' + item.examDate + '\', \'' + openAt + '\')">' +
+        '<div><b>' + item.name + '</b><br><small style="color:#9ca3af;">الامتحان: ' + item.examDate + ' • يفتح ' + openAt + '</small></div>' +
+        '<span class="badge-lock">🔒 مغلق</span></div>';
+    }
+  }
+  wrap.innerHTML = html;
 }
 
 function loginToLobby() {
@@ -258,31 +268,23 @@ function loginToLobby() {
   studentId = code;
   document.getElementById('welcomeCode').innerText = 'كود: ' + studentId;
   document.getElementById('lobbyMsg').innerText = '';
-
-  var doneBefore = false;
-  try { doneBefore = (localStorage.getItem(lockKey(studentId)) !== null); } catch (e) {}
-  var badge = document.getElementById('mktBadge');
-  if (doneBefore) {
-    badge.className = 'badge-lock';
-    badge.innerText = '🔒 تم الأداء';
-  } else {
-    badge.className = 'badge-open';
-    badge.innerText = 'متاح الآن ◀';
-  }
+  renderLobbyCards();
   showStep('lobby');
 }
 
-function showLockedMsg(subName) {
-  document.getElementById('lobbyMsg').innerText = 'امتحان (' + subName + ') مغلق حالياً ولن يفتح إلا في موعده المحدد.';
+function showLockedSubject(name, examDate, openAt) {
+  document.getElementById('lobbyMsg').innerText =
+    'امتحان (' + name + ') مغلق حالياً؛ موعد الامتحان ' + examDate + ' ويفتح قبلها بـ 8 أيام (' + openAt + ').';
 }
 
-function enterMarketingExam() {
-  var doneBefore = false;
-  try { doneBefore = (localStorage.getItem(lockKey(studentId)) !== null); } catch (e) {}
-  if (doneBefore) {
-    document.getElementById('lobbyMsg').innerText = 'تم أداء امتحان مبادئ التسويق مسبقاً بهذا الكود ولا يُسمح بالإعادة.';
+function enterSubjectExam(examId, name) {
+  var taken = false;
+  try { taken = (localStorage.getItem(lockKey(studentId, examId)) !== null); } catch (e) {}
+  if (taken) {
+    document.getElementById('lobbyMsg').innerText = 'تم أداء هذا الامتحان مسبقاً بهذا الكود ولا يُسمح بالإعادة.';
     return;
   }
+  activeExamName = name;
   curQ = 0;
   answers = [];
   secondsLeft = 1200;
@@ -341,16 +343,18 @@ function confirmQuestion() {
 function submitExam() {
   if (timerRef) clearInterval(timerRef);
   var score = 0;
+  var wrongNums = [];
   var wrongDetails = [];
   for (var i = 0; i < questions.length; i++) {
     if (answers[i] === questions[i].a) {
       score++;
     } else {
+      wrongNums.push(i + 1);
       var chosen = (typeof answers[i] === 'number') ? questions[i].o[answers[i]] : 'لم يُجب';
       wrongDetails.push('س' + (i + 1) + ': [' + chosen + '] الصح: [' + questions[i].o[questions[i].a] + ']');
     }
   }
-  try { localStorage.setItem(lockKey(studentId), String(score)); } catch (e) {}
+  try { localStorage.setItem(lockKey(studentId, 'mk'), String(score)); } catch (e) {}
 
   showStep('result');
   document.getElementById('resScore').innerText = 'درجتك: ' + score + ' من ' + questions.length;
@@ -363,17 +367,10 @@ function submitExam() {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         version: EXAM_VERSION,
+        examName: activeExamName || 'مبادئ التسويق',
         studentCode: studentId,
         score: score + '/' + questions.length,
+        scoreText: score + ' / ' + questions.length,
         wrongCount: questions.length - score,
-        wrongDetails: wrongDetails.join(' | ')
-      })
-    });
-    document.getElementById('resSheet').innerText = 'تم إرسال النتيجة وتسجيل المحاولة ✓';
-  } catch (e) {
-    document.getElementById('resSheet').innerText = 'تم حفظ درجتك على الجهاز.';
-  }
-}
-</script>
-</body>
-</html>
+        wrongNumbers: wrongNums.length ? wrongNums.join('، ') : 'لا يوجد',
+        wrongDetails: wrongDetails.length ? wrongDetails
