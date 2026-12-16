@@ -136,10 +136,9 @@
 </div>
 
 <script>
-var EXAM_VERSION = 4;
+var EXAM_VERSION = 5;
 var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzsI2l2cFiliW-V8PGh2jsZZfnQsEz-aFDm2r6o7jsjxrJWagATUCr4QWca_8bo56uW/exec';
 
-/* جدول امتحانات نهاية الفصل الأول (المستوى الثاني) مع الفتح قبل الامتحان بـ 8 أيام */
 var SCHEDULE = [
   { id: 'mk', name: 'مبادئ التسويق', examDate: '2026-12-22', trialOpen: true },
   { id: 'lg', name: 'إدارة اللوجستيات وسلاسل الإمداد', examDate: '2026-12-27', trialOpen: false },
@@ -148,22 +147,20 @@ var SCHEDULE = [
   { id: 'ca', name: 'مبادئ محاسبة التكاليف', examDate: '2027-01-11', trialOpen: false }
 ];
 
+function two(n) {
+  return (n < 10 ? '0' : '') + n;
+}
+
 function getOpenDateStr(examDateStr) {
   var parts = examDateStr.split('-');
   var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
   d.setDate(d.getDate() - 8);
-  var y = d.getFullYear();
-  var m = String(d.getMonth() + 1).padStart(2, '0');
-  var day = String(d.getDate()).padStart(2, '0');
-  return y + '-' + m + '-' + day;
+  return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
 }
 
 function getTodayStr() {
   var now = new Date();
-  var y = now.getFullYear();
-  var m = String(now.getMonth() + 1).padStart(2, '0');
-  var day = String(now.getDate()).padStart(2, '0');
-  return y + '-' + m + '-' + day;
+  return now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate());
 }
 
 function isSubjectOpen(item) {
@@ -233,6 +230,29 @@ function lockKey(code, examId) {
   return 'exam_v' + EXAM_VERSION + '_' + examId + '_lock_' + code;
 }
 
+function handleCardClick(idx) {
+  var item = SCHEDULE[idx];
+  var openAt = getOpenDateStr(item.examDate);
+  if (!isSubjectOpen(item)) {
+    document.getElementById('lobbyMsg').innerText =
+      'امتحان (' + item.name + ') مغلق حالياً؛ موعد الامتحان ' + item.examDate + ' ويفتح قبلها بـ 8 أيام (' + openAt + ').';
+    return;
+  }
+  var taken = false;
+  try { taken = (localStorage.getItem(lockKey(studentId, item.id)) !== null); } catch (e) {}
+  if (taken) {
+    document.getElementById('lobbyMsg').innerText = 'تم أداء هذا الامتحان مسبقاً بهذا الكود ولا يُسمح بالإعادة.';
+    return;
+  }
+  activeExamName = item.name;
+  curQ = 0;
+  answers = [];
+  secondsLeft = 1200;
+  showStep('quiz');
+  renderQ();
+  runTimer();
+}
+
 function renderLobbyCards() {
   var wrap = document.getElementById('lobbyCards');
   var html = '';
@@ -246,11 +266,11 @@ function renderLobbyCards() {
     if (openNow) {
       var tag = item.trialOpen ? 'تجريبي مفتوح' : ('يفتح قبل الامتحان بـ 8 أيام (' + openAt + ')');
       var badge = taken ? '<span class="badge-lock">🔒 تم الأداء</span>' : '<span class="badge-open">متاح ◀</span>';
-      html += '<div class="sub-card open" onclick="enterSubjectExam(\'' + item.id + '\', \'' + item.name + '\')">' +
+      html += '<div class="sub-card open" onclick="handleCardClick(' + i + ')">' +
         '<div><b>' + item.name + '</b><br><small style="color:#9ca3af;">الامتحان: ' + item.examDate + ' • ' + tag + '</small></div>' +
         badge + '</div>';
     } else {
-      html += '<div class="sub-card locked" onclick="showLockedSubject(\'' + item.name + '\', \'' + item.examDate + '\', \'' + openAt + '\')">' +
+      html += '<div class="sub-card locked" onclick="handleCardClick(' + i + ')">' +
         '<div><b>' + item.name + '</b><br><small style="color:#9ca3af;">الامتحان: ' + item.examDate + ' • يفتح ' + openAt + '</small></div>' +
         '<span class="badge-lock">🔒 مغلق</span></div>';
     }
@@ -272,27 +292,6 @@ function loginToLobby() {
   showStep('lobby');
 }
 
-function showLockedSubject(name, examDate, openAt) {
-  document.getElementById('lobbyMsg').innerText =
-    'امتحان (' + name + ') مغلق حالياً؛ موعد الامتحان ' + examDate + ' ويفتح قبلها بـ 8 أيام (' + openAt + ').';
-}
-
-function enterSubjectExam(examId, name) {
-  var taken = false;
-  try { taken = (localStorage.getItem(lockKey(studentId, examId)) !== null); } catch (e) {}
-  if (taken) {
-    document.getElementById('lobbyMsg').innerText = 'تم أداء هذا الامتحان مسبقاً بهذا الكود ولا يُسمح بالإعادة.';
-    return;
-  }
-  activeExamName = name;
-  curQ = 0;
-  answers = [];
-  secondsLeft = 1200;
-  showStep('quiz');
-  renderQ();
-  runTimer();
-}
-
 function runTimer() {
   if (timerRef) clearInterval(timerRef);
   updateClock();
@@ -309,7 +308,7 @@ function runTimer() {
 function updateClock() {
   var m = Math.floor(secondsLeft / 60);
   var s = secondsLeft % 60;
-  document.getElementById('qTimer').innerText = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  document.getElementById('qTimer').innerText = two(m) + ':' + two(s);
 }
 
 function renderQ() {
@@ -373,4 +372,12 @@ function submitExam() {
         scoreText: score + ' / ' + questions.length,
         wrongCount: questions.length - score,
         wrongNumbers: wrongNums.length ? wrongNums.join('، ') : 'لا يوجد',
-        wrongDetails: wrongDetails.length ? wrongDetails
+        wrongDetails: wrongDetails.length ? wrongDetails.join(' | ') : 'إجابات كاملة صحيحة'
+      })
+    });
+    document.getElementById('resSheet').innerText = 'تم إرسال النتيجة وتسجيل المحاولة ✓';
+  } catch (e) {
+    document.getElementById('resSheet').innerText = 'تم حفظ درجتك على الجهاز.';
+  }
+}
+</script
