@@ -1,69 +1,71 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAHMOUD SUPER APP</title>
 <style>
-:root{--navy:#102a56;--blue:#2563eb;--pale:#eef4ff;--ink:#17233b;--muted:#6b7890;--white:#fff;--line:#e5ebf5}
-*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(125deg,#102a56,#2563eb);color:#fff;padding:24px 18px 34px;border-radius:0 0 28px 28px}
-.wrap{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:900;font-size:20px;letter-spacing:.4px}.badge{font-size:12px;background:#ffffff24;padding:8px 12px;border-radius:20px}
-h1{font-size:27px;margin:28px 0 8px}.sub{color:#dce8ff;margin:0;font-size:14px;line-height:1.8}
-.search{display:flex;background:#fff;border-radius:14px;padding:6px;margin-top:22px;gap:8px}
-.search input{border:0;outline:0;flex:1;padding:10px;font-size:14px;min-width:0}.search button{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:0 16px;font-weight:bold}
-main{padding:22px 16px 90px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}.section-head h2{font-size:19px;margin:0}.hint{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px 12px;text-align:center;box-shadow:0 4px 15px #102a5608;cursor:pointer;transition:.15s}
-.card:active{transform:scale(.98)}.icon{width:48px;height:48px;border-radius:15px;background:var(--pale);display:grid;place-items:center;font-size:25px;margin:0 auto 10px}
-.card strong{display:block;font-size:14px}.card small{display:block;color:var(--muted);font-size:11px;margin-top:6px;line-height:1.5}
-.panel{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px}
-.panel h3{margin:0 0 8px;font-size:17px}.panel p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
-.quick{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.pill{background:#f0f4fb;border:1px solid var(--line);padding:9px 12px;border-radius:20px;font-size:12px}
-.notice{margin-top:16px;background:#fff8e8;border:1px solid #ffe6ac;color:#76520c;padding:12px 14px;border-radius:13px;font-size:12px;line-height:1.8}
-footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:34px;padding:12px 8px;color:var(--muted);font-size:11px}
-footer span{text-align:center}footer b{display:block;font-size:19px;color:var(--blue);margin-bottom:3px}
-#toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:#102a56;color:#fff;padding:12px 17px;border-radius:12px;display:none;max-width:90%;font-size:13px;box-shadow:0 8px 24px #0002}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}h1{font-size:34px}.card{padding:20px 14px}}
-</style>
-</head>
+:root{--blue:#2563eb;--navy:#102a56;--bg:#f4f6fb;--ink:#17233b;--muted:#718096;--line:#e4eaf3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(130deg,var(--navy),var(--blue));color:white;padding:22px 17px 26px;border-radius:0 0 26px 26px}
+.wrap{max-width:850px;margin:auto}.bar{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;font-size:19px}.tag{font-size:11px;background:#ffffff24;padding:8px 11px;border-radius:18px}
+h1{font-size:25px;margin:28px 0 8px}.sub{color:#dbe8ff;font-size:13px;line-height:1.8;margin:0 0 18px}
+.search{display:flex;background:white;border-radius:14px;padding:5px;gap:6px}.search input{border:0;outline:0;flex:1;min-width:0;padding:11px;font-size:14px}.btn{border:0;background:var(--blue);color:white;padding:10px 17px;border-radius:10px;font-weight:bold;cursor:pointer}
+main{padding:20px 15px 100px}.heading{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}.heading h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 10px;text-align:center;cursor:pointer;box-shadow:0 3px 12px #102a5608;min-height:145px}.card:active{transform:scale(.98)}
+.ico{width:49px;height:49px;margin:0 auto 9px;border-radius:15px;background:#edf3ff;display:grid;place-items:center;font-size:26px}.card b{display:block;font-size:14px}.card small{display:block;color:var(--muted);margin-top:7px;line-height:1.6;font-size:11px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:18px}.panel h3{margin:0 0 8px}.panel p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.soft{border:1px solid var(--line);background:#f4f7fc;padding:10px 13px;border-radius:12px;cursor:pointer;color:var(--ink)}
+.item{background:#fff;border:1px solid var(--line);padding:14px;border-radius:14px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.item small{display:block;color:var(--muted);margin-top:5px}.back{background:#eaf0ff;color:#1e4db5;border:0;padding:9px 13px;border-radius:10px;cursor:pointer;margin-bottom:14px}
+.field{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;margin:7px 0;font:inherit}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.bottom button{border:0;background:none;color:#66748c;font:inherit;font-size:11px;cursor:pointer}.bottom strong{display:block;color:var(--blue);font-size:20px;margin-bottom:4px}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#142b52;color:white;padding:11px 15px;border-radius:12px;display:none;z-index:9;font-size:13px;max-width:90%;text-align:center}
+.notice{font-size:11px;color:#795b18;background:#fff8e8;border:1px solid #ffe6ac;padding:12px;border-radius:12px;line-height:1.8;margin-top:17px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:32px}}
+</style></head>
 <body>
 <header><div class="wrap">
- <div class="top"><div class="brand">MAHMOUD <span style="color:#bcd3ff">SUPER APP</span></div><div class="badge">نسخة تجريبية · مصر 🇪🇬</div></div>
- <h1>كل ما تحتاجه.. في مكان واحد</h1>
- <p class="sub">منصة واحدة للتسوق والتعلّم والخدمات والطعام والفرص.</p>
- <div class="search"><input id="search" placeholder="ابحث عن خدمة أو منتج أو دورة..."><button onclick="doSearch()">بحث</button></div>
+<div class="bar"><div class="brand">MAHMOUD <span style="color:#c8dcff">SUPER APP</span></div><span class="tag">نسخة تفاعلية تجريبية 🇪🇬</span></div>
+<h1>كل ما تحتاجه.. في مكان واحد</h1><p class="sub">تسوّق، تعلّم، اطلب خدمة، واكتشف فرصًا جديدة.</p>
+<div class="search"><input id="q" placeholder="ابحث عن قسم أو خدمة..."><button class="btn" onclick="searchNow()">بحث</button></div>
 </div></header>
-<main class="wrap">
- <div class="section-head"><h2>اكتشف خدمات محمود</h2><span class="hint">اختر القسم للبدء</span></div>
- <div class="grid">
-  <div class="card" onclick="openSection('السوق الإلكتروني')"><div class="icon">🛍️</div><strong>Mahmoud Market</strong><small>تسوّق ومنتجات ومتاجر</small></div>
-  <div class="card" onclick="openSection('التعليم')"><div class="icon">📚</div><strong>Mahmoud Edu</strong><small>دروس ومراجعات وتدريبات</small></div>
-  <div class="card" onclick="openSection('الخدمات والصيانة')"><div class="icon">🛠️</div><strong>Mahmoud Services</strong><small>خدمات منزلية وصيانة</small></div>
-  <div class="card" onclick="openSection('الطعام والمطاعم')"><div class="icon">🍽️</div><strong>Mahmoud Food</strong><small>مطاعم وقوائم وطلبات</small></div>
-  <div class="card" onclick="openSection('الوظائف والتدريب')"><div class="icon">💼</div><strong>Mahmoud Jobs</strong><small>فرص تدريب ووظائف</small></div>
-  <div class="card" onclick="openSection('المحادثات')"><div class="icon">💬</div><strong>Mahmoud Chat</strong><small>تواصل ورسائل</small></div>
-  <div class="card" onclick="openSection('المساعد الذكي')"><div class="icon">🤖</div><strong>Mahmoud AI</strong><small>مساعد للإجابة والتنظيم</small></div>
-  <div class="card" onclick="openSection('حسابي')"><div class="icon">👤</div><strong>حسابي</strong><small>الملف الشخصي والإعدادات</small></div>
- </div>
- <section class="panel"><h3 id="panelTitle">أهلاً بك في MAHMOUD SUPER APP</h3><p id="panelText">هذه واجهة أولية توضح شكل التطبيق وأقسامه. اختر أي قسم من الأعلى لتجربة التنقل بين الصفحات.</p><div class="quick"><span class="pill">واجهة عربية</span><span class="pill">تصميم متوافق مع الهاتف</span><span class="pill">قابل للتطوير</span></div></section>
- <div class="notice"><b>تنبيه:</b> هذه نسخة تصميم تجريبية وليست متجرًا أو خدمة عاملة بعد. تسجيل الدخول، الدفع، المحادثات، الطلبات وربط مقدمي الخدمات تحتاج إلى تطوير وبرمجة خلفية وتأمين واختبارات قبل الإطلاق.</div>
-</main>
-<footer><span><b>⌂</b>الرئيسية</span><span><b>▦</b>الأقسام</span><span><b>♡</b>المفضلة</span><span><b>♙</b>حسابي</span></footer>
-<div id="toast"></div>
+<main class="wrap" id="view"></main>
+<nav class="bottom">
+<button onclick="home()"><strong>⌂</strong>الرئيسية</button>
+<button onclick="showFavorites()"><strong>♡</strong>المفضلة</button>
+<button onclick="showCategories()"><strong>▦</strong>الأقسام</button>
+<button onclick="profile()"><strong>♙</strong>حسابي</button>
+</nav><div class="toast" id="toast"></div>
 <script>
-function openSection(name){
- document.getElementById('panelTitle').textContent='قسم '+name;
- document.getElementById('panelText').textContent='أنت الآن تستعرض نموذج قسم '+name+'. في النسخة الكاملة ستظهر هنا الخدمات والمحتويات المناسبة، مع البحث والتصفية والطلبات حسب نوع القسم.';
- document.getElementById('toast').textContent='تم فتح قسم '+name;
- document.getElementById('toast').style.display='block';
- setTimeout(()=>document.getElementById('toast').style.display='none',1800);
-}
-function doSearch(){
- const q=document.getElementById('search').value.trim();
- document.getElementById('panelTitle').textContent=q?'نتائج البحث عن: '+q:'البحث في محمود';
- document.getElementById('panelText').textContent=q?'هذه نسخة تجريبية؛ البحث الفعلي سيعمل بعد إضافة قاعدة بيانات وربط المنتجات والخدمات.':'اكتب كلمة للبحث عن منتج أو خدمة أو دورة.';
-}
-</script>
-</body></html>
+const sections=[
+['market','🛍️','Mahmoud Market','تسوّق ومنتجات ومتاجر','تصفح المنتجات وأضف ما يعجبك إلى المفضلة أو السلة.'],
+['edu','📚','Mahmoud Edu','دروس ومراجعات وتدريبات','اكتشف الدورات والمواد التعليمية ونماذج التدريب.'],
+['services','🛠️','Mahmoud Services','خدمات منزلية وصيانة','ابحث عن خدمات الصيانة والمنزل ومقدمي الخدمات.'],
+['food','🍽️','Mahmoud Food','مطاعم وقوائم وطلبات','استكشف المطاعم والقوائم. الطلبات الفعلية تحتاج ربطًا بالمطاعم.'],
+['jobs','💼','Mahmoud Jobs','فرص تدريب ووظائف','تصفح فرص التدريب والعمل ومعلومات التقديم.'],
+['chat','💬','Mahmoud Chat','تواصل ورسائل','واجهة محادثات تجريبية. المراسلة الحقيقية تحتاج خادمًا وحسابات.'],
+['ai','🤖','Mahmoud AI','مساعد للإجابة والتنظيم','اكتب سؤالك في النموذج التجريبي. ربط الذكاء الاصطناعي يحتاج خدمة خلفية.']
+];
+let favorites=[],cart=[],current='home';
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2200)}
+function home(){current='home';let v=document.getElementById('view');v.innerHTML=`<div class="heading"><h2>اكتشف خدمات محمود</h2><span class="muted">اضغط على أي قسم لفتحه</span></div><div class="grid">${sections.map(s=>`<div class="card" onclick="openSection('${s[0]}')"><div class="ico">${s[1]}</div><b>${s[2]}</b><small>${s[3]}</small></div>`).join('')}<div class="card" onclick="profile()"><div class="ico">👤</div><b>حسابي</b><small>الملف الشخصي والإعدادات</small></div></div><div class="panel"><h3>أهلاً بك في MAHMOUD SUPER APP</h3><p>جرّب الأقسام، البحث، المفضلة، وسلة المشتريات. هذا نموذج تفاعلي لعرض تجربة الاستخدام.</p><div class="actions"><button class="soft" onclick="showCategories()">عرض كل الأقسام</button><button class="soft" onclick="showCart()">سلة المشتريات (${cart.length})</button></div></div><div class="notice">تنبيه: هذا نموذج واجهات تفاعلي فقط. لا توجد معاملات مالية أو طلبات حقيقية أو حسابات مستخدمين متصلة بعد.</div>`}
+function showCategories(){home();document.querySelector('.heading').scrollIntoView({behavior:'smooth'})}
+function openSection(id){current=id;let s=sections.find(x=>x[0]===id);let v=document.getElementById('view');let extra='';
+if(id==='market'){extra=`<div class="item"><div>🎧 سماعة لاسلكية<small>منتج تجريبي</small></div><button class="soft" onclick="addCart('سماعة لاسلكية')">أضف للسلة</button></div><div class="item"><div>📒 دفتر ملاحظات<small>منتج تجريبي</small></div><button class="soft" onclick="addCart('دفتر ملاحظات')">أضف للسلة</button></div>`}
+else if(id==='edu'){extra=`<div class="item"><div>📘 مهارات اللغة العربية<small>دورة تجريبية</small></div><button class="soft" onclick="toast('تم اختيار الدورة التجريبية')">عرض الدورة</button></div><div class="item"><div>🧮 أساسيات الرياضيات<small>تدريب تجريبي</small></div><button class="soft" onclick="toast('تم اختيار التدريب التجريبي')">ابدأ</button></div>`}
+else if(id==='services'){extra=`<div class="item"><div>🔌 كهربائي<small>خدمة تجريبية</small></div><button class="soft" onclick="toast('ميزة الحجز ستضاف لاحقًا')">اطلب الخدمة</button></div><div class="item"><div>🪚 نجار<small>خدمة تجريبية</small></div><button class="soft" onclick="toast('ميزة الحجز ستضاف لاحقًا')">اطلب الخدمة</button></div>`}
+else if(id==='food'){extra=`<div class="item"><div>🍕 مطعم بيتزا<small>قائمة تجريبية</small></div><button class="soft" onclick="toast('قائمة المطعم التجريبية')">عرض القائمة</button></div>`}
+else if(id==='jobs'){extra=`<div class="item"><div>💻 تدريب أساسيات الحاسوب<small>فرصة تجريبية</small></div><button class="soft" onclick="toast('التقديم غير متاح في النسخة التجريبية')">التفاصيل</button></div>`}
+else if(id==='chat'){extra=`<input class="field" id="msg" placeholder="اكتب رسالة تجريبية"><button class="btn" onclick="sendMsg()">إرسال</button><p id="reply" style="margin-top:12px"></p>`}
+else if(id==='ai'){extra=`<input class="field" id="ask" placeholder="اكتب سؤالك هنا"><button class="btn" onclick="askDemo()">إرسال السؤال</button><p id="answer" style="margin-top:12px"></p>`}
+v.innerHTML=`<button class="back" onclick="home()">→ رجوع للرئيسية</button><div class="panel"><div class="ico">${s[1]}</div><h3>${s[2]}</h3><p>${s[4]}</p><div class="actions"><button class="soft" onclick="toggleFav('${id}')">${favorites.includes(id)?'♥ إزالة من المفضلة':'♡ أضف للمفضلة'}</button>${id==='market'?'<button class="soft" onclick="showCart()">🛒 سلة المشتريات</button>':''}</div></div><div class="panel"><h3>استكشف القسم</h3>${extra}</div><div class="notice">محتوى توضيحي للتجربة فقط، وليس خدمة تجارية فعلية.</div>`}
+function toggleFav(id){favorites.includes(id)?favorites=favorites.filter(x=>x!==id):favorites.push(id);toast(favorites.includes(id)?'أُضيف إلى المفضلة':'أُزيل من المفضلة');openSection(id)}
+function showFavorites(){current='fav';let arr=sections.filter(s=>favorites.includes(s[0]));document.getElementById('view').innerHTML=`<button class="back" onclick="home()">→ رجوع</button><h2>♡ المفضلة</h2>${arr.length?arr.map(s=>`<div class="item" onclick="openSection('${s[0]}')"><b>${s[1]} ${s[2]}</b><span>فتح القسم ←</span></div>`).join(''):'<div class="panel"><p>لم تضف أي قسم إلى المفضلة بعد. افتح أي قسم واضغط «أضف للمفضلة».</p></div>'}`}
+function addCart(n){cart.push(n);toast('تمت إضافة '+n+' إلى السلة')}
+function showCart(){document.getElementById('view').innerHTML=`<button class="back" onclick="openSection('market')">→ رجوع للمتجر</button><h2>🛒 سلة المشتريات</h2>${cart.length?cart.map((n,i)=>`<div class="item"><b>${n}</b><button class="soft" onclick="removeCart(${i})">حذف</button></div>`).join('')+'<button class="btn" onclick="toast(\\'إتمام الشراء غير متاح في النموذج\\')">متابعة الشراء</button>':'<div class="panel"><p>السلة فارغة. افتح المتجر وأضف منتجًا لتجربة السلة.</p></div>'}`}
+function removeCart(i){cart.splice(i,1);showCart()}
+function profile(){document.getElementById('view').innerHTML=`<button class="back" onclick="home()">→ رجوع</button><div class="panel"><div class="ico">👤</div><h3>حسابي</h3><p>أنشئ ملفك التجريبي لتجربة شكل صفحة الحساب.</p><input class="field" placeholder="الاسم"><input class="field" placeholder="البريد الإلكتروني"><button class="btn" onclick="toast('حفظ الحساب غير متصل في النموذج')">حفظ البيانات</button></div>`}
+function searchNow(){let q=document.getElementById('q').value.trim();if(!q){toast('اكتب كلمة للبحث أولًا');return}let found=sections.filter(s=>(s[2]+' '+s[3]+' '+s[4]).toLowerCase().includes(q.toLowerCase()));document.getElementById('view').innerHTML=`<button class="back" onclick="home()">→ رجوع</button><h2>نتائج البحث: ${q}</h2>${found.length?found.map(s=>`<div class="item" onclick="openSection('${s[0]}')"><b>${s[1]} ${s[2]}</b><span>فتح ←</span></div>`).join(''):'<div class="panel"><p>لا توجد نتائج في الأقسام التجريبية.</p></div>'}`}
+function sendMsg(){let m=document.getElementById('msg').value.trim();if(m)document.getElementById('reply').textContent='رسالتك التجريبية: '+m+' (لم يتم إرسالها إلى مستخدم آخر).';else toast('اكتب رسالة أولًا')}
+function askDemo(){let q=document.getElementById('ask').value.trim();document.getElementById('answer').textContent=q?'هذا نموذج واجهة فقط. عند ربط خدمة ذكاء اصطناعي سيظهر الرد هنا.':'اكتب سؤالًا أولًا'}
+home();
+</script></body></html>
