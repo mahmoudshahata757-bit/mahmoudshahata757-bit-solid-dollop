@@ -7,155 +7,127 @@
 body{background:#021A4D;color:#fff}
 a{text-decoration:none;color:inherit}
 .wrap{max-width:480px;margin:0 auto;padding:14px 14px 0}
-/* التنقل من غير جافا - روابط بس */
-.page{display:none}
-#home{display:block}
+.page{display:none}#home{display:block}
 body:has(#menu:target) #home,body:has(#ai:target) #home,body:has(#exams:target) #home,body:has(#lectures:target) #home,body:has(#schedule:target) #home,body:has(#notes:target) #home,body:has(#calc:target) #home,body:has(#quiz:target) #home,body:has(#search:target) #home,body:has(#settings:target) #home,body:has(#profile:target) #home,body:has(#games:target) #home,body:has(#assistant:target) #home,body:has(#fav:target) #home,body:has(#camera:target) #home{display:none}
 body:has(#menu:target) #menu,body:has(#ai:target) #ai,body:has(#exams:target) #exams,body:has(#lectures:target) #lectures,body:has(#schedule:target) #schedule,body:has(#notes:target) #notes,body:has(#calc:target) #calc,body:has(#quiz:target) #quiz,body:has(#search:target) #search,body:has(#settings:target) #settings,body:has(#profile:target) #profile,body:has(#games:target) #games,body:has(#assistant:target) #assistant,body:has(#fav:target) #fav,body:has(#camera:target) #camera{display:block}
-/* فوق - زي صورتك بالظبط */
 .top{display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:8px 2px 18px}
-.top-txt{font-size:20px;font-weight:900;color:#fff}
-.top-txt span{color:#FFD700}
-.m{width:48px;height:48px;background:#FFC400;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;flex-shrink:0}
-/* القايمة على اليمين - الرئيسية الصفرا على الشمال */
+.top-txt{font-size:20px;font-weight:900}.top-txt span{color:#FFD700}
+.m{width:48px;height:48px;background:#FFC400;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;flex-shrink:0}
 .tabs{display:flex;gap:10px;justify-content:flex-end;margin-bottom:22px}
 .tabs a{padding:14px 20px;border-radius:30px;font-weight:900;font-size:16px;display:flex;align-items:center;gap:8px}
-.t-menu{background:rgba(255,255,255,.08);color:#fff}
-.t-home{background:#FFC400;color:#fff}
+.t-menu{background:rgba(255,255,255,.08)}
+.t-home{background:#FFC400}
 .big-title{font-size:34px;line-height:1.4;font-weight:900;color:#FFD700;text-align:right}
 .sub{color:#E0E0FF;font-size:14px;line-height:1.9;text-align:right;margin:10px 0 22px}
-/* الكارت البنفسجي زي صورتك */
-.hero{background:linear-gradient(135deg,#7A1CFF 0%,#5A1CFF 45%,#1E3A8A 100%);border-radius:32px;padding:28px 18px 20px;position:relative;overflow:visible}
+.hero{background:linear-gradient(135deg,#7A1CFF,#5A1CFF 45%,#1E3A8A);border-radius:32px;padding:28px 18px 20px;position:relative}
 .hero h2{font-size:32px;line-height:1.4;color:#FFD700;text-align:right}
 .hero p{font-size:14px;line-height:2;color:#EDE9FF;text-align:right;margin-top:12px}
 .two{display:flex;gap:12px;margin-top:22px}
 .two a{flex:1;border-radius:18px;padding:18px 8px;font-weight:900;font-size:16px;line-height:1.5;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
-.gold-btn{background:linear-gradient(180deg,#FFD700,#B8860B);color:#fff;box-shadow:0 10px 25px rgba(255,200,0,.35)}
-.purple-btn{background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.25)}
-/* القلب والبرق - مش بيغطوا الزراير */
-.float-heart{position:absolute;left:-10px;bottom:92px;width:58px;height:58px;background:#FFC400;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;pointer-events:none;box-shadow:0 0 20px #FFC400;z-index:2}
-.float-bolt{position:absolute;left:-10px;bottom:22px;width:58px;height:58px;background:#00D4FF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;pointer-events:none;box-shadow:0 0 20px #00D4FF;z-index:2}
-/* الشريط اللي تحت - زي صورتك */
+.gold-btn{background:linear-gradient(180deg,#FFD700,#B8860B);box-shadow:0 10px 25px rgba(255,200,0,.35)}
+.purple-btn{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.25)}
+.fh{position:absolute;left:-10px;bottom:92px;width:58px;height:58px;background:#FFC400;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;pointer-events:none;z-index:2}
+.fb{position:absolute;left:-10px;bottom:22px;width:58px;height:58px;background:#00D4FF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;pointer-events:none;z-index:2}
 .bottom{position:sticky;bottom:0;background:#001A4D;border-top:1px solid rgba(255,255,255,.12);margin-top:18px}
 .bottom-in{max-width:480px;margin:0 auto;display:flex;justify-content:space-around;padding:10px 6px 12px}
-.bottom-in a{text-align:center;font-size:12px;font-weight:bold;color:#9CA3AF;display:block;line-height:1.6}
-.bottom-in a b{font-size:20px;display:block}
-.bottom-in a.active{color:#FFD700}
-.page-head{background:rgba(255,255,255,.08);border:2px solid #FFD700;border-radius:22px;padding:18px;margin-bottom:14px}
-.page-head h1{font-size:24px}.page-head h1 b{color:#FFD700}.page-head p{color:#D0D0FF;line-height:1.9;font-size:13px;margin-top:6px}
+.bottom-in a{text-align:center;font-size:12px;font-weight:bold;color:#9CA3AF;line-height:1.6}
+.bottom-in a b{font-size:20px;display:block}.bottom-in a.on{color:#FFD700}
+.head{background:rgba(255,255,255,.08);border:2px solid #FFD700;border-radius:22px;padding:18px;margin-bottom:14px}
+.head h1{font-size:24px}.head h1 b{color:#FFD700}.head p{color:#D0D0FF;line-height:1.9;font-size:13px;margin-top:6px}
 .back{background:#FFD700;color:#000;padding:14px;border-radius:14px;font-weight:900;width:100%;margin-top:14px;display:block;text-align:center}
 .mini{background:#fff;color:#111;border-radius:18px;padding:17px;margin:12px 0}.mini p{color:#555;line-height:1.9;font-size:13px;margin-top:6px}
 .mini a{background:#0A6CFF;color:#fff;padding:13px;border-radius:13px;font-weight:bold;margin-top:10px;width:100%;display:block;text-align:center}
 .inp{width:100%;background:#000020;border:1px solid #fff;border-radius:13px;padding:14px;color:#fff;margin-bottom:8px;outline:0;font-size:15px}
-.exam-card{background:#fff;color:#111;border-radius:19px;padding:16px;margin:12px 0;border-top:5px solid #FFD700;text-align:right;width:100%;display:block}
+.card{background:#fff;color:#111;border-radius:19px;padding:16px;margin:12px 0;border-top:5px solid #FFD700;text-align:right;width:100%;display:block}
 .meta{display:inline-block;font-size:11px;font-weight:bold;background:#F1F5F9;color:#334155;padding:6px 10px;border-radius:20px;margin:8px 4px 8px 0}
-.btn-exam{background:#0A6CFF;color:#fff;padding:14px;border-radius:14px;font-weight:bold;text-align:center;display:block;margin-top:8px}
-.btn-locked{background:#F1F5F9;color:#888;padding:14px;border-radius:14px;font-weight:bold;text-align:center;border:1px dashed #999;margin-top:8px}
-details.lec{background:#000020;border:1px solid #FFD700;border-radius:17px;margin:11px 0}
-details.lec summary{padding:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none}
-details.lec summary::-webkit-details-marker{display:none}
-.lec-body{padding:0 16px 16px;line-height:1.9;color:#E0E0FF}.lec-body h4{color:#FFD700;margin:12px 0 4px}
-.lec-body .box{background:#000080;border-radius:13px;padding:12px;margin-top:11px}
-details.ai{background:#fff;color:#111;border-radius:16px;margin:10px 0}
-details.ai summary{padding:14px;cursor:pointer;list-style:none;font-weight:900;font-size:14px}
-details.ai p{padding:0 14px 14px;color:#444;line-height:1.9}
+.go{background:#0A6CFF;color:#fff;padding:14px;border-radius:14px;font-weight:bold;text-align:center;display:block;margin-top:8px}
+.lock{background:#F1F5F9;color:#888;padding:14px;border-radius:14px;font-weight:bold;text-align:center;border:1px dashed #999;margin-top:8px}
+details.l{background:#000020;border:1px solid #FFD700;border-radius:17px;margin:11px 0}
+details.l summary{padding:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none}
+details.l summary::-webkit-details-marker{display:none}
+.lb{padding:0 16px 16px;line-height:1.9;color:#E0E0FF}.lb h4{color:#FFD700;margin:12px 0 4px}.lb .box{background:#000080;border-radius:13px;padding:12px;margin-top:11px}
+details.a{background:#fff;color:#111;border-radius:16px;margin:10px 0}
+details.a summary{padding:14px;cursor:pointer;list-style:none;font-weight:900;font-size:14px}
+details.a p{padding:0 14px 14px;color:#444;line-height:1.9}
 .menu a{background:#fff;color:#000080;border-radius:14px;padding:15px;margin-bottom:9px;font-weight:bold;font-size:14px;width:100%;text-align:right;display:block}
-.search-item{background:#F1F5F9;border-radius:12px;padding:13px;margin-top:9px;font-weight:bold;color:#000080;width:100%;text-align:right;display:block}
+.s-item{background:#F1F5F9;border-radius:12px;padding:13px;margin-top:9px;font-weight:bold;color:#000080;width:100%;text-align:right;display:block}
 .table{width:100%;border-collapse:collapse;background:#fff;color:#111;border-radius:14px;overflow:hidden}
-.table td,.table th{padding:12px 8px;text-align:right;font-size:13px;border-bottom:1px solid #eee}
-.table th{background:#000080;color:#fff}
+.table td,.table th{padding:12px 8px;text-align:right;font-size:13px;border-bottom:1px solid #eee}.table th{background:#000080;color:#fff}
 .ver{text-align:center;color:#FFD700;font-size:12px;margin-top:14px;font-weight:bold}
-.qbox{background:#000020;border:1px solid #FFD700;border-radius:19px;padding:16px;margin:12px 0}
-.q h3{line-height:1.8;margin-bottom:10px}
+.qbox{background:#000020;border:1px solid #FFD700;border-radius:19px;padding:16px;margin:12px 0}.q h3{line-height:1.8;margin-bottom:10px}
 .opt{display:block;background:#000080;color:#fff;border:1px solid #fff;padding:14px;border-radius:13px;margin:8px 0;font-size:14px;text-align:right}
-</style>
-</head>
-<body>
-<div class="wrap">
+</style></head><body><div class="wrap">
 
 <div id="home" class="page">
 <div class="top"><div class="m">م</div><div class="top-txt"><span>♛</span> تطبيق محمود</div></div>
 <div class="tabs"><a class="t-menu" href="#menu">☰ القايمة</a><a class="t-home" href="#home">الرئيسية ⌂</a></div>
 <h1 class="big-title">انت جوه قسم: الرئيسية<br>بس</h1>
 <p class="sub">صفحة واحدة بس اللي ظاهرة دلوقتي. باقي الأقسام مخفية لحد ما تختارها.</p>
-<div class="hero"><div class="float-heart">♥</div><div class="float-bolt">⚡</div>
+<div class="hero"><div class="fh">♥</div><div class="fb">⚡</div>
 <h2>كل ما تحتاجه..<br>في مكان واحد</h2>
 <p>اتعلم، امتحن، وذاكر محاضراتك — كل قسم صفحة لوحدها، وكل زرار بيفتح قسمه بس.</p>
-<div class="two"><a class="gold-btn" href="#exams">منصة<br>الامتحانات 🎓</a><a class="purple-btn" href="#lectures">المحاضرات 📖</a></div>
-</div>
-<div class="ver">النسخة 35 - نفس شكل صورتك</div>
-</div>
+<div class="two"><a class="gold-btn" href="#exams">منصة<br>الامتحانات 🎓</a><a class="purple-btn" href="#lectures">المحاضرات 📖</a></div></div>
+<div class="ver">النسخة 36 - كامل - نفس شكل صورتك</div></div>
 
-<div id="menu" class="page"><div class="page-head"><h1><b>القايمة</b></h1><p>انت جوه القايمة بس</p></div><div class="menu">
-<a href="#home">الرئيسية</a><a href="#ai">ذكاء اصطناعي</a><a href="#exams">منصة الامتحانات</a><a href="#lectures">المحاضرات - 5 مواد</a><a href="#schedule">جدول الامتحانات</a><a href="#notes">ملاحظاتي</a><a href="#calc">آلة حاسبة</a><a href="#quiz">الامتحان التجريبي</a><a href="#search">البحث - عدسة</a><a href="#settings">الإعدادات</a><a href="#profile">حسابي</a><a href="#games">ألعاب تعليمية</a><a href="#assistant">مساعد المذاكرة</a><a href="#fav">المفضلة</a><a href="#camera">الكاميرا</a></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="menu" class="page"><div class="head"><h1><b>القايمة</b></h1><p>انت جوه القايمة بس</p></div><div class="menu"><a href="#home">الرئيسية</a><a href="#ai">ذكاء اصطناعي</a><a href="#exams">منصة الامتحانات</a><a href="#lectures">المحاضرات - 5 مواد</a><a href="#schedule">جدول الامتحانات</a><a href="#notes">ملاحظاتي</a><a href="#calc">آلة حاسبة</a><a href="#quiz">الامتحان التجريبي</a><a href="#search">البحث - عدسة</a><a href="#settings">الإعدادات</a><a href="#profile">حسابي</a><a href="#games">ألعاب تعليمية</a><a href="#assistant">مساعد المذاكرة</a><a href="#fav">المفضلة</a><a href="#camera">الكاميرا</a></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="search" class="page"><div class="page-head"><h1><b>البحث - عدسة</b></h1><p>انت جوه البحث بس</p></div><div style="background:#fff;border-radius:16px;padding:14px">
-<a class="search-item" href="#lectures">محاضرات التسويق</a><a class="search-item" href="#quiz">الامتحان التجريبي - تسويق</a><a class="search-item" href="#ai">ذكاء اصطناعي</a><a class="search-item" href="#lectures">محاضرات اللوجستيات</a><a class="search-item" href="#lectures">محاضرات الاقتصاد الجزئي</a><a class="search-item" href="#lectures">محاضرات تحليلات الأعمال</a><a class="search-item" href="#lectures">محاضرات محاسبة التكاليف</a><a class="search-item" href="#exams">منصة الامتحانات</a></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="search" class="page"><div class="head"><h1><b>البحث - عدسة</b></h1><p>انت جوه البحث بس</p></div><div style="background:#fff;border-radius:16px;padding:14px"><a class="s-item" href="#lectures">محاضرات التسويق</a><a class="s-item" href="#quiz">الامتحان التجريبي - تسويق</a><a class="s-item" href="#ai">ذكاء اصطناعي</a><a class="s-item" href="#lectures">محاضرات اللوجستيات</a><a class="s-item" href="#lectures">محاضرات الاقتصاد الجزئي</a><a class="s-item" href="#lectures">محاضرات تحليلات الأعمال</a><a class="s-item" href="#lectures">محاضرات محاسبة التكاليف</a><a class="s-item" href="#exams">منصة الامتحانات</a></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="ai" class="page"><div class="page-head"><h1><b>قسم الذكاء الاصطناعي</b></h1><p>انت جوه الذكاء الاصطناعي بس</p></div>
-<details class="ai"><summary>يعني إيه المزيج التسويقي؟</summary><p>المنتج، السعر، المكان، الترويج.</p></details>
-<details class="ai"><summary>يعني إيه تجزئة واستهداف وتمركز؟</summary><p>تجزئة: قسم السوق. استهداف: اختار الشريحة. تمركز: اثبت في دماغ العميل.</p></details>
-<details class="ai"><summary>يعني إيه نقطة التعادل؟</summary><p>تكاليف ثابتة ÷ هامش المساهمة. مثال: 10000 ÷ 20 = 500 وحدة.</p></details>
-<details class="ai"><summary>يعني إيه نقطة إعادة الطلب؟</summary><p>الاستهلاك اليومي × مدة التوريد. مثال: 10 × 3 = 30 قطعة.</p></details>
-<details class="ai"><summary>اشرحلي الطلب والعرض؟</summary><p>لو السعر زاد، الناس هتشتري أقل، ده الطلب. لو السعر زاد، الشركات هتنتج أكتر، ده العرض.</p></details>
+<div id="ai" class="page"><div class="head"><h1><b>قسم الذكاء الاصطناعي</b></h1><p>انت جوه الذكاء الاصطناعي بس</p></div>
+<details class="a"><summary>يعني إيه المزيج التسويقي؟</summary><p>المنتج، السعر، المكان، الترويج.</p></details>
+<details class="a"><summary>يعني إيه تجزئة واستهداف وتمركز؟</summary><p>تجزئة: قسم السوق. استهداف: اختار الشريحة. تمركز: اثبت في دماغ العميل.</p></details>
+<details class="a"><summary>يعني إيه نقطة التعادل؟</summary><p>تكاليف ثابتة ÷ هامش المساهمة. مثال: 10000 ÷ 20 = 500 وحدة.</p></details>
+<details class="a"><summary>يعني إيه نقطة إعادة الطلب؟</summary><p>الاستهلاك اليومي × مدة التوريد. مثال: 10 × 3 = 30 قطعة.</p></details>
+<details class="a"><summary>اشرحلي الطلب والعرض؟</summary><p>لو السعر زاد، الناس هتشتري أقل، ده الطلب. لو السعر زاد، الشركات هتنتج أكتر، ده العرض.</p></details>
 <a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="exams" class="page"><div class="page-head"><h1><b>قسم منصة الامتحانات</b></h1><p>انت جوه الامتحانات بس</p></div>
+<div id="exams" class="page"><div class="head"><h1><b>قسم منصة الامتحانات</b></h1><p>انت جوه الامتحانات بس</p></div>
 <div style="background:#000080;padding:22px 14px;text-align:center;border-radius:18px;border:1px solid #FFD700"><h2 style="line-height:1.7;font-size:17px">المعهد العالي للعلوم الادارية بجناكليس<br><b style="color:#FFD700">البحيرة - منصة الاختبارات الالكترونية</b></h2></div>
-<details style="background:#000020;border:1px solid #FFD700;margin:14px 0;border-radius:20px;padding:20px 14px"><summary style="cursor:pointer;font-weight:900;padding:10px;background:#0A6CFF;border-radius:12px;text-align:center;list-style:none">اكتب كودك ورقمك السري ودوس هنا للدخول</summary>
-<div style="margin-top:14px"><label style="display:block;font-size:13px;margin-bottom:6px;font-weight:bold">كود الطالب</label><input class="inp" placeholder="أدخل كود الطالب" autocomplete="off" value="">
-<label style="display:block;font-size:13px;margin-bottom:6px;font-weight:bold">الرقم السري</label><input class="inp" type="password" placeholder="أدخل الرقم السري" autocomplete="off" value="">
-<p style="color:#FFD700;font-size:13px;font-weight:bold">لو الخانات فاضية مش هتدخل - املاهم الأول وبعدين انزل تحت</p></div></details>
-<div class="exam-card"><b>مبادئ التسويق</b><br><small>الثلاثاء - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">مقفول</div></div>
-<a class="exam-card" href="#quiz"><b>مبادئ التسويق (تجريبي)</b><br><small>للتدريب - شغال - دوس هنا</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><span class="btn-exam">ابدأ الامتحان التجريبي</span></a>
-<div class="exam-card"><b>إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">مقفول</div></div>
-<div class="exam-card"><b>مبادئ الاقتصاد الجزئي</b><br><small>الخميس</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">مقفول</div></div>
-<div class="exam-card"><b>تحليلات الأعمال</b><br><small>الثلاثاء</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">مقفول</div></div>
-<div class="exam-card"><b>مبادئ محاسبة التكاليف</b><br><small>الاثنين</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">مقفول</div></div>
+<details style="background:#000020;border:1px solid #FFD700;margin:14px 0;border-radius:20px;padding:20px 14px"><summary style="cursor:pointer;font-weight:900;padding:10px;background:#0A6CFF;border-radius:12px;text-align:center;list-style:none">اكتب كودك ورقمك السري ودوس هنا للدخول</summary><div style="margin-top:14px"><label style="display:block;font-size:13px;margin-bottom:6px;font-weight:bold">كود الطالب</label><input class="inp" placeholder="أدخل كود الطالب" autocomplete="off" value=""><label style="display:block;font-size:13px;margin-bottom:6px;font-weight:bold">الرقم السري</label><input class="inp" type="password" placeholder="أدخل الرقم السري" autocomplete="off" value=""><p style="color:#FFD700;font-size:13px;font-weight:bold">لو الخانات فاضية مش هتدخل - املاهم الأول وبعدين انزل تحت</p></div></details>
+<div class="card"><b>مبادئ التسويق</b><br><small>الثلاثاء - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="lock">مقفول</div></div>
+<a class="card" href="#quiz"><b>مبادئ التسويق (تجريبي)</b><br><small>للتدريب - شغال - دوس هنا</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><span class="go">ابدأ الامتحان التجريبي</span></a>
+<div class="card"><b>إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="lock">مقفول</div></div>
+<div class="card"><b>مبادئ الاقتصاد الجزئي</b><br><small>الخميس</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="lock">مقفول</div></div>
+<div class="card"><b>تحليلات الأعمال</b><br><small>الثلاثاء</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="lock">مقفول</div></div>
+<div class="card"><b>مبادئ محاسبة التكاليف</b><br><small>الاثنين</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="lock">مقفول</div></div>
 <a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="quiz" class="page"><div class="page-head"><h1><b>الامتحان التجريبي</b></h1><p>20 سؤال - 25 دقيقة - للتدريب</p></div>
+<div id="quiz" class="page"><div class="head"><h1><b>الامتحان التجريبي</b></h1><p>20 سؤال - 25 دقيقة - للتدريب - السابق يمين / تأكيد في النص / التالي شمال / إنهاء تحت التأكيد</p></div>
 <div class="qbox"><div class="q"><h3>1- ما هي عناصر المزيج التسويقي؟</h3><label class="opt"><input type="radio" name="q1"> الإنتاج، التخزين، البيع</label><label class="opt"><input type="radio" name="q1"> المنتج، السعر، المكان، الترويج</label><label class="opt"><input type="radio" name="q1"> الجودة، الكمية، التكلفة</label></div>
 <div class="q"><h3>2- أول مرحلة في دورة حياة المنتج؟</h3><label class="opt"><input type="radio" name="q2"> النضج</label><label class="opt"><input type="radio" name="q2"> التقديم</label><label class="opt"><input type="radio" name="q2"> التدهور</label></div>
 <div class="q"><h3>3- نقطة التعادل = ؟</h3><label class="opt"><input type="radio" name="q3"> تكاليف ثابتة ÷ هامش المساهمة</label><label class="opt"><input type="radio" name="q3"> سعر × كمية</label><label class="opt"><input type="radio" name="q3"> تكلفة + ربح</label></div></div>
 <a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="lectures" class="page"><div class="page-head"><h1><b>قسم المحاضرات</b></h1><p>5 مواد - كل مادة لوحدها</p></div>
-<details class="lec" open><summary><div><b>1. مبادئ التسويق</b><br><small>الثلاثاء</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>المزيج التسويقي</h4>المنتج، السعر، المكان، الترويج<h4>تجزئة واستهداف وتمركز</h4>قسم السوق، اختار الشريحة، اثبت في دماغ العميل<h4>دورة حياة المنتج</h4>تقديم، نمو، نضج، تدهور<div class="box">مثال: شركة موبايلات بتقسم السوق شباب ورجال أعمال، وتستهدف الشباب.</div></div></details>
-<details class="lec"><summary><div><b>2. إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>الحقوق السبعة</h4>المنتج الصح، الكمية الصح، المكان الصح، الوقت الصح، الحالة الصح، السعر الصح، العميل الصح<h4>المخزون</h4>مخزون الأمان + نقطة إعادة الطلب<div class="box">مثال: 10 قطع في اليوم × 3 أيام = 30 قطعة نقطة إعادة الطلب.</div></div></details>
-<details class="lec"><summary><div><b>3. مبادئ الاقتصاد الجزئي</b><br><small>الخميس</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>قانون الطلب والعرض</h4>الطلب عكسي مع السعر، العرض طردي مع السعر<h4>التوازن</h4>السعر اللي عنده الطلب = العرض</div></details>
-<details class="lec"><summary><div><b>4. تحليلات الأعمال</b><br><small>الثلاثاء</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>أنواع التحليل</h4>وصفية، تشخيصية، تنبؤية، إرشادية<h4>سلسلة القيمة</h4>بيانات ← معلومات ← معرفة ← قرار</div></details>
-<details class="lec"><summary><div><b>5. مبادئ محاسبة التكاليف</b><br><small>الاثنين</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>نقطة التعادل</h4>تكاليف ثابتة ÷ هامش المساهمة<div class="box">مثال: 10000 ÷ 20 = 500 وحدة.</div></div></details>
+<div id="lectures" class="page"><div class="head"><h1><b>قسم المحاضرات</b></h1><p>5 مواد - كل مادة لوحدها</p></div>
+<details class="l" open><summary><div><b>1. مبادئ التسويق</b><br><small>الثلاثاء</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lb"><h4>المزيج التسويقي</h4>المنتج، السعر، المكان، الترويج<h4>تجزئة واستهداف وتمركز</h4>قسم السوق، اختار الشريحة، اثبت في دماغ العميل<h4>دورة حياة المنتج</h4>تقديم، نمو، نضج، تدهور<div class="box">مثال: شركة موبايلات بتقسم السوق شباب ورجال أعمال، وتستهدف الشباب.</div></div></details>
+<details class="l"><summary><div><b>2. إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lb"><h4>الحقوق السبعة</h4>المنتج الصح، الكمية الصح، المكان الصح، الوقت الصح، الحالة الصح، السعر الصح، العميل الصح<h4>المخزون</h4>مخزون الأمان + نقطة إعادة الطلب<div class="box">مثال: 10 قطع في اليوم × 3 أيام = 30 قطعة نقطة إعادة الطلب.</div></div></details>
+<details class="l"><summary><div><b>3. مبادئ الاقتصاد الجزئي</b><br><small>الخميس</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lb"><h4>قانون الطلب والعرض</h4>الطلب عكسي مع السعر، العرض طردي مع السعر<h4>التوازن</h4>السعر اللي عنده الطلب = العرض</div></details>
+<details class="l"><summary><div><b>4. تحليلات الأعمال</b><br><small>الثلاثاء</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lb"><h4>أنواع التحليل</h4>وصفية، تشخيصية، تنبؤية، إرشادية<h4>سلسلة القيمة</h4>بيانات ← معلومات ← معرفة ← قرار</div></details>
+<details class="l"><summary><div><b>5. مبادئ محاسبة التكاليف</b><br><small>الاثنين</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lb"><h4>نقطة التعادل</h4>تكاليف ثابتة ÷ هامش المساهمة<div class="box">مثال: 10000 ÷ 20 = 500 وحدة.</div></div></details>
 <a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="schedule" class="page"><div class="page-head"><h1><b>قسم جدول الامتحانات</b></h1><p>5 امتحانات - القفل قبل الامتحان بـ 8 ساعات</p></div>
+<div id="schedule" class="page"><div class="head"><h1><b>قسم جدول الامتحانات</b></h1><p>5 امتحانات - القفل قبل الامتحان بـ 8 ساعات</p></div>
 <table class="table"><tr><th>المادة</th><th>اليوم</th><th>الحالة</th></tr><tr><td>مبادئ التسويق</td><td>الثلاثاء 22-12</td><td>مقفول</td></tr><tr><td>اللوجستيات</td><td>الأحد 27-12</td><td>مقفول</td></tr><tr><td>الاقتصاد الجزئي</td><td>الخميس 31-12</td><td>مقفول</td></tr><tr><td>تحليلات الأعمال</td><td>الثلاثاء 05-01</td><td>مقفول</td></tr><tr><td>محاسبة التكاليف</td><td>الاثنين 11-01</td><td>مقفول</td></tr></table>
 <div class="mini"><b>قاعدة القفل</b><p>أي مادة بتقفل قبل امتحانها بثماني ساعات. التجريبي بس اللي شغال.</p><a href="#quiz">روح للتجريبي</a></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="notes" class="page"><div class="page-head"><h1><b>قسم ملاحظاتي</b></h1><p>اكتب اللي مش عايز تنساه</p></div><input class="inp" placeholder="مثال: راجع المزيج التسويقي قبل النوم..."><div class="mini"><b>ملاحظات جاهزة</b><p>التسويق = 4 عناصر<br>اللوجستيات = 7 حقوق<br>الاقتصاد = الطلب عكسي، العرض طردي<br>التكاليف = نقطة التعادل</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="notes" class="page"><div class="head"><h1><b>قسم ملاحظاتي</b></h1><p>اكتب اللي مش عايز تنساه</p></div><input class="inp" placeholder="مثال: راجع المزيج التسويقي قبل النوم..."><div class="mini"><b>ملاحظات جاهزة</b><p>التسويق = 4 عناصر<br>اللوجستيات = 7 حقوق<br>الاقتصاد = الطلب عكسي، العرض طردي<br>التكاليف = نقطة التعادل</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="calc" class="page"><div class="page-head"><h1><b>قسم الآلة الحاسبة</b></h1><p>لحساب نقطة التعادل والتكاليف</p></div><div class="mini"><b>حاسبة نقطة التعادل</b><p>القانون: ثابتة ÷ (سعر البيع - متغيرة) = نقطة التعادل<br>مثال: 10000 ÷ (50 - 30) = 500 وحدة</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="calc" class="page"><div class="head"><h1><b>قسم الآلة الحاسبة</b></h1><p>لحساب نقطة التعادل والتكاليف</p></div><div class="mini"><b>حاسبة نقطة التعادل</b><p>القانون: ثابتة ÷ (سعر البيع - متغيرة) = نقطة التعادل<br>مثال: 10000 ÷ (50 - 30) = 500 وحدة</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="assistant" class="page"><div class="page-head"><h1><b>قسم مساعد المذاكرة</b></h1><p>خطة قبل الامتحان بـ 8 ساعات</p></div><div class="mini"><b>قبل الامتحان بثماني ساعات</b><p>1- راجع ملخص المادة بس<br>2- حل التجريبي مرة واحدة<br>3- نام كويس، واصحى بدري<br>4- جهز كودك ورقمك السري</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="assistant" class="page"><div class="head"><h1><b>قسم مساعد المذاكرة</b></h1><p>خطة قبل الامتحان بـ 8 ساعات</p></div><div class="mini"><b>قبل الامتحان بثماني ساعات</b><p>1- راجع ملخص المادة بس<br>2- حل التجريبي مرة واحدة<br>3- نام كويس، واصحى بدري<br>4- جهز كودك ورقمك السري</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="games" class="page"><div class="page-head"><h1><b>قسم ألعاب تعليمية</b></h1><p>العب واتعلم</p></div><div class="mini"><b>لعبة سريعة - التسويق</b><p>سؤال: ما هي عناصر المزيج التسويقي؟</p><details><summary style="cursor:pointer;color:#0A6CFF;font-weight:bold">دوس هنا شوف الإجابة</summary><p>الصح: المنتج، السعر، المكان، الترويج</p></details></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="games" class="page"><div class="head"><h1><b>قسم ألعاب تعليمية</b></h1><p>العب واتعلم</p></div><div class="mini"><b>لعبة سريعة - التسويق</b><p>سؤال: ما هي عناصر المزيج التسويقي؟</p><details><summary style="cursor:pointer;color:#0A6CFF;font-weight:bold">دوس هنا شوف الإجابة</summary><p>الصح: المنتج، السعر، المكان، الترويج</p></details></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="settings" class="page"><div class="page-head"><h1><b>قسم الإعدادات</b></h1><p>انت جوه الإعدادات بس</p></div><div class="mini"><b>شكل التطبيق</b><p>كحلي غامق + أصفر + بنفسجي. الشكل ده ثابت.</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="settings" class="page"><div class="head"><h1><b>قسم الإعدادات</b></h1><p>انت جوه الإعدادات بس</p></div><div class="mini"><b>شكل التطبيق</b><p>كحلي غامق + أصفر + بنفسجي. الشكل ده ثابت.</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="profile" class="page"><div class="page-head"><h1><b>قسم حسابي</b></h1><p>انت جوه حسابي بس</p></div><div class="mini"><b>طالب المستوى الثاني</b><p>المعهد العالي للعلوم الادارية بجناكليس - البحيرة<br>كودك ورقمك السري محفوظين على موبايلك بس، ومش بيظهروا لأي حد.</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="profile" class="page"><div class="head"><h1><b>قسم حسابي</b></h1><p>انت جوه حسابي بس</p></div><div class="mini"><b>طالب المستوى الثاني</b><p>المعهد العالي للعلوم الادارية بجناكليس - البحيرة<br>كودك ورقمك السري محفوظين على موبايلك بس، ومش بيظهروا لأي حد.</p></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="fav" class="page"><div class="page-head"><h1><b>قسم المفضلة</b></h1><p>انت جوه المفضلة بس</p></div><div class="mini"><b>مبادئ التسويق (تجريبي)</b><p>أهم حاجة عندك دلوقتي للتدريب.</p><a href="#quiz">ابدأ التجريبي</a></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="fav" class="page"><div class="head"><h1><b>قسم المفضلة</b></h1><p>انت جوه المفضلة بس</p></div><div class="mini"><b>مبادئ التسويق (تجريبي)</b><p>أهم حاجة عندك دلوقتي للتدريب.</p><a href="#quiz">ابدأ التجريبي</a></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
-<div id="camera" class="page"><div class="page-head"><h1><b>قسم الكاميرا</b></h1><p>انت جوه الكاميرا بس</p></div><div class="mini"><b>صور الملخص</b><p>صور أي ملخص أو ورقة مهمة بموبايلك، واحفظها في الاستوديو بتاعك.</p><a href="#lectures">ارجع للمحاضرات وراجع</a></div><a class="back" href="#home">رجوع للرئيسية</a></div>
+<div id="camera" class="page"><div class="head"><h1><b>قسم الكاميرا</b></h1><p>انت جوه الكاميرا بس</p></div><div class="mini"><b>صور الملخص</b><p>صور أي ملخص أو ورقة مهمة بموبايلك، واحفظها في الاستوديو بتاعك.</p><a href="#lectures">ارجع للمحاضرات وراجع</a></div><a class="back" href="#home">رجوع للرئيسية</a></div>
 
 </div>
-
 <div class="bottom"><div class="bottom-in">
-<a href="#home" class="active"><b>⌂</b>الرئيسية</a>
-<a href="#ai"><b>🧠</b>ذكاء</a>
-<a href="#exams"><b>🎓</b>امتحانات</a>
-<a href="#lectures"><b>📖</b>محاضرات</a>
-<a href="#menu"><b>☰</b>القايمة</a>
+<a href="#home" class="on"><b>⌂</b>الرئيسية</a><a href="#ai"><b>🧠</b>ذكاء</a><a href="#exams"><b>🎓</b>امتحانات</a><a href="#lectures"><b>📖</b>محاضرات</a><a href="#menu"><b>☰</b>القايمة</a>
 </div></div>
-
 </body></html>
