@@ -61,6 +61,27 @@ main{padding:20px 22px 30px}
 .msg{padding:10px 13px;border-radius:14px;margin:8px 0;max-width:90%;line-height:1.7}
 .msg.bot{background:#18356f;margin-left:auto}.msg.user{background:#4524a0;margin-right:auto}
 footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
+
+.exam-login{max-width:520px;margin:18px auto;background:linear-gradient(145deg,#122f70,#091f50);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 14px 35px rgba(0,0,0,.18)}
+.exam-login h3{font-size:22px;margin:0 0 8px}
+.exam-login label{display:block;margin:14px 0 7px;color:#dce7ff;font-weight:bold}
+.exam-login .field{display:block;margin-bottom:8px}
+.exam-login .action{width:100%;margin-top:14px;padding:15px}
+.exam-state{display:none}
+.exam-state.active{display:block}
+.exam-controls{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;margin-top:18px;direction:rtl}
+.exam-controls button{border:0;border-radius:14px;padding:14px 7px;font-weight:900;min-height:52px}
+.btn-prev,.btn-next{background:#203d7c;color:#fff}
+.btn-confirm{background:var(--gold);color:#18234b}
+.btn-finish{display:block;width:100%;max-width:240px;margin:12px auto 0;background:#20b77a;color:#fff;border:0;border-radius:14px;padding:14px;font-weight:900}
+.exam-controls button:disabled,.btn-finish:disabled{opacity:.38;cursor:not-allowed}
+.exam-question{font-size:20px;line-height:1.8;margin:18px 0}
+.exam-status{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:13px}
+.answer-note{min-height:28px;color:#ffe77a;line-height:1.6;margin-top:12px}
+.exam-option{display:flex;align-items:center;gap:10px;text-align:right;width:100%;border:1px solid var(--line);border-radius:15px;background:#091f50;color:white;padding:15px;margin:10px 0}
+.exam-option.selected{border-color:var(--gold);background:#25356a}
+.exam-option:disabled{opacity:1}
+
 @media(max-width:480px){main{padding:17px 16px 28px}.topbar{padding:10px 17px}.intro{font-size:21px}.hero{padding:27px 18px 22px;min-height:430px;border-radius:30px}.hero-copy{padding-left:68px}.hero-icons{left:8px;top:38px}.bubble{width:72px;height:72px;font-size:30px;border-width:6px}.hero p{font-size:17px}.hero-buttons{gap:10px;margin-top:30px}.big-btn{font-size:16px;min-height:90px;padding:14px 8px}.grid{gap:10px}.tile{padding:15px 12px}}
 @media(min-width:650px){main{padding-top:28px}.hero{min-height:500px}.hero-copy{padding-left:115px}.hero-icons{left:25px}.bubble{width:96px;height:96px}}
 </style>
@@ -86,14 +107,14 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
   </div>
   <div class="hero-buttons">
    <button class="big-btn purple" onclick="showPage('lectures')">▣ المحاضرات</button>
-   <button class="big-btn yellow" onclick="showPage('exams')">♧ منصة الامتحانات</button>
+   <button class="big-btn yellow" onclick="openExamPlatform()">♧ منصة الامتحانات</button>
   </div>
  </div>
  <div class="version">النسخة 35 — تجربة تشغيلية</div>
  <h2 class="section-title">اختصارات سريعة</h2>
  <div class="grid">
   <button class="tile" onclick="showPage('lectures')"><span class="emoji">📚</span><b>المحاضرات</b><small>المواد والموضوعات</small></button>
-  <button class="tile" onclick="showPage('exams')"><span class="emoji">🎓</span><b>الامتحانات</b><small>اختبار تجريبي تفاعلي</small></button>
+  <button class="tile" onclick="openExamPlatform()"><span class="emoji">🎓</span><b>الامتحانات</b><small>اختبار تجريبي تفاعلي</small></button>
   <button class="tile" onclick="showPage('assistant')"><span class="emoji">🤖</span><b>المساعد</b><small>بحث داخل محتوى الموقع</small></button>
   <button class="tile" onclick="showPage('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b><small>تفضيلات الموقع</small></button>
  </div>
@@ -106,11 +127,51 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
 </section>
 
 <section id="exams" class="page">
- <div class="eyebrow">اختبر معلوماتك</div><h2 class="section-title">منصة الامتحانات 🎓</h2>
- <div class="notice">اختبار تجريبي للتدريب فقط، لا يحتاج إلى كود طالب أو بيانات شخصية.</div>
- <div class="panel" id="quizPanel">
-  <h3>مبادئ التسويق — اختبار تجريبي</h3><p class="muted">5 أسئلة تدريبية • نتيجة فورية</p>
-  <button class="action" onclick="startQuiz()">ابدأ الامتحان</button>
+ <div class="eyebrow">بوابة الاختبارات الإلكترونية</div><h2 class="section-title">منصة الامتحانات 🎓</h2>
+ <div id="examLogin" class="exam-state active">
+  <div class="exam-login">
+   <h3>تسجيل دخول الطالب</h3>
+   <p class="muted">سجّل الدخول بالكود والرقم السري للوصول إلى قائمة الامتحانات.</p>
+   <label for="studentCode">كود الطالب</label>
+   <input class="field" id="studentCode" inputmode="numeric" autocomplete="username" placeholder="اكتب كود الطالب">
+   <label for="studentPassword">الرقم السري</label>
+   <input class="field" id="studentPassword" type="password" autocomplete="current-password" placeholder="اكتب الرقم السري">
+   <button class="action" onclick="studentLogin()">تسجيل الدخول</button>
+   <div class="notice">بيانات الدخول التجريبية: الكود <b>2026001</b> — الرقم السري <b>1234</b>. يمكن استبدالها لاحقًا بنظام دخول حقيقي.</div>
+   <div id="loginError" class="answer-note" role="alert"></div>
+  </div>
+ </div>
+ <div id="examList" class="exam-state">
+  <div class="panel">
+   <div class="item"><div><b>قائمة الامتحانات</b><div class="muted" id="studentWelcome"></div></div><button class="action" onclick="studentLogout()">خروج</button></div>
+   <div class="item"><div><b>مبادئ التسويق</b><div class="muted">اختبار تجريبي • 5 أسئلة</div></div><span class="tag" id="marketingStatus">متاح</span></div>
+   <p class="muted">هذا امتحان تجريبي للتدريب، ويُسمح بمحاولة واحدة فقط لكل كود طالب على هذا الجهاز.</p>
+   <button class="action" id="openMarketingExam" onclick="beginMarketingExam()">دخول الامتحان</button>
+   <div id="examListMessage" class="answer-note"></div>
+  </div>
+ </div>
+ <div id="examRunner" class="exam-state">
+  <div class="panel">
+   <div class="exam-status"><span id="examProgress">السؤال 1 من 5</span><span id="examSaved">لم يتم تأكيد الإجابة</span></div>
+   <h3>امتحان مبادئ التسويق</h3>
+   <div id="examQuestion" class="exam-question"></div>
+   <div id="examOptions"></div>
+   <div id="examFeedback" class="answer-note" aria-live="polite"></div>
+   <div class="exam-controls">
+    <button class="btn-prev" id="examPrev" onclick="moveExam(-1)">سابق</button>
+    <button class="btn-confirm" id="examConfirm" onclick="confirmExamAnswer()">تأكيد</button>
+    <button class="btn-next" id="examNext" onclick="moveExam(1)">التالي</button>
+   </div>
+   <button class="btn-finish" id="examFinish" onclick="finishMarketingExam()">منتهي</button>
+  </div>
+ </div>
+ <div id="examResult" class="exam-state">
+  <div class="panel">
+   <h3>تم إنهاء الامتحان بنجاح</h3>
+   <p class="muted">تم تسجيل محاولتك. لا يمكن فتح امتحان مبادئ التسويق مرة أخرى باستخدام كود الطالب نفسه على هذا الجهاز.</p>
+   <div id="examFinalScore" class="notice"></div>
+   <button class="action" onclick="showExamList()">العودة إلى قائمة الامتحانات</button>
+  </div>
  </div>
 </section>
 
@@ -132,7 +193,7 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
  <div class="grid">
   <button class="tile" onclick="showPage('home')"><span class="emoji">🏠</span><b>الرئيسية</b></button>
   <button class="tile" onclick="showPage('lectures')"><span class="emoji">📚</span><b>المحاضرات</b></button>
-  <button class="tile" onclick="showPage('exams')"><span class="emoji">🎓</span><b>الامتحانات</b></button>
+  <button class="tile" onclick="openExamPlatform()"><span class="emoji">🎓</span><b>الامتحانات</b></button>
   <button class="tile" onclick="showPage('search')"><span class="emoji">🔎</span><b>البحث</b></button>
   <button class="tile" onclick="showPage('assistant')"><span class="emoji">🤖</span><b>المساعد</b></button>
   <button class="tile" onclick="showPage('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b></button>
@@ -151,7 +212,7 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
 <nav class="bottom-nav">
  <button class="nav-btn" data-page="menu" onclick="showPage('menu')"><span>☰</span>القائمة</button>
  <button class="nav-btn" data-page="lectures" onclick="showPage('lectures')"><span>▣</span>محاضرات</button>
- <button class="nav-btn" data-page="exams" onclick="showPage('exams')"><span>♧</span>امتحانات</button>
+ <button class="nav-btn" data-page="exams" onclick="openExamPlatform()"><span>♧</span>امتحانات</button>
  <button class="nav-btn" data-page="assistant" onclick="showPage('assistant')"><span>☼</span>ذكاء</button>
  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button>
 </nav>
@@ -189,32 +250,42 @@ const questions=[
  {q:'أي مما يلي يعبّر عن الترويج؟',a:['التواصل مع العملاء للتعريف بالمنتج','تخزين المواد الخام','حساب الضرائب'],c:0},
  {q:'الاستهداف يأتي عادة بعد:',a:['تجزئة السوق','مرحلة الإنتاج فقط','خدمة ما بعد البيع'],c:0}
 ];
-let qi=0,score=0,chosen=-1;
-function startQuiz(){qi=0;score=0;renderQuestion()}
-function renderQuestion(){
- const p=document.getElementById('quizPanel');
- if(qi>=questions.length){p.innerHTML=`<h3>انتهى الاختبار 🎉</h3><p class="muted">نتيجتك: ${score} من ${questions.length}</p><button class="action" onclick="startQuiz()">إعادة المحاولة</button>`;return}
- chosen=-1;const q=questions[qi];
- p.innerHTML=`<div class="item"><b>السؤال ${qi+1} من ${questions.length}</b><span class="tag">النتيجة ${score}</span></div><h3>${q.q}</h3>${q.a.map((a,i)=>`<button class="quiz-option" onclick="chooseAnswer(${i},this)">${a}</button>`).join('')}<button class="action" id="nextQuestion" disabled onclick="nextQuestion()">التالي</button>`;
+const DEMO_CODE='2026001', DEMO_PASSWORD='1234';
+let loggedStudent='', examIndex=0, examAnswers={}, examConfirmed={}, examChoice=null;
+function examKey(){return 'mi-marketing-finished-'+loggedStudent}
+function setExamState(id){
+ ['examLogin','examList','examRunner','examResult'].forEach(x=>document.getElementById(x).classList.toggle('active',x===id));
 }
-function chooseAnswer(i,el){chosen=i;document.querySelectorAll('.quiz-option').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');document.getElementById('nextQuestion').disabled=false}
-function nextQuestion(){if(chosen<0)return;if(chosen===questions[qi].c)score++;qi++;renderQuestion()}
-let vibrateOn=localStorage.getItem('mi-vibrate')!=='off',baseFont=16;
-function toggleVibrate(){vibrateOn=!vibrateOn;localStorage.setItem('mi-vibrate',vibrateOn?'on':'off');document.getElementById('vibrateBtn').textContent=vibrateOn?'مفعّل':'متوقف'}
-function fontSize(n){baseFont=Math.max(14,Math.min(20,baseFont+n));document.body.style.fontSize=baseFont+'px'}
-function resetSettings(){localStorage.removeItem('mi-vibrate');vibrateOn=true;baseFont=16;document.body.style.fontSize='';document.getElementById('vibrateBtn').textContent='مفعّل'}
-function sendChat(){
- const input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;
- const log=document.getElementById('chatlog');log.innerHTML+=`<div class="msg user">${escapeHtml(q)}</div>`;
- let answer='أقدر أساعدك في المحاضرات والموضوعات والامتحان التجريبي. جرّب كتابة اسم مادة.';
- const found=materials.find(m=>m.name.includes(q)||m.topics.some(t=>t.includes(q)));
- if(/امتحان|اختبار/.test(q))answer='افتح قسم «الامتحانات» من الشريط السفلي لبدء الاختبار التجريبي.';
- else if(/محاضر|مادة|تسويق|اقتصاد|لوجست|تكاليف|تحليلات/.test(q)){answer=found?`المادة المناسبة: ${found.name}. موضوعاتها: ${found.topics.join('، ')}.`:'افتح قسم المحاضرات لاستعراض المواد الخمس.'}
- log.innerHTML+=`<div class="msg bot">${answer}</div>`;log.scrollTop=log.scrollHeight;input.value='';
+function openExamPlatform(){
+ showPage('exams');
+ loggedStudent=sessionStorage.getItem('mi-student-code')||'';
+ if(loggedStudent){showExamList();return}
+ setExamState('examLogin');
 }
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.addEventListener('click',e=>{if(vibrateOn&&e.target.closest('button')&&navigator.vibrate)navigator.vibrate(12)});
-renderLectures();document.getElementById('vibrateBtn').textContent=vibrateOn?'مفعّل':'متوقف';
-</script>
-</body>
- </html>
+function studentLogin(){
+ const code=document.getElementById('studentCode').value.trim();
+ const pass=document.getElementById('studentPassword').value;
+ const error=document.getElementById('loginError');
+ if(code===DEMO_CODE && pass===DEMO_PASSWORD){
+  loggedStudent=code;sessionStorage.setItem('mi-student-code',code);
+  error.textContent='';showExamList();
+ }else{
+  error.textContent='الكود أو الرقم السري غير صحيح. راجع بيانات الدخول التجريبية.';
+ }
+}
+function studentLogout(){
+ loggedStudent='';sessionStorage.removeItem('mi-student-code');
+ document.getElementById('studentPassword').value='';
+ setExamState('examLogin');
+}
+function showExamList(){
+ if(!loggedStudent){setExamState('examLogin');return}
+ document.getElementById('studentWelcome').textContent='تم تسجيل الدخول بالكود: '+loggedStudent;
+ const done=localStorage.getItem(examKey())==='yes';
+ document.getElementById('marketingStatus').textContent=done?'تم أداء الامتحان':'متاح';
+ document.getElementById('openMarketingExam').disabled=done;
+ document.getElementById('openMarketingExam').textContent=done?'تم إنهاء المحاولة':'دخول الامتحان';
+ document.getElementById('examListMessage').textContent=done?'هذه المحاولة منتهية ولا يمكن فتحها مرة أخرى.':'';
+ setExamState('examList');
+}
+function beginMarketingEx
