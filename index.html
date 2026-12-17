@@ -1,749 +1,235 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>تطبيق محمود - النسخة 35</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: linear-gradient(180deg, #021A4D 0%, #001030 60%, #000A24 100%);
-      color: #FFFFFF;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    button, a, summary, input, label {
-      touch-action: manipulation;
-    }
-
-    button {
-      cursor: pointer;
-      border: 0;
-      font-family: inherit;
-    }
-
-    .app-wrap {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 14px 14px 104px;
-    }
-
-    /* إظهار صفحة واحدة فقط في كل مرة */
-    .page {
-      display: none;
-    }
-    .page.active {
-      display: block;
-      animation: fadeIn 0.16s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0.45; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* الهيدر العلوي */
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 6px 0 14px;
-    }
-    .m-logo {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(180deg, #FFD700, #FFB800);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      font-weight: 900;
-      color: #FFFFFF;
-      box-shadow: 0 4px 16px rgba(255, 215, 0, 0.35);
-    }
-    .brand-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* التبويبات العلوية */
-    .top-tabs {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-    .top-tabs button {
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.12s ease;
-    }
-    .top-tabs button:active {
-      transform: scale(0.96);
-    }
-    .tab-home {
-      background: #FFC400;
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(255, 196, 0, 0.25);
-    }
-    .tab-menu {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    /* العناوين الرئيسية */
-    .big-title {
-      font-size: 31px;
-      line-height: 1.38;
-      font-weight: 900;
-      color: #FFD700;
-      text-align: right;
-      margin-bottom: 10px;
-    }
-    .sub-text {
-      color: #E0E0FF;
-      font-size: 15px;
-      line-height: 1.8;
-      text-align: right;
-      margin-bottom: 18px;
-    }
-    .back-pill {
-      background: #FFD700;
-      color: #001030;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 14px;
-      margin-bottom: 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 14px rgba(255, 215, 0, 0.22);
-    }
-
-    /* الكارت الرئيسي البنفسجي والأزرق */
-    .hero-card {
-      background: linear-gradient(135deg, #7A1CFF 0%, #5A1CFF 44%, #1E3A8A 100%);
-      border-radius: 30px;
-      padding: 28px 18px 22px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-    .hero-card h2 {
-      font-size: 29px;
-      line-height: 1.38;
-      font-weight: 900;
-      color: #FFD700;
-      text-align: right;
-      padding-left: 62px;
-    }
-    .hero-card p {
-      font-size: 15px;
-      line-height: 1.9;
-      color: #F0E6FF;
-      text-align: right;
-      margin-top: 12px;
-      padding-left: 58px;
-    }
-    .float-icon {
-      position: absolute;
-      left: 14px;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-    .float-heart {
-      top: 26px;
-      background: #FFC400;
-      box-shadow: 0 0 22px rgba(255, 196, 0, 0.72);
-    }
-    .float-bolt {
-      top: 94px;
-      background: #38BDF8;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.72);
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 12px;
-      margin-top: 22px;
-    }
-    .hero-btns button {
-      flex: 1;
-      border-radius: 18px;
-      padding: 15px 8px;
-      font-weight: 900;
-      font-size: 15px;
-      line-height: 1.4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease;
-    }
-    .hero-btns button:active {
-      transform: scale(0.97);
-    }
-    .btn-hero-gold {
-      background: linear-gradient(180deg, #FFD700, #D99B00);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(255, 215, 0, 0.28);
-    }
-    .btn-hero-purple {
-      background: linear-gradient(180deg, #4C1D95, #312E81);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .ver-note {
-      text-align: center;
-      color: #9CA3AF;
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 16px;
-    }
-
-    /* الكروت العامة */
-    .card {
-      background: rgba(11, 30, 74, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .card h3 {
-      color: #FFD700;
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .card small {
-      color: #CBD5E1;
-      font-size: 13px;
-      display: block;
-      margin-bottom: 10px;
-    }
-    .card p {
-      color: #E2E8F0;
-      font-size: 14px;
-      line-height: 1.85;
-      margin-bottom: 14px;
-    }
-    .card-btns {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    .btn-yellow {
-      background: #FFD700;
-      color: #001030;
-      padding: 13px 16px;
-      border-radius: 16px;
-      font-weight: 900;
-      font-size: 15px;
-      flex: 1;
-      transition: transform 0.12s ease;
-    }
-    .btn-yellow:active { transform: scale(0.97); }
-    .btn-fav {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      padding: 13px 18px;
-      border-radius: 16px;
-      font-weight: 700;
-      font-size: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .btn-fav.saved {
-      background: #FFD700;
-      color: #001030;
-    }
-
-    /* بوابة الدخول */
-    .login-title {
-      font-size: 20px;
-      line-height: 1.6;
-      font-weight: 900;
-      color: #FFD700;
-      text-align: center;
-      margin: 6px 0 20px;
-    }
-    .inp-lbl {
-      display: block;
-      font-size: 14px;
-      color: #FFD700;
-      font-weight: 800;
-      margin-bottom: 8px;
-      text-align: right;
-    }
-    .inp {
-      width: 100%;
-      background: #0F172A;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 14px 16px;
-      color: #FFFFFF;
-      margin-bottom: 14px;
-      outline: 0;
-      font-size: 15px;
-    }
-    .inp:focus {
-      border-color: #FFD700;
-    }
-    .show-pass-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 8px;
-      color: #E2E8F0;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      cursor: pointer;
-    }
-    .login-err {
-      color: #FF6B6B;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: none;
-    }
-    .ok-banner {
-      background: rgba(15, 46, 74, 0.95);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #E0F2FE;
-      padding: 13px 16px;
-      border-radius: 16px;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.7;
-      margin-bottom: 16px;
-    }
-
-    /* كروت الامتحانات */
-    .exams-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .btn-logout {
-      background: #EF4444;
-      color: #FFFFFF;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 13px;
-    }
-    .ex-card {
-      background: #0B1220;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .ex-card.live {
-      border: 2px solid #22C55E;
-      background: #081C24;
-    }
-    .ex-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .ex-top b {
-      font-size: 20px;
-      font-weight: 800;
-      color: #FFFFFF;
-    }
-    .badge-lock {
-      background: #334155;
-      color: #E2E8F0;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .badge-live {
-      background: #22C55E;
-      color: #052E16;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 900;
-    }
-    .ex-meta {
-      color: #94A3B8;
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-    .btn-locked {
-      background: #1E293B;
-      color: #94A3B8;
-      padding: 13px;
-      border-radius: 16px;
-      font-weight: 800;
-      text-align: center;
-      width: 100%;
-    }
-    .btn-start-exam {
-      background: #FFD700;
-      color: #001030;
-      padding: 14px;
-      border-radius: 16px;
-      font-weight: 900;
-      text-align: center;
-      width: 100%;
-      font-size: 15px;
-    }
-
-    /* الامتحان التجريبي */
-    .q-box {
-      background: #0B1E4A;
-      border: 1.5px solid #FFD700;
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .q-opt {
-      display: block;
-      width: 100%;
-      background: #021A4D;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 14px;
-      border-radius: 14px;
-      margin: 9px 0;
-      font-size: 14px;
-      font-weight: 600;
-      text-align: right;
-    }
-    .q-opt.picked {
-      background: #0A6CFF;
-      border-color: #FFD700;
-      font-weight: 800;
-    }
-    .q-nav {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .q-nav button {
-      flex: 1;
-      padding: 13px;
-      border-radius: 14px;
-      font-weight: 900;
-      font-size: 14px;
-    }
-
-    /* الأكورديون (الذكاء الاصطناعي والألعاب) */
-    details.qa {
-      background: rgba(11, 30, 74, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 18px;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-    details.qa summary {
-      padding: 16px;
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 16px;
-      color: #FFFFFF;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    details.qa summary::-webkit-details-marker {
-      display: none;
-    }
-    details.qa summary .chev {
-      color: #FFD700;
-      font-weight: 900;
-      transition: transform 0.2s ease;
-    }
-    details.qa[open] summary .chev {
-      transform: rotate(180deg);
-    }
-    details.qa p {
-      padding: 0 16px 16px;
-      color: #E2E8F0;
-      line-height: 1.9;
-      font-size: 14px;
-    }
-
-    /* كروت القايمة */
-    .menu-card {
-      width: 100%;
-      background: rgba(11, 30, 74, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 15px 18px;
-      margin-bottom: 11px;
-      text-align: right;
-      display: block;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .menu-card:active {
-      transform: scale(0.98);
-      border-color: #FFD700;
-    }
-    .menu-card b {
-      display: block;
-      color: #FFD700;
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-    .menu-card span {
-      color: #CBD5E1;
-      font-size: 13px;
-    }
-
-    /* جدول الامتحانات */
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #0B1E4A;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .data-table th, .data-table td {
-      padding: 13px 10px;
-      text-align: right;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 14px;
-    }
-    .data-table th {
-      color: #FFD700;
-      background: #021A4D;
-      font-weight: 800;
-    }
-
-    /* الشريط السفلي الثابت */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #001030;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      z-index: 60;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    .bottom-nav-in {
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px 10px;
-    }
-    .bottom-nav-in button {
-      background: none;
-      color: #94A3B8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      min-width: 56px;
-    }
-    .bottom-nav-in button.active {
-      color: #FFD700;
-    }
-
-    /* رسالة تنبيه خفيفة */
-    .toast-box {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0F2E4A;
-      color: #FFD700;
-      border: 1.5px solid #FFD700;
-      padding: 10px 18px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 13px;
-      z-index: 999;
-      display: none;
-      max-width: 90%;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>تطبيق محمود</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(180deg,#021A4D,#001030 60%,#000A24);color:#fff;min-height:100vh}
+button{cursor:pointer;border:0;font-family:inherit;touch-action:manipulation}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 100px}
+.page{display:none}
+.page.active{display:block}
+.brand-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 16px}
+.m-logo{width:48px;height:48px;background:linear-gradient(180deg,#FFD700,#FFB800);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;box-shadow:0 4px 14px rgba(255,215,0,.35)}
+.brand-title{font-size:22px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px}
+.tabs{display:flex;gap:10px;justify-content:center;margin:0 0 22px}
+.tabs button{padding:12px 24px;border-radius:30px;font-weight:900;font-size:16px;display:flex;align-items:center;gap:6px}
+.t-home{background:#FFC400;color:#fff}
+.t-menu{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12)}
+.big-title{font-size:32px;line-height:1.4;font-weight:900;color:#FFD700;text-align:right;margin-bottom:10px}
+.sub{color:#E0E0FF;font-size:15px;line-height:1.85;text-align:right;margin-bottom:18px}
+.back-pill{background:#FFD700;color:#001030;padding:12px 22px;border-radius:30px;font-weight:900;font-size:14px;margin-bottom:18px;display:inline-block}
+.hero{background:linear-gradient(135deg,#7A1CFF 0%,#5A1CFF 42%,#1E3A8A 100%);border-radius:30px;padding:28px 18px 22px;position:relative;overflow:hidden}
+.hero h2{font-size:30px;line-height:1.4;color:#FFD700;text-align:right}
+.hero p{font-size:15px;line-height:1.95;color:#F0E6FF;text-align:right;margin-top:12px}
+.float-heart,.float-bolt{position:absolute;left:12px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;pointer-events:none}
+.float-heart{top:24px;background:#FFC400;color:#fff;box-shadow:0 0 20px rgba(255,196,0,.7)}
+.float-bolt{top:92px;background:#38BDF8;color:#fff;box-shadow:0 0 20px rgba(56,189,248,.7)}
+.two{display:flex;gap:12px;margin-top:22px}
+.two button{flex:1;border-radius:18px;padding:16px 8px;font-weight:900;font-size:15px;line-height:1.5;display:flex;align-items:center;justify-content:center;gap:6px}
+.gold-btn{background:linear-gradient(180deg,#FFD700,#D99B00);color:#fff}
+.purple-btn{background:linear-gradient(180deg,#5B21B6,#312E81);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.ver{text-align:center;color:#9CA3AF;font-size:13px;margin-top:16px;font-weight:bold}
+.card{background:#0B1E4A;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px;margin-bottom:14px}
+.card h3{color:#FFD700;font-size:20px;margin-bottom:4px}
+.card small{color:#CBD5E1;font-size:13px;display:block;margin-bottom:10px}
+.card p{color:#E2E8F0;font-size:14px;line-height:1.85;margin-bottom:14px}
+.card-btns{display:flex;gap:10px;align-items:center}
+.btn-yellow{background:#FFD700;color:#001030;padding:13px 16px;border-radius:16px;font-weight:900;font-size:15px;flex:1}
+.btn-fav{background:rgba(255,255,255,.1);color:#fff;padding:13px 18px;border-radius:16px;font-weight:bold;font-size:14px;border:1px solid rgba(255,255,255,.18)}
+.btn-fav.saved{background:#FFD700;color:#001030}
+.login-title{font-size:21px;line-height:1.6;font-weight:900;color:#FFD700;text-align:center;margin:10px 0 22px}
+.lbl{display:block;font-size:14px;color:#FFD700;font-weight:bold;margin-bottom:8px;text-align:right}
+.inp{width:100%;background:#0F172A;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:15px;color:#fff;margin-bottom:14px;outline:0;font-size:15px}
+.show-pass{display:flex;align-items:center;justify-content:flex-start;gap:8px;color:#E2E8F0;font-size:14px;margin-bottom:18px;cursor:pointer}
+.err{color:#FF6B6B;font-weight:bold;font-size:13px;margin-bottom:12px;display:none}
+.ok-banner{background:#0F2E4A;border:1px solid #38BDF8;color:#E0F2FE;padding:14px;border-radius:16px;font-size:14px;line-height:1.7;margin-bottom:16px}
+.exams-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.btn-logout{background:#EF4444;color:#fff;padding:10px 18px;border-radius:30px;font-weight:900;font-size:13px}
+.ex-card{background:#0B1220;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:18px;margin-bottom:14px}
+.ex-card.live{border:2px solid #22C55E;background:#081C24}
+.ex-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ex-top b{font-size:20px;color:#fff}
+.badge-lock{background:#334155;color:#E2E8F0;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:bold}
+.badge-live{background:#22C55E;color:#052E16;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:900}
+.ex-meta{color:#94A3B8;font-size:13px;margin-bottom:14px}
+.btn-locked{background:#1E293B;color:#94A3B8;padding:14px;border-radius:16px;font-weight:bold;text-align:center;width:100%}
+.btn-start{background:#FFD700;color:#001030;padding:14px;border-radius:16px;font-weight:900;text-align:center;width:100%;font-size:15px}
+details.qa{background:#0B1E4A;border:1px solid rgba(255,255,255,.12);border-radius:18px;margin-bottom:12px}
+details.qa summary{padding:16px;cursor:pointer;font-weight:900;font-size:16px;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary span{color:#FFD700;font-size:14px}
+details.qa p{padding:0 16px 16px;color:#E2E8F0;line-height:1.9;font-size:14px}
+.menu-card{width:100%;background:#0B1E4A;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px;margin-bottom:12px;text-align:right;display:block}
+.menu-card b{display:block;color:#FFD700;font-size:18px;margin-bottom:4px}
+.menu-card span{color:#CBD5E1;font-size:13px}
+.qbox{background:#0B1E4A;border:1px solid #FFD700;border-radius:20px;padding:18px;margin-bottom:14px}
+.opt{display:block;width:100%;background:#021A4D;color:#fff;border:1px solid rgba(255,255,255,.25);padding:14px;border-radius:14px;margin:9px 0;font-size:14px;text-align:right}
+.opt.picked{background:#0A6CFF;border-color:#FFD700;font-weight:bold}
+.qnav{display:flex;gap:8px;margin-top:14px}
+.qnav button{flex:1;padding:13px;border-radius:14px;font-weight:900;font-size:14px}
+.table{width:100%;border-collapse:collapse;background:#0B1E4A;border-radius:16px;overflow:hidden}
+.table th,.table td{padding:13px 10px;text-align:right;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+.table th{color:#FFD700;background:#021A4D}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#001030;border-top:1px solid rgba(255,255,255,.14);z-index:50}
+.bottom-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-around;padding:9px 4px 11px}
+.bottom-in button{background:none;color:#94A3B8;text-align:center;font-size:11px;font-weight:bold;padding:4px 8px}
+.bottom-in button.active{color:#FFD700}
+.bottom-in .ico{font-size:19px;display:block;margin-bottom:3px}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0F2E4A;color:#FFD700;border:1px solid #FFD700;padding:10px 18px;border-radius:14px;font-weight:bold;font-size:13px;z-index:999;display:none;max-width:92%;text-align:center}
+</style>
 </head>
 <body>
+<div id="toast" class="toast"></div>
+<div class="wrap">
 
-  <div id="toast" class="toast-box"></div>
-
-  <div class="app-wrap">
-
-    <!-- 1. الرئيسية -->
-    <section id="home" class="page active">
-      <div class="brand-row">
-        <div class="m-logo">م</div>
-        <div class="brand-title"><span>👑</span><span>تطبيق محمود</span></div>
+  <!-- الرئيسية -->
+  <div id="home" class="page active">
+    <div class="brand-row"><div class="m-logo">م</div><div class="brand-title">👑 تطبيق محمود</div></div>
+    <div class="tabs">
+      <button type="button" class="t-home" onclick="showPage('home')">🏠 الرئيسية</button>
+      <button type="button" class="t-menu" onclick="showPage('menu')">☰ القايمة</button>
+    </div>
+    <h1 class="big-title">انت جوه قسم: الرئيسية<br>بس</h1>
+    <p class="sub">صفحة واحدة بس اللي ظاهرة دلوقتي. باقي الأقسام مخفية لحد ما تختارها.</p>
+    <div class="hero">
+      <div class="float-heart">🤍</div>
+      <div class="float-bolt">⚡</div>
+      <h2>كل ما تحتاجه..<br>في مكان واحد</h2>
+      <p>اتعلم، امتحن، وذاكر محاضراتك — كل قسم صفحة لوحدها، وكل زرار بيفتح قسمه بس.</p>
+      <div class="two">
+        <button type="button" class="purple-btn" onclick="showPage('lectures')">📖 المحاضرات</button>
+        <button type="button" class="gold-btn" onclick="showPage('exams')">🎓 منصة الامتحانات</button>
       </div>
-      <div class="top-tabs">
-        <button type="button" class="tab-home" onclick="showPage('home')">
-          <span>🏠</span><span>الرئيسية</span>
-        </button>
-        <button type="button" class="tab-menu" onclick="showPage('menu')">
-          <span>☰</span><span>القايمة</span>
-        </button>
+    </div>
+    <div class="ver">النسخة 35 - نفس شكل صورتك</div>
+  </div>
+
+  <!-- منصة الامتحانات -->
+  <div id="exams" class="page">
+    <div class="brand-row"><div class="m-logo">م</div><div class="brand-title">👑 تطبيق محمود</div></div>
+    <div class="tabs">
+      <button type="button" class="t-home" onclick="showPage('home')">🏠 الرئيسية</button>
+      <button type="button" class="t-menu" onclick="showPage('menu')">☰ القايمة</button>
+    </div>
+    <h1 class="big-title">انت جوه قسم: منصة الامتحانات<br>بس</h1>
+    <p class="sub">صفحة واحدة بس اللي ظاهرة دلوقتي. باقي الأقسام مخفية لحد ما تختارها.</p>
+    <button type="button" class="back-pill" onclick="showPage('home')">رجوع للرئيسية</button>
+
+    <div id="loginBox" class="card">
+      <div class="login-title">المعهد العالي للعلوم الادارية<br>بجناكليس - البحيرة - منصة<br>الاختبارات الالكترونية</div>
+      <label class="lbl">كود الطالب *</label>
+      <input id="stuCode" class="inp" placeholder="اكتب كود الطالب" autocomplete="off">
+      <label class="lbl">الرقم السري *</label>
+      <input id="stuPass" class="inp" type="password" placeholder="اكتب الرقم السري" autocomplete="off">
+      <label class="show-pass"><input type="checkbox" onclick="togglePass()"> إظهار الرقم السري</label>
+      <div id="loginErr" class="err">الخانات فاضية ومطلوبة. اكتب كود الطالب والرقم السري.</div>
+      <button type="button" class="btn-yellow" style="width:100%" onclick="doLogin()">دخول المنصة</button>
+      <p style="text-align:center;color:#94A3B8;font-size:12px;margin-top:12px;margin-bottom:0">الخانات فاضية ومطلوبة. بيانات الدخول لا تظهر في أي مكان في التطبيق.</p>
+    </div>
+
+    <div id="examList" style="display:none">
+      <div class="ok-banner">تم الدخول بنجاح. اختار الامتحان التجريبي عشان تبدأ.</div>
+      <div class="exams-head">
+        <div><h3 style="color:#FFD700;font-size:20px">مواد الامتحانات</h3><small style="color:#94A3B8">20 سؤال • 25 دقيقة لكل مادة</small></div>
+        <button type="button" class="btn-logout" onclick="doLogout()">خروج</button>
       </div>
+      <div class="ex-card"><div class="ex-top"><b>التسويق</b><span class="badge-lock">مقفول</span></div><div class="ex-meta">20 سؤال • 25 دقيقة</div><div class="btn-locked">مقفول</div></div>
+      <div class="ex-card live"><div class="ex-top"><b>التسويق تجريبي</b><span class="badge-live">شغال الآن</span></div><div class="ex-meta">20 سؤال • 25 دقيقة • للتدريب</div><button type="button" class="btn-start" onclick="showPage('quiz')">ابدأ الامتحان التجريبي</button></div>
+      <div class="ex-card"><div class="ex-top"><b>اللوجستيات</b><span class="badge-lock">مقفول</span></div><div class="ex-meta">20 سؤال • 25 دقيقة</div><div class="btn-locked">مقفول</div></div>
+      <div class="ex-card"><div class="ex-top"><b>الاقتصاد الجزئي</b><span class="badge-lock">مقفول</span></div><div class="ex-meta">20 سؤال • 25 دقيقة</div><div class="btn-locked">مقفول</div></div>
+      <div class="ex-card"><div class="ex-top"><b>تحليلات الأعمال</b><span class="badge-lock">مقفول</span></div><div class="ex-meta">20 سؤال • 25 دقيقة</div><div class="btn-locked">مقفول</div></div>
+      <div class="ex-card"><div class="ex-top"><b>محاسبة التكاليف</b><span class="badge-lock">مقفول</span></div><div class="ex-meta">20 سؤال • 25 دقيقة</div><div class="btn-locked">مقفول</div></div>
+    </div>
+  </div>
 
-      <h1 class="big-title">انت جوه قسم: الرئيسية<br>بس</h1>
-      <p class="sub-text">صفحة واحدة بس اللي ظاهرة دلوقتي. باقي الأقسام مخفية لحد ما تختارها.</p>
-
-      <div class="hero-card">
-        <div class="float-icon float-heart">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        </div>
-        <div class="float-icon float-bolt">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-        </div>
-
-        <h2>كل ما تحتاجه..<br>في مكان واحد</h2>
-        <p>اتعلم، امتحن، وذاكر محاضراتك — كل قسم صفحة لوحدها، وكل زرار بيفتح قسمه بس.</p>
-
-        <div class="hero-btns">
-          <button type="button" class="btn-hero-purple" onclick="showPage('lectures')">
-            <span>📖</span><span>المحاضرات</span>
-          </button>
-          <button type="button" class="btn-hero-gold" onclick="showPage('exams')">
-            <span>🎓</span><span>منصة<br>الامتحانات</span>
-          </button>
-        </div>
+  <!-- الامتحان التجريبي -->
+  <div id="quiz" class="page">
+    <div class="brand-row"><div class="m-logo">م</div><div class="brand-title">👑 تطبيق محمود</div></div>
+    <h1 class="big-title">التسويق تجريبي</h1>
+    <p class="sub" id="timer" style="color:#FFD700;font-weight:900">الوقت: 25:00</p>
+    <div id="quizDone" class="card" style="display:none">
+      <h3>تم إنهاء الامتحان</h3>
+      <p id="scoreText"></p>
+      <button type="button" class="btn-yellow" style="width:100%" onclick="showPage('lectures')">ارجع للمحاضرات</button>
+    </div>
+    <div id="quizBox" class="qbox">
+      <div id="qArea"></div>
+      <div class="qnav">
+        <button type="button" style="background:#fff;color:#001030" onclick="prevQ()">السابق</button>
+        <button type="button" style="background:#FFD700;color:#001030" onclick="confirmQ()">تأكيد</button>
+        <button type="button" style="background:#0A6CFF;color:#fff" onclick="nextQ()">التالي</button>
       </div>
+      <button type="button" style="background:#EF4444;color:#fff;width:100%;padding:14px;border-radius:14px;font-weight:900;margin-top:12px" onclick="finishQuiz(false)">إنهاء الامتحان</button>
+      <p id="qMsg" style="color:#FFD700;font-weight:bold;margin-top:10px;min-height:18px"></p>
+    </div>
+    <button type="button" class="back-pill" onclick="showPage('exams')">رجوع للامتحانات</button>
+  </div>
 
-      <div class="ver-note">النسخة 35 - نفس شكل صورتك</div>
-    </section>
+  <!-- المحاضرات -->
+  <div id="lectures" class="page">
+    <div class="brand-row"><div class="m-logo">م</div><div class="brand-title">👑 تطبيق محمود</div></div>
+    <div class="tabs">
+      <button type="button" class="t-home" onclick="showPage('home')">🏠 الرئيسية</button>
+      <button type="button" class="t-menu" onclick="showPage('menu')">☰ القايمة</button>
+    </div>
+    <h1 class="big-title">انت جوه قسم: المحاضرات<br>بس</h1>
+    <p class="sub">صفحة واحدة بس اللي ظاهرة دلوقتي. باقي الأقسام مخفية لحد ما تختارها.</p>
+    <button type="button" class="back-pill" onclick="showPage('home')">رجوع للرئيسية</button>
 
-    <!-- 2. منصة الامتحانات -->
-    <section id="exams" class="page">
-      <div class="brand-row">
-        <div class="m-logo">م</div>
-        <div class="brand-title"><span>👑</span><span>تطبيق محمود</span></div>
-      </div>
-      <div class="top-tabs">
-        <button type="button" class="tab-home" onclick="showPage('home')"><span>🏠</span><span>الرئيسية</span></button>
-        <button type="button" class="tab-menu" onclick="showPage('menu')"><span>☰</span><span>القايمة</span></button>
-      </div>
+    <div class="card"><h3>مبادئ التسويق</h3><small>امتحان: 22-12</small><p>التسويق مش بيع وخلاص، ده فهم العميل وتقديم قيمة حقيقية تخليه يختارك ويرجع لك تاني.</p><div class="card-btns"><button type="button" class="btn-yellow" onclick="openMat('mkt')">افتح المادة</button><button type="button" class="btn-fav" onclick="toggleFav('مبادئ التسويق',this)">مفضلة</button></div></div>
+    <div class="card"><h3>إدارة اللوجستيات وسلاسل الإمداد</h3><small>امتحان: 27-12</small><p>توصل المنتج الصح، بالكمية الصح، في الوقت والمكان الصح، وبأقل تكلفة ممكنة.</p><div class="card-btns"><button type="button" class="btn-yellow" onclick="openMat('log')">افتح المادة</button><button type="button" class="btn-fav" onclick="toggleFav('إدارة اللوجستيات',this)">مفضلة</button></div></div>
+    <div class="card"><h3>مبادئ الاقتصاد الجزئي</h3><small>امتحان: 31-12</small><p>قرارات الأفراد والشركات في سوق فيه موارد محدودة، والعرض والطلب بيحددوا السعر.</p><div class="card-btns"><button type="button" class="btn-yellow" onclick="openMat('eco')">افتح المادة</button><button type="button" class="btn-fav" onclick="toggleFav('مبادئ الاقتصاد الجزئي',this)">مفضلة</button></div></div>
+    <div class="card"><h3>تحليلات الأعمال</h3><small>امتحان: 05-01</small><p>حوّل الأرقام لقرار واضح: اعرف اللي حصل، ليه حصل، وإيه اللي ممكن يحصل بعد كده.</p><div class="card-btns"><button type="button" class="btn-yellow" onclick="openMat('ba')">افتح المادة</button><button type="button" class="btn-fav" onclick="toggleFav('تحليلات الأعمال',this)">مفضلة</button></div></div>
+    <div class="card"><h3>مبادئ محاسبة التكاليف</h3><small>امتحان: 11-01</small><p>اعرف تكلفة منتجك بالظبط، عشان تسعّر صح وتوصل لنقطة التعادل وتكسب بعدها.</p><div class="card-btns"><button type="button" class="btn-yellow" onclick="openMat('cost')">افتح المادة</button><button type="button" class="btn-fav" onclick="toggleFav('محاسبة التكاليف',this)">مفضلة</button></div></div>
+  </div>
 
-      <h1 class="big-title">انت جوه قسم: منصة الامتحانات<br>بس</h1>
-      <p class="sub-text">صفحة واحدة بس اللي ظاهرة دلوقتي. باقي الأقسام مخفية لحد ما تختارها.</p>
-      <button type="button" class="back-pill" onclick="showPage('home')">رجوع للرئيسية</button>
+  <!-- عرض المادة -->
+  <div id="matView" class="page">
+    <button type="button" class="back-pill" onclick="showPage('lectures')">رجوع للمحاضرات</button>
+    <div class="card"><h3 id="matTitle"></h3><p id="matBody"></p></div>
+  </div>
 
-      <!-- شاشة تسجيل الدخول -->
-      <div id="loginBox" class="card">
-        <div class="login-title">المعهد العالي للعلوم الادارية<br>بجناكليس - البحيرة - منصة<br>الاختبارات الالكترونية</div>
+  <!-- ذكاء اصطناعي -->
+  <div id="ai" class="page">
+    <div class="brand-row"><div class="m-logo">م</div><div class="brand-title">👑 تطبيق محمود</div></div>
+    <div class="tabs">
+      <button type="button" class="t-home" onclick="showPage('home')">🏠 الرئيسية</button>
+      <button type="button" class="t-menu" onclick="showPage('menu')">☰ القايمة</button>
+    </div>
+    <h1 class="big-title">انت جوه قسم: ذكاء اصطناعي<br>بس</h1>
+    <p class="sub">صفحة واحدة بس اللي ظاهرة دلوقتي. باقي الأقسام مخفية لحد ما تختارها.</p>
+    <button type="button" class="back-pill" onclick="showPage('home')">رجوع للرئيسية</button>
+    <h3 style="color:#FFD700;font-size:20px;margin-bottom:12px">أسئلة وأجوبة جاهزة</h3>
+    <details class="qa" open><summary>إيه المزيج التسويقي؟ <span>⌄</span></summary><p>المنتج والسعر والتوزيع والترويج. الأربعة لازم يشتغلوا مع بعض، مش واحد لوحده. فكّر في مثال حقيقي لكل عنصر قبل الامتحان.</p></details>
+    <details class="qa"><summary>إيه تجزئة واستهداف وتمركز؟ <span>⌄</span></summary><p>تجزئة: قسّم السوق شرائح. استهداف: اختار الشريحة المناسبة. تمركز: اثبت في ذهن العميل بميزة واضحة.</p></details>
+    <details class="qa"><summary>إيه نقطة التعادل؟ <span>⌄</span></summary><p>التكاليف الثابتة ÷ هامش المساهمة للوحدة (سعر البيع - التكلفة المتغيرة).</p></details>
+    <details class="qa"><summary>إيه نقطة إعادة الطلب؟ <span>⌄</span></summary><p>معدل الاستهلاك اليومي × مدة التوريد (ولو في مخزون أمان بيتضاف عليهم).</p></details>
+    <details class="qa"><summary>إيه الطلب والعرض؟ <span>⌄</span></summary><p>الطلب عكسي مع السعر، والعرض طردي مع السعر، والتوازن بيحصل لما يتساوى الطلب مع العرض.</p></details>
+  </div>
 
-        <label class="inp-lbl" for="stuCode">كود الطالب *</label>
-        <input id="stuCode" class="inp" placeholder="اكتب كود الطالب" autocomplete="off">
-
-        <label class="inp-lbl" for="stuPass">الرقم السري *</label>
-        <input id="stuPass" class="inp" type="password" placeholder="اكتب الرقم السري" autocomplete="off">
-
-        <label class="show-pass-row">
-          <input id="showPassChk" type="checkbox" onclick="togglePass()" style="width:18px;height:18px;accent-color:#FFD700">
-          <span>إظهار الرقم السري</span>
-        </label>
-
-        <div id="loginErr" class="login-err">الخانات فاضية ومطلوبة. اكتب كود الطالب والرقم السري الأول.</div>
-
-        <button type="button" class="btn-yellow" style="width:100%" onclick="doLogin()">دخول المنصة</button>
-        <p style="text-align:center;color:#94A3B8;font-size:12px;margin-top:12px;margin-bottom:0">
-          الخانات فاضية ومطلوبة. بيانات الدخول لا تظهر في أي مكان في التطبيق.
-        </p>
-      </div>
-
-      <!-- قائمة الامتحانات بعد الدخول -->
-      <div id="examList" style="display:none">
-        <div class="ok-banner">تم الدخول بنجاح. اختار الامتحان التجريبي عشان تبدأ.</div>
-
-        <div class="exams-header-row">
-          <div>
-            <h3 style="color:#FFD700;font-size:20px;font-weight:900">مواد الامتحانات</h3>
-            <small style="color:#94A3B8;font-size:13px">20 سؤال • 25 دقيقة لكل مادة</small>
-          </div>
-          <button type="button" class="btn-logout" onclick="doLogout()">خروج</button>
-        </div>
-
-        <div class="ex-card">
-          <div class="ex-top"><b>التسويق</b><span class="badge-lock">مقفول</span></div>
-          <div class="ex-meta">20 سؤال • 25 دقيقة</div>
-          <div class="btn-locked">مقفول</div>
-        </div>
-
-        <div class="ex-card live">
-          <div class="ex-top"><b>التسويق تجريبي</b><span class="badge-live">شغال الآن</span></div>
-          <div class="ex-meta">20 سؤال • 25 دقيقة • للتدريب</div>
-          <button type="button" class="btn-start-exam" onclick="showPage('quiz')">ابدأ الامتحان التجريبي</button>
-        </div>
-
-        <div class="ex-card">
-          <div class="ex-top"><b>اللوجستيات</b><span class="badge-lock">مقفول</span></div>
-          <div class="ex-meta">20 سؤال • 25 دقيقة</div>
-          <div class="btn-locked">مقفول</div>
-        </div>
-
-        <div class="ex-card">
-          <div class="ex-top"><b>الاقتصاد الجزئي</b><span class="badge-lock">مقفول</span></div>
-          <div class="ex-meta">20 سؤال • 25 دقيقة</div>
-          <div class="btn-locked">مقفول</div>
-        </div>
-
-        <div class="ex-card">
-          <div class="ex-top"><b>تحليلات الأعمال</b><span class="badge-lock">مقفول</span></div>
-          <div class="ex-meta">20 سؤال • 25 دقيقة</div>
-          <div class="btn-locked">مقفول</div>
-        </div>
-
-        <div class="ex-card">
-          <div class="ex-top"><b>محاسبة التكاليف</b><span class="badge-lock">مقفول</span></div>
-          <div class="ex-meta">20 سؤال • 25 دقيقة</div>
-          <div class="btn-locked">مقفول</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. الامتحان التجريبي -->
-    <section id="quiz" class="page">
-      <div class="brand-row">
-        <div class="m-logo">م</div>
-        <div class="brand-title"><span>👑</span><span>تطبيق محمود</span></div>
-      </div>
-      <h1 class="big-title">التسويق تجريبي</h1>
-      <p class="sub-text" id="timerTxt" style="color:#FFD700;font-weight:900;font-size:17px">الوقت: 25:00
+  <!-- القايمة -->
+  <div id="menu" class="page">
+    <div class="brand-row"><div class="m-logo">م</div><div class="brand-title">👑 تطبيق محمود</div></div>
+    <div class="tabs">
+      <button type="button" class="t-home" onclick="showPage('home')">🏠 الرئيسية</button>
+      <button type="button" class="t-menu" onclick="showPage('menu')">☰ القايمة</button>
+    </div>
+    <h1 class="big-title">انت جوه قسم: القايمة<br>بس</h1>
+    <p class="sub">صفحة واحدة بس اللي ظاهرة دلوقتي. باقي الأقسام مخفية لحد ما تختارها.</p>
+    <button type="button" class="back-pill" onclick="showPage('home')">رجوع للرئيسية</button>
+    <h3 style="color:#FFD700;font-size:22px;margin-bottom:4px">القايمة</h3>
+    <p class="sub" style="margin-bottom:14px">اختار قسم واحد بس، وهيتفتح لوحده.</p>
+    <button type="button" class="menu-card" onclick="showPage('home')"><b>الرئيسية</b><span>الصفحة الأولى</span></button>
+    <button type="button" class="menu-card" onclick="showPage('ai')"><b>ذكاء اصطناعي</b><span>أسئلة وأجوبة جاهزة</span></button>
+    <button type="button" class="menu-card" onclick="showPage('exams')"><b>منصة الامتحانات</b><span>دخول والامتحان التجريبي</span></button>
+    <button type="button" class="menu-card" onclick="showPage('lectures')"><b>المحاضرات - 5 مواد</b><span>ملخص ومثال لكل مادة</span></button>
+    <button type="button" class="menu-card" onclick="showPage('schedule')"><b>جدول الامتحانات</b><span>المواعيد والقفل قبل الامتحان بـ 8 ساعات</span></button>
+    <button type="button" class="menu-card" onclick="showPage('notes')"><b>ملاحظاتي</b><span>اكتب واحفظ ملاحظاتك</span></button>
+    <button type="button" class="menu-card" onclick="showPage('calc')"><b>آلة حاسبة نقطة التعادل</b><span>احسب التعادل في ثواني</span></button>
+    <button type="button" class="menu-card" onclick="showPage('quiz')"><b>الامتحان التجريبي</b><span>أسئلة تسويق للتدريب</span></button>
+    <button type="button" class="menu-card" onclick="showPage('search')"><b>البحث</b><span>دوّر في المحاضرات بسرعة</span></button>
+    <button type="button" class="menu-card" onclick="showPage('settings')"><b>الإعدادات</b><span>ظبط التطبيق على مزاجك</span></button>
+    <button type="button" class="menu-card" onclick="showPage('profile')"><b>حسابي</b><span>اسمك وهدفك في المذا
