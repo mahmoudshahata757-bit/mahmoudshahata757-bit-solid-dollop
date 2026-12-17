@@ -91,8 +91,8 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
 <header class="topbar">
  <div class="brand">MAHMOUD <span style="color:var(--gold)">INFINITY</span><small>تعليم • خدمات • فرص</small></div>
  <div class="top-actions">
-  <button class="icon-btn" aria-label="بحث" onclick="showPage('search')">⌕</button>
-  <button class="icon-btn" aria-label="القائمة" onclick="showPage('menu')">☰</button>
+  <button class="icon-btn" aria-label="بحث" data-action="showPage('search')">⌕</button>
+  <button class="icon-btn" aria-label="القائمة" data-action="showPage('menu')">☰</button>
  </div>
 </header>
 <main>
@@ -106,17 +106,17 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
    <p>اتعلم، امتحن، وذاكر محاضراتك — كل قسم صفحة لوحدها، وكل زرار بيفتح قسمه.</p>
   </div>
   <div class="hero-buttons">
-   <button class="big-btn purple" onclick="showPage('lectures')">▣ المحاضرات</button>
-   <button class="big-btn yellow" onclick="openExamPlatform()">♧ منصة الامتحانات</button>
+   <button class="big-btn purple" data-action="showPage('lectures')">▣ المحاضرات</button>
+   <button class="big-btn yellow" data-action="openExamPlatform()">♧ منصة الامتحانات</button>
   </div>
  </div>
  <div class="version">النسخة 35 — تجربة تشغيلية</div>
  <h2 class="section-title">اختصارات سريعة</h2>
  <div class="grid">
-  <button class="tile" onclick="showPage('lectures')"><span class="emoji">📚</span><b>المحاضرات</b><small>المواد والموضوعات</small></button>
-  <button class="tile" onclick="openExamPlatform()"><span class="emoji">🎓</span><b>الامتحانات</b><small>اختبار تجريبي تفاعلي</small></button>
-  <button class="tile" onclick="showPage('assistant')"><span class="emoji">🤖</span><b>المساعد</b><small>بحث داخل محتوى الموقع</small></button>
-  <button class="tile" onclick="showPage('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b><small>تفضيلات الموقع</small></button>
+  <button class="tile" data-action="showPage('lectures')"><span class="emoji">📚</span><b>المحاضرات</b><small>المواد والموضوعات</small></button>
+  <button class="tile" data-action="openExamPlatform()"><span class="emoji">🎓</span><b>الامتحانات</b><small>اختبار تجريبي تفاعلي</small></button>
+  <button class="tile" data-action="showPage('assistant')"><span class="emoji">🤖</span><b>المساعد</b><small>بحث داخل محتوى الموقع</small></button>
+  <button class="tile" data-action="showPage('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b><small>تفضيلات الموقع</small></button>
  </div>
 </section>
 
@@ -136,17 +136,17 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
    <input class="field" id="studentCode" inputmode="numeric" autocomplete="username" placeholder="اكتب كود الطالب">
    <label for="studentPassword">الرقم السري</label>
    <input class="field" id="studentPassword" type="password" autocomplete="current-password" placeholder="اكتب الرقم السري">
-   <button class="action" onclick="studentLogin()">تسجيل الدخول</button>
+   <button class="action" data-action="studentLogin()">تسجيل الدخول</button>
    <div class="notice">بيانات الدخول التجريبية: الكود <b>2026001</b> — الرقم السري <b>1234</b>. يمكن استبدالها لاحقًا بنظام دخول حقيقي.</div>
    <div id="loginError" class="answer-note" role="alert"></div>
   </div>
  </div>
  <div id="examList" class="exam-state">
   <div class="panel">
-   <div class="item"><div><b>قائمة الامتحانات</b><div class="muted" id="studentWelcome"></div></div><button class="action" onclick="studentLogout()">خروج</button></div>
+   <div class="item"><div><b>قائمة الامتحانات</b><div class="muted" id="studentWelcome"></div></div><button class="action" data-action="studentLogout()">خروج</button></div>
    <div class="item"><div><b>مبادئ التسويق</b><div class="muted">اختبار تجريبي • 5 أسئلة</div></div><span class="tag" id="marketingStatus">متاح</span></div>
    <p class="muted">هذا امتحان تجريبي للتدريب، ويُسمح بمحاولة واحدة فقط لكل كود طالب على هذا الجهاز.</p>
-   <button class="action" id="openMarketingExam" onclick="beginMarketingExam()">دخول الامتحان</button>
+   <button class="action" id="openMarketingExam" data-action="beginMarketingExam()">دخول الامتحان</button>
    <div id="examListMessage" class="answer-note"></div>
   </div>
  </div>
@@ -158,11 +158,11 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
    <div id="examOptions"></div>
    <div id="examFeedback" class="answer-note" aria-live="polite"></div>
    <div class="exam-controls">
-    <button class="btn-prev" id="examPrev" onclick="moveExam(-1)">سابق</button>
-    <button class="btn-confirm" id="examConfirm" onclick="confirmExamAnswer()">تأكيد</button>
-    <button class="btn-next" id="examNext" onclick="moveExam(1)">التالي</button>
+    <button class="btn-prev" id="examPrev" data-action="moveExam(-1)">سابق</button>
+    <button class="btn-confirm" id="examConfirm" data-action="confirmExamAnswer()">تأكيد</button>
+    <button class="btn-next" id="examNext" data-action="moveExam(1)">التالي</button>
    </div>
-   <button class="btn-finish" id="examFinish" onclick="finishMarketingExam()">منتهي</button>
+   <button class="btn-finish" id="examFinish" data-action="finishMarketingExam()">منتهي</button>
   </div>
  </div>
  <div id="examResult" class="exam-state">
@@ -170,14 +170,14 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
    <h3>تم إنهاء الامتحان بنجاح</h3>
    <p class="muted">تم تسجيل محاولتك. لا يمكن فتح امتحان مبادئ التسويق مرة أخرى باستخدام كود الطالب نفسه على هذا الجهاز.</p>
    <div id="examFinalScore" class="notice"></div>
-   <button class="action" onclick="showExamList()">العودة إلى قائمة الامتحانات</button>
+   <button class="action" data-action="showExamList()">العودة إلى قائمة الامتحانات</button>
   </div>
  </div>
 </section>
 
 <section id="search" class="page">
  <div class="eyebrow">ابحث داخل الموقع</div><h2 class="section-title">عدسة البحث 🔎</h2>
- <div class="searchbox"><input id="searchInput" placeholder="اكتب: تسويق، اقتصاد، لوجستيات..." oninput="doSearch()"><button onclick="doSearch()">بحث</button></div>
+ <div class="searchbox"><input id="searchInput" placeholder="اكتب: تسويق، اقتصاد، لوجستيات..." oninput="doSearch()"><button data-action="doSearch()">بحث</button></div>
  <div id="searchResults" class="panel muted">اكتب كلمة للبحث في المحاضرات والموضوعات.</div>
 </section>
 
@@ -185,36 +185,36 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
  <div class="eyebrow">مساعد محمود</div><h2 class="section-title">MAHMOUD AI 🤖</h2>
  <div class="panel"><p class="muted">مساعد محلي تجريبي يبحث في أقسام الموقع ويقترح لك القسم المناسب. لا يتصل بخدمة ذكاء اصطناعي خارجية.</p>
  <div id="chatlog" class="chatlog"><div class="msg bot">أهلًا! اسألني عن المحاضرات أو الامتحانات أو اكتب اسم مادة.</div></div>
- <div class="searchbox"><input id="chatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">إرسال</button></div></div>
+ <div class="searchbox"><input id="chatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendChat()"><button data-action="sendChat()">إرسال</button></div></div>
 </section>
 
 <section id="menu" class="page">
  <div class="eyebrow">التنقل</div><h2 class="section-title">القائمة ☰</h2>
  <div class="grid">
-  <button class="tile" onclick="showPage('home')"><span class="emoji">🏠</span><b>الرئيسية</b></button>
-  <button class="tile" onclick="showPage('lectures')"><span class="emoji">📚</span><b>المحاضرات</b></button>
-  <button class="tile" onclick="openExamPlatform()"><span class="emoji">🎓</span><b>الامتحانات</b></button>
-  <button class="tile" onclick="showPage('search')"><span class="emoji">🔎</span><b>البحث</b></button>
-  <button class="tile" onclick="showPage('assistant')"><span class="emoji">🤖</span><b>المساعد</b></button>
-  <button class="tile" onclick="showPage('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b></button>
+  <button class="tile" data-action="showPage('home')"><span class="emoji">🏠</span><b>الرئيسية</b></button>
+  <button class="tile" data-action="showPage('lectures')"><span class="emoji">📚</span><b>المحاضرات</b></button>
+  <button class="tile" data-action="openExamPlatform()"><span class="emoji">🎓</span><b>الامتحانات</b></button>
+  <button class="tile" data-action="showPage('search')"><span class="emoji">🔎</span><b>البحث</b></button>
+  <button class="tile" data-action="showPage('assistant')"><span class="emoji">🤖</span><b>المساعد</b></button>
+  <button class="tile" data-action="showPage('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b></button>
  </div>
 </section>
 
 <section id="settings" class="page">
  <div class="eyebrow">تحكم في تجربتك</div><h2 class="section-title">الإعدادات ⚙️</h2>
- <div class="panel"><div class="item"><span>اهتزاز الأزرار</span><button class="action" id="vibrateBtn" onclick="toggleVibrate()">مفعّل</button></div>
- <div class="item"><span>حجم الخط</span><div><button class="action" onclick="fontSize(-1)">−</button> <button class="action" onclick="fontSize(1)">+</button></div></div>
- <div class="item"><span>إعادة ضبط التفضيلات</span><button class="action" onclick="resetSettings()">إعادة ضبط</button></div></div>
+ <div class="panel"><div class="item"><span>اهتزاز الأزرار</span><button class="action" id="vibrateBtn" data-action="toggleVibrate()">مفعّل</button></div>
+ <div class="item"><span>حجم الخط</span><div><button class="action" data-action="fontSize(-1)">−</button> <button class="action" data-action="fontSize(1)">+</button></div></div>
+ <div class="item"><span>إعادة ضبط التفضيلات</span><button class="action" data-action="resetSettings()">إعادة ضبط</button></div></div>
  <p class="muted">الإعدادات تُحفظ على نفس الجهاز فقط.</p>
 </section>
 </main>
-<noscript><div class="notice">لازم تفعيل JavaScript لتشغيل أزرار الموقع والامتحان.</div></noscript><footer>MAHMOUD INFINITY • إصدار تجريبي يعمل محليًا داخل المتصفح</footer>
+<noscript><div class="notice">لازم تفعيل JavaScript لتشغيل أزرار الموقع والامتحان.</div></noscript><div id="runtimeStatus" style="text-align:center;color:#8fe6b5;font-size:11px;padding:4px">● تشغيل التفاعل جاهز</div><footer>MAHMOUD INFINITY • إصدار تجريبي يعمل محليًا داخل المتصفح</footer>
 <nav class="bottom-nav">
- <button class="nav-btn" data-page="menu" onclick="showPage('menu')"><span>☰</span>القائمة</button>
- <button class="nav-btn" data-page="lectures" onclick="showPage('lectures')"><span>▣</span>محاضرات</button>
- <button class="nav-btn" data-page="exams" onclick="openExamPlatform()"><span>♧</span>امتحانات</button>
- <button class="nav-btn" data-page="assistant" onclick="showPage('assistant')"><span>☼</span>ذكاء</button>
- <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button>
+ <button class="nav-btn" data-page="menu" data-action="showPage('menu')"><span>☰</span>القائمة</button>
+ <button class="nav-btn" data-page="lectures" data-action="showPage('lectures')"><span>▣</span>محاضرات</button>
+ <button class="nav-btn" data-page="exams" data-action="openExamPlatform()"><span>♧</span>امتحانات</button>
+ <button class="nav-btn" data-page="assistant" data-action="showPage('assistant')"><span>☼</span>ذكاء</button>
+ <button class="nav-btn active" data-page="home" data-action="showPage('home')"><span>⌂</span>الرئيسية</button>
 </nav>
 </div>
 <script>
@@ -280,10 +280,4 @@ function studentLogin(){
 }
 function studentLogout(){
  loggedStudent='';try{sessionStorage.removeItem('mi-student-code')}catch(e){};
- document.getElementById('studentPassword').value='';
- setExamState('examLogin');
-}
-function showExamList(){
- if(!loggedStudent){setExamState('examLogin');return}
- document.getElementById('studentWelcome').textContent='تم تسجيل الدخول بالكود: '+loggedStudent;
- const done=SafeStore.get(examKey()
+ document.getElementById('studentPassword').va
