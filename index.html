@@ -51,7 +51,7 @@ main{padding:20px 22px 30px}
 .item{padding:15px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
 .item:last-child{border:0}
 .tag{font-size:12px;color:var(--gold);background:rgba(255,212,0,.1);padding:6px 10px;border-radius:20px;white-space:nowrap}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,24,67,.97);border-top:1px solid rgba(255,255,255,.08);padding:10px 8px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,24,67,.97);border-top:1px solid rgba(255,255,255,.08);padding:10px 8px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
 .nav-btn{border:0;background:none;color:#a7bad8;font-weight:bold;font-size:13px;padding:6px 2px;display:grid;gap:5px;justify-items:center}
 .nav-btn span{font-size:25px}.nav-btn.active{color:var(--gold)}
 .quiz-option{display:block;width:100%;text-align:right;border:1px solid var(--line);border-radius:14px;background:#0a2051;color:#fff;padding:14px;margin:9px 0}
@@ -208,7 +208,7 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
  <p class="muted">الإعدادات تُحفظ على نفس الجهاز فقط.</p>
 </section>
 </main>
-<footer>MAHMOUD INFINITY • إصدار تجريبي يعمل محليًا داخل المتصفح</footer>
+<noscript><div class="notice">لازم تفعيل JavaScript لتشغيل أزرار الموقع والامتحان.</div></noscript><footer>MAHMOUD INFINITY • إصدار تجريبي يعمل محليًا داخل المتصفح</footer>
 <nav class="bottom-nav">
  <button class="nav-btn" data-page="menu" onclick="showPage('menu')"><span>☰</span>القائمة</button>
  <button class="nav-btn" data-page="lectures" onclick="showPage('lectures')"><span>▣</span>محاضرات</button>
@@ -218,6 +218,11 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
 </nav>
 </div>
 <script>
+const SafeStore={
+ get(k){try{return window.localStorage.getItem(k)}catch(e){return null}},
+ set(k,v){try{window.localStorage.setItem(k,v);return true}catch(e){return false}},
+ remove(k){try{window.localStorage.removeItem(k)}catch(e){}}
+};
 const materials=[
  {name:'مبادئ التسويق',day:'الثلاثاء',topics:['المزيج التسويقي','تجزئة السوق والاستهداف والتموضع','دورة حياة المنتج']},
  {name:'إدارة اللوجستيات وسلاسل الإمداد',day:'الأحد',topics:['الحقوق السبعة','مخزون الأمان ونقطة إعادة الطلب','الخدمات اللوجستية للغير']},
@@ -258,7 +263,7 @@ function setExamState(id){
 }
 function openExamPlatform(){
  showPage('exams');
- loggedStudent=sessionStorage.getItem('mi-student-code')||'';
+ loggedStudent=SafeStore.get('mi-student-code')||'';
  if(loggedStudent){showExamList();return}
  setExamState('examLogin');
 }
@@ -267,25 +272,18 @@ function studentLogin(){
  const pass=document.getElementById('studentPassword').value;
  const error=document.getElementById('loginError');
  if(code===DEMO_CODE && pass===DEMO_PASSWORD){
-  loggedStudent=code;sessionStorage.setItem('mi-student-code',code);
+  loggedStudent=code;try{sessionStorage.setItem('mi-student-code',code)}catch(e){};
   error.textContent='';showExamList();
  }else{
   error.textContent='الكود أو الرقم السري غير صحيح. راجع بيانات الدخول التجريبية.';
  }
 }
 function studentLogout(){
- loggedStudent='';sessionStorage.removeItem('mi-student-code');
+ loggedStudent='';try{sessionStorage.removeItem('mi-student-code')}catch(e){};
  document.getElementById('studentPassword').value='';
  setExamState('examLogin');
 }
 function showExamList(){
  if(!loggedStudent){setExamState('examLogin');return}
  document.getElementById('studentWelcome').textContent='تم تسجيل الدخول بالكود: '+loggedStudent;
- const done=localStorage.getItem(examKey())==='yes';
- document.getElementById('marketingStatus').textContent=done?'تم أداء الامتحان':'متاح';
- document.getElementById('openMarketingExam').disabled=done;
- document.getElementById('openMarketingExam').textContent=done?'تم إنهاء المحاولة':'دخول الامتحان';
- document.getElementById('examListMessage').textContent=done?'هذه المحاولة منتهية ولا يمكن فتحها مرة أخرى.':'';
- setExamState('examList');
-}
-function beginMarketingEx
+ const done=SafeStore.get(examKey()
