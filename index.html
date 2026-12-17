@@ -1,686 +1,387 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" translate="no">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google" content="notranslate" />
-  <title>البوابة الأكاديمية المتكاملة | الفرقة الثانية</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #fffaf5;
-      color: #1f2937;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 95px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkDesire - موقع إباحي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    /* إخفاء مدخلات التحكم النقية بـ CSS */
-    .state-radio, .state-check {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
+        body {
+            background: #0d0d0d;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
 
-    .portal-header {
-      background: linear-gradient(135deg, #ffffff 0%, #fff1e6 100%);
-      border-bottom: 2px solid #fed7aa;
-      padding: 18px 16px;
-      text-align: center;
-    }
-    .portal-badge {
-      display: inline-block;
-      background: #fff1e6;
-      color: #c2410c;
-      border: 1px solid #fed7aa;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-    .portal-header h1 {
-      font-size: 1.3rem;
-      color: #c2410c;
-      margin-bottom: 6px;
-      line-height: 1.5;
-    }
-    .portal-header p {
-      font-size: 0.86rem;
-      color: #6b7280;
-    }
+        /* الهيدر */
+        header {
+            background: linear-gradient(90deg, #1a0000, #330000);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff0033;
+        }
 
-    .container {
-      width: 100%;
-      max-width: 1000px;
-      margin: 16px auto;
-      padding: 0 14px;
-      flex: 1;
-    }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff0033;
+            text-shadow: 0 0 10px #ff0033;
+        }
 
-    /* تبويبات المواد الخمس بـ CSS نقي 100% */
-    .subjects-nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .subj-tab {
-      display: block;
-      background: #ffffff;
-      border: 1.5px solid #fde6d2;
-      border-radius: 10px;
-      padding: 13px 10px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.9rem;
-      color: #1f2937;
-      user-select: none;
-    }
+        .logo span {
+            color: #fff;
+        }
 
-    #r-subj-0:checked ~ .container .subjects-nav label[for="r-subj-0"],
-    #r-subj-1:checked ~ .container .subjects-nav label[for="r-subj-1"],
-    #r-subj-2:checked ~ .container .subjects-nav label[for="r-subj-2"],
-    #r-subj-3:checked ~ .container .subjects-nav label[for="r-subj-3"],
-    #r-subj-4:checked ~ .container .subjects-nav label[for="r-subj-4"] {
-      background: #ea580c;
-      color: #ffffff;
-      border-color: #ea580c;
-    }
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
 
-    .subject-panel {
-      background: #ffffff;
-      border: 1.5px solid #fde6d2;
-      border-radius: 12px;
-      padding: 18px;
-      display: none;
-    }
+        nav a:hover {
+            color: #ff0033;
+        }
 
-    #r-subj-0:checked ~ .container #panel-0,
-    #r-subj-1:checked ~ .container #panel-1,
-    #r-subj-2:checked ~ .container #panel-2,
-    #r-subj-3:checked ~ .container #panel-3,
-    #r-subj-4:checked ~ .container #panel-4 {
-      display: block;
-    }
+        /* شريط البحث */
+        .search-bar {
+            background: #1a1a1a;
+            padding: 20px;
+            text-align: center;
+        }
 
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1.5px solid #fff1e6;
-    }
-    .panel-head h2 {
-      font-size: 1.15rem;
-      color: #c2410c;
-    }
-    .quick-exam-pill {
-      display: inline-block;
-      background: #fff1e6;
-      color: #c2410c;
-      border: 1px solid #fed7aa;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
+        .search-bar input {
+            width: 70%;
+            max-width: 500px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px;
+            background: #2a2a2a;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .sum-box {
-      background: #fffcf9;
-      border: 1px solid #fde6d2;
-      border-right: 4px solid #ea580c;
-      border-radius: 8px;
-      padding: 13px;
-    }
-    .sum-box h3 {
-      font-size: 0.95rem;
-      color: #c2410c;
-      margin-bottom: 8px;
-    }
-    .sum-box ul {
-      padding-right: 18px;
-      font-size: 0.86rem;
-      line-height: 1.65;
-      color: #374151;
-    }
-    .sum-box li {
-      margin-bottom: 5px;
-    }
+        .search-bar button {
+            padding: 12px 25px;
+            background: #ff0033;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
 
-    .notes-area-box {
-      background: #fff1e6;
-      border: 1px dashed #ea580c;
-      border-radius: 10px;
-      padding: 14px;
-    }
-    .notes-area-box label {
-      display: block;
-      font-weight: bold;
-      font-size: 0.88rem;
-      color: #c2410c;
-      margin-bottom: 8px;
-    }
-    .notes-textarea {
-      width: 100%;
-      min-height: 90px;
-      border: 1px solid #fed7aa;
-      border-radius: 8px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      background: #ffffff;
-      color: #1f2937;
-      margin-bottom: 8px;
-      resize: vertical;
-    }
-    .save-note-btn {
-      background: #ea580c;
-      color: #ffffff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .save-status {
-      font-size: 0.82rem;
-      color: #15803d;
-      margin-right: 10px;
-      font-weight: bold;
-    }
+        .search-bar button:hover {
+            background: #cc0029;
+        }
 
-    /* الأزرار العائمة بـ CSS نقي */
-    .float-exam-btn {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 900;
-      background: #ea580c;
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      border-radius: 50px;
-      padding: 13px 18px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
-      user-select: none;
-    }
+        /* التصنيفات */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 25px 15px;
+            background: #111;
+        }
 
-    .float-ai-btn {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      z-index: 900;
-      background: #ffffff;
-      color: #c2410c;
-      border: 2px solid #ea580c;
-      border-radius: 50px;
-      padding: 12px 16px;
-      font-weight: bold;
-      font-size: 0.88rem;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-      user-select: none;
-    }
+        .cat-btn {
+            background: #222;
+            color: #ff0033;
+            border: 1px solid #ff0033;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
 
-    /* قائمة الذكاء الاصطناعي العائمة */
-    .ai-drawer {
-      position: fixed;
-      bottom: 74px;
-      left: 16px;
-      width: 255px;
-      background: #ffffff;
-      border: 1.5px solid #fed7aa;
-      border-radius: 12px;
-      padding: 12px;
-      z-index: 950;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-      display: none;
-    }
-    #chk-ai:checked ~ .ai-drawer {
-      display: block;
-    }
-    .ai-drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: bold;
-      font-size: 0.88rem;
-      color: #c2410c;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid #fff1e6;
-    }
-    .ai-link-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-decoration: none;
-      background: #fffaf5;
-      border: 1px solid #fde6d2;
-      color: #1f2937;
-      padding: 8px 11px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      font-size: 0.85rem;
-      font-weight: bold;
-    }
+        .cat-btn:hover {
+            background: #ff0033;
+            color: white;
+        }
 
-    /* نافذة منصة الامتحانات الأصلية - تفتح وتقفل بـ CSS نقي */
-    .exam-modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 15, 18, 0.9);
-      z-index: 1200;
-      display: none;
-      overflow-y: auto;
-      padding: 10px;
-    }
-    #chk-exam:checked ~ .exam-modal-overlay {
-      display: block;
-    }
+        /* الشبكة الرئيسية */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
-    .exam-shell {
-      width: 100%;
-      max-width: 820px;
-      margin: 8px auto;
-      background: #172126;
-      color: #e6f4fa;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #2b3e47;
-      display: flex;
-      flex-direction: column;
-      min-height: 82vh;
-    }
-    .exam-close-strip {
-      background: #0b1215;
-      padding: 8px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #22323a;
-      font-size: 0.82rem;
-      color: #94a3b8;
-    }
-    .close-modal-btn {
-      display: inline-block;
-      background: #dc2626;
-      color: #ffffff;
-      border-radius: 4px;
-      padding: 5px 12px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 0.82rem;
-    }
+        .section-title {
+            font-size: 24px;
+            margin: 30px 0 20px;
+            color: #ff0033;
+            border-right: 4px solid #ff0033;
+            padding-right: 12px;
+        }
 
-    /* ستايل منصة الامتحانات */
-    .top-bar {
-      background: #1fb6e8;
-      color: #0b1b24;
-      padding: 14px;
-      text-align: center;
-    }
-    .top-bar h1 {
-      font-size: 1.2rem;
-      color: #ffffff;
-      line-height: 1.6;
-      margin-bottom: 4px;
-    }
-    .top-bar p {
-      font-size: 0.82rem;
-      color: #e6f8ff;
-    }
-    .wrap {
-      width: 100%;
-      max-width: 800px;
-      margin: 14px auto;
-      padding: 0 12px;
-      flex: 1;
-    }
-    .card {
-      background: #0e1417;
-      border: 1px solid #22323a;
-      border-radius: 6px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .lbl {
-      display: block;
-      font-size: 0.88rem;
-      color: #b7c9d1;
-      margin-bottom: 6px;
-    }
-    .inp {
-      width: 100%;
-      background: #131d22;
-      border: 1px solid #3c5461;
-      border-radius: 4px;
-      padding: 10px 12px;
-      color: #ffffff;
-      font-size: 0.92rem;
-      margin-bottom: 12px;
-    }
-    .btn {
-      border: none;
-      border-radius: 4px;
-      padding: 12px 14px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      cursor: pointer;
-      color: #ffffff;
-    }
-    .btn-cyan { background: #1fb6e8; width: 100%; }
-    .btn-blue { background: #1fb6e8; }
-    .btn-green { background: #16a34a; }
-    .btn-red { background: #dc2626; width: 170px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
 
-    .exam-shell table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: center;
-      font-size: 0.82rem;
-    }
-    .exam-shell th {
-      background: #090d10;
-      padding: 11px 6px;
-      border-bottom: 1px solid #22323a;
-      color: #cbd9df;
-    }
-    .exam-shell td {
-      padding: 12px 6px;
-      border-bottom: 1px solid #1b282e;
-      line-height: 1.5;
-    }
-    .exam-link {
-      color: #1fb6e8;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-    .timer-box { text-align: left; margin-bottom: 10px; }
-    .timer-badge {
-      display: inline-block;
-      background: #122933;
-      border: 1px solid #1fb6e8;
-      color: #7ee0ff;
-      padding: 6px 14px;
-      border-radius: 4px;
-      font-weight: bold;
-      direction: ltr;
-    }
-    .q-text {
-      font-size: 1rem;
-      font-weight: bold;
-      margin-bottom: 12px;
-      line-height: 1.6;
-    }
-    .opt {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #141e24;
-      border: 1px solid #283a44;
-      border-radius: 4px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
-    .mid-triple-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .finish-under-mid {
-      display: flex;
-      justify-content: center;
-      margin-top: 10px;
-    }
-    .note {
-      text-align: center;
-      color: #4ade80;
-      font-size: 0.85rem;
-      min-height: 22px;
-      margin-top: 8px;
-    }
-    .info-row { margin-bottom: 10px; font-size: 0.9rem; }
-    .info-box {
-      background: #122933;
-      border: 1px solid #1e3f4d;
-      padding: 9px 12px;
-      border-radius: 4px;
-      text-align: left;
-      direction: ltr;
-      margin-top: 4px;
-      color: #e6f4fa;
-    }
-    .bottom-user-bar {
-      background: #d8dee0;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-top: auto;
-    }
-    .user-chip {
-      background: #e9eded;
-      border: 1px solid #7a8b91;
-      color: #1d2b30;
-      padding: 7px 14px;
-      font-size: 0.86rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .exit-btn {
-      background: #9e5874;
-      color: #ffffff;
-      border: none;
-      padding: 7px 16px;
-      font-size: 0.86rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .foot {
-      background: #679c99;
-      color: #0e2423;
-      text-align: center;
-      padding: 10px;
-      font-size: 0.8rem;
-      font-weight: bold;
-    }
-  </style>
+        .card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(255, 0, 51, 0.3);
+        }
+
+        .thumb {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(45deg, #330000, #1a0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #ff0033;
+            position: relative;
+        }
+
+        .thumb::after {
+            content: "▶";
+            font-size: 50px;
+            opacity: 0.7;
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .card-info h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .card-info p {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .tags {
+            margin-top: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #330000;
+            color: #ff6666;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+
+        /* الفوتر */
+        footer {
+            background: #0a0a0a;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #ff0033;
+            text-decoration: none;
+        }
+
+        /* استجابة للجوال */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            .search-bar input {
+                width: 90%;
+            }
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            .thumb {
+                height: 140px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- أزرار التحكم بالحالة بدون جافاسكريبت -->
-  <input type="radio" name="subjTab" id="r-subj-0" class="state-radio" checked />
-  <input type="radio" name="subjTab" id="r-subj-1" class="state-radio" />
-  <input type="radio" name="subjTab" id="r-subj-2" class="state-radio" />
-  <input type="radio" name="subjTab" id="r-subj-3" class="state-radio" />
-  <input type="radio" name="subjTab" id="r-subj-4" class="state-radio" />
+    <!-- الهيدر -->
+    <header>
+        <div class="logo">Dark<span>Desire</span></div>
+        <nav>
+            <a href="#">الرئيسية</a>
+            <a href="#">الأكثر مشاهدة</a>
+            <a href="#">جديد</a>
+            <a href="#">فئات</a>
+            <a href="#">مفضلاتي</a>
+        </nav>
+    </header>
 
-  <input type="checkbox" id="chk-exam" class="state-check" />
-  <input type="checkbox" id="chk-ai" class="state-check" />
-
-  <header class="portal-header">
-    <span class="portal-badge">الفرقة الثانية — المعهد العالي للعلوم الإدارية بجناكليس</span>
-    <h1>البوابة الأكاديمية الشاملة للملخصات والاختبارات</h1>
-    <p>اختر المادة لعرض الملخصات المركزة والمفاهيم الأساسية، أو افتح منصة الامتحانات العائمة</p>
-  </header>
-
-  <div class="container">
-    <div class="subjects-nav">
-      <label for="r-subj-0" class="subj-tab">مبادئ التسويق</label>
-      <label for="r-subj-1" class="subj-tab">مبادئ محاسبة التكاليف</label>
-      <label for="r-subj-2" class="subj-tab">مبادئ الاقتصاد الجزئي</label>
-      <label for="r-subj-3" class="subj-tab">تحليلات الأعمال</label>
-      <label for="r-subj-4" class="subj-tab">لوجستيات</label>
+    <!-- شريط البحث -->
+    <div class="search-bar">
+        <input type="text" placeholder="ابحث عن فيديوهات، ممثلات، فئات...">
+        <button>بحث</button>
     </div>
 
-    <!-- 1. مبادئ التسويق -->
-    <div class="subject-panel" id="panel-0">
-      <div class="panel-head">
-        <h2>ملخص مادة: مبادئ التسويق</h2>
-        <label for="chk-exam" class="quick-exam-pill">دخول امتحان المادة ↗</label>
-      </div>
-      <div class="summary-grid">
-        <div class="sum-box">
-          <h3>المفاهيم الأساسية والمزيج التسويقي</h3>
-          <ul>
-            <li>المفهوم التسويقي الحديث يبدأ بتحديد حاجات ورغبات العملاء قبل الإنتاج.</li>
-            <li>عناصر المزيج التسويقي التقليدي (4Ps): المنتج، السعر، التوزيع، الترويج.</li>
-            <li>المنافع التسويقية: شكلية، مكانية، زمانية، وحيازية.</li>
-          </ul>
-        </div>
-        <div class="sum-box">
-          <h3>السوق ودورة حياة المنتج والتسعير</h3>
-          <ul>
-            <li>تجزئة السوق ثم الاستهداف ثم التمركز الذهني (Positioning).</li>
-            <li>مراحل دورة حياة المنتج: التقديم، النمو، النضج (ذروة المبيعات)، ثم التدهور.</li>
-            <li>كشط السوق: سعر مرتفع لمنتج مبتكر؛ اختراق السوق: سعر منخفض للانتشار السريع.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="notes-area-box">
-        <label for="note-0">ملخصاتك وملاحظاتك لمادة (مبادئ التسويق):</label>
-        <textarea id="note-0" class="notes-textarea" placeholder="اكتب ملخصك هنا..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(0, 'مبادئ التسويق')">حفظ الملخص</button>
-        <span class="save-status" id="st-0"></span>
-      </div>
+    <!-- التصنيفات -->
+    <div class="categories">
+        <button class="cat-btn">كل الفئات</button>
+        <button class="cat-btn">عربي</button>
+        <button class="cat-btn">أجنبي</button>
+        <button class="cat-btn">ميلف</button>
+        <button class="cat-btn">شابات</button>
+        <button class="cat-btn">تحليلي</button>
+        <button class="cat-btn">ثلاثي</button>
+        <button class="cat-btn">ليسبان</button>
+        <button class="cat-btn">بي دي إس إم</button>
+        <button class="cat-btn">هينتاي</button>
     </div>
 
-    <!-- 2. مبادئ محاسبة التكاليف -->
-    <div class="subject-panel" id="panel-1">
-      <div class="panel-head">
-        <h2>ملخص مادة: مبادئ محاسبة التكاليف</h2>
-        <label for="chk-exam" class="quick-exam-pill">فتح منصة الامتحانات ↗</label>
-      </div>
-      <div class="summary-grid">
-        <div class="sum-box">
-          <h3>تبويب عناصر التكاليف</h3>
-          <ul>
-            <li>التكلفة الأولية = المواد المباشرة + الأجور المباشرة + المصروفات المباشرة.</li>
-            <li>تكلفة التحويل = الأجور المباشرة + التكاليف الصناعية غير المباشرة.</li>
-            <li>التكاليف المتغيرة تتغير مع حجم الإنتاج، والثابتة تظل ثابتة في المدى الملائم.</li>
-          </ul>
+    <div class="container">
+
+        <!-- قسم الأكثر مشاهدة -->
+        <h2 class="section-title">الأكثر مشاهدة اليوم</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="thumb"></div>
+                <div class="card-info">
+                    <h3>جلسة ساخنة في الفندق</h3>
+                    <p>١٢٣ ألف مشاهدة • ٤:٣٢</p>
+                    <div class="tags">
+                        <span class="tag">عربي</span>
+                        <span class="tag">ميلف</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="thumb"></div>
+                <div class="card-info">
+                    <h3>أول مرة مع صديقة أختي</h3>
+                    <p>٨٩ ألف مشاهدة • ٦:١٥</p>
+                    <div class="tags">
+                        <span class="tag">شابات</span>
+                        <span class="tag">ثلاثي</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="thumb"></div>
+                <div class="card-info">
+                    <h3>مدلكة خاصة في المنزل</h3>
+                    <p>٢١٠ ألف مشاهدة • ٨:٤٠</p>
+                    <div class="tags">
+                        <span class="tag">أجنبي</span>
+                        <span class="tag">ميلف</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="thumb"></div>
+                <div class="card-info">
+                    <h3>ليلة مجنونة في النادي</h3>
+                    <p>١٥٦ ألف مشاهدة • ٥:٢٠</p>
+                    <div class="tags">
+                        <span class="tag">حفلة</span>
+                        <span class="tag">جماعي</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="sum-box">
-          <h3>نظريات التحميل وقوائم التكاليف</h3>
-          <ul>
-            <li>النظرية الكلية تحمّل الإنتاج بجميع التكاليف الصناعية المباشرة وغير المباشرة.</li>
-            <li>النظرية المتغيرة تحمّل الإنتاج بالتكاليف المتغيرة فقط وتعتبر الثابتة أعباء زمنية.</li>
-            <li>التكاليف التسويقية والإدارية تُرحّل لقائمة الدخل.</li>
-          </ul>
+
+        <!-- قسم جديد -->
+        <h2 class="section-title">أحدث الإضافات</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="thumb"></div>
+                <div class="card-info">
+                    <h3>تجربة جديدة مع الجارة</h3>
+                    <p>منذ ساعتين • ٣:٤٥</p>
+                    <div class="tags">
+                        <span class="tag">عربي</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="thumb"></div>
+                <div class="card-info">
+                    <h3>دروس خاصة بعد المدرسة</h3>
+                    <p>منذ ٥ ساعات • ٧:١٠</p>
+                    <div class="tags">
+                        <span class="tag">شابات</span>
+                        <span class="tag">معلم</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="thumb"></div>
+                <div class="card-info">
+                    <h3>حفلة عيد ميلاد ساخنة</h3>
+                    <p>منذ يوم • ٩:٣٠</p>
+                    <div class="tags">
+                        <span class="tag">حفلة</span>
+                        <span class="tag">جماعي</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="thumb"></div>
+                <div class="card-info">
+                    <h3>جلسة تصوير خاصة</h3>
+                    <p>منذ يومين • ٤:٥٥</p>
+                    <div class="tags">
+                        <span class="tag">موديل</span>
+                        <span class="tag">أجنبي</span>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="notes-area-box">
-        <label for="note-1">ملخصاتك وملاحظاتك لمادة (مبادئ محاسبة التكاليف):</label>
-        <textarea id="note-1" class="notes-textarea" placeholder="اكتب ملخصك هنا..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(1, 'مبادئ محاسبة التكاليف')">حفظ الملخص</button>
-        <span class="save-status" id="st-1"></span>
-      </div>
+
     </div>
 
-    <!-- 3. مبادئ الاقتصاد الجزئي -->
-    <div class="subject-panel" id="panel-2">
-      <div class="panel-head">
-        <h2>ملخص مادة: مبادئ الاقتصاد الجزئي</h2>
-        <label for="chk-exam" class="quick-exam-pill">فتح منصة الامتحانات ↗</label>
-      </div>
-      <div class="summary-grid">
-        <div class="sum-box">
-          <h3>الطلب والعرض وتوازن السوق</h3>
-          <ul>
-            <li>قانون الطلب: علاقة عكسية بين السعر والكمية المطلوبة مع ثبات العوامل الأخرى.</li>
-            <li>قانون العرض: علاقة طردية بين السعر والكمية المعروضة.</li>
-            <li>توازن السوق يتحقق عند تساوي الكمية المطلوبة مع الكمية المعروضة.</li>
-          </ul>
-        </div>
-        <div class="sum-box">
-          <h3>المرونات وسلوك المستهلك والمنتج</h3>
-          <ul>
-            <li>مرونة الطلب السعرية = نسبة التغير في الكمية المطلوبة ÷ نسبة التغير في السعر.</li>
-            <li>قانون تناقص المنفعة الحدية مع زيادة استهلاك الوحدات.</li>
-            <li>قانون تناقص الغلة عند إضافة وحدات متغيرة لعنصر إنتاجي ثابت.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="notes-area-box">
-        <label for="note-2">ملخصاتك وملاحظاتك لمادة (مبادئ الاقتصاد الجزئي):</label>
-        <textarea id="note-2" class="notes-textarea" placeholder="اكتب ملخصك هنا..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(2, 'مبادئ الاقتصاد الجزئي')">حفظ الملخص</button>
-        <span class="save-status" id="st-2"></span>
-      </div>
-    </div>
+    <!-- الفوتر -->
+    <footer>
+        <p>© ٢٠٢٦ DarkDesire - جميع الحقوق محفوظة</p>
+        <p style="margin-top: 10px;">
+            <a href="#">شروط الاستخدام</a> • 
+            <a href="#">سياسة الخصوصية</a> • 
+            <a href="#">اتصل بنا</a>
+        </p>
+        <p style="margin-top: 15px; font-size: 12px; color: #555;">
+            هذا الموقع مخصص للبالغين فقط (١٨+)
+        </p>
+    </footer>
 
-    <!-- 4. تحليلات الأعمال -->
-    <div class="subject-panel" id="panel-3">
-      <div class="panel-head">
-        <h2>ملخص مادة: تحليلات الأعمال</h2>
-        <label for="chk-exam" class="quick-exam-pill">فتح منصة الامتحانات ↗</label>
-      </div>
-      <div class="summary-grid">
-        <div class="sum-box">
-          <h3>أنواع تحليلات الأعمال</h3>
-          <ul>
-            <li>التحليل الوصفي (Descriptive): يوضح ماذا حدث في الماضي.</li>
-            <li>التحليل التنبؤي (Predictive): يتوقع ما سيحدث مستقبلاً.</li>
-            <li>التحليل التوجيهي (Prescriptive): يقترح أفضل قرار أو إجراء.</li>
-          </ul>
-        </div>
-        <div class="sum-box">
-          <h3>مؤشرات الأداء واتخاذ القرار</h3>
-          <ul>
-            <li>مؤشرات الأداء الرئيسية (KPIs) تقيس تحقيق الأهداف.</li>
-            <li>تنظيف البيانات خطوة أساسية قبل التحليل لضمان الدقة.</li>
-            <li>لوحات المعلومات (Dashboards) تلخص البيانات لدعم القرار.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="notes-area-box">
-        <label for="note-3">ملخصاتك وملاحظاتك لمادة (تحليلات الأعمال):</label>
-        <textarea id="note-3" class="notes-textarea" placeholder="اكتب ملخصك هنا..."></textarea>
-        <button type="button" class="save-note-btn" onclick="saveNote(3, 'تحليلات الأعمال')">حفظ الملخص</button>
-        <span class="save-status" id="st-3"></span>
-      </div>
-    </div>
-
-    <!-- 5. لوجستيات -->
-    <div class="subject-panel" id="panel-4">
-      <div class="panel-head">
-        <h2>ملخص مادة: لوجستيات</h2>
-        <label for="chk-exam" class="quick-exam-pill">فتح منصة الامتحانات ↗</label>
-      </div>
-      <div class="summary-grid">
-        <div class="sum-box">
-          <h3>مفهوم اللوجستيات وسلاسل الإمداد</h3>
-          <ul>
-            <li>اللوجستيات تخطط وتنفذ وتراقب تدفق وتخزين السلع والمعلومات.</li>
-            <li>سلاسل الإمداد (SCM) تشمل الموردين والمصنعين والموزعين والعملاء.</li>
-            <li>الهدف: المنتج المناسب، بالكمية والوقت والمكان المناسبين بأقل تكلفة.</li>
-          </ul>
-        </div>
-        <div class="sum-box">
-          <h3>النقل وإدارة المخزون</h3>
-          <ul>
-            <li>وسائل النقل: البري، السكك الحديدية، البحري، الجوي، والأنابيب.</li>
-            <li>مخزون الأمان (Safety Stock) لمواجهة تقلبات الطلب أو تأخر التوريد.</li>
-            <li>نظام الإنتاج في الوقت المح
+</body>
+  </html>
