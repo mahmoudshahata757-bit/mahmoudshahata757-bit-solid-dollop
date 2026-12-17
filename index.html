@@ -1,1 +1,173 @@
-قريبا اسف علي اوعجكم 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>موقع جوه موقع - محمود</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{background:#0000A0;color:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit;display:block;cursor:pointer}
+button{cursor:pointer}
+.dust{position:fixed;inset:0;z-index:1;pointer-events:none!important;overflow:hidden}
+.dust i{position:absolute;display:block;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,255,255,1);animation:fly linear infinite;opacity:.9}
+.dust i:nth-child(1){width:6px;height:6px;left:8%;top:90%;animation-duration:7s}
+.dust i:nth-child(2){width:7px;height:7px;left:18%;top:95%;animation-duration:9s;animation-delay:1s}
+.dust i:nth-child(3){width:7px;height:7px;left:28%;top:92%;animation-duration:6s}
+.dust i:nth-child(4){width:7px;height:7px;left:38%;top:98%;animation-duration:11s;animation-delay:2s}
+.dust i:nth-child(5){width:6px;height:6px;left:48%;top:90%;animation-duration:8s}
+.dust i:nth-child(6){width:7px;height:7px;left:58%;top:96%;animation-duration:10s;animation-delay:1s}
+.dust i:nth-child(7){width:9px;height:9px;left:68%;top:93%;animation-duration:7s}
+.dust i:nth-child(8){width:7px;height:7px;left:78%;top:97%;animation-duration:12s}
+.dust i:nth-child(9){width:6px;height:6px;left:88%;top:91%;animation-duration:8s;animation-delay:2s}
+.dust i:nth-child(10){width:7px;height:7px;left:94%;top:95%;animation-duration:9s}
+@keyframes fly{0%{transform:translateY(0);opacity:0}10%{opacity:1}50%{transform:translateY(-55vh) translateX(12px);opacity:.8}100%{transform:translateY(-110vh) translateX(-12px);opacity:0}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none!important;opacity:.15;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#FFD700 1px,transparent 1px);background-size:22px 22px,31px 31px;background-position:0 0,11px 15px}
+.wrap{position:relative;z-index:2;padding:12px}
+.header{background:#000080;padding:14px;text-align:center;border-bottom:2px solid #FFD700;position:sticky;top:0;z-index:10}
+.logo{font-size:30px;font-weight:900;color:#7CC4FF}
+.logo small{display:block;color:#fff;font-size:12px;font-weight:normal;margin-top:4px}
+.hero{text-align:center;padding:14px}
+.hero h1{font-size:26px;line-height:1.5}.hero h1 b{color:#FFD700}
+.hero p{color:#D0D0FF;line-height:1.8;margin-top:8px;font-size:14px}
+/* الموقع جوه الموقع */
+.site{border:4px solid #FFD700;border-radius:22px;padding:12px;margin:12px 0;background:#000080}
+.site summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;background:#FFD700;color:#000;border-radius:15px;font-weight:900;font-size:16px}
+.site summary::-webkit-details-marker{display:none}
+.site summary small{display:block;font-size:12px;font-weight:normal;margin-top:3px}
+.site summary span{font-size:24px}
+.site .inner{padding:12px 2px 2px}
+.site p{line-height:1.8;font-size:14px;color:#E0E0FF}
+.l2{background:#0000A0}.l3{background:#000080}.l4{background:#0A0A9E}.l5{background:#000080}.l6{background:#0000A0}.l7{background:#000080}.l8{background:#000020;border-color:#fff}
+.mini{background:#fff;color:#111;border-radius:17px;padding:16px;margin:12px 0}
+.mini b{font-size:16px}.mini p{color:#555;line-height:1.8;font-size:13px;margin-top:6px}
+.mini a{background:#0A6CFF;color:#fff;padding:13px;border-radius:13px;font-weight:bold;margin-top:10px;text-align:center}
+.login{background:#000020;border:1px solid #FFD700;border-radius:20px;padding:18px 14px;margin:12px 0}
+.lbl{display:block;font-size:13px;color:#E0E0FF;margin-bottom:6px;font-weight:bold}
+.inp{width:100%;background:#000020;border:1px solid #fff;border-radius:13px;padding:14px;color:#fff;margin-bottom:8px;outline:0;font-size:15px}
+.big{background:#0A6CFF;color:#fff;padding:16px;border-radius:15px;font-weight:900;font-size:15px;text-align:center;border:0;width:100%}
+.exam-card{background:#fff;color:#111;border-radius:19px;padding:16px;margin:12px 0;border-top:5px solid #FFD700}
+.exam-card b{font-size:16px}.exam-card small{color:#666;line-height:1.7}
+.meta{display:inline-block;font-size:11px;font-weight:bold;background:#F1F5F9;color:#334155;padding:6px 10px;border-radius:20px;margin:8px 4px 8px 0}
+.btn-exam{background:#0A6CFF;color:#fff;padding:14px;border-radius:14px;font-weight:bold;font-size:14px;text-align:center}
+.btn-locked{background:#F1F5F9;color:#888;padding:14px;border-radius:14px;font-weight:bold;font-size:14px;text-align:center;border:1px dashed #999}
+.qbox{background:#000020;border:1px solid #FFD700;border-radius:19px;padding:16px;margin:12px 0}
+.q{margin-bottom:18px}.q h3{line-height:1.8}
+.opt{display:block;background:#000080;color:#fff;border:1px solid #fff;padding:14px;border-radius:13px;margin:8px 0;font-size:14px}
+.opt input{width:18px;height:18px;vertical-align:middle;margin-left:8px}
+details.lec{background:#000020;border:1px solid #FFD700;border-radius:17px;margin:11px 0}
+details.lec summary{padding:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;background:transparent;color:#fff}
+details.lec summary::-webkit-details-marker{display:none}
+details.lec summary b{color:#fff;font-size:15px}details.lec summary small{color:#B0B0FF}
+.lec-body{padding:0 16px 16px;line-height:1.9;color:#E0E0FF}
+.lec-body h4{color:#FFD700;margin:12px 0 4px}
+.lec-body .box{background:#000080;border-radius:13px;padding:12px;margin-top:11px}
+details.ai{background:#fff;color:#111;border-radius:16px;margin:10px 0}
+details.ai summary{padding:14px;cursor:pointer;list-style:none;font-weight:900;font-size:14px;background:#fff;color:#000;border-radius:16px}
+details.ai summary::-webkit-details-marker{display:none}
+details.ai p{padding:0 14px 14px;color:#444;line-height:1.9}
+.ask{background:#FEF3C7;border:2px solid #FFD700;border-radius:16px;padding:14px;color:#111;margin:10px 0}
+.ask b{color:#92400E}
+.footer{text-align:center;font-size:12px;color:#fff;padding:14px;line-height:2}
+.footer b{color:#FFD700}
+.up{background:#FFD700;color:#000;padding:12px;border-radius:12px;text-align:center;font-weight:900;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="header"><div class="logo">MAHMOUD<small>موقع جوه موقع جوه موقع - تطبيق محمود</small></div></div>
+
+<div class="wrap">
+<div class="hero"><h1>موقع جوه موقع<br><b>8 مواقع جوه بعض</b></h1><p>دوس على كل موقع عشان تفتح اللي جواه<br>وفي الآخر هتوصل لواجهة الامتحان والذكاء الاصطناعي</p></div>
+
+<!-- موقع 1 -->
+<details class="site l1" open><summary><div>🌐 موقع 1 - تطبيق محمود<small>دوس هنا افتح اللي جواه</small></div><span>‹</span></summary><div class="inner">
+<p>انت دلوقتي جوه أول موقع. ده تطبيق محمود، المستوى الثاني، 5 مواد بس.</p>
+
+<!-- موقع 2 -->
+<details class="site l2"><summary><div>🌐 موقع 2 - جوه موقع 1<small>دوس هنا افتح اللي جواه</small></div><span>‹</span></summary><div class="inner">
+<p>انت دلوقتي جوه تاني موقع، جوه أول موقع. هنا القايمة والمحاضرات.</p>
+
+<!-- موقع 3 -->
+<details class="site l3"><summary><div>🌐 موقع 3 - جوه موقع 2<small>دوس هنا افتح اللي جواه</small></div><span>‹</span></summary><div class="inner">
+<p>انت دلوقتي جوه تالت موقع. هنا المحاضرات الخمسة.</p>
+<details class="lec"><summary><div><b>📚 1. مبادئ التسويق</b><br><small>الثلاثاء</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>المزيج التسويقي</h4>• المنتج، السعر، المكان، الترويج<h4>تجزئة واستهداف وتمركز</h4>• قسم السوق، اختار الشريحة، اثبت في دماغ العميل<h4>دورة حياة المنتج</h4>• تقديم، نمو، نضج، تدهور<div class="box">💡 مثال: شركة موبايلات بتقسم السوق شباب ورجال أعمال، وتستهدف الشباب، وتتمركز إنها الأرخص والأسرع.</div></div></details>
+<details class="lec"><summary><div><b>🚚 2. إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>الحقوق السبعة</h4>• المنتج الصح، الكمية الصح، المكان الصح، الوقت الصح، الحالة الصح، السعر الصح، العميل الصح<h4>المخزون</h4>• مخزون الأمان + نقطة إعادة الطلب<div class="box">💡 مثال: بتبيع 10 في اليوم، ومدة التوريد 3 أيام، نقطة إعادة الطلب = 30 قطعة.</div></div></details>
+<details class="lec"><summary><div><b>📈 3. مبادئ الاقتصاد الجزئي</b><br><small>الخميس</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>قانون الطلب والعرض</h4>• الطلب عكسي مع السعر، العرض طردي مع السعر<h4>التوازن</h4>• السعر اللي عنده الطلب = العرض<div class="box">💡 مثال: لو سعر القهوة زاد، الناس هتقلل شربها وتروح للشاي.</div></div></details>
+<details class="lec"><summary><div><b>📊 4. تحليلات الأعمال</b><br><small>الثلاثاء</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>أنواع التحليل</h4>• وصفية، تشخيصية، تنبؤية، إرشادية<h4>سلسلة القيمة</h4>• بيانات ← معلومات ← معرفة ← قرار</div></details>
+<details class="lec"><summary><div><b>🧾 5. مبادئ محاسبة التكاليف</b><br><small>الاثنين</small></div><span style="font-size:24px;color:#FFD700">‹</span></summary><div class="lec-body"><h4>التكلفة الأولية</h4>• مواد مباشرة + أجور مباشرة<h4>نقطة التعادل</h4>• تكاليف ثابتة ÷ هامش المساهمة<div class="box">💡 مثال: ثابتة 10000، سعر البيع 50، المتغيرة 30، نقطة التعادل = 10000 ÷ 20 = 500 وحدة.</div></div></details>
+
+<!-- موقع 4 -->
+<details class="site l4"><summary><div>🌐 موقع 4 - جوه موقع 3<small>دوس هنا افتح اللي جواه</small></div><span>‹</span></summary><div class="inner">
+<p>انت دلوقتي جوه رابع موقع. هنا الألعاب والمساعد.</p>
+<div class="mini"><b>🎮 لعبة سريعة - التسويق</b><p>ما هي عناصر المزيج التسويقي؟</p><details><summary style="cursor:pointer;color:#0A6CFF;font-weight:bold">دوس شوف الإجابة</summary><p>الصح: المنتج، السعر، المكان، الترويج</p></details></div>
+
+<!-- موقع 5 -->
+<details class="site l5"><summary><div>🌐 موقع 5 - جوه موقع 4<small>دوس هنا افتح اللي جواه</small></div><span>‹</span></summary><div class="inner">
+<p>انت دلوقتي جوه خامس موقع. هنا الإعدادات وحسابي والمفضلة والكاميرا.</p>
+<div class="mini"><b>⚙️ الإعدادات</b><p>أزرق غامق + أصفر + غبار بيطير. الشكل ده ثابت.</p></div>
+<div class="mini"><b>👤 حسابي</b><p>طالب المستوى الثاني - المعهد العالي للعلوم الادارية بجناكليس - البحيرة<br>كودك ورقمك السري على موبايلك بس، ومش بيظهروا لأي حد.</p></div>
+
+<!-- موقع 6 -->
+<details class="site l6"><summary><div>🌐 موقع 6 - جوه موقع 5<small>دوس هنا افتح اللي جواه</small></div><span>‹</span></summary><div class="inner">
+<p>انت دلوقتي جوه سادس موقع. قربت توصل، فاضل موقعين بس.</p>
+<div class="mini"><b>❤️ المفضلة</b><p>مبادئ التسويق (تجريبي) - أهم حاجة للتدريب قبل الامتحان.</p></div>
+
+<!-- موقع 7 -->
+<details class="site l7"><summary><div>🌐 موقع 7 - جوه موقع 6<small>دوس هنا افتح اللي جواه</small></div><span>‹</span></summary><div class="inner">
+<p>انت دلوقتي جوه سابع موقع. فاضل موقع واحد بس، جواه الامتحان والذكاء الاصطناعي.</p>
+<div class="ask"><b>🤖 جاهز؟</b><br>دوس على موقع 8 اللي تحت، هتلاقي واجهة الامتحان والذكاء الاصطناعي.</div>
+
+<!-- موقع 8 - واجهة الامتحان + ذكاء اصطناعي -->
+<details class="site l8" open><summary><div>🌐 موقع 8 - آخر موقع - واجهة الامتحان + ذكاء اصطناعي<small>دوس هنا افتح الواجهة</small></div><span>‹</span></summary><div class="inner">
+<p style="color:#FFD700;font-weight:bold">وصلت يا محمود! انت دلوقتي جوه 8 مواقع، ودي واجهة برنامج الامتحان.</p>
+
+<!-- واجهة الامتحان -->
+<div style="background:#000080;padding:16px;border-radius:18px;border:2px solid #FFD700;margin-top:12px">
+<h2 style="color:#FFD700">📚 واجهة برنامج الامتحان</h2>
+<p style="margin-top:8px">المعهد العالي للعلوم الادارية بجناكليس - البحيرة<br>منصة الاختبارات الالكترونية - المستوى الثاني</p>
+<form class="login" action="#exams-list" method="get">
+<label class="lbl">كود الطالب / اسم المستخدم</label>
+<input class="inp" placeholder="أدخل كود الطالب" autocomplete="off" value="" required minlength="3">
+<label class="lbl">الرقم السري / كلمة المرور</label>
+<input class="inp" type="password" placeholder="أدخل الرقم السري" autocomplete="off" value="" required minlength="3">
+<div style="color:#FFD700;font-size:13px;margin:10px 0;font-weight:bold">لو الخانات فاضية، مش هيدخلك. اكتب الكود والرقم السري ودوس دخول.</div>
+<button type="submit" class="big">دخول 🔒</button>
+<p style="font-size:11px;color:#B0B0FF;text-align:center;margin-top:8px">الخانات فاضية - اكتب كودك ورقمك، هيتحفظ على موبايلك بس</p>
+</form>
+<div id="exams-list">
+<div class="exam-card"><b>📈 مبادئ التسويق</b><br><small>الثلاثاء - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><span class="meta">مرة واحدة فقط</span><div class="btn-locked">🔒 مقفول - يقفل قبل الامتحان بثماني ساعات</div></div>
+<div class="exam-card"><b>🧪 مبادئ التسويق (تجريبي)</b><br><small>للتدريب - شغال - دوس على الأسئلة تحت</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><span class="meta">للتدريب</span><div class="btn-exam">انزل تحت وحل التجريبي ←</div></div>
+<div class="exam-card"><b>🚚 إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<div class="exam-card"><b>📊 مبادئ الاقتصاد الجزئي</b><br><small>الخميس - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<div class="exam-card"><b>💼 تحليلات الأعمال</b><br><small>الثلاثاء - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<div class="exam-card"><b>🧾 مبادئ محاسبة التكاليف</b><br><small>الاثنين - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+</div>
+<div class="qbox">
+<h2 style="color:#FFD700;margin-bottom:12px">🧪 الامتحان التجريبي - 20 سؤال</h2>
+<div class="q"><h3>1- ما هي عناصر المزيج التسويقي؟</h3><label class="opt"><input type="radio" name="q1"> المنتج، السعر، المكان، الترويج ✅</label><label class="opt"><input type="radio" name="q1"> الإنتاج، التخزين، البيع</label><label class="opt"><input type="radio" name="q1"> الجودة، الكمية، التكلفة</label></div>
+<div class="q"><h3>2- ماذا يعني تجزئة واستهداف وتمركز؟</h3><label class="opt"><input type="radio" name="q2"> بيع، شراء، توزيع</label><label class="opt"><input type="radio" name="q2"> تجزئة، استهداف، تمركز ✅</label><label class="opt"><input type="radio" name="q2"> تخطيط، تنفيذ، متابعة</label></div>
+<div class="q"><h3>3- أول مرحلة في دورة حياة المنتج؟</h3><label class="opt"><input type="radio" name="q3"> النضج</label><label class="opt"><input type="radio" name="q3"> التقديم ✅</label><label class="opt"><input type="radio" name="q3"> التدهور</label></div>
+<div class="q"><h3>4- التمركز الذهني معناه؟</h3><label class="opt"><input type="radio" name="q4"> مكان المنتج في ذهن العميل ✅</label><label class="opt"><input type="radio" name="q4"> مكان المخزن</label><label class="opt"><input type="radio" name="q4"> سعر المنتج</label></div>
+<div class="q"><h3>5- الترويج يشمل؟</h3><label class="opt"><input type="radio" name="q5"> الإعلان والبيع الشخصي فقط</label><label class="opt"><input type="radio" name="q5"> الإعلان، البيع الشخصي، العلاقات العامة، العروض ✅</label><label class="opt"><input type="radio" name="q5"> التخزين فقط</label></div>
+<div class="q"><h3>6- ما هو السوق؟</h3><label class="opt"><input type="radio" name="q6"> مكان بيع فقط</label><label class="opt"><input type="radio" name="q6"> مجموعة العملاء الحاليين والمحتملين ✅</label><label class="opt"><input type="radio" name="q6"> مخزن الشركة</label></div>
+<div class="q"><h3>7- تجزئة السوق تعني؟</h3><label class="opt"><input type="radio" name="q7"> تقسيم السوق لمجموعات متشابهة ✅</label><label class="opt"><input type="radio" name="q7"> بيع المنتج كله</label><label class="opt"><input type="radio" name="q7"> رفع السعر</label></div>
+<div class="q"><h3>8- الاستهداف هو؟</h3><label class="opt"><input type="radio" name="q8"> اختيار الشريحة المناسبة للشركة ✅</label><label class="opt"><input type="radio" name="q8"> بيع لأي حد</label><label class="opt"><input type="radio" name="q8"> تقليل الجودة</label></div>
+<div class="q"><h3>9- من وظائف التسويق؟</h3><label class="opt"><input type="radio" name="q9"> دراسة السوق وتحديد احتياجات العملاء ✅</label><label class="opt"><input type="radio" name="q9"> الإنتاج فقط</label><label class="opt"><input type="radio" name="q9"> التخزين فقط</label></div>
+<div class="q"><h3>10- المنتج هو؟</h3><label class="opt"><input type="radio" name="q10"> أي شيء يقدم لإشباع حاجة ✅</label><label class="opt"><input type="radio" name="q10"> السعر فقط</label><label class="opt"><input type="radio" name="q10"> الإعلان فقط</label></div>
+<div class="q"><h3>11- السعر هو؟</h3><label class="opt"><input type="radio" name="q11"> القيمة المدفوعة مقابل المنتج ✅</label><label class="opt"><input type="radio" name="q11"> مكان البيع</label><label class="opt"><input type="radio" name="q11"> نوع الإعلان</label></div>
+<div class="q"><h3>12- التوزيع يعني؟</h3><label class="opt"><input type="radio" name="q12"> توصيل المنتج للعميل في المكان والوقت المناسب ✅</label><label class="opt"><input type="radio" name="q12"> رفع السعر</label><label class="opt"><input type="radio" name="q12"> تقليل الجودة</label></div>
+<div class="q"><h3>13- سلوك المستهلك يدرس؟</h3><label class="opt"><input type="radio" name="q13"> ليه العميل بيشتري وازاي بيختار ✅</label><label class="opt"><input type="radio" name="q13"> سعر السهم</label><label class="opt"><input type="radio" name="q13"> عدد الموظفين</label></div>
+<div class="q"><h3>14- من مراحل قرار الشراء؟</h3><label class="opt"><input type="radio" name="q14"> الشعور بالحاجة، البحث، التقييم، الشراء ✅</label><label class="opt"><input type="radio" name="q14"> الإنتاج فقط</label><label class="opt"><input type="radio" name="q14"> التخزين</label></div>
+<div class="q"><h3>15- الميزة التنافسية هي؟</h3><label class="opt"><input type="radio" name="q15"> ما يميز شركتك عن المنافسين ✅</label><label class="opt"><input type="radio" name="q15"> اسم الشركة فقط</label><label class="opt"><input type="radio" name="q15"> لون المنتج</label></div>
+<div class="q"><h3>16- التسويق الحديث يركز على؟</h3><label class="opt"><input type="radio" name="q16"> العميل واحتياجاته ✅</label><label class="opt"><input type="radio" name="q16"> المنتج فقط</label><label class="opt"><input type="radio" name="q16"> البيع بالإجبار</label></div>
+<div class="q"><h3>17- الترويج هدفه؟</h3><label class="opt"><input type="radio" name="q17"> تعريف العميل بالمنتج وإقناعه ✅</label><label class="opt"><input type="radio" name="q17"> رفع التكلفة</label><label class="opt"><input type="radio" name="q17"> تقليل المبيعات</label></div>
+<div class="q"><h3>18- دورة حياة المنتج فيها كم مرحلة؟</h3><label class="opt"><input type="radio" name="q18"> 3</label><label class="opt"><input type="radio" name="q18"> 4 ✅</label><label class="opt"><input type="radio" name="q18"> 6</label></div>
+<div class="q"><h3>19- مرحلة النضج معناها؟</h3><label class="opt"><input type="radio" name="q19"> المبيعات توصل لأعلى مستوى وتستقر ✅</label><label class="opt"><input type="radio" name="q19"> المنتج لسه جديد</label><label class="opt"><input type="radio" name="q19"> المنتج بيختفي</label></div>
+<div class="q"><h3>20- مرحلة التدهور معناها؟</h3><label class="opt"><input type="radio" name="q20"> المبيعات تبدأ تنزل ✅</label><label class="opt"><input type="radio" name="q20"> المبيعات بتزيد بسرعة</label><label class="opt"><input type="radio" name="q20"> المنتج لسه في البداية</label></div>
+<p style="color:#FFD700;margin-top:14px">الإجابات الصح متعلم عليها ✅ عشان تتدرب.</p>
+</div>
+</div>
+
+<!-- الذكاء الاصطناعي -->
+<div style="background:#000080;padding:16px;border-radius:18px;border:2
