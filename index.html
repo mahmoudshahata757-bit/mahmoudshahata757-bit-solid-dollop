@@ -10,7 +10,6 @@ button{cursor:pointer}
 .page{display:none!important;padding:0 0 20px;min-height:100vh}
 .page:target{display:block!important}
 body:not(:has(.page:target)) #p-home{display:block!important}
-.page.active{display:block!important}
 .dust{position:fixed;inset:0;z-index:1;pointer-events:none!important;overflow:hidden}
 .dust i{position:absolute;display:block;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,255,255,1);animation:fly linear infinite;opacity:.9}
 .dust i:nth-child(1){width:6px;height:6px;left:8%;top:90%;animation-duration:7s}
@@ -99,7 +98,7 @@ h2.sec{color:#FFD700;margin:0 0 12px}
 <div class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="grain" aria-hidden="true"></div>
 
-<div id="p-home" class="page active">
+<div id="p-home" class="page">
 <div class="header">
 <div class="topbar">
 <a class="topbtn" href="#p-menu"><b>☰</b><span>قايمة</span></a>
