@@ -2,163 +2,362 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050807">
-<title>MAHMOUD DARK WEB | INFINITY PRIVATE NETWORK</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE DARK ROOM</title>
+
 <style>
-:root{--bg:#050807;--panel:#0b1410;--panel2:#101d17;--green:#39ff88;--green2:#14b866;--muted:#9bb3a5;--line:rgba(57,255,136,.22);--white:#e9fff1}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% -15%,#123323 0,#07110c 40%,#030605 78%);color:var(--white);min-height:100vh}
-button,input{font:inherit}button{cursor:pointer}
-header{position:sticky;top:0;z-index:10;background:rgba(4,10,7,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border:1px solid var(--green);border-radius:12px;display:grid;place-items:center;color:var(--green);font-size:23px;box-shadow:0 0 18px #39ff8833}
-.brand h1{font-size:18px;letter-spacing:1px;color:var(--green)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
-.header-actions{display:flex;gap:8px}.outline{background:transparent;border:1px solid var(--line);color:var(--white);border-radius:10px;padding:9px 12px}
-.wrap{max-width:1100px;margin:auto;padding:26px 18px 100px}
-.hero{text-align:center;padding:54px 14px 35px}.eyebrow{display:inline-block;border:1px solid var(--line);color:var(--green);border-radius:30px;padding:7px 13px;font-size:12px;margin-bottom:18px}
-.hero h2{font-size:clamp(30px,6vw,54px);line-height:1.25;margin-bottom:13px}.hero h2 span{color:var(--green);text-shadow:0 0 24px #39ff8855}
-.hero p{color:var(--muted);max-width:650px;margin:auto;line-height:1.9;font-size:14px}
-.searchbox{max-width:760px;margin:28px auto 0;display:flex;gap:9px;padding:8px;background:#0a130e;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px #0008}
-.searchbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px 12px}
-.primary{background:linear-gradient(135deg,var(--green),#13bb68);color:#041008;border:0;border-radius:11px;padding:12px 20px;font-weight:800}
-.status{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:18px}.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:6px;box-shadow:0 0 10px var(--green)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 15px}.section-head h3{font-size:19px}.section-head p{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.card{background:linear-gradient(145deg,#0d1a13,#08100c);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:145px;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:#39ff8877;box-shadow:0 10px 30px #0006}
-.icon{font-size:27px;margin-bottom:12px}.card h4{font-size:15px;margin-bottom:7px}.card p{color:var(--muted);font-size:12px;line-height:1.7}
-.tag{display:inline-block;color:var(--green);border:1px solid var(--line);border-radius:20px;padding:4px 8px;font-size:10px;margin-top:12px}
-.panel{background:rgba(9,18,13,.9);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:22px}
-.results{display:grid;gap:9px;margin-top:14px}.result{padding:13px;border-radius:12px;background:#0d1912;border:1px solid #1c3828;display:flex;justify-content:space-between;align-items:center;gap:12px}.result strong{font-size:13px}.result small{color:var(--muted);font-size:11px}
-.page{display:none}.page.active{display:block}
-.field{width:100%;background:#050b07;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;outline:0;margin:8px 0 13px}
-.label{font-size:12px;color:var(--muted)}
-.notice{border-right:3px solid var(--green);background:#0b1b12;padding:13px;border-radius:9px;color:#c6e5d2;font-size:12px;line-height:1.8;margin:12px 0}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.empty{text-align:center;padding:35px 10px;color:var(--muted);line-height:1.9}
-footer{text-align:center;color:#6d8978;font-size:11px;padding:28px 10px 5px;line-height:1.9}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:9;background:rgba(4,10,7,.96);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:9px}
-nav button{background:transparent;border:0;color:var(--muted);padding:8px 13px;border-radius:10px;font-size:12px}
-nav button.active{background:#12301e;color:var(--green)}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:35px}.top{padding:11px 13px}.brand h1{font-size:15px}.header-actions .outline{padding:8px;font-size:11px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.searchbox{flex-wrap:wrap}.searchbox input{flex-basis:100%}.searchbox .primary{width:100%}}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:#030303;
+  color:#ddd;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(
+    transparent 0px,
+    rgba(255,255,255,.015) 2px,
+    transparent 4px
+  );
+  z-index:10;
+}
+
+.container{
+  max-width:650px;
+  margin:auto;
+  padding:25px 18px;
+}
+
+header{
+  text-align:center;
+  padding:50px 10px;
+  border-bottom:1px solid #351010;
+}
+
+.logo{
+  color:#a00000;
+  font-size:38px;
+  letter-spacing:5px;
+  text-shadow:0 0 20px red;
+  animation:flicker 4s infinite;
+}
+
+.subtitle{
+  color:#777;
+  margin-top:15px;
+  font-size:13px;
+  letter-spacing:3px;
+}
+
+@keyframes flicker{
+  0%,90%,94%,100%{opacity:1}
+  92%,96%{opacity:.35}
+}
+
+.warning{
+  border:1px solid #650000;
+  background:#160000;
+  padding:18px;
+  margin:25px 0;
+  text-align:center;
+  border-radius:8px;
+  color:#ff5555;
+  line-height:2;
+}
+
+.eyes{
+  display:flex;
+  justify-content:center;
+  gap:35px;
+  margin:45px 0;
+}
+
+.eye{
+  width:75px;
+  height:42px;
+  background:#ddd;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 0 25px #a00000;
+}
+
+.pupil{
+  width:22px;
+  height:22px;
+  background:#050505;
+  border-radius:50%;
+  position:absolute;
+  top:10px;
+  left:27px;
+}
+
+.card{
+  background:#0c0c0c;
+  border:1px solid #292929;
+  border-radius:10px;
+  padding:20px;
+  margin:18px 0;
+}
+
+.card h2{
+  color:#b00000;
+  margin-bottom:15px;
+  font-size:18px;
+}
+
+button{
+  width:100%;
+  background:#160000;
+  border:1px solid #790000;
+  color:#eee;
+  padding:15px;
+  margin-top:12px;
+  border-radius:7px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#420000;
+}
+
+.terminal{
+  background:#000;
+  border:1px solid #333;
+  padding:18px;
+  min-height:150px;
+  color:#00d66b;
+  font-family:monospace;
+  line-height:2;
+  direction:ltr;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+
+#message{
+  color:#ff3333;
+  text-align:center;
+  font-size:18px;
+  line-height:2;
+  margin-top:20px;
+  min-height:70px;
+}
+
+.door{
+  font-size:75px;
+  text-align:center;
+  margin:15px;
+  cursor:pointer;
+  transition:.5s;
+}
+
+.door.open{
+  transform:perspective(400px) rotateY(-65deg);
+  color:#a00000;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  background:#050505;
+  border:1px solid #555;
+  color:white;
+  border-radius:6px;
+  margin-top:12px;
+  font-size:16px;
+}
+
+footer{
+  text-align:center;
+  color:#555;
+  padding:35px 10px;
+  font-size:12px;
+}
+
+.hidden{
+  display:none;
+}
+
 </style>
 </head>
+
 <body>
-<header><div class="top">
-  <div class="brand"><div class="logo">⌘</div><div><h1>MAHMOUD DARK WEB</h1><small>INFINITY PRIVATE NETWORK</small></div></div>
-  <div class="header-actions"><button class="outline" onclick="showPage('directory')">الدليل</button><button class="outline" onclick="showPage('account')">حسابي</button></div>
-</div></header>
-<main class="wrap">
-<section id="home" class="page active">
-  <div class="hero">
-    <div class="eyebrow">● شبكة تجريبية آمنة • الإصدار 1.0</div>
-    <h2>اكتشف الإنترنت<br><span>بطريقتك الخاصة</span></h2>
-    <p>بوابة تجريبية للبحث واستكشاف دليل خدمات رقمية آمنة. التصميم مستوحى من أجواء الدارك ويب، لكنه يعمل على الإنترنت العادي ولا يوصلك تلقائيًا إلى مواقع مخفية.</p>
-    <div class="searchbox"><input id="mainSearch" type="search" placeholder="ابحث عن خدمة أو قسم..." onkeydown="if(event.key==='Enter')searchNow()"><button class="primary" onclick="searchNow()">بحث آمن ←</button></div>
-    <div class="status"><span><i class="dot"></i>النظام يعمل</span><span>🔒 نموذج واجهة تجريبي</span><span>⚡ بحث داخل الدليل فقط</span></div>
+
+<div class="container">
+
+<header>
+  <h1 class="logo">THE DARK ROOM</h1>
+  <p class="subtitle">WELCOME TO THE UNKNOWN</p>
+</header>
+
+<div class="warning">
+  ⚠️ منطقة غامضة<br>
+  أنت الآن داخل تجربة رعب تفاعلية.
+</div>
+
+<div class="eyes">
+  <div class="eye"><div class="pupil"></div></div>
+  <div class="eye"><div class="pupil"></div></div>
+</div>
+
+<div class="card">
+  <h2>📟 SYSTEM TERMINAL</h2>
+  <div class="terminal" id="terminal">
+    SYSTEM STARTING...<br>
+    CONNECTION ESTABLISHED...<br>
+    UNKNOWN ROOM DETECTED...
   </div>
-  <div class="section-head"><div><h3>استكشف الأقسام</h3><p>خدمات منظمة في مكان واحد</p></div></div>
-  <div class="grid">
-    <button class="card" onclick="showPage('directory')"><div class="icon">🔎</div><h4>محرك البحث</h4><p>ابحث داخل دليل الخدمات التجريبية.</p><span class="tag">متاح الآن</span></button>
-    <button class="card" onclick="showPage('directory')"><div class="icon">🌐</div><h4>دليل المواقع</h4><p>تصنيفات لمصادر تعليمية وتقنية وقانونية.</p><span class="tag">متاح الآن</span></button>
-    <button class="card" onclick="showPage('privacy')"><div class="icon">🛡️</div><h4>الخصوصية والأمان</h4><p>معلومات وإرشادات لحماية حساباتك وبياناتك.</p><span class="tag">متاح الآن</span></button>
-    <button class="card" onclick="showPage('messages')"><div class="icon">💬</div><h4>الرسائل</h4><p>واجهة رسائل تجريبية؛ لا ترسل بيانات حقيقية.</p><span class="tag">تجريبي</span></button>
-    <button class="card" onclick="showPage('files')"><div class="icon">📁</div><h4>مركز الملفات</h4><p>قسم توضيحي لتنظيم الموارد والروابط الآمنة.</p><span class="tag">قريباً</span></button>
-    <button class="card" onclick="showPage('tor')"><div class="icon">🧅</div><h4>معلومات Tor</h4><p>تعرف على الشبكات الخاصة وحدود هذا النموذج.</p><span class="tag">معلومات</span></button>
-  </div>
-  <div class="panel"><h3>تنبيه أمان</h3><div class="notice">هذا الموقع نموذج واجهة أمامية فقط. لا يوفر اتصال Tor أو عنوان ‎.onion‎ أو تشفيرًا فعليًا أو حسابات محفوظة. لا تدخل كلمات مرور حقيقية أو معلومات شخصية.</div></div>
-</section>
+  <button onclick="startTerminal()">تشغيل النظام</button>
+</div>
 
-<section id="directory" class="page">
-  <div class="section-head"><div><h3>🔎 دليل الخدمات الآمنة</h3><p>ابحث في العناصر التجريبية أدناه</p></div></div>
-  <div class="panel"><input class="field" id="directorySearch" placeholder="اكتب كلمة للبحث..." oninput="renderDirectory()"><div class="results" id="directoryResults"></div></div>
-</section>
+<div class="card">
+  <h2>🚪 الباب المجهول</h2>
+  <div class="door" id="door" onclick="openDoor()">🚪</div>
+  <p style="text-align:center;color:#777">
+    هل تجرؤ على فتح الباب؟
+  </p>
+  <div id="message"></div>
+</div>
 
-<section id="privacy" class="page">
-  <div class="section-head"><div><h3>🛡️ مركز الخصوصية والأمان</h3><p>أساسيات الاستخدام الآمن</p></div></div>
-  <div class="grid">
-    <article class="card"><div class="icon">🔑</div><h4>كلمات مرور قوية</h4><p>استخدم كلمة مرور طويلة وفريدة لكل حساب، ولا تشاركها مع أحد.</p></article>
-    <article class="card"><div class="icon">🧩</div><h4>التحقق بخطوتين</h4><p>فعّل المصادقة متعددة العوامل متى كانت متاحة.</p></article>
-    <article class="card"><div class="icon">🔗</div><h4>تحقق من الروابط</h4><p>لا تفتح روابط مجهولة ولا تنزّل ملفات من مصادر غير موثوقة.</p></article>
-  </div>
-  <div class="notice">تذكّر: لا توجد أداة تضمن إخفاء الهوية بالكامل. حافظ على تحديث جهازك ومتصفحك، ولا تشارك بياناتك الحساسة.</div>
-</section>
+<div class="card">
+  <h2>🔐 الغرفة السرية</h2>
+  <p style="color:#888">أدخل كلمة المرور لفتح الغرفة التجريبية.</p>
 
-<section id="messages" class="page">
-  <div class="section-head"><div><h3>💬 مركز الرسائل</h3><p>واجهة شكلية للعرض فقط</p></div></div>
-  <div class="panel"><div class="empty">لا توجد محادثات بعد.<br>ميزة الرسائل تحتاج إلى خادم آمن ونظام حسابات قبل استخدامها فعليًا.</div><div class="notice">لن يتم إرسال أو حفظ أي رسالة من هذه النسخة التجريبية.</div></div>
-</section>
+  <input id="password" type="password"
+  placeholder="كلمة المرور">
 
-<section id="files" class="page">
-  <div class="section-head"><div><h3>📁 مركز الملفات</h3><p>موارد وروابط موثوقة</p></div></div>
-  <div class="panel"><div class="empty">مركز الملفات قيد التجهيز.<br>سيُخصص لاحقًا لعرض مستندات وروابط قانونية موثوقة.</div></div>
-</section>
+  <button onclick="unlock()">دخول</button>
 
-<section id="tor" class="page">
-  <div class="section-head"><div><h3>🧅 معلومات عن Tor</h3><p>شرح عام دون اتصال فعلي بالشبكة</p></div></div>
-  <div class="panel">
-    <h4>ما هي شبكة Tor؟</h4><p style="color:var(--muted);line-height:1.9;margin-top:9px">Tor شبكة تساعد على تمرير حركة الإنترنت عبر عدة مرحلات لتقليل قدرة جهة واحدة على ربط المستخدم بالموقع الذي يزوره. استخدامها لا يجعل كل نشاط آمنًا تلقائيًا، ولا يحمي من مشاركة المعلومات الشخصية أو تنزيل ملفات ضارة.</p>
-    <div class="notice">هذه الصفحة تعليمية فقط. الموقع الحالي لا ينشئ خدمة مخفية ولا يمتلك عنوان ‎.onion‎. نشر خدمة حقيقية يتطلب خادمًا وإعدادات تشغيل وأمنًا ومراجعة مستقلة.</div>
-  </div>
-</section>
+  <p id="secret" class="hidden"
+  style="color:#ff3333;margin-top:20px;line-height:2">
+  لقد وصلت إلى الغرفة السرية...<br>
+  لكن هذه ليست النهاية.
+  </p>
+</div>
 
-<section id="account" class="page">
-  <div class="section-head"><div><h3>👤 الحساب التجريبي</h3><p>واجهة محلية غير مرتبطة بخادم</p></div></div>
-  <div class="panel">
-    <label class="label" for="nickname">اسم عرض اختياري</label><input class="field" id="nickname" maxlength="24" placeholder="اكتب اسمًا مستعارًا">
-    <button class="primary" onclick="saveNickname()">حفظ على هذا الجهاز</button>
-    <p id="accountMsg" style="color:var(--muted);font-size:12px;margin-top:12px"></p>
-    <div class="notice">لا تستخدم كلمة مرور حقيقية هنا. هذا النموذج لا ينشئ حسابًا ولا يرسل بيانات إلى خادم.</div>
-  </div>
-</section>
-<footer>MAHMOUD DARK WEB • INFINITY PRIVATE NETWORK<br>واجهة تجريبية آمنة — © 2026</footer>
-</main>
-<nav>
-  <button class="active" data-page="home" onclick="showPage('home',this)">⌂ الرئيسية</button>
-  <button data-page="directory" onclick="showPage('directory',this)">⌕ البحث</button>
-  <button data-page="privacy" onclick="showPage('privacy',this)">🛡 الأمان</button>
-  <button data-page="account" onclick="showPage('account',this)">👤 الحساب</button>
-</nav>
+<footer>
+  MAHMOUD PRESENTS<br>
+  THE DARK ROOM — HORROR EXPERIENCE
+</footer>
+
+</div>
+
 <script>
-const services=[
- {name:"مكتبة المعرفة المفتوحة",category:"تعليم",desc:"مصادر تعليمية ومراجع عامة.",icon:"📚"},
- {name:"دليل البرمجيات الحرة",category:"تقنية",desc:"أدوات مفتوحة المصدر ومشروعات قانونية.",icon:"💻"},
- {name:"مركز الأمن الرقمي",category:"أمان",desc:"مقالات توعوية حول حماية الحسابات والأجهزة.",icon:"🛡️"},
- {name:"أرشيف الثقافة العامة",category:"ثقافة",desc:"مواد ثقافية ومصادر معرفة عامة.",icon:"🏛️"},
- {name:"دليل الخدمات الحكومية",category:"خدمات",desc:"بوابة إرشادية للعثور على الخدمات الرسمية.",icon:"🏢"},
- {name:"مختبر تعلم البرمجة",category:"تعليم",desc:"تمارين ومفاهيم برمجية للمبتدئين.",icon:"⌨️"}
+
+// حركة العيون مع الماوس
+document.addEventListener("mousemove",function(e){
+
+  document.querySelectorAll(".pupil").forEach(p=>{
+
+    const eye=p.parentElement;
+    const rect=eye.getBoundingClientRect();
+
+    let x=e.clientX-(rect.left+rect.width/2);
+    let y=e.clientY-(rect.top+rect.height/2);
+
+    const angle=Math.atan2(y,x);
+
+    p.style.left=(27+Math.cos(angle)*9)+"px";
+    p.style.top=(10+Math.sin(angle)*7)+"px";
+
+  });
+
+});
+
+// رسائل النظام
+const messages=[
+ "UNKNOWN USER DETECTED...",
+ "SCANNING THE DARK ROOM...",
+ "CONNECTION IS STABLE...",
+ "A SHADOW WAS DETECTED...",
+ "SYSTEM IS WATCHING...",
+ "WELCOME TO THE DARK ROOM..."
 ];
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=document.getElementById(id);if(page)page.classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- const target=btn||document.querySelector('nav button[data-page="'+id+'"]');if(target)target.classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
- if(id==='directory')renderDirectory();
+
+function startTerminal(){
+
+ const terminal=document.getElementById("terminal");
+ terminal.innerHTML="";
+
+ let i=0;
+
+ const timer=setInterval(()=>{
+
+   if(i>=messages.length){
+     clearInterval(timer);
+     return;
+   }
+
+   terminal.innerHTML+=
+   "<br>> "+messages[i];
+
+   i++;
+
+ },1100);
+
 }
-function renderDirectory(){
- const q=(document.getElementById('directorySearch')?.value||'').trim().toLowerCase();
- const list=services.filter(s=>(s.name+' '+s.category+' '+s.desc).toLowerCase().includes(q));
- const box=document.getElementById('directoryResults');if(!box)return;
- box.innerHTML=list.length?list.map(s=>`<div class="result"><div><strong>${s.icon} ${s.name}</strong><br><small>${s.category} • ${s.desc}</small></div><span class="tag">تجريبي</span></div>`).join(''):'<div class="empty">لا توجد نتائج مطابقة.</div>';
+
+// الباب الغامض
+let doorOpened=false;
+
+function openDoor(){
+
+ const door=document.getElementById("door");
+ const message=document.getElementById("message");
+
+ if(!doorOpened){
+
+   door.classList.add("open");
+
+   message.textContent=
+   "لقد فتحت الباب... ماذا يوجد بالداخل؟";
+
+   doorOpened=true;
+
+ }else{
+
+   door.classList.remove("open");
+
+   message.textContent=
+   "أغلقت الباب مرة أخرى.";
+
+   doorOpened=false;
+
+ }
+
 }
-function searchNow(){
- const q=document.getElementById('mainSearch').value.trim();
- showPage('directory');
- document.getElementById('directorySearch').value=q;
- renderDirectory();
+
+// الغرفة السرية
+function unlock(){
+
+ const pass=document.getElementById("password").value;
+
+ if(pass==="DARK2026"){
+
+   document.getElementById("secret")
+   .classList.remove("hidden");
+
+ }else{
+
+   alert("كلمة المرور غير صحيحة!");
+
+ }
+
 }
-function saveNickname(){
- const value=document.getElementById('nickname').value.trim();
- const msg=document.getElementById('accountMsg');
- if(!value){msg.textContent='اكتب اسم عرض أولاً.';return;}
- try{localStorage.setItem('mahmoud_darkweb_nickname',value);msg.textContent='تم حفظ اسم العرض على هذا الجهاز فقط.';}
- catch(e){msg.textContent='تعذر الحفظ في هذا المتصفح.';}
-}
-try{const saved=localStorage.getItem('mahmoud_darkweb_nickname');if(saved)document.getElementById('nickname').value=saved;}catch(e){}
-renderDirectory();
+
 </script>
+
 </body>
-    </html>
+</html>
