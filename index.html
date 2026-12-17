@@ -51,11 +51,15 @@
   </div>
 </section>
 <section class="page" id="lectures">
-  <h2 class="page-title">المكتبة التعليمية</h2><p class="page-desc">اختر المادة لعرض المحاور الأساسية. يمكن إضافة ملفات المحاضرات لاحقًا من لوحة إدارة مخصصة.</p>
+  <h2 class="page-title">المكتبة التعليمية</h2><p class="page-desc">المواد الخمس ومحاور المراجعة الأساسية ظاهرة بالأسفل. اضغط على اسم أي مادة لفتح أو إغلاق تفاصيلها.</p>
   <div id="course-list"></div>
 </section>
 <section class="page" id="exams">
   <h2 class="page-title">منصة الامتحانات</h2><p class="page-desc">بوابة الاختبارات التجريبية. يلزم تسجيل الدخول قبل عرض قائمة الامتحانات.</p>
+  <div class="exam-card" style="margin-bottom:16px">
+    <div><b>الامتحانات المتاحة</b><p>مبادئ التسويق — اختبار تجريبي من 5 أسئلة اختيار من متعدد.</p></div>
+    <span class="eyebrow">متاح بعد تسجيل الدخول</span>
+  </div>
   <div id="exam-login" class="panel formbox">
     <h3>تسجيل دخول الطالب</h3><p class="page-desc">أدخل بيانات الحساب التجريبي للانتقال إلى قائمة الامتحانات.</p>
     <label for="student-code">كود الطالب</label><input class="field" id="student-code" inputmode="numeric" placeholder="أدخل كود الطالب">
@@ -125,7 +129,4 @@
   function go(id){
     if(!pageIds.includes(id)) return;
     if(location.hash !== '#'+id) location.hash = '#'+id;
-    pageIds.forEach(p=>$(p).classList.toggle('active',p===id));
-    document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-    $('sidebar').classList.remove('open');
-    window.scrollTo({top:0,behavior:'smooth'});
+    pageIds.forEach(p=>$(p).cla
