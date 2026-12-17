@@ -8,6 +8,8 @@ body{background:#0000A0;color:#fff;overflow-x:hidden}
 a{text-decoration:none;color:inherit;display:block;cursor:pointer}
 button{cursor:pointer}
 .page{display:none!important;padding:0 0 20px;min-height:100vh}
+.page:target{display:block!important}
+body:not(:has(.page:target)) #p-home{display:block!important}
 .page.active{display:block!important}
 .dust{position:fixed;inset:0;z-index:1;pointer-events:none!important;overflow:hidden}
 .dust i{position:absolute;display:block;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,255,255,1);animation:fly linear infinite;opacity:.9}
@@ -36,7 +38,6 @@ button{cursor:pointer}
 .topbtn span{display:block;font-size:13px;font-weight:900;margin-top:2px}
 .logo{font-size:32px;font-weight:900;color:#7CC4FF;line-height:1.1}
 .logo small{display:block;color:#fff;font-size:11px;font-weight:normal}
-.note{font-size:12px;color:#E0E0FF;margin-top:6px}
 .icons{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:#000080;padding:10px 8px}
 .icons a{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:13px;padding:9px 2px;color:#fff;font-size:11px;font-weight:bold;text-align:center}
 .icons a span{display:block;font-size:22px;margin-bottom:3px}
@@ -101,114 +102,114 @@ h2.sec{color:#FFD700;margin:0 0 12px}
 <div id="p-home" class="page active">
 <div class="header">
 <div class="topbar">
-<a class="topbtn" href="#" onclick="go('menu');return false"><b>☰</b><span>قايمة</span></a>
+<a class="topbtn" href="#p-menu"><b>☰</b><span>قايمة</span></a>
 <div class="logo">MAHMOUD<small>تطبيق محمود - تعليم وخدمات</small></div>
-<a class="topbtn" href="#" onclick="go('search');return false"><b>🔍</b><span>عدسة</span></a>
+<a class="topbtn" href="#p-search"><b>🔍</b><span>عدسة</span></a>
 </div>
 </div>
 <div class="wrap">
 <div class="icons">
-<a href="#" onclick="go('settings');return false"><span>⚙️</span>الإعدادات</a>
-<a href="#" onclick="go('profile');return false"><span>👤</span>حسابي</a>
-<a href="#" onclick="go('games');return false"><span>🎮</span>ألعاب</a>
-<a href="#" onclick="go('assistant');return false"><span>🤖</span>المساعد</a>
-<a href="#" onclick="go('fav');return false"><span>❤️</span>المفضلة</a>
-<a href="#" onclick="go('camera');return false"><span>📷</span>كاميرا</a>
+<a href="#p-settings"><span>⚙️</span>الإعدادات</a>
+<a href="#p-profile"><span>👤</span>حسابي</a>
+<a href="#p-games"><span>🎮</span>ألعاب</a>
+<a href="#p-assistant"><span>🤖</span>المساعد</a>
+<a href="#p-fav"><span>❤️</span>المفضلة</a>
+<a href="#p-camera"><span>📷</span>كاميرا</a>
 </div>
-<div class="hero"><h1>تطبيق <b>محمود</b><br>التحديث رقم تسعة وعشرين</h1><p>كل ما تحتاجه.. في مكان واحد<br>تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</p></div>
-<div class="quick"><a class="q1" href="#" onclick="go('exams');return false">📚 منصة الامتحانات</a><a class="q2" href="#" onclick="go('lectures');return false">📖 محاضرات</a></div>
+<div class="hero"><h1>تطبيق <b>محمود</b><br>التحديث رقم تسعة وعشرين - الزرار شغال من غير جافا</h1><p>كل ما تحتاجه.. في مكان واحد<br>تعلّم، تسوّق، اطلب خدمة، واكتشف فرصاً جديدة.</p></div>
+<div class="quick"><a class="q1" href="#p-exams">📚 منصة الامتحانات</a><a class="q2" href="#p-lectures">📖 محاضرات</a></div>
 <div class="stats"><div><b>5</b><span>مواد فقط</span></div><div><b>5</b><span>امتحانات</span></div><div><b>1</b><span>متاح الآن</span></div></div>
 <div class="sec-title">اكتشف خدمات محمود - اضغط على القسم لفتحه</div>
 <div class="cards">
-<a class="card" href="#" onclick="go('exams');return false"><div style="font-size:32px">📚</div><b>التعليم</b><br><small>منصة الامتحانات بكود ورقم سري</small><br><span class="tag green">● شغّال الآن</span></a>
-<a class="card" href="#" onclick="go('lectures');return false"><div style="font-size:32px">📖</div><b>محاضرات</b><br><small>مواد الجدول فقط - 5 مواد</small><br><span class="tag green">● شغّال الآن</span></a>
-<a class="card" href="#" onclick="go('settings');return false"><div style="font-size:32px">⚙️</div><b>الإعدادات</b><br><small>ظبط التطبيق على مزاجك</small><br><span class="tag green">● شغّال الآن</span></a>
-<a class="card" href="#" onclick="go('games');return false"><div style="font-size:32px">🎮</div><b>ألعاب تعليمية</b><br><small>العب واتعلم في نفس الوقت</small><br><span class="tag gold">⭐ جديد</span></a>
+<a class="card" href="#p-exams"><div style="font-size:32px">📚</div><b>التعليم</b><br><small>منصة الامتحانات بكود ورقم سري</small><br><span class="tag green">● شغّال الآن</span></a>
+<a class="card" href="#p-lectures"><div style="font-size:32px">📖</div><b>محاضرات</b><br><small>مواد الجدول فقط - 5 مواد</small><br><span class="tag green">● شغّال الآن</span></a>
+<a class="card" href="#p-settings"><div style="font-size:32px">⚙️</div><b>الإعدادات</b><br><small>ظبط التطبيق على مزاجك</small><br><span class="tag green">● شغّال الآن</span></a>
+<a class="card" href="#p-games"><div style="font-size:32px">🎮</div><b>ألعاب تعليمية</b><br><small>العب واتعلم في نفس الوقت</small><br><span class="tag gold">⭐ جديد</span></a>
 </div>
-<div class="nav"><a href="#" onclick="go('home');return false">🏠<br>الرئيسية</a><a href="#" onclick="go('exams');return false">📚<br>الامتحانات</a><a href="#" onclick="go('lectures');return false">📖<br>المحاضرات</a></div>
+<div class="nav"><a href="#p-home">🏠<br>الرئيسية</a><a href="#p-exams">📚<br>الامتحانات</a><a href="#p-lectures">📖<br>المحاضرات</a></div>
 <div class="footer"><b>تطبيق محمود</b><br>التحديث رقم تسعة وعشرين<br>ممنوع النسخ - ملك محمود فقط</div>
 </div>
 </div>
 
 <div id="p-menu" class="page"><div class="wrap">
-<div class="bar"><div><b>☰ قايمة محمود</b><br><small>كل حاجة في مكانها</small></div><a href="#" onclick="go('home');return false">✕ قفل</a></div>
+<div class="bar"><div><b>☰ قايمة محمود</b><br><small>كل حاجة في مكانها</small></div><a href="#p-home">✕ قفل</a></div>
 <div class="menu">
-<a href="#" onclick="go('home');return false">🏠 الرئيسية</a>
-<a href="#" onclick="go('lectures');return false">📖 المحاضرات - 5 مواد</a>
-<a href="#" onclick="go('exams');return false">📚 منصة الامتحانات</a>
-<a href="#" onclick="go('dash');return false">🧪 الامتحان التجريبي</a>
-<a href="#" onclick="go('search');return false">🔍 البحث - عدسة</a>
-<a href="#" onclick="go('settings');return false">⚙️ الإعدادات</a>
-<a href="#" onclick="go('profile');return false">👤 حسابي</a>
-<a href="#" onclick="go('games');return false">🎮 ألعاب تعليمية</a>
-<a href="#" onclick="go('assistant');return false">🤖 المساعد</a>
-<a href="#" onclick="go('fav');return false">❤️ المفضلة</a>
-<a href="#" onclick="go('camera');return false">📷 الكاميرا</a>
+<a href="#p-home">🏠 الرئيسية</a>
+<a href="#p-lectures">📖 المحاضرات - 5 مواد</a>
+<a href="#p-exams">📚 منصة الامتحانات</a>
+<a href="#p-dash">🧪 الامتحان التجريبي</a>
+<a href="#p-search">🔍 البحث - عدسة</a>
+<a href="#p-settings">⚙️ الإعدادات</a>
+<a href="#p-profile">👤 حسابي</a>
+<a href="#p-games">🎮 ألعاب تعليمية</a>
+<a href="#p-assistant">🤖 المساعد</a>
+<a href="#p-fav">❤️ المفضلة</a>
+<a href="#p-camera">📷 الكاميرا</a>
 </div>
-<a class="big-white" href="#" onclick="go('home');return false">← رجوع للرئيسية</a>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="p-search" class="page"><div class="wrap">
-<div class="bar"><div><b>🔍 البحث - عدسة</b><br><small>دوس على أي نتيجة تفتح</small></div><a href="#" onclick="go('home');return false">✕ خروج</a></div>
+<div class="bar"><div><b>🔍 البحث - عدسة</b><br><small>دوس على أي نتيجة تفتح</small></div><a href="#p-home">✕ خروج</a></div>
 <div class="search-box"><input placeholder="اكتب هنا: تسويق، لوجستيات، امتحان...">
-<a class="search-item" href="#" onclick="go('lectures');return false">📖 محاضرات التسويق - المزيج التسويقي</a>
-<a class="search-item" href="#" onclick="go('dash');return false">🧪 الامتحان التجريبي - تسويق</a>
-<a class="search-item" href="#" onclick="go('lectures');return false">📖 محاضرات اللوجستيات - الحقوق السبعة</a>
-<a class="search-item" href="#" onclick="go('lectures');return false">📖 محاضرات الاقتصاد الجزئي - الطلب والعرض</a>
-<a class="search-item" href="#" onclick="go('lectures');return false">📖 محاضرات تحليلات الأعمال</a>
-<a class="search-item" href="#" onclick="go('lectures');return false">📖 محاضرات محاسبة التكاليف - نقطة التعادل</a>
-<a class="search-item" href="#" onclick="go('exams');return false">📚 منصة الامتحانات</a>
-<a class="search-item" href="#" onclick="go('games');return false">🎮 ألعاب تعليمية</a>
+<a class="search-item" href="#p-lectures">📖 محاضرات التسويق - المزيج التسويقي</a>
+<a class="search-item" href="#p-dash">🧪 الامتحان التجريبي - تسويق</a>
+<a class="search-item" href="#p-lectures">📖 محاضرات اللوجستيات - الحقوق السبعة</a>
+<a class="search-item" href="#p-lectures">📖 محاضرات الاقتصاد الجزئي - الطلب والعرض</a>
+<a class="search-item" href="#p-lectures">📖 محاضرات تحليلات الأعمال</a>
+<a class="search-item" href="#p-lectures">📖 محاضرات محاسبة التكاليف - نقطة التعادل</a>
+<a class="search-item" href="#p-exams">📚 منصة الامتحانات</a>
+<a class="search-item" href="#p-games">🎮 ألعاب تعليمية</a>
 </div>
-<a class="big-white" href="#" onclick="go('home');return false">← رجوع للرئيسية</a>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="p-settings" class="page"><div class="wrap">
-<div class="bar"><div><b>⚙️ الإعدادات</b><br><small>هنا إعدادات بس - مفيش حاجة تانية</small></div><a href="#" onclick="go('home');return false">✕ خروج</a></div>
+<div class="bar"><div><b>⚙️ الإعدادات</b><br><small>هنا إعدادات بس - مفيش حاجة تانية</small></div><a href="#p-home">✕ خروج</a></div>
 <div class="mini"><b>شكل التطبيق</b><p>أزرق غامق + أصفر + غبار بيطير. الشكل ده ثابت.</p></div>
-<div class="mini"><b>بيانات الامتحان</b><p>الامتحان التجريبي مرة واحدة بس. لو خلصته، راجع محاضراتك وارجع للمساعد.</p><a href="#" onclick="go('assistant');return false">روح للمساعد</a></div>
+<div class="mini"><b>بيانات الامتحان</b><p>الامتحان التجريبي مرة واحدة بس. لو خلصته، راجع محاضراتك وارجع للمساعد.</p><a href="#p-assistant">روح للمساعد</a></div>
 <div class="mini"><b>الحماية</b><p>التطبيق بتاعك انت بس، وممنوع النسخ.</p></div>
-<a class="big-white" href="#" onclick="go('home');return false">← رجوع للرئيسية</a>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="p-profile" class="page"><div class="wrap">
-<div class="bar"><div><b>👤 حسابي</b><br><small>هنا حسابك بس</small></div><a href="#" onclick="go('home');return false">✕ خروج</a></div>
+<div class="bar"><div><b>👤 حسابي</b><br><small>هنا حسابك بس</small></div><a href="#p-home">✕ خروج</a></div>
 <div class="mini"><b>طالب المستوى الثاني</b><p>المعهد العالي للعلوم الادارية بجناكليس - البحيرة<br>كودك ورقمك السري محفوظين على موبايلك بس، ومش بيظهروا لأي حد.</p></div>
-<div class="mini"><b>امتحاناتي</b><p>التجريبي: مفتوح للتدريب<br>التسويق الحقيقي: مقفول زي باقي المواد<br>باقي المواد: بتفتح حسب الجدول، وبتتقفل قبل الامتحان بثماني ساعات.</p><a href="#" onclick="go('exams');return false">دخول منصة الامتحانات</a></div>
-<a class="big-white" href="#" onclick="go('home');return false">← رجوع للرئيسية</a>
+<div class="mini"><b>امتحاناتي</b><p>التجريبي: مفتوح للتدريب<br>التسويق الحقيقي: مقفول زي باقي المواد<br>باقي المواد: بتفتح حسب الجدول، وبتتقفل قبل الامتحان بثماني ساعات.</p><a href="#p-exams">دخول منصة الامتحانات</a></div>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="p-games" class="page"><div class="wrap">
-<div class="bar"><div><b>🎮 ألعاب تعليمية</b><br><small>هنا ألعاب بس</small></div><a href="#" onclick="go('home');return false">✕ خروج</a></div>
+<div class="bar"><div><b>🎮 ألعاب تعليمية</b><br><small>هنا ألعاب بس</small></div><a href="#p-home">✕ خروج</a></div>
 <div class="mini"><b>لعبة سريعة - التسويق</b><p>سؤال: ما هي عناصر المزيج التسويقي؟</p><details><summary style="cursor:pointer;color:#0A6CFF;font-weight:bold">دوس هنا شوف الإجابة</summary><p>الصح: المنتج، السعر، المكان، الترويج</p></details></div>
 <div class="mini"><b>لعبة سريعة - اللوجستيات</b><p>سؤال: يعني إيه نقطة إعادة الطلب؟</p><details><summary style="cursor:pointer;color:#0A6CFF;font-weight:bold">دوس هنا شوف الإجابة</summary><p>نقطة إعادة الطلب = الاستهلاك اليومي × مدة التوريد</p></details></div>
-<a class="big-white" href="#" onclick="go('home');return false">← رجوع للرئيسية</a>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="p-assistant" class="page"><div class="wrap">
-<div class="bar"><div><b>🤖 المساعد</b><br><small>هنا نصايح بس</small></div><a href="#" onclick="go('home');return false">✕ خروج</a></div>
+<div class="bar"><div><b>🤖 المساعد</b><br><small>هنا نصايح بس</small></div><a href="#p-home">✕ خروج</a></div>
 <div class="mini"><b>قبل الامتحان بثماني ساعات</b><p>1- راجع ملخص المادة بس، متذاكرش جديد.<br>2- حل الامتحان التجريبي مرة واحدة.<br>3- نام كويس، واصحى بدري.<br>4- جهز كودك ورقمك السري قبل ما تدخل.</p></div>
-<div class="mini"><b>جوه الامتحان</b><p>• اقرا السؤال كويس قبل ما تختار.<br>• لو مش عارف سؤال، سيبه وكمل، وارجعله.<br>• متدوسش إنهاء إلا لما تخلص العشرين سؤال.</p><a href="#" onclick="go('exams');return false">روح للامتحان التجريبي</a></div>
-<a class="big-white" href="#" onclick="go('home');return false">← رجوع للرئيسية</a>
+<div class="mini"><b>جوه الامتحان</b><p>• اقرا السؤال كويس قبل ما تختار.<br>• لو مش عارف سؤال، سيبه وكمل، وارجعله.<br>• متدوسش إنهاء إلا لما تخلص العشرين سؤال.</p><a href="#p-exams">روح للامتحان التجريبي</a></div>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="p-fav" class="page"><div class="wrap">
-<div class="bar"><div><b>❤️ المفضلة</b><br><small>هنا المفضلة بس</small></div><a href="#" onclick="go('home');return false">✕ خروج</a></div>
-<div class="mini"><b>مبادئ التسويق (تجريبي)</b><p>أهم حاجة عندك دلوقتي للتدريب قبل الامتحان.</p><a href="#" onclick="go('quiz');return false">ابدأ التجريبي</a></div>
-<div class="mini"><b>محاضرات التسويق</b><p>أربع عناصر + تجزئة واستهداف وتمركز + دورة حياة المنتج.</p><a href="#" onclick="go('lectures');return false">افتح المحاضرات</a></div>
-<a class="big-white" href="#" onclick="go('home');return false">← رجوع للرئيسية</a>
+<div class="bar"><div><b>❤️ المفضلة</b><br><small>هنا المفضلة بس</small></div><a href="#p-home">✕ خروج</a></div>
+<div class="mini"><b>مبادئ التسويق (تجريبي)</b><p>أهم حاجة عندك دلوقتي للتدريب قبل الامتحان.</p><a href="#p-quiz">ابدأ التجريبي</a></div>
+<div class="mini"><b>محاضرات التسويق</b><p>أربع عناصر + تجزئة واستهداف وتمركز + دورة حياة المنتج.</p><a href="#p-lectures">افتح المحاضرات</a></div>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="p-camera" class="page"><div class="wrap">
-<div class="bar"><div><b>📷 الكاميرا</b><br><small>هنا كاميرا بس</small></div><a href="#" onclick="go('home');return false">✕ خروج</a></div>
-<div class="mini"><b>صور الملخص</b><p>صور أي ملخص أو ورقة مهمة بموبايلك، واحفظها في الاستوديو بتاعك، وراجعها قبل الامتحان بثماني ساعات.</p><a href="#" onclick="go('lectures');return false">ارجع للمحاضرات وراجع</a></div>
-<a class="big-white" href="#" onclick="go('home');return false">← رجوع للرئيسية</a>
+<div class="bar"><div><b>📷 الكاميرا</b><br><small>هنا كاميرا بس</small></div><a href="#p-home">✕ خروج</a></div>
+<div class="mini"><b>صور الملخص</b><p>صور أي ملخص أو ورقة مهمة بموبايلك، واحفظها في الاستوديو بتاعك، وراجعها قبل الامتحان بثماني ساعات.</p><a href="#p-lectures">ارجع للمحاضرات وراجع</a></div>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="p-exams" class="page"><div class="wrap">
-<div class="bar"><div><b>📚 منصة الامتحانات</b><br><small>هنا دخول الامتحان بس</small></div><a href="#" onclick="go('home');return false">✕ خروج</a></div>
+<div class="bar"><div><b>📚 منصة الامتحانات</b><br><small>هنا دخول الامتحان بس</small></div><a href="#p-home">✕ خروج</a></div>
 <div class="sky"><h2>المعهد العالي للعلوم الادارية بجناكليس<br><b>البحيرة - منصة الاختبارات الالكترونية</b></h2><p style="margin-top:8px;font-size:13px;color:#D0D0FF">دخول بالكود والرقم السري - التحديث رقم تسعة وعشرين</p></div>
-<form class="login" onsubmit="go('dash');return false">
+<form class="login" onsubmit="location.hash='#p-dash';return false">
 <label class="lbl">كود الطالب / اسم المستخدم</label>
 <input class="inp" placeholder="أدخل كود الطالب" autocomplete="off" value="" required minlength="3">
 <label class="lbl">الرقم السري / كلمة المرور</label>
@@ -217,10 +218,21 @@ h2.sec{color:#FFD700;margin:0 0 12px}
 <button type="submit" style="display:block;width:100%;background:#0A6CFF;color:#fff;padding:16px;border:0;border-radius:15px;font-weight:900;font-size:15px">دخول 🔒</button>
 <p style="font-size:11px;color:#B0B0FF;text-align:center;margin-top:8px">الخانات فاضية - اكتب كودك ورقمك، هيتحفظ على موبايلك بس ومش هيظهر لأي حد</p>
 </form>
-<a class="big-white" href="#" onclick="go('home');return false">← رجوع للرئيسية</a>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
 </div></div>
 
 <div id="p-dash" class="page"><div class="wrap">
-<div class="bar"><div><b>📚 لوحة الامتحانات</b><br><small>هنا الامتحانات بس - المستوى الثاني</small></div><a href="#" onclick="go('exams');return false">✕ خروج</a></div>
+<div class="bar"><div><b>📚 لوحة الامتحانات</b><br><small>هنا الامتحانات بس - المستوى الثاني</small></div><a href="#p-exams">✕ خروج</a></div>
 <div class="exam-card"><b>📈 مبادئ التسويق</b><br><small>الثلاثاء - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><span class="meta">مرة واحدة فقط</span><div class="btn-locked">🔒 مقفول - يقفل قبل الامتحان بثماني ساعات</div></div>
-<a class="exam-card" href="#" onclick="go('quiz');return false"><b>🧪 مبادئ التسويق (تجريبي)</b><br><small>للتدريب قبل الامتحان الحقيقي - شغال - دوس هنا</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><span class="meta">للتدريب</span><div class="btn-exam">ابدأ الامتحان التجريبي ←</div></a>
+<a class="exam-card" href="#p-quiz"><b>🧪 مبادئ التسويق (تجريبي)</b><br><small>للتدريب قبل الامتحان الحقيقي - شغال - دوس هنا</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><span class="meta">للتدريب</span><div class="btn-exam">ابدأ الامتحان التجريبي ←</div></a>
+<div class="exam-card"><b>🚚 إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<div class="exam-card"><b>📊 مبادئ الاقتصاد الجزئي</b><br><small>الخميس - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<div class="exam-card"><b>💼 تحليلات الأعمال</b><br><small>الثلاثاء - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<div class="exam-card"><b>🧾 مبادئ محاسبة التكاليف</b><br><small>الاثنين - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<a class="big-white" href="#p-home">← رجوع للرئيسية</a>
+</div></div>
+
+<div id="p-quiz" class="page"><div class="wrap">
+<div class="bar"><div><b>🧪 الامتحان التجريبي</b><br><small>هنا الامتحان بس - 20 سؤال - 25 دقيقة</small></div><a href="#p-dash">✕ خروج</a></div>
+<form class="qbox" onsubmit="location.hash='#p-quiz-done';return false">
+<div class="q"><h3>1- ما هي عناصر المزيج التسويقي؟</h3><label class="opt"><input type="radio" name="q1" required> المنتج، السعر، المكان، الترويج ✅</label><label class="opt"><input type="radio" name="q1" required> الإنتاج، التخزين، البيع</label><label class="opt"><input type="radio" name="q1" required> الجودة، الكمية، التكلفة</label></div><div class="q"><h3>2- ماذا يعني تجزئة واستهداف وتمركز
