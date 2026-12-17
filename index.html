@@ -6,283 +6,352 @@
 <meta name="theme-color" content="#071d50">
 <title>MAHMOUD INFINITY</title>
 <style>
-:root{--navy:#071d50;--navy2:#0b2866;--gold:#ffd400;--muted:#a9bad7;--purple:#6521d8;--blue:#263e9d;--card:#102b63;--line:rgba(255,255,255,.1)}
+:root{--navy:#071d50;--gold:#ffd400;--muted:#a9bad7;--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--navy);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:100px}
+body{margin:0;background:var(--navy);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:96px}
 button,input{font:inherit}
-button{cursor:pointer}
-.app{max-width:760px;margin:auto;min-height:100vh;position:relative;overflow:hidden}
-.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:rgba(5,23,64,.8);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.04)}
-.brand{font-weight:900;letter-spacing:2px;font-size:21px;color:#fff}
-.brand small{display:block;font-size:10px;letter-spacing:0;color:var(--muted);font-weight:500;margin-top:4px}
-.top-actions{display:flex;gap:10px}
-.icon-btn{border:0;border-radius:50%;width:43px;height:43px;background:#172f67;color:white;font-size:20px}
-main{padding:20px 22px 30px}
-.page{display:none;animation:fade .25s ease}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.app{max-width:760px;margin:0 auto;min-height:100vh}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:#051740;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px;color:#fff}
+.brand small{display:block;font-size:10px;letter-spacing:0;color:var(--muted);font-weight:500;margin-top:3px}
+.top-actions{display:flex;gap:8px}
+.icon-btn{border:0;border-radius:50%;width:42px;height:42px;background:#172f67;color:#fff;font-size:19px}
+main{padding:18px 18px 28px}
+.page{display:none}
 .page.active{display:block}
-@keyframes fade{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--gold);font-size:13px;font-weight:bold;margin:12px 0}
-.intro{font-size:23px;line-height:1.8;font-weight:800;margin:20px 0 28px}
-.hero{position:relative;border-radius:34px;padding:34px 28px 28px;background:linear-gradient(135deg,#7a17e8 0%,#5125c8 48%,#263d9d 100%);box-shadow:0 16px 40px rgba(48,20,140,.28);overflow:hidden;min-height:480px}
-.hero:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.07);left:-100px;top:-110px}
-.hero-icons{position:absolute;left:16px;top:42px;display:grid;gap:18px}
-.bubble{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:37px;border:8px solid rgba(255,255,255,.17);box-shadow:0 0 22px rgba(255,255,255,.16)}
-.bubble.gold{background:#ffc900;color:white}.bubble.cyan{background:#75d8f6;color:white}
-.hero-copy{position:relative;z-index:1;padding-left:92px}
-.hero h1{font-size:clamp(32px,7vw,52px);line-height:1.35;color:var(--gold);margin:10px 0 18px;font-weight:900}
-.hero p{font-size:20px;line-height:1.9;margin:0;color:#fff}
-.hero-buttons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:38px 0 0 0;position:relative;z-index:2}
-.big-btn{border:0;border-radius:25px;padding:20px 12px;min-height:105px;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px rgba(0,0,0,.16)}
-.big-btn.purple{background:#32147e;color:white}.big-btn.yellow{background:linear-gradient(135deg,#ffe000,#e6a900);color:#fff}
-.version{text-align:center;color:var(--muted);font-weight:bold;margin:32px 0 12px;font-size:17px}
-.section-title{font-size:24px;margin:12px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tile{border:1px solid var(--line);background:linear-gradient(145deg,#112e6b,#0c2458);border-radius:22px;padding:19px 14px;min-height:120px;color:white;text-align:right;transition:.2s}
-.tile:active,.big-btn:active,.icon-btn:active{transform:scale(.97)}
-.tile .emoji{font-size:27px;display:block;margin-bottom:10px}
-.tile b{font-size:17px}.tile small{display:block;color:var(--muted);margin-top:7px;line-height:1.5}
-.panel{background:#10295e;border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0}
-.panel h3{margin:0 0 10px}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:bold;margin:8px 0}
+.intro{font-size:21px;line-height:1.75;font-weight:800;margin:14px 0 22px}
+.hero{position:relative;border-radius:30px;padding:28px 20px 22px;background:linear-gradient(135deg,#7a17e8 0%,#5125c8 48%,#263d9d 100%);overflow:hidden}
+.hero-icons{position:absolute;left:12px;top:24px;display:grid;gap:12px}
+.bubble{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:28px;border:5px solid rgba(255,255,255,.18)}
+.bubble.gold{background:#ffc900;color:#fff}
+.bubble.cyan{background:#75d8f6;color:#fff}
+.hero-copy{position:relative;z-index:1;padding-left:78px}
+.hero h1{font-size:34px;line-height:1.35;color:var(--gold);margin:6px 0 14px;font-weight:900}
+.hero p{font-size:18px;line-height:1.85;margin:0;color:#fff}
+.hero-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;position:relative;z-index:2}
+.big-btn{border:0;border-radius:22px;padding:18px 10px;min-height:92px;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
+.big-btn.purple{background:#32147e;color:#fff}
+.big-btn.yellow{background:linear-gradient(135deg,#ffe000,#e6a900);color:#fff}
+.version{text-align:center;color:var(--muted);font-weight:bold;margin:24px 0 10px;font-size:16px}
+.section-title{font-size:22px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);background:#10295e;border-radius:20px;padding:16px 14px;min-height:110px;color:#fff;text-align:right}
+.tile .emoji{font-size:25px;display:block;margin-bottom:8px}
+.tile b{font-size:16px}
+.tile small{display:block;color:var(--muted);margin-top:6px;line-height:1.5}
+.panel{background:#10295e;border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.panel h3{margin:0 0 8px}
 .muted{color:var(--muted);line-height:1.8}
-.searchbox{display:flex;gap:8px;margin:15px 0}
-.searchbox input,.field{width:100%;border:1px solid rgba(255,255,255,.15);border-radius:15px;background:#071b49;color:white;padding:15px;outline:none}
-.searchbox button,.action{border:0;border-radius:14px;padding:13px 18px;background:var(--gold);color:#17234d;font-weight:900}
-.item{padding:15px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.searchbox{display:flex;gap:8px;margin:12px 0}
+.searchbox input,.field{width:100%;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:#071b49;color:#fff;padding:14px;outline:none}
+.searchbox button,.action{border:0;border-radius:14px;padding:12px 16px;background:var(--gold);color:#17234d;font-weight:900}
+.item{padding:14px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
 .item:last-child{border:0}
-.tag{font-size:12px;color:var(--gold);background:rgba(255,212,0,.1);padding:6px 10px;border-radius:20px;white-space:nowrap}
-button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,24,67,.97);border-top:1px solid rgba(255,255,255,.08);padding:10px 8px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
-.nav-btn{border:0;background:none;color:#a7bad8;font-weight:bold;font-size:13px;padding:6px 2px;display:grid;gap:5px;justify-items:center}
-.nav-btn span{font-size:25px}.nav-btn.active{color:var(--gold)}
-.quiz-option{display:block;width:100%;text-align:right;border:1px solid var(--line);border-radius:14px;background:#0a2051;color:#fff;padding:14px;margin:9px 0}
-.quiz-option.selected{border-color:var(--gold);background:#25356a}
-.notice{padding:13px;border-radius:14px;background:rgba(255,212,0,.1);color:#ffe77a;line-height:1.7;margin:12px 0}
-.chatlog{height:260px;overflow:auto;background:#071b49;border-radius:16px;padding:12px;margin:12px 0}
+.tag{font-size:12px;color:var(--gold);background:rgba(255,212,0,.12);padding:5px 10px;border-radius:20px;white-space:nowrap}
+.notice{padding:12px;border-radius:14px;background:rgba(255,212,0,.12);color:#ffe77a;line-height:1.7;margin:12px 0}
+.chatlog{height:240px;overflow:auto;background:#071b49;border-radius:16px;padding:12px;margin:12px 0}
 .msg{padding:10px 13px;border-radius:14px;margin:8px 0;max-width:90%;line-height:1.7}
-.msg.bot{background:#18356f;margin-left:auto}.msg.user{background:#4524a0;margin-right:auto}
-footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
-
-.exam-login{max-width:520px;margin:18px auto;background:linear-gradient(145deg,#122f70,#091f50);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 14px 35px rgba(0,0,0,.18)}
-.exam-login h3{font-size:22px;margin:0 0 8px}
-.exam-login label{display:block;margin:14px 0 7px;color:#dce7ff;font-weight:bold}
-.exam-login .field{display:block;margin-bottom:8px}
-.exam-login .action{width:100%;margin-top:14px;padding:15px}
+.msg.bot{background:#18356f;margin-left:auto}
+.msg.user{background:#4524a0;margin-right:auto}
+.exam-login{max-width:520px;margin:14px auto;background:#10295e;border:1px solid var(--line);border-radius:22px;padding:20px}
+.exam-login label{display:block;margin:12px 0 6px;color:#dce7ff;font-weight:bold}
+.exam-login .action{width:100%;margin-top:12px;padding:14px}
 .exam-state{display:none}
 .exam-state.active{display:block}
-.exam-controls{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px;margin-top:18px;direction:rtl}
-.exam-controls button{border:0;border-radius:14px;padding:14px 7px;font-weight:900;min-height:52px}
+.exam-controls{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin-top:16px}
+.exam-controls button{border:0;border-radius:14px;padding:13px 6px;font-weight:900;min-height:48px}
 .btn-prev,.btn-next{background:#203d7c;color:#fff}
 .btn-confirm{background:var(--gold);color:#18234b}
-.btn-finish{display:block;width:100%;max-width:240px;margin:12px auto 0;background:#20b77a;color:#fff;border:0;border-radius:14px;padding:14px;font-weight:900}
-.exam-controls button:disabled,.btn-finish:disabled{opacity:.38;cursor:not-allowed}
-.exam-question{font-size:20px;line-height:1.8;margin:18px 0}
-.exam-status{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:13px}
-.answer-note{min-height:28px;color:#ffe77a;line-height:1.6;margin-top:12px}
-.exam-option{display:flex;align-items:center;gap:10px;text-align:right;width:100%;border:1px solid var(--line);border-radius:15px;background:#091f50;color:white;padding:15px;margin:10px 0}
+.btn-finish{display:block;width:100%;max-width:240px;margin:12px auto 0;background:#20b77a;color:#fff;border:0;border-radius:14px;padding:13px;font-weight:900}
+.exam-controls button:disabled,.btn-finish:disabled{opacity:.38}
+.exam-question{font-size:19px;line-height:1.75;margin:14px 0}
+.exam-status{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}
+.answer-note{min-height:24px;color:#ffe77a;line-height:1.6;margin-top:10px}
+.exam-option{display:block;text-align:right;width:100%;border:1px solid var(--line);border-radius:14px;background:#091f50;color:#fff;padding:14px;margin:9px 0}
 .exam-option.selected{border-color:var(--gold);background:#25356a}
-.exam-option:disabled{opacity:1}
-
-@media(max-width:480px){main{padding:17px 16px 28px}.topbar{padding:10px 17px}.intro{font-size:21px}.hero{padding:27px 18px 22px;min-height:430px;border-radius:30px}.hero-copy{padding-left:68px}.hero-icons{left:8px;top:38px}.bubble{width:72px;height:72px;font-size:30px;border-width:6px}.hero p{font-size:17px}.hero-buttons{gap:10px;margin-top:30px}.big-btn{font-size:16px;min-height:90px;padding:14px 8px}.grid{gap:10px}.tile{padding:15px 12px}}
-@media(min-width:650px){main{padding-top:28px}.hero{min-height:500px}.hero-copy{padding-left:115px}.hero-icons{left:25px}.bubble{width:96px;height:96px}}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);display:grid;grid-template-columns:repeat(5,1fr);background:#051843;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.nav-btn{border:0;background:none;color:#a7bad8;font-weight:bold;font-size:12px;padding:5px 2px;display:grid;gap:4px;justify-items:center}
+.nav-btn span{font-size:22px}
+.nav-btn.active{color:var(--gold)}
+footer{text-align:center;color:#7187ad;font-size:12px;padding:18px}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="topbar">
- <div class="brand">MAHMOUD <span style="color:var(--gold)">INFINITY</span><small>تعليم • خدمات • فرص</small></div>
- <div class="top-actions">
-  <button class="icon-btn" aria-label="بحث" onclick="showPage('search')">⌕</button>
-  <button class="icon-btn" aria-label="القائمة" onclick="showPage('menu')">☰</button>
- </div>
+  <div class="brand">MAHMOUD <span style="color:var(--gold)">INFINITY</span><small>تعليم • خدمات • فرص</small></div>
+  <div class="top-actions">
+    <button type="button" class="icon-btn" aria-label="بحث" onclick="go('search')">⌕</button>
+    <button type="button" class="icon-btn" aria-label="القائمة" onclick="go('menu')">☰</button>
+  </div>
 </header>
+
 <main>
-<section id="home" class="page active">
- <div class="eyebrow">مرحبًا بك في عالمك الرقمي</div>
- <p class="intro">صفحة واحدة تجمع كل اللي تحتاجه. باقي الأقسام مخفية لحد ما تختارها.</p>
- <div class="hero">
-  <div class="hero-icons"><div class="bubble gold">♥</div><div class="bubble cyan">ϟ</div></div>
-  <div class="hero-copy">
-   <h1>كل ما تحتاجه..<br>في مكان واحد</h1>
-   <p>اتعلم، امتحن، وذاكر محاضراتك — كل قسم صفحة لوحدها، وكل زرار بيفتح قسمه.</p>
-  </div>
-  <div class="hero-buttons">
-   <button class="big-btn purple" onclick="showPage('lectures')">▣ المحاضرات</button>
-   <button class="big-btn yellow" onclick="openExamPlatform()">♧ منصة الامتحانات</button>
-  </div>
- </div>
- <div class="version">النسخة 39 — إصلاح التنقل</div>
- <h2 class="section-title">اختصارات سريعة</h2>
- <div class="grid">
-  <button class="tile" onclick="showPage('lectures')"><span class="emoji">📚</span><b>المحاضرات</b><small>المواد والموضوعات</small></button>
-  <button class="tile" onclick="openExamPlatform()"><span class="emoji">🎓</span><b>الامتحانات</b><small>اختبار تجريبي تفاعلي</small></button>
-  <button class="tile" onclick="showPage('assistant')"><span class="emoji">🤖</span><b>المساعد</b><small>بحث داخل محتوى الموقع</small></button>
-  <button class="tile" onclick="showPage('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b><small>تفضيلات الموقع</small></button>
- </div>
-</section>
+  <section id="home" class="page active">
+    <div class="eyebrow">مرحبًا بك في عالمك الرقمي</div>
+    <p class="intro">صفحة واحدة تجمع كل اللي تحتاجه. باقي الأقسام مخفية لحد ما تختارها.</p>
+    <div class="hero">
+      <div class="hero-icons"><div class="bubble gold">♥</div><div class="bubble cyan">ϟ</div></div>
+      <div class="hero-copy">
+        <h1>كل ما تحتاجه..<br>في مكان واحد</h1>
+        <p>اتعلم، امتحن، وذاكر محاضراتك — كل قسم صفحة لوحدها، وكل زرار بيفتح قسمه.</p>
+      </div>
+      <div class="hero-buttons">
+        <button type="button" class="big-btn purple" onclick="go('lectures')">▣ المحاضرات</button>
+        <button type="button" class="big-btn yellow" onclick="openExams()">♧ منصة الامتحانات</button>
+      </div>
+    </div>
+    <div class="version">النسخة 35 — تجربة تشغيلية</div>
+    <h2 class="section-title">اختصارات سريعة</h2>
+    <div class="grid">
+      <button type="button" class="tile" onclick="go('lectures')"><span class="emoji">📚</span><b>المحاضرات</b><small>المواد والموضوعات</small></button>
+      <button type="button" class="tile" onclick="openExams()"><span class="emoji">🎓</span><b>الامتحانات</b><small>اختبار تجريبي تفاعلي</small></button>
+      <button type="button" class="tile" onclick="go('assistant')"><span class="emoji">🤖</span><b>المساعد</b><small>بحث داخل محتوى الموقع</small></button>
+      <button type="button" class="tile" onclick="go('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b><small>تفضيلات الموقع</small></button>
+    </div>
+  </section>
 
-<section id="lectures" class="page">
- <div class="eyebrow">مكتبة الدراسة</div><h2 class="section-title">المحاضرات 📚</h2>
- <p class="muted">اختار المادة لعرض الموضوعات الموجودة داخلها.</p>
- <div id="lectureList"></div>
-</section>
+  <section id="lectures" class="page">
+    <div class="eyebrow">مكتبة الدراسة</div>
+    <h2 class="section-title">المحاضرات 📚</h2>
+    <p class="muted">اختار المادة لعرض الموضوعات الموجودة داخلها.</p>
+    <div id="lectureList"></div>
+  </section>
 
-<section id="exams" class="page">
- <div class="eyebrow">بوابة الاختبارات الإلكترونية</div><h2 class="section-title">منصة الامتحانات 🎓</h2>
- <div id="examLogin" class="exam-state active">
-  <div class="exam-login">
-   <h3>تسجيل دخول الطالب</h3>
-   <p class="muted">سجّل الدخول بالكود والرقم السري للوصول إلى قائمة الامتحانات.</p>
-   <label for="studentCode">كود الطالب</label>
-   <input class="field" id="studentCode" inputmode="numeric" autocomplete="username" placeholder="اكتب كود الطالب">
-   <label for="studentPassword">الرقم السري</label>
-   <input class="field" id="studentPassword" type="password" autocomplete="current-password" placeholder="اكتب الرقم السري">
-   <button class="action" onclick="studentLogin()">تسجيل الدخول</button>
-   <div class="notice">بيانات الدخول التجريبية: الكود <b>2026001</b> — الرقم السري <b>1234</b>. يمكن استبدالها لاحقًا بنظام دخول حقيقي.</div>
-   <div id="loginError" class="answer-note" role="alert"></div>
-  </div>
- </div>
- <div id="examList" class="exam-state">
-  <div class="panel">
-   <div class="item"><div><b>قائمة الامتحانات</b><div class="muted" id="studentWelcome"></div></div><button class="action" onclick="studentLogout()">خروج</button></div>
-   <div class="item"><div><b>مبادئ التسويق</b><div class="muted">اختبار تجريبي • 5 أسئلة</div></div><span class="tag" id="marketingStatus">متاح</span></div>
-   <p class="muted">هذا امتحان تجريبي للتدريب، ويُسمح بمحاولة واحدة فقط لكل كود طالب على هذا الجهاز.</p>
-   <button class="action" id="openMarketingExam" onclick="beginMarketingExam()">دخول الامتحان</button>
-   <div id="examListMessage" class="answer-note"></div>
-  </div>
- </div>
- <div id="examRunner" class="exam-state">
-  <div class="panel">
-   <div class="exam-status"><span id="examProgress">السؤال 1 من 5</span><span id="examSaved">لم يتم تأكيد الإجابة</span></div>
-   <h3>امتحان مبادئ التسويق</h3>
-   <div id="examQuestion" class="exam-question"></div>
-   <div id="examOptions"></div>
-   <div id="examFeedback" class="answer-note" aria-live="polite"></div>
-   <div class="exam-controls">
-    <button class="btn-prev" id="examPrev" onclick="moveExam(-1)">سابق</button>
-    <button class="btn-confirm" id="examConfirm" onclick="confirmExamAnswer()">تأكيد</button>
-    <button class="btn-next" id="examNext" onclick="moveExam(1)">التالي</button>
-   </div>
-   <button class="btn-finish" id="examFinish" onclick="finishMarketingExam()">منتهي</button>
-  </div>
- </div>
- <div id="examResult" class="exam-state">
-  <div class="panel">
-   <h3>تم إنهاء الامتحان بنجاح</h3>
-   <p class="muted">تم تسجيل محاولتك. لا يمكن فتح امتحان مبادئ التسويق مرة أخرى باستخدام كود الطالب نفسه على هذا الجهاز.</p>
-   <div id="examFinalScore" class="notice"></div>
-   <button class="action" onclick="showExamList()">العودة إلى قائمة الامتحانات</button>
-  </div>
- </div>
-</section>
+  <section id="exams" class="page">
+    <div class="eyebrow">بوابة الاختبارات الإلكترونية</div>
+    <h2 class="section-title">منصة الامتحانات 🎓</h2>
 
-<section id="search" class="page">
- <div class="eyebrow">ابحث داخل الموقع</div><h2 class="section-title">عدسة البحث 🔎</h2>
- <div class="searchbox"><input id="searchInput" placeholder="اكتب: تسويق، اقتصاد، لوجستيات..." oninput="doSearch()"><button onclick="doSearch()">بحث</button></div>
- <div id="searchResults" class="panel muted">اكتب كلمة للبحث في المحاضرات والموضوعات.</div>
-</section>
+    <div id="examLogin" class="exam-state active">
+      <div class="exam-login">
+        <h3>تسجيل دخول الطالب</h3>
+        <p class="muted">سجّل الدخول بالكود والرقم السري للوصول إلى قائمة الامتحانات.</p>
+        <label for="studentCode">كود الطالب</label>
+        <input class="field" id="studentCode" inputmode="numeric" autocomplete="username" placeholder="اكتب كود الطالب">
+        <label for="studentPassword">الرقم السري</label>
+        <input class="field" id="studentPassword" type="password" autocomplete="current-password" placeholder="اكتب الرقم السري">
+        <button type="button" class="action" onclick="loginNow()">تسجيل الدخول</button>
+        <div class="notice">بيانات الدخول التجريبية: الكود <b>2026001</b> — الرقم السري <b>1234</b>.</div>
+        <div id="loginError" class="answer-note" role="alert"></div>
+      </div>
+    </div>
 
-<section id="assistant" class="page">
- <div class="eyebrow">مساعد محمود</div><h2 class="section-title">MAHMOUD AI 🤖</h2>
- <div class="panel"><p class="muted">مساعد محلي تجريبي يبحث في أقسام الموقع ويقترح لك القسم المناسب. لا يتصل بخدمة ذكاء اصطناعي خارجية.</p>
- <div id="chatlog" class="chatlog"><div class="msg bot">أهلًا! اسألني عن المحاضرات أو الامتحانات أو اكتب اسم مادة.</div></div>
- <div class="searchbox"><input id="chatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">إرسال</button></div></div>
-</section>
+    <div id="examList" class="exam-state">
+      <div class="panel">
+        <div class="item"><div><b>قائمة الامتحانات</b><div class="muted" id="studentWelcome"></div></div><button type="button" class="action" onclick="logoutNow()">خروج</button></div>
+        <div class="item"><div><b>مبادئ التسويق</b><div class="muted">اختبار تجريبي • 5 أسئلة</div></div><span class="tag" id="marketingStatus">متاح</span></div>
+        <p class="muted">هذا امتحان تجريبي للتدريب، ويُسمح بمحاولة واحدة فقط لكل كود طالب على هذا الجهاز.</p>
+        <button type="button" class="action" id="openMarketingExam" onclick="startExamNow()">دخول الامتحان</button>
+        <div id="examListMessage" class="answer-note"></div>
+      </div>
+    </div>
 
-<section id="menu" class="page">
- <div class="eyebrow">التنقل</div><h2 class="section-title">القائمة ☰</h2>
- <div class="grid">
-  <button class="tile" onclick="showPage('home')"><span class="emoji">🏠</span><b>الرئيسية</b></button>
-  <button class="tile" onclick="showPage('lectures')"><span class="emoji">📚</span><b>المحاضرات</b></button>
-  <button class="tile" onclick="openExamPlatform()"><span class="emoji">🎓</span><b>الامتحانات</b></button>
-  <button class="tile" onclick="showPage('search')"><span class="emoji">🔎</span><b>البحث</b></button>
-  <button class="tile" onclick="showPage('assistant')"><span class="emoji">🤖</span><b>المساعد</b></button>
-  <button class="tile" onclick="showPage('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b></button>
- </div>
-</section>
+    <div id="examRunner" class="exam-state">
+      <div class="panel">
+        <div class="exam-status"><span id="examProgress">السؤال 1 من 5</span><span id="examSaved">لم يتم تأكيد الإجابة</span></div>
+        <h3>امتحان مبادئ التسويق</h3>
+        <div id="examQuestion" class="exam-question"></div>
+        <div id="examOptions"></div>
+        <div id="examFeedback" class="answer-note" aria-live="polite"></div>
+        <div class="exam-controls">
+          <button type="button" class="btn-prev" id="examPrev" onclick="moveQ(-1)">سابق</button>
+          <button type="button" class="btn-confirm" id="examConfirm" onclick="confirmQ()">تأكيد</button>
+          <button type="button" class="btn-next" id="examNext" onclick="moveQ(1)">التالي</button>
+        </div>
+        <button type="button" class="btn-finish" id="examFinish" onclick="finishQ()">منتهي</button>
+      </div>
+    </div>
 
-<section id="settings" class="page">
- <div class="eyebrow">تحكم في تجربتك</div><h2 class="section-title">الإعدادات ⚙️</h2>
- <div class="panel"><div class="item"><span>اهتزاز الأزرار</span><button class="action" id="vibrateBtn" onclick="toggleVibrate()">مفعّل</button></div>
- <div class="item"><span>حجم الخط</span><div><button class="action" onclick="fontSize(-1)">−</button> <button class="action" onclick="fontSize(1)">+</button></div></div>
- <div class="item"><span>إعادة ضبط التفضيلات</span><button class="action" onclick="resetSettings()">إعادة ضبط</button></div></div>
- <p class="muted">الإعدادات تُحفظ على نفس الجهاز فقط.</p>
-</section>
+    <div id="examResult" class="exam-state">
+      <div class="panel">
+        <h3>تم إنهاء الامتحان بنجاح</h3>
+        <p class="muted">تم تسجيل محاولتك. لا يمكن فتح امتحان مبادئ التسويق مرة أخرى باستخدام كود الطالب نفسه على هذا الجهاز.</p>
+        <div id="examFinalScore" class="notice"></div>
+        <button type="button" class="action" onclick="showExamsMenu()">العودة إلى قائمة الامتحانات</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="search" class="page">
+    <div class="eyebrow">ابحث داخل الموقع</div>
+    <h2 class="section-title">عدسة البحث 🔎</h2>
+    <div class="searchbox"><input id="searchInput" placeholder="اكتب: تسويق، اقتصاد، لوجستيات..." oninput="runSearch()"><button type="button" onclick="runSearch()">بحث</button></div>
+    <div id="searchResults" class="panel muted">اكتب كلمة للبحث في المحاضرات والموضوعات.</div>
+  </section>
+
+  <section id="assistant" class="page">
+    <div class="eyebrow">مساعد محمود</div>
+    <h2 class="section-title">MAHMOUD AI 🤖</h2>
+    <div class="panel">
+      <p class="muted">مساعد محلي تجريبي يبحث في أقسام الموقع ويقترح لك القسم المناسب.</p>
+      <div id="chatlog" class="chatlog"><div class="msg bot">أهلًا! اسألني عن المحاضرات أو الامتحانات أو اكتب اسم مادة.</div></div>
+      <div class="searchbox"><input id="chatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendMsg()"><button type="button" onclick="sendMsg()">إرسال</button></div>
+    </div>
+  </section>
+
+  <section id="menu" class="page">
+    <div class="eyebrow">التنقل</div>
+    <h2 class="section-title">القائمة ☰</h2>
+    <div class="grid">
+      <button type="button" class="tile" onclick="go('home')"><span class="emoji">🏠</span><b>الرئيسية</b></button>
+      <button type="button" class="tile" onclick="go('lectures')"><span class="emoji">📚</span><b>المحاضرات</b></button>
+      <button type="button" class="tile" onclick="openExams()"><span class="emoji">🎓</span><b>الامتحانات</b></button>
+      <button type="button" class="tile" onclick="go('search')"><span class="emoji">🔎</span><b>البحث</b></button>
+      <button type="button" class="tile" onclick="go('assistant')"><span class="emoji">🤖</span><b>المساعد</b></button>
+      <button type="button" class="tile" onclick="go('settings')"><span class="emoji">⚙️</span><b>الإعدادات</b></button>
+    </div>
+  </section>
+
+  <section id="settings" class="page">
+    <div class="eyebrow">تحكم في تجربتك</div>
+    <h2 class="section-title">الإعدادات ⚙️</h2>
+    <div class="panel">
+      <div class="item"><span>اهتزاز الأزرار</span><button type="button" class="action" id="vibrateBtn" onclick="toggleVib()">مفعّل</button></div>
+      <div class="item"><span>حجم الخط</span><div><button type="button" class="action" onclick="chgFont(-1)">−</button> <button type="button" class="action" onclick="chgFont(1)">+</button></div></div>
+      <div class="item"><span>إعادة ضبط التفضيلات</span><button type="button" class="action" onclick="resetPrefs()">إعادة ضبط</button></div>
+    </div>
+    <p class="muted">الإعدادات تُحفظ على نفس الجهاز فقط.</p>
+  </section>
 </main>
-<noscript><div class="notice">لازم تفعيل JavaScript لتشغيل أزرار الموقع والامتحان.</div></noscript><div style="text-align:center;color:#8fe6b5;font-size:11px;padding:4px">إصدار إصلاح التنقل — معالجات الأزرار الأصلية</div><footer>MAHMOUD INFINITY • إصدار تجريبي يعمل محليًا داخل المتصفح</footer>
+
+<div id="runtimeStatus" style="text-align:center;color:#8fe6b5;font-size:11px;padding:4px">● تشغيل التفاعل جاهز</div>
+<footer>MAHMOUD INFINITY • إصدار تجريبي يعمل محليًا داخل المتصفح</footer>
+
 <nav class="bottom-nav">
- <button class="nav-btn" data-page="menu" onclick="showPage('menu')"><span>☰</span>القائمة</button>
- <button class="nav-btn" data-page="lectures" onclick="showPage('lectures')"><span>▣</span>محاضرات</button>
- <button class="nav-btn" data-page="exams" onclick="openExamPlatform()"><span>♧</span>امتحانات</button>
- <button class="nav-btn" data-page="assistant" onclick="showPage('assistant')"><span>☼</span>ذكاء</button>
- <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button>
+  <button type="button" class="nav-btn" data-page="menu" onclick="go('menu')"><span>☰</span>القائمة</button>
+  <button type="button" class="nav-btn" data-page="lectures" onclick="go('lectures')"><span>▣</span>محاضرات</button>
+  <button type="button" class="nav-btn" data-page="exams" onclick="openExams()"><span>♧</span>امتحانات</button>
+  <button type="button" class="nav-btn" data-page="assistant" onclick="go('assistant')"><span>☼</span>ذكاء</button>
+  <button type="button" class="nav-btn active" data-page="home" onclick="go('home')"><span>⌂</span>الرئيسية</button>
 </nav>
 </div>
+
 <script>
-const SafeStore={
- get(k){try{return window.localStorage.getItem(k)}catch(e){return null}},
- set(k,v){try{window.localStorage.setItem(k,v);return true}catch(e){return false}},
- remove(k){try{window.localStorage.removeItem(k)}catch(e){}}
-};
-const materials=[
- {name:'مبادئ التسويق',day:'الثلاثاء',topics:['المزيج التسويقي','تجزئة السوق والاستهداف والتموضع','دورة حياة المنتج']},
- {name:'إدارة اللوجستيات وسلاسل الإمداد',day:'الأحد',topics:['الحقوق السبعة','مخزون الأمان ونقطة إعادة الطلب','الخدمات اللوجستية للغير']},
- {name:'مبادئ الاقتصاد الجزئي',day:'الخميس',topics:['الطلب والعرض','توازن السوق','المرونة']},
- {name:'تحليلات الأعمال',day:'الثلاثاء',topics:['التحليلات الوصفية والتشخيصية والتنبؤية والتوجيهية','سلسلة القيمة','تحليل الفجوة']},
- {name:'مبادئ محاسبة التكاليف',day:'الاثنين',topics:['التكلفة الأولية','تكلفة التحويل','نقطة التعادل']}
+var mem = {};
+function readStore(k){try{return window.localStorage.getItem(k)}catch(e){return mem[k]||null}}
+function writeStore(k,v){mem[k]=String(v);try{window.localStorage.setItem(k,String(v))}catch(e){}}
+function clearStore(k){delete mem[k];try{window.localStorage.removeItem(k)}catch(e){}}
+
+var materials = [
+  {name:'مبادئ التسويق',day:'الثلاثاء',topics:['المزيج التسويقي','تجزئة السوق والاستهداف والتموضع','دورة حياة المنتج']},
+  {name:'إدارة اللوجستيات وسلاسل الإمداد',day:'الأحد',topics:['الحقوق السبعة','مخزون الأمان ونقطة إعادة الطلب','الخدمات اللوجستية للغير']},
+  {name:'مبادئ الاقتصاد الجزئي',day:'الخميس',topics:['الطلب والعرض','توازن السوق','المرونة']},
+  {name:'تحليلات الأعمال',day:'الثلاثاء',topics:['التحليلات الوصفية والتشخيصية والتنبؤية والتوجيهية','سلسلة القيمة','تحليل الفجوة']},
+  {name:'مبادئ محاسبة التكاليف',day:'الاثنين',topics:['التكلفة الأولية','تكلفة التحويل','نقطة التعادل']}
 ];
-const pages=['home','lectures','exams','search','assistant','menu','settings'];
-function showPage(id){
- pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- window.scrollTo({top:0,behavior:'smooth'});
+
+var pageIds = ['home','lectures','exams','search','assistant','menu','settings'];
+var vibOn = readStore('mi-vib') !== 'off';
+var fontPct = Number(readStore('mi-font') || '100') || 100;
+
+function tap(){
+  if(vibOn && navigator && typeof navigator.vibrate === 'function'){
+    try{navigator.vibrate(10)}catch(e){}
+  }
 }
-function renderLectures(){
- const root=document.getElementById('lectureList');
- root.innerHTML=materials.map((m,i)=>`<div class="panel"><div class="item"><div><b>${m.name}</b><div class="muted">المحاضرة: ${m.day}</div></div><span class="tag">${m.topics.length} موضوعات</span></div><div>${m.topics.map(t=>`<div class="item"><span>${t}</span><span class="tag">ملخص</span></div>`).join('')}</div></div>`).join('');
+
+function go(id){
+  tap();
+  for(var i=0;i<pageIds.length;i++){
+    var sec = document.getElementById(pageIds[i]);
+    if(sec) sec.className = (pageIds[i] === id) ? 'page active' : 'page';
+  }
+  var navs = document.querySelectorAll('.nav-btn');
+  for(var j=0;j<navs.length;j++){
+    navs[j].className = (navs[j].getAttribute('data-page') === id) ? 'nav-btn active' : 'nav-btn';
+  }
+  window.scrollTo(0,0);
 }
-function doSearch(){
- const q=document.getElementById('searchInput').value.trim().toLowerCase();
- const hits=[];
- materials.forEach(m=>{if(m.name.toLowerCase().includes(q))hits.push({title:m.name,sub:'مادة دراسية'});m.topics.forEach(t=>{if(t.toLowerCase().includes(q))hits.push({title:t,sub:m.name})})});
- const box=document.getElementById('searchResults');
- if(!q){box.textContent='اكتب كلمة للبحث في المحاضرات والموضوعات.';return}
- box.innerHTML=hits.length?hits.map(h=>`<div class="item"><span>${h.title}</span><span class="tag">${h.sub}</span></div>`).join(''):'لا توجد نتائج مطابقة. جرّب كلمة أخرى.';
+
+function buildLectures(){
+  var box = document.getElementById('lectureList');
+  if(!box) return;
+  var html = '';
+  for(var i=0;i<materials.length;i++){
+    var m = materials[i];
+    html += '<div class="panel"><div class="item"><div><b>'+m.name+'</b><div class="muted">المحاضرة: '+m.day+'</div></div><span class="tag">'+m.topics.length+' موضوعات</span></div><div>';
+    for(var k=0;k<m.topics.length;k++){
+      html += '<div class="item"><span>'+m.topics[k]+'</span><span class="tag">ملخص</span></div>';
+    }
+    html += '</div></div>';
+  }
+  box.innerHTML = html;
 }
-const questions=[
- {q:'أي عنصر من التالي يُعد من عناصر المزيج التسويقي؟',a:['المنتج','الطقس','عدد السكان'],c:0},
- {q:'ماذا تعني تجزئة السوق؟',a:['تقسيم السوق إلى مجموعات','رفع السعر دائمًا','إلغاء الإعلان'],c:0},
- {q:'ما المقصود بدورة حياة المنتج؟',a:['مراحل مرور المنتج في السوق','طريقة شحن المنتج','تكلفة الموظفين'],c:0},
- {q:'أي مما يلي يعبّر عن الترويج؟',a:['التواصل مع العملاء للتعريف بالمنتج','تخزين المواد الخام','حساب الضرائب'],c:0},
- {q:'الاستهداف يأتي عادة بعد:',a:['تجزئة السوق','مرحلة الإنتاج فقط','خدمة ما بعد البيع'],c:0}
+
+function runSearch(){
+  var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  var box = document.getElementById('searchResults');
+  if(!q){box.textContent = 'اكتب كلمة للبحث في المحاضرات والموضوعات.';return;}
+  var html = '';
+  for(var i=0;i<materials.length;i++){
+    var m = materials[i];
+    if(m.name.toLowerCase().indexOf(q) !== -1){
+      html += '<div class="item"><span>'+m.name+'</span><span class="tag">مادة دراسية</span></div>';
+    }
+    for(var k=0;k<m.topics.length;k++){
+      if(m.topics[k].toLowerCase().indexOf(q) !== -1){
+        html += '<div class="item"><span>'+m.topics[k]+'</span><span class="tag">'+m.name+'</span></div>';
+      }
+    }
+  }
+  box.innerHTML = html || 'لا توجد نتائج مطابقة. جرّب كلمة أخرى.';
+}
+
+function sendMsg(){
+  tap();
+  var inp = document.getElementById('chatInput');
+  var log = document.getElementById('chatlog');
+  var txt = (inp.value || '').trim();
+  if(!txt) return;
+  log.innerHTML += '<div class="msg user">'+txt+'</div>';
+  inp.value = '';
+  var reply = 'جرّب الانتقال إلى قسم المحاضرات أو منصة الامتحانات أو البحث عن مادة مثل التسويق أو الاقتصاد أو التكاليف.';
+  if(txt.indexOf('امتحان')!==-1 || txt.indexOf('اختبار')!==-1 || txt.indexOf('تسويق')!==-1){
+    reply = 'الامتحان التجريبي متاح داخل «منصة الامتحانات» (كود 2026001 والرقم السري 1234).';
+  }else if(txt.indexOf('محاضر')!==-1 || txt.indexOf('مواد')!==-1 || txt.indexOf('لوجست')!==-1 || txt.indexOf('اقتصاد')!==-1 || txt.indexOf('تحليل')!==-1 || txt.indexOf('تكاليف')!==-1){
+    reply = 'ستجد جميع المواد الخمس وموضوعاتها داخل قسم «المحاضرات».';
+  }
+  log.innerHTML += '<div class="msg bot">'+reply+'</div>';
+  log.scrollTop = log.scrollHeight;
+}
+
+var questions = [
+  {q:'أي عنصر من التالي يُعد من عناصر المزيج التسويقي؟',a:['المنتج','الطقس','عدد السكان'],c:0},
+  {q:'ماذا تعني تجزئة السوق؟',a:['تقسيم السوق إلى مجموعات','رفع السعر دائمًا','إلغاء الإعلان'],c:0},
+  {q:'ما المقصود بدورة حياة المنتج؟',a:['مراحل مرور المنتج في السوق','طريقة شحن المنتج','تكلفة الموظفين'],c:0},
+  {q:'أي مما يلي يعبّر عن الترويج؟',a:['التواصل مع العملاء للتعريف بالمنتج','تخزين المواد الخام','حساب الضرائب'],c:0},
+  {q:'الاستهداف يأتي عادة بعد:',a:['تجزئة السوق','مرحلة الإنتاج فقط','خدمة ما بعد البيع'],c:0}
 ];
-const DEMO_CODE='2026001', DEMO_PASSWORD='1234';
-let loggedStudent='', examIndex=0, examAnswers={}, examConfirmed={}, examChoice=null;
-function examKey(){return 'mi-marketing-finished-'+loggedStudent}
-function setExamState(id){
- ['examLogin','examList','examRunner','examResult'].forEach(x=>document.getElementById(x).classList.toggle('active',x===id));
+
+var studentCodeVal = '';
+var qIdx = 0;
+var qAns = {};
+var qConf = {};
+var qPick = null;
+
+function setExamView(id){
+  var ids = ['examLogin','examList','examRunner','examResult'];
+  for(var i=0;i<ids.length;i++){
+    var el = document.getElementById(ids[i]);
+    if(el) el.className = (ids[i] === id) ? 'exam-state active' : 'exam-state';
+  }
 }
-function openExamPlatform(){
- showPage('exams');
- loggedStudent=SafeStore.get('mi-student-code')||'';
- if(loggedStudent){showExamList();return}
- setExamState('examLogin');
+
+function openExams(){
+  go('exams');
+  studentCodeVal = readStore('mi-student') || '';
+  if(studentCodeVal){showExamsMenu();}else{setExamView('examLogin');}
 }
-function studentLogin(){
- const code=document.getElementById('studentCode').value.trim();
- const pass=document.getElementById('studentPassword').value;
- const error=document.getElementById('loginError');
- if(code===DEMO_CODE && pass===DEMO_PASSWORD){
-  loggedStudent=code;try{sessionStorage.setItem('mi-student-code',code)}catch(e){};
-  error.textContent='';showExamList();
- }else{
-  error.textContent='الكود أو الرقم السري غير صحيح. راجع بيانات الدخول التجريبية.';
- }
-}
-function studentLogout(){
- loggedStudent='';try{sessionStorage.removeItem('mi-student-code')}catch(e){};
- document.getElementById('studentPassword').value='';
- setExamState('examLogin');
-}
-function showExamList(){
- if(!loggedStudent){setExamState('examLogin');return}
- document.g
+
+function loginNow(){
+  tap();
+  var c = (document.getElementById('studentCode').value || '').trim();
+  var p = document.getElementById('studentPassword').value || '';
+  var err = document.getElementById('loginError');
+  if(c === '2026001' && p === '1234'){
+    studentCodeVal = c;
+    writeStore('mi-student', c);
+    err.textContent = '';
+    showExa
