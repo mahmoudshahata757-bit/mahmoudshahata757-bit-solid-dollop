@@ -1,452 +1,270 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAHMOUD SUPER APP</title>
+/* ===== MAHMOUD INFINITY UPDATE 30.0 ===== */
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
-html{scroll-behavior:smooth}
-body{background:#0000A0;color:white;overflow-x:hidden;transition:.3s}
-a{text-decoration:none;color:inherit;display:block}
-button{cursor:pointer;font-family:inherit}
-
-body.light{background:#eaf0ff;color:#111}
-body.light .header,body.light .section{background:#fff;color:#111}
-body.light .mini,body.light .card,body.light .exam-card{background:#fff;color:#111}
-
-.dust{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.dust i{position:absolute;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 12px white;animation:fly 9s linear infinite}
-.dust i:nth-child(1){left:8%;top:90%;animation-duration:7s}
-.dust i:nth-child(2){left:18%;top:95%;animation-duration:9s}
-.dust i:nth-child(3){left:28%;top:92%;animation-duration:6s}
-.dust i:nth-child(4){left:38%;top:98%;animation-duration:11s}
-.dust i:nth-child(5){left:48%;top:90%;animation-duration:8s}
-.dust i:nth-child(6){left:58%;top:96%;animation-duration:10s}
-.dust i:nth-child(7){left:68%;top:93%;animation-duration:7s}
-.dust i:nth-child(8){left:78%;top:97%;animation-duration:12s}
-.dust i:nth-child(9){left:88%;top:91%;animation-duration:8s}
-.dust i:nth-child(10){left:94%;top:95%;animation-duration:9s}
-
-@keyframes fly{
-0%{transform:translateY(0);opacity:0}
-10%{opacity:1}
-50%{transform:translateY(-55vh) translateX(12px);opacity:.8}
-100%{transform:translateY(-110vh) translateX(-12px);opacity:0}
+:root{
+  --main-blue:#000080;
+  --deep-blue:#00004d;
+  --gold:#FFD700;
+  --white:#ffffff;
 }
 
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.12;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:25px 25px}
-.wrap{position:relative;z-index:2;padding:14px}
-
-.header{background:#000080;padding:13px;text-align:center;border-bottom:2px solid #FFD700;position:sticky;top:0;z-index:10}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.topbtn{width:75px;background:#FFD700;border-radius:14px;padding:8px 2px;text-align:center;color:#000}
-.topbtn b{display:block;font-size:25px}
-.topbtn span{font-size:12px;font-weight:bold}
-.logo{font-size:27px;font-weight:900;color:#7CC4FF}
-.logo small{display:block;color:white;font-size:11px;font-weight:normal}
-
-.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 0}
-.icons a{background:#ffffff20;border:1px solid #ffffff50;border-radius:13px;padding:10px 3px;text-align:center;font-size:12px;font-weight:bold}
-.icons span{display:block;font-size:23px;margin-bottom:4px}
-
-.hero{padding:15px 3px}
-.hero h1{font-size:27px;line-height:1.5}
-.hero h1 b{color:#FFD700}
-.hero p{font-size:14px;line-height:1.9;color:#D0D0FF;margin-top:8px}
-
-.quick{display:flex;gap:10px;margin:12px 0}
-.quick a{flex:1;padding:15px;border-radius:14px;font-weight:bold;text-align:center}
-.q1{background:#FF6A00}.q2{background:white;color:#000080}
-
-.stats{display:flex;gap:9px;margin:14px 0}
-.stats div{flex:1;background:white;color:#000080;border-radius:14px;padding:12px;text-align:center}
-.stats b{display:block;font-size:22px}
-.stats span{font-size:11px;color:#666}
-
-.sec-title{color:#FFD700;font-weight:900;font-size:16px;margin:12px 0}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.card{position:relative;background:white;color:#111;border-radius:17px;padding:17px 10px;text-align:center;overflow:hidden}
-.card b{display:block;margin:8px 0;font-size:14px}
-.card small{color:#666;font-size:11px;line-height:1.6}
-.tag{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:9px;font-size:10px;font-weight:bold}
-.green{background:#DCFCE7;color:#15803D}
-.gold{background:#FEF3C7;color:#92400E}
-
-.section{background:#000080;border:2px solid #FFD700;border-radius:20px;padding:15px;margin-top:25px}
-.section h2{color:#FFD700;font-size:18px;margin-bottom:13px}
-.menu a{background:white;color:#000080;border-radius:12px;padding:13px;margin-bottom:8px;font-weight:bold;font-size:14px}
-
-.search-box{background:white;border-radius:14px;padding:12px}
-.search-box input{width:100%;padding:14px;border:2px solid #0A6CFF;border-radius:11px;font-size:15px;outline:none}
-.search-item{background:#F1F5F9;border-radius:11px;padding:12px;margin-top:8px;font-weight:bold;color:#000080}
-
-.bar{background:#000080;padding:13px;border-radius:13px;border:1px solid #FFD700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.bar a{background:#DC2626;padding:9px 12px;border-radius:9px}
-
-details.lec{background:#000020;border:1px solid #FFD700;border-radius:14px;margin:10px 0}
-details.lec summary{padding:15px;cursor:pointer;list-style:none}
-details.lec summary::-webkit-details-marker{display:none}
-details.lec summary b{color:white}
-details.lec summary small{display:block;color:#B0B0FF;margin-top:5px}
-.lec-body{padding:0 15px 15px;line-height:1.9;color:#E0E0FF}
-.lec-body h4{color:#FFD700;margin:12px 0 5px}
-.box{background:#000080;border-radius:12px;padding:12px;margin-top:10px}
-
-.exam-card{background:white;color:#111;border-radius:16px;padding:15px;margin:12px 0;border-top:4px solid #FFD700}
-.exam-card b{font-size:15px}
-.exam-card small{color:#666;line-height:1.8}
-.meta{display:inline-block;font-size:10px;background:#F1F5F9;color:#334155;padding:6px 9px;border-radius:20px;margin:8px 3px}
-.btn-exam{background:#0A6CFF;color:white;padding:13px;border-radius:12px;text-align:center;font-weight:bold;margin-top:8px}
-.btn-locked{background:#F1F5F9;color:#888;padding:12px;border-radius:12px;text-align:center;margin-top:8px}
-
-.login{background:#000020;border:1px solid #FFD700;border-radius:17px;padding:17px;margin:13px 0}
-.lbl{display:block;font-size:13px;margin:9px 0;color:#E0E0FF}
-.inp{width:100%;background:#000020;border:1px solid white;border-radius:11px;padding:13px;color:white;margin-bottom:8px;font-size:15px}
-
-.qbox{background:#000020;border:1px solid #FFD700;border-radius:16px;padding:14px;margin:12px 0}
-.q{margin-bottom:19px}
-.q h3{font-size:15px;line-height:1.8;margin-bottom:8px}
-.opt{display:block;background:#000080;border:1px solid #ffffff70;padding:12px;border-radius:11px;margin:7px 0;font-size:13px}
-.opt input{margin-left:7px}
-.result{background:#FFD700;color:#000080;padding:15px;border-radius:12px;text-align:center;font-weight:bold;margin-top:12px}
-
-.big{background:#0A6CFF;color:white;padding:14px;border:0;border-radius:12px;font-weight:bold;width:100%}
-.up{background:#FFD700;color:#000;padding:12px;border-radius:11px;text-align:center;font-weight:bold;margin-top:14px}
-.footer{text-align:center;font-size:12px;padding:20px;line-height:2}
-.footer b{color:#FFD700}
-
-.dust-delete{position:absolute;top:7px;left:7px;z-index:5;width:27px;height:27px;border:0;border-radius:50%;background:#DC2626;color:white;font-size:19px;line-height:1}
-.dust-particle{position:absolute;z-index:100;width:5px;height:5px;border-radius:50%;pointer-events:none;animation:particleFly .9s ease-out forwards}
-@keyframes particleFly{
-0%{transform:translate(0,0) scale(1);opacity:1}
-100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}
-}
-.dust-removing{pointer-events:none;animation:vanish .9s ease forwards}
-@keyframes vanish{
-0%{opacity:1;filter:blur(0);transform:scale(1)}
-100%{opacity:0;filter:blur(5px);transform:scale(.9)}
+*{
+  box-sizing:border-box;
 }
 
-@media(max-width:360px){
-.logo{font-size:21px}
-.hero h1{font-size:23px}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
 }
-</style>
-</head>
 
-<body>
+body{
+  margin:0;
+  overflow-x:hidden;
+  background:var(--main-blue);
+}
 
-<div class="dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="grain"></div>
+/* رقم التحديث */
+.update-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  background:linear-gradient(135deg,#FFD700,#ff9d00);
+  color:#000;
+  padding:9px 17px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:900;
+  margin:12px auto;
+  box-shadow:0 4px 15px #FFD70055;
+  border:1px solid #fff;
+}
 
-<div class="header">
-<div class="topbar">
-<a class="topbtn" href="#menu"><b>☰</b><span>القائمة</span></a>
-<div class="logo">MAHMOUD<small>تطبيق محمود - INFINITY</small></div>
-<a class="topbtn" href="#search"><b>🔍</b><span>بحث</span></a>
-</div>
-</div>
+/* تنظيم الهيدر */
+.header{
+  padding:16px 12px;
+  background:#00004d;
+  border-bottom:3px solid var(--gold);
+}
 
-<div class="wrap" id="home">
+.logo{
+  text-align:center;
+  font-size:27px;
+  letter-spacing:1px;
+}
 
-<div class="icons">
-<a href="#settings"><span>⚙️</span>الإعدادات</a>
-<a href="#profile"><span>👤</span>حسابي</a>
-<a href="#games"><span>🎮</span>ألعاب</a>
-<a href="#assistant"><span>🤖</span>المساعد</a>
-<a href="#fav"><span>❤️</span>المفضلة</a>
-<a href="#exams"><span>📚</span>الامتحانات</a>
-</div>
+/* الأيقونات الرئيسية */
+.icons{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  padding:18px 4px;
+  margin-bottom:18px;
+}
 
-<div class="hero">
-<h1>تطبيق <b>محمود</b><br>عالمك الرقمي في مكان واحد</h1>
-<p>تعلّم، اختبر معلوماتك، اكتشف الخدمات واستمتع بتجربة مختلفة.</p>
-</div>
+.icons a{
+  min-height:112px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  background:linear-gradient(145deg,#2020ad,#10106c);
+  border:1px solid #7777ff;
+  border-radius:20px;
+  padding:13px 5px;
+  text-align:center;
+  box-shadow:0 5px 12px #0003;
+  transition:transform .2s,background .2s;
+}
 
-<div class="quick">
-<a class="q1" href="#exams">📚 منصة الامتحانات</a>
-<a class="q2" href="#lectures">📖 المحاضرات</a>
-</div>
+.icons a:active{
+  transform:scale(.94);
+  background:#3030d0;
+}
 
-<div class="stats">
-<div><b>5</b><span>مواد دراسية</span></div>
-<div><b>5</b><span>أقسام تعليمية</span></div>
-<div><b>24/7</b><span>متاح للتصفح</span></div>
-</div>
+.icons a span{
+  font-size:30px;
+  margin:0;
+}
 
-<div class="sec-title">✨ اكتشف خدمات محمود</div>
-<div class="cards">
-<a class="card" href="#exams"><div style="font-size:30px">📚</div><b>التعليم</b><small>منصة الامتحانات والتدريب</small><br><span class="tag green">متاح</span></a>
-<a class="card" href="#lectures"><div style="font-size:30px">📖</div><b>المحاضرات</b><small>خمس مواد دراسية</small><br><span class="tag green">متاح</span></a>
-<a class="card" href="#games"><div style="font-size:30px">🎮</div><b>الألعاب</b><small>ألعاب تعليمية</small><br><span class="tag gold">جديد</span></a>
-<a class="card" href="#assistant"><div style="font-size:30px">🤖</div><b>المساعد الذكي</b><small>مساعدك داخل التطبيق</small><br><span class="tag gold">جديد</span></a>
-</div>
+/* مسافات الأقسام */
+.section{
+  margin:30px 0;
+  padding:18px 13px;
+  border:2px solid var(--gold);
+  border-radius:23px;
+  background:linear-gradient(160deg,#000080,#00004d);
+  scroll-margin-top:100px;
+}
 
-<div id="menu" class="section">
-<h2>☰ قائمة محمود</h2>
-<div class="menu">
-<a href="#home">🏠 الرئيسية</a>
-<a href="#lectures">📖 المحاضرات</a>
-<a href="#exams">📚 منصة الامتحانات</a>
-<a href="#quiz">🧪 الامتحان التجريبي</a>
-<a href="#search">🔍 البحث</a>
-<a href="#settings">⚙️ الإعدادات</a>
-<a href="#profile">👤 حسابي</a>
-<a href="#games">🎮 الألعاب</a>
-<a href="#assistant">🤖 المساعد</a>
-<a href="#fav">❤️ المفضلة</a>
-</div>
-<a class="up" href="#home">↑ الرئيسية</a>
-</div>
+.section h2{
+  font-size:19px;
+  line-height:1.7;
+  padding-bottom:10px;
+  border-bottom:1px solid #ffffff33;
+  margin-bottom:18px;
+}
 
-<div id="search" class="section">
-<h2>🔍 البحث الذكي</h2>
-<div class="search-box">
-<input id="searchInput" placeholder="ابحث عن محاضرة أو امتحان أو قسم..." oninput="searchContent()">
-<div id="searchResults"></div>
-</div>
-<a class="up" href="#home">↑ الرئيسية</a>
-</div>
+/* بطاقات الخدمات */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
 
-<div id="lectures" class="section">
-<h2>📖 المحاضرات - خمس مواد</h2>
+.card{
+  min-height:155px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:17px 9px;
+  border:1px solid #ddd;
+  box-shadow:0 5px 14px #0003;
+  transition:transform .2s;
+}
 
-<details class="lec">
-<summary><b>📚 1. مبادئ التسويق</b><small>اضغط لفتح المحاضرة</small></summary>
-<div class="lec-body">
-<h4>المزيج التسويقي</h4>
-• المنتج، السعر، المكان، الترويج.
-<h4>تجزئة واستهداف وتمركز</h4>
-• تقسيم السوق، اختيار الشريحة، بناء صورة ذهنية.
-<h4>دورة حياة المنتج</h4>
-• التقديم، النمو، النضج، التدهور.
-<div class="box">💡 مثال: شركة موبايلات تستهدف الشباب بعروض مناسبة لهم.</div>
-</div>
-</details>
+.card:active{
+  transform:scale(.96);
+}
 
-<details class="lec">
-<summary><b>🚚 2. إدارة اللوجستيات وسلاسل الإمداد</b><small>اضغط لفتح المحاضرة</small></summary>
-<div class="lec-body">
-<h4>الحقوق السبعة</h4>
-• المنتج الصحيح، الكمية الصحيحة، المكان الصحيح، الوقت الصحيح، الحالة الصحيحة، التكلفة الصحيحة، العميل الصحيح.
-<h4>المخزون</h4>
-• مخزون الأمان ونقطة إعادة الطلب.
-<h4>طرف ثالث</h4>
-• شركة تتولى التخزين أو الشحن نيابة عن الشركة.
-<div class="box">💡 مثال: بيع 10 قطع يوميًا ومدة التوريد 3 أيام، نقطة إعادة الطلب الأساسية 30 قطعة.</div>
-</div>
-</details>
+/* مسافات المحتوى */
+.hero{
+  margin:20px 0 25px;
+}
 
-<details class="lec">
-<summary><b>📈 3. مبادئ الاقتصاد الجزئي</b><small>اضغط لفتح المحاضرة</small></summary>
-<div class="lec-body">
-<h4>الطلب والعرض</h4>
-• العلاقة بين السعر والكمية المطلوبة غالبًا عكسية، وبين السعر والكمية المعروضة غالبًا طردية.
-<h4>التوازن</h4>
-• يتحقق عند تساوي الكمية المطلوبة والمعروضة.
-<h4>مرونة الطلب</h4>
-• تقيس استجابة الكمية المطلوبة للتغير في السعر.
-</div>
-</details>
+.quick{
+  gap:12px;
+  margin:22px 0;
+}
 
-<details class="lec">
-<summary><b>📊 4. تحليلات الأعمال</b><small>اضغط لفتح المحاضرة</small></summary>
-<div class="lec-body">
-<h4>أنواع التحليل</h4>
-• وصفي، تشخيصي، تنبؤي، توجيهي.
-<h4>سلسلة القيمة</h4>
-• بيانات ← معلومات ← معرفة ← قرار.
-<h4>تحليل الفجوات</h4>
-• مقارنة الوضع الحالي بالوضع المطلوب.
-</div>
-</details>
+.quick a{
+  min-height:75px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
 
-<details class="lec">
-<summary><b>🧾 5. مبادئ محاسبة التكاليف</b><small>اضغط لفتح المحاضرة</small></summary>
-<div class="lec-body">
-<h4>التكلفة الأولية</h4>
-• مواد مباشرة + أجور مباشرة.
-<h4>تكلفة التحويل</h4>
-• أجور مباشرة + تكاليف صناعية غير مباشرة.
-<h4>نقطة التعادل</h4>
-• التكاليف الثابتة ÷ هامش المساهمة للوحدة.
-<div class="box">💡 مثال: التكاليف الثابتة 10000 وهامش المساهمة 20، نقطة التعادل 500 وحدة.</div>
-</div>
-</details>
+.stats{
+  gap:12px;
+  margin:22px 0;
+}
 
-<a class="up" href="#home">↑ الرئيسية</a>
-</div>
+.stats div{
+  min-height:105px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+}
 
-<div id="exams" class="section">
-<h2>📚 منصة الامتحانات</h2>
-<div style="background:#000080;padding:20px;text-align:center;border:1px solid #FFD700;border-radius:15px">
-<h3>المعهد العالي للعلوم الإدارية بجناكليس</h3>
-<p style="color:#D0D0FF;margin-top:8px">البحيرة - منصة الاختبارات الإلكترونية</p>
-</div>
+/* بطاقات منفصلة للمحتوى */
+.mini,
+.exam-card,
+.qbox,
+.login,
+.sky{
+  margin:16px 0;
+  box-shadow:0 5px 15px #0002;
+}
 
-<div class="login">
-<label class="lbl">كود الطالب</label>
-<input class="inp" id="studentCode" placeholder="أدخل كود الطالب">
-<label class="lbl">الرقم السري</label>
-<input class="inp" id="studentPass" type="password" placeholder="أدخل الرقم السري">
-<button class="big" onclick="loginStudent()">دخول</button>
-<p id="loginMessage" style="margin-top:12px;font-size:13px;color:#FFD700"></p>
-</div>
+/* المحاضرات */
+details.lec{
+  overflow:hidden;
+  margin:15px 0;
+}
 
-<div class="exam-card">
-<b>📈 مبادئ التسويق</b><br>
-<span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span>
-<div class="btn-locked">🔒 الامتحان الرسمي غير مربوط بنظام الجامعة</div>
-</div>
+details.lec summary{
+  min-height:75px;
+}
 
-<a class="exam-card" href="#quiz">
-<b>🧪 امتحان مبادئ التسويق التجريبي</b>
-<span class="meta">20 سؤال</span><span class="meta">للتدريب</span>
-<div class="btn-exam">ابدأ الامتحان ←</div>
-</a>
-<a class="up" href="#home">↑ الرئيسية</a>
-</div>
+/* القوائم */
+.menu{
+  display:grid;
+  gap:11px;
+}
 
-<div id="quiz" class="section">
-<h2>🧪 الامتحان التجريبي</h2>
-<div class="qbox" id="quizBox">
+.menu a{
+  margin:0;
+  padding:16px;
+  border:1px solid #ddd;
+}
 
-<div class="q">
-<h3>1- ما عناصر المزيج التسويقي؟</h3>
-<label class="opt"><input type="radio" name="q1" value="1"> المنتج والسعر والمكان والترويج</label>
-<label class="opt"><input type="radio" name="q1" value="0"> الإنتاج والتخزين فقط</label>
-<label class="opt"><input type="radio" name="q1" value="0"> الجودة والتكلفة فقط</label>
-</div>
+/* البحث */
+.search-box{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
 
-<div class="q">
-<h3>2- ماذا تعني تجزئة السوق؟</h3>
-<label class="opt"><input type="radio" name="q2" value="1"> تقسيم السوق إلى مجموعات متشابهة</label>
-<label class="opt"><input type="radio" name="q2" value="0"> رفع السعر</label>
-<label class="opt"><input type="radio" name="q2" value="0"> إيقاف الإنتاج</label>
-</div>
+.search-item{
+  margin:0;
+  padding:15px;
+}
 
-<div class="q">
-<h3>3- ما أول مرحلة في دورة حياة المنتج؟</h3>
-<label class="opt"><input type="radio" name="q3" value="1"> التقديم</label>
-<label class="opt"><input type="radio" name="q3" value="0"> النضج</label>
-<label class="opt"><input type="radio" name="q3" value="0"> التدهور</label>
-</div>
+/* أزرار الرجوع */
+.up{
+  display:block;
+  margin-top:20px;
+  padding:14px;
+}
 
-<div class="q">
-<h3>4- ماذا يعني التمركز الذهني؟</h3>
-<label class="opt"><input type="radio" name="q4" value="1"> صورة المنتج في ذهن العميل</label>
-<label class="opt"><input type="radio" name="q4" value="0"> مكان المخزن</label>
-<label class="opt"><input type="radio" name="q4" value="0"> سعر المنتج فقط</label>
-</div>
+/* الهواتف الصغيرة */
+@media(max-width:380px){
+  .icons{
+    gap:8px;
+  }
 
-<div class="q">
-<h3>5- الترويج يشمل ماذا؟</h3>
-<label class="opt"><input type="radio" name="q5" value="1"> الإعلان والبيع الشخصي والعلاقات العامة وتنشيط المبيعات</label>
-<label class="opt"><input type="radio" name="q5" value="0"> التخزين فقط</label>
-<label class="opt"><input type="radio" name="q5" value="0"> النقل فقط</label>
-</div>
+  .icons a{
+    min-height:100px;
+    font-size:10px;
+  }
 
-<div class="q">
-<h3>6- ما المقصود بالسوق؟</h3>
-<label class="opt"><input type="radio" name="q6" value="1"> العملاء الحاليون والمحتملون</label>
-<label class="opt"><input type="radio" name="q6" value="0"> مخزن الشركة</label>
-<label class="opt"><input type="radio" name="q6" value="0"> المصنع فقط</label>
-</div>
+  .cards{
+    gap:9px;
+  }
 
-<div class="q">
-<h3>7- الاستهداف يعني ماذا؟</h3>
-<label class="opt"><input type="radio" name="q7" value="1"> اختيار الشريحة المناسبة</label>
-<label class="opt"><input type="radio" name="q7" value="0"> إلغاء تقسيم السوق</label>
-<label class="opt"><input type="radio" name="q7" value="0"> رفع التكلفة</label>
-</div>
+  .hero h1{
+    font-size:25px;
+  }<div class="logo">
+  MAHMOUD
+  <small>INFINITY EDITION - تطبيق محمود</small>
+  <div class="update-badge">
+    ✨ UPDATE 30.0<div class="icons">
 
-<div class="q">
-<h3>8- ما المقصود بالمنتج؟</h3>
-<label class="opt"><input type="radio" name="q8" value="1"> شيء يقدم لإشباع حاجة أو رغبة</label>
-<label class="opt"><input type="radio" name="q8" value="0"> السعر فقط</label>
-<label class="opt"><input type="radio" name="q8" value="0"> الإعلان فقط</label>
-</div>
+  <a href="#settings">
+    <span>⚙️</span>
+    الإعدادات
+  </a>
 
-<div class="q">
-<h3>9- قانون الطلب يوضح غالبًا علاقة ماذا؟</h3>
-<label class="opt"><input type="radio" name="q9" value="1"> عكسية بين السعر والكمية المطلوبة</label>
-<label class="opt"><input type="radio" name="q9" value="0"> طردية دائمًا</label>
-<label class="opt"><input type="radio" name="q9" value="0"> لا علاقة بينهما</label>
-</div>
+  <a href="#profile">
+    <span>👤</span>
+    حسابي
+  </a>
 
-<div class="q">
-<h3>10- متى يتحقق توازن السوق؟</h3>
-<label class="opt"><input type="radio" name="q10" value="1"> عندما تتساوى الكمية المطلوبة والمعروضة</label>
-<label class="opt"><input type="radio" name="q10" value="0"> عندما ينعدم الطلب</label>
-<label class="opt"><input type="radio" name="q10" value="0"> عندما يرتفع السعر فقط</label>
-</div>
+  <a href="#games">
+    <span>🎮</span>
+    الألعاب
+  </a>
 
-<div class="q">
-<h3>11- ما المقصود بمخزون الأمان؟</h3>
-<label class="opt"><input type="radio" name="q11" value="1"> كمية احتياطية لمواجهة الظروف غير المتوقعة</label>
-<label class="opt"><input type="radio" name="q11" value="0"> البضاعة التالفة</label>
-<label class="opt"><input type="radio" name="q11" value="0"> البضاعة المباعة</label>
-</div>
+  <a href="#assistant">
+    <span>🤖</span>
+    المساعد الذكي
+  </a>
 
-<div class="q">
-<h3>12- ما وظيفة إدارة اللوجستيات؟</h3>
-<label class="opt"><input type="radio" name="q12" value="1"> إدارة تدفق وتخزين السلع والمعلومات</label>
-<label class="opt"><input type="radio" name="q12" value="0"> الإعلان فقط</label>
-<label class="opt"><input type="radio" name="q12" value="0"> المحاسبة فقط</label>
-</div>
+  <a href="#fav">
+    <span>❤️</span>
+    المفضلة
+  </a>
 
-<div class="q">
-<h3>13- ما المقصود بتحليل الأعمال؟</h3>
-<label class="opt"><input type="radio" name="q13" value="1"> استخدام البيانات لدعم القرارات</label>
-<label class="opt"><input type="radio" name="q13" value="0"> تخزين الملفات فقط</label>
-<label class="opt"><input type="radio" name="q13" value="0"> تصميم الإعلانات فقط</label>
-</div>
+  <a href="#camera">
+    <span>📷</span>
+    الكاميرا
+  </a>
 
-<div class="q">
-<h3>14- التحليل الوصفي يجيب عن سؤال؟</h3>
-<label class="opt"><input type="radio" name="q14" value="1"> ماذا حدث؟</label>
-<label class="opt"><input type="radio" name="q14" value="0"> ماذا سيحدث حتمًا؟</label>
-<label class="opt"><input type="radio" name="q14" value="0"> ماذا يجب أن نفعل فقط؟</label>
-</div>
-
-<div class="q">
-<h3>15- ما التكلفة الأولية؟</h3>
-<label class="opt"><input type="radio" name="q15" value="1"> مواد مباشرة + أجور مباشرة</label>
-<label class="opt"><input type="radio" name="q15" value="0"> مصروفات البيع فقط</label>
-<label class="opt"><input type="radio" name="q15" value="0"> التكاليف الثابتة فقط</label>
-</div>
-
-<div class="q">
-<h3>16- ما تكلفة التحويل؟</h3>
-<label class="opt"><input type="radio" name="q16" value="1"> أجور مباشرة + تكاليف صناعية غير مباشرة</label>
-<label class="opt"><input type="radio" name="q16" value="0"> مواد مباشرة فقط</label>
-<label class="opt"><input type="radio" name="q16" value="0"> مصروفات إدارية فقط</label>
-</div>
-
-<div class="q">
-<h3>17- كيف تحسب نقطة التعادل بالوحدات؟</h3>
-<label class="opt"><input type="radio" name="q17" value="1"> التكاليف الثابتة ÷ هامش المساهمة للوحدة</label>
-<label class="opt"><input type="radio" name="q17" value="0"> الإيرادات × المصروفات</label>
-<label class="opt"><input type="radio" name="q17" value="0"> السعر + التكلفة</label>
-</div>
-
-<div class="q">
-<h3>18- ما المقصود بالتكاليف الثابتة؟</h3>
-<label class="opt"><input type="radio" name="q18" value="1"> تكاليف لا تتغير إجمالًا مع تغير حجم النشاط ضمن المدى الملائم</label>
-<label class="opt"><input type="radio" name="q18" value="0"> تكاليف تتغير مع كل وحدة</label>
-<label class="opt"><input type="radio" name="q18" value="0"> إيرادات المبيعات</label>
-</div>
-
-<div class="q">
-<h3>19- ما المقصود بمرونة الطلب؟</h3>
-<label class="opt"><input type="radio" name="q19" value="1"> مدى استجابة الكمية المطلوبة لتغير السعر</label>
-<label class="opt"><input type="radio" name="q19" value="0"> كمية المخزون</label>
-<label class="opt"><input type="radio" name="q19" value="0"> تكلفة الإنتاج</label>
-</div>
-
-<div class="q">
-<h3>20- ما الهدف من تحليل الفجوات؟</h3>
-<label class="opt"><input type="radio" name="q20" value="1"> مقارنة الوضع الحالي بالوضع المستهدف</label>
-<
+    </div>
+    <span>•</span>
+    NEW VERSION
+  </div>
+  </div>
+}<div class="logo">MAHMOUD<small>تطبيق محمود - تعليم وخدمات</small></div>
