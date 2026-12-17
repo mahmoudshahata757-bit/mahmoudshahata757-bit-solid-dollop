@@ -29,7 +29,7 @@
     <a class="navbtn" href="#about" data-page="about"><span>◎</span>عن المنصة</a>
     <a class="navbtn" href="#settings" data-page="settings"><span>⚙</span>الإعدادات</a>
   </nav>
-  <div class="side-foot">نسخة عرض تجريبية<br>واجهة تفاعلية قابلة للتطوير إلى نظام شركة متكامل.</div>
+  <div class="side-foot">نسخة عرض تجريبية<br>واجهة أمامية قابلة للتطوير والربط بخدمات الشركة.</div>
 </aside>
 <main class="main">
 <section class="page active" id="home">
@@ -124,10 +124,8 @@
   const storage = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},remove(k){try{localStorage.removeItem(k)}catch(e){}}};
   function go(id){
     if(!pageIds.includes(id)) return;
+    if(location.hash !== '#'+id) location.hash = '#'+id;
     pageIds.forEach(p=>$(p).classList.toggle('active',p===id));
     document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
     $('sidebar').classList.remove('open');
     window.scrollTo({top:0,behavior:'smooth'});
-  }
-  function renderCourses(){
-    $('course-list').in
