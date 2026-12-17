@@ -2,22 +2,47 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>THE DARK ROOM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>MAHMOUD | THE FORBIDDEN SITE</title>
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Share+Tech+Mono&display=swap');
+
+:root{
+  --red:#d00022;
+  --darkred:#65000e;
+  --bg:#050505;
+  --panel:#101010;
+  --text:#dedede;
+  --muted:#777;
+  --green:#8aff9c;
 }
 
+*{box-sizing:border-box}
+
 body{
-  background:#030303;
-  color:#ddd;
-  font-family:Arial,sans-serif;
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% 40%,#190006 0%,#080808 48%,#020202 100%);
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
   min-height:100vh;
   overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+  opacity:.12;
+  background:repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    #ffffff 4px
+  );
 }
 
 body:after{
@@ -25,169 +50,459 @@ body:after{
   position:fixed;
   inset:0;
   pointer-events:none;
-  background:repeating-linear-gradient(
-    transparent 0px,
-    rgba(255,255,255,.015) 2px,
-    transparent 4px
-  );
-  z-index:10;
+  z-index:9;
+  background:radial-gradient(transparent 45%,#000 100%);
 }
 
-.container{
-  max-width:650px;
-  margin:auto;
-  padding:25px 18px;
-}
-
-header{
-  text-align:center;
-  padding:50px 10px;
-  border-bottom:1px solid #351010;
-}
-
-.logo{
-  color:#a00000;
-  font-size:38px;
-  letter-spacing:5px;
-  text-shadow:0 0 20px red;
-  animation:flicker 4s infinite;
-}
-
-.subtitle{
-  color:#777;
-  margin-top:15px;
-  font-size:13px;
-  letter-spacing:3px;
-}
-
-@keyframes flicker{
-  0%,90%,94%,100%{opacity:1}
-  92%,96%{opacity:.35}
-}
-
-.warning{
-  border:1px solid #650000;
-  background:#160000;
-  padding:18px;
-  margin:25px 0;
-  text-align:center;
-  border-radius:8px;
-  color:#ff5555;
-  line-height:2;
-}
-
-.eyes{
-  display:flex;
-  justify-content:center;
-  gap:35px;
-  margin:45px 0;
-}
-
-.eye{
-  width:75px;
-  height:42px;
-  background:#ddd;
-  border-radius:50%;
-  position:relative;
-  overflow:hidden;
-  box-shadow:0 0 25px #a00000;
-}
-
-.pupil{
-  width:22px;
-  height:22px;
-  background:#050505;
-  border-radius:50%;
-  position:absolute;
-  top:10px;
-  left:27px;
-}
-
-.card{
-  background:#0c0c0c;
-  border:1px solid #292929;
-  border-radius:10px;
-  padding:20px;
-  margin:18px 0;
-}
-
-.card h2{
-  color:#b00000;
-  margin-bottom:15px;
-  font-size:18px;
+button,input{
+  font-family:inherit;
 }
 
 button{
-  width:100%;
-  background:#160000;
-  border:1px solid #790000;
-  color:#eee;
-  padding:15px;
-  margin-top:12px;
-  border-radius:7px;
-  font-size:15px;
   cursor:pointer;
 }
 
-button:hover{
-  background:#420000;
+.hidden{display:none!important}
+
+#intro{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  position:relative;
 }
 
-.terminal{
-  background:#000;
-  border:1px solid #333;
-  padding:18px;
-  min-height:150px;
-  color:#00d66b;
-  font-family:monospace;
+.logo{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--red);
+  font-size:clamp(30px,8vw,65px);
+  letter-spacing:5px;
+  text-shadow:0 0 15px #a00020,0 0 40px #610014;
+  animation:glow 4s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 8px #a00020}
+  to{text-shadow:0 0 25px #ff002e,0 0 55px #650014}
+}
+
+.subtitle{
+  font-family:'Share Tech Mono',monospace;
+  color:#aaa;
+  letter-spacing:5px;
+  margin-top:10px;
+  font-size:13px;
+}
+
+.warning{
+  color:#b00020;
+  margin:35px 0 15px;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.intro-message{
+  color:#777;
+  max-width:450px;
   line-height:2;
+  font-size:14px;
+}
+
+.main-btn{
+  background:transparent;
+  color:#eee;
+  border:1px solid #a00020;
+  padding:15px 40px;
+  margin-top:25px;
+  letter-spacing:3px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.main-btn:hover{
+  background:#850019;
+  box-shadow:0 0 30px #900020;
+}
+
+.small-note{
+  color:#444;
+  font-size:11px;
+  margin-top:30px;
+}
+
+#app{
+  display:none;
+  min-height:100vh;
+  position:relative;
+  z-index:2;
+}
+
+header{
+  border-bottom:1px solid #35000a;
+  padding:15px 20px;
+  background:#080808eF;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.header-logo{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--red);
+  font-size:18px;
+  letter-spacing:2px;
+}
+
+.status{
+  color:#777;
+  font-size:11px;
+}
+
+.status span{color:var(--green)}
+
+.layout{
+  display:grid;
+  grid-template-columns:230px 1fr;
+  min-height:calc(100vh - 65px);
+}
+
+aside{
+  border-left:1px solid #252525;
+  background:#080808;
+  padding:20px 12px;
+}
+
+.side-title{
+  color:#700016;
+  font-size:11px;
+  letter-spacing:3px;
+  margin:15px 10px;
+}
+
+.nav-btn{
+  width:100%;
+  text-align:right;
+  padding:13px 12px;
+  margin:3px 0;
+  color:#999;
+  background:transparent;
+  border:1px solid transparent;
+  font-size:13px;
+  transition:.2s;
+}
+
+.nav-btn:hover,.nav-btn.active{
+  color:white;
+  background:#200008;
+  border-color:#570013;
+}
+
+main{
+  padding:25px;
+  max-width:1200px;
+  width:100%;
+  margin:auto;
+}
+
+.page{display:none;animation:appear .4s ease}
+.page.active{display:block}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.page-title{
+  font-size:24px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+
+.page-desc{
+  color:#777;
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+.hero{
+  border:1px solid #39000c;
+  background:linear-gradient(120deg,#160006,#090909 65%);
+  padding:30px;
+  min-height:190px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after{
+  content:"?";
+  position:absolute;
+  left:30px;
+  top:-65px;
+  font-family:serif;
+  font-size:230px;
+  color:#250009;
+  opacity:.5;
+}
+
+.hero h2{
+  color:#e0002a;
+  font-family:'Share Tech Mono',monospace;
+  letter-spacing:3px;
+}
+
+.hero p{
+  color:#999;
+  max-width:500px;
+  line-height:2;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:13px;
+  margin-top:20px;
+}
+
+.card{
+  background:linear-gradient(145deg,#151515,#090909);
+  border:1px solid #282828;
+  padding:20px;
+  min-height:145px;
+  transition:.25s;
+  cursor:pointer;
+  position:relative;
+}
+
+.card:hover{
+  border-color:#a00020;
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #50000c33;
+}
+
+.card-icon{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.card h3{
+  margin:0 0 5px;
+  font-size:15px;
+}
+
+.card p{
+  margin:0;
+  color:#777;
+  font-size:12px;
+}
+
+.tag{
+  display:inline-block;
+  color:#a00020;
+  border:1px solid #4a0010;
+  padding:3px 8px;
+  font-size:10px;
+  margin-top:13px;
+}
+
+.panel{
+  background:#0c0c0c;
+  border:1px solid #292929;
+  padding:20px;
+  margin:15px 0;
+}
+
+.red{color:#e0002a}
+.green{color:var(--green)}
+.muted{color:#777}
+
+.terminal{
+  background:#020402;
+  border:1px solid #18351d;
+  padding:20px;
+  color:#83d78d;
+  font-family:'Share Tech Mono',monospace;
   direction:ltr;
   text-align:left;
+  min-height:220px;
+  line-height:2;
   overflow-wrap:anywhere;
 }
 
-#message{
-  color:#ff3333;
+.terminal-input{
+  background:transparent;
+  border:0;
+  border-bottom:1px solid #477d4c;
+  color:#a5ffae;
+  outline:0;
+  width:70%;
+  padding:8px;
+  font-family:monospace;
+  direction:ltr;
+}
+
+.action-btn{
+  border:1px solid #690016;
+  color:#eee;
+  background:#1a0006;
+  padding:10px 17px;
+  margin:5px;
+  transition:.2s;
+}
+
+.action-btn:hover{
+  background:#700019;
+}
+
+.camera{
+  height:190px;
+  border:1px solid #333;
+  background:
+    linear-gradient(135deg,#111,#060606);
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-family:monospace;
+  color:#777;
+}
+
+.camera:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    transparent 0 4px,
+    #ffffff0b 5px
+  );
+}
+
+.camera-text{
+  z-index:1;
   text-align:center;
-  font-size:18px;
   line-height:2;
-  margin-top:20px;
-  min-height:70px;
+}
+
+.camera-number{
+  position:absolute;
+  top:10px;
+  left:10px;
+  color:#aaa;
+  font-size:11px;
+}
+
+.shadow{
+  display:inline-block;
+  font-size:50px;
+  filter:blur(2px);
+  color:#333;
+  animation:drift 5s ease-in-out infinite alternate;
+}
+
+@keyframes drift{
+  from{transform:translateX(-12px)}
+  to{transform:translateX(12px)}
+}
+
+.file{
+  border:1px solid #333;
+  padding:15px;
+  margin:10px 0;
+  background:#0b0b0b;
+  cursor:pointer;
+}
+
+.file:hover{border-color:#8d001c}
+
+.file-content{
+  display:none;
+  color:#999;
+  padding:15px;
+  line-height:2;
+  border-right:2px solid #8d001c;
 }
 
 .door{
-  font-size:75px;
-  text-align:center;
-  margin:15px;
+  border:1px solid #333;
+  min-height:170px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:linear-gradient(180deg,#171717,#050505);
   cursor:pointer;
-  transition:.5s;
+  transition:.3s;
 }
 
-.door.open{
-  transform:perspective(400px) rotateY(-65deg);
-  color:#a00000;
+.door:hover{
+  border-color:#9e001e;
+  background:#220008;
 }
 
-input{
-  width:100%;
-  padding:14px;
-  background:#050505;
-  border:1px solid #555;
-  color:white;
-  border-radius:6px;
-  margin-top:12px;
-  font-size:16px;
+.door strong{
+  font-size:40px;
+  color:#80001b;
+}
+
+#result{
+  padding:15px;
+  color:#d4d4d4;
+  line-height:2;
+  margin-top:15px;
+  background:#130006;
+  border-right:3px solid #a00020;
 }
 
 footer{
   text-align:center;
-  color:#555;
-  padding:35px 10px;
-  font-size:12px;
+  color:#444;
+  padding:30px;
+  font-size:11px;
+  border-top:1px solid #222;
 }
 
-.hidden{
+#toast{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#180007;
+  border:1px solid #8a001c;
+  color:#ddd;
+  padding:13px 18px;
+  z-index:100;
   display:none;
+  max-width:85%;
+  box-shadow:0 0 20px #60001055;
+}
+
+@media(max-width:750px){
+  .layout{grid-template-columns:1fr}
+  aside{
+    display:flex;
+    overflow-x:auto;
+    border-left:0;
+    border-bottom:1px solid #333;
+    padding:7px;
+    gap:5px;
+  }
+  .side-title{display:none}
+  .nav-btn{
+    width:auto;
+    white-space:nowrap;
+    text-align:center;
+    font-size:11px;
+    padding:9px;
+  }
+  main{padding:15px}
+  header{padding:12px}
+  .status{font-size:9px}
 }
 
 </style>
@@ -195,169 +510,452 @@ footer{
 
 <body>
 
-<div class="container">
+<!-- بوابة البداية -->
+<section id="intro">
+
+  <div class="logo">MAHMOUD</div>
+  <div class="subtitle">THE FORBIDDEN SITE</div>
+
+  <div class="warning">⚠ RESTRICTED DIGITAL ZONE ⚠</div>
+
+  <div class="intro-message">
+    هناك أماكن لا ينبغي أن تبحث عنها.<br>
+    وهناك ملفات لم يكن من المفترض أن تُفتح.<br>
+    هذه مجرد تجربة خيالية... لكن هل ستكمل؟
+  </div>
+
+  <button class="main-btn" onclick="enterSite()">
+    ENTER THE UNKNOWN
+  </button>
+
+  <div class="small-note">
+    FICTIONAL HORROR EXPERIENCE • VERSION 1.0
+  </div>
+
+</section>
+
+
+<!-- التطبيق -->
+<div id="app">
 
 <header>
-  <h1 class="logo">THE DARK ROOM</h1>
-  <p class="subtitle">WELCOME TO THE UNKNOWN</p>
+  <div class="header-logo">MAHMOUD // UNKNOWN</div>
+  <div class="status">SYSTEM: <span>ONLINE</span> | ACCESS: UNKNOWN</div>
 </header>
 
-<div class="warning">
-  ⚠️ منطقة غامضة<br>
-  أنت الآن داخل تجربة رعب تفاعلية.
-</div>
+<div class="layout">
 
-<div class="eyes">
-  <div class="eye"><div class="pupil"></div></div>
-  <div class="eye"><div class="pupil"></div></div>
-</div>
+<aside>
+  <div class="side-title">MAIN SYSTEM</div>
 
-<div class="card">
-  <h2>📟 SYSTEM TERMINAL</h2>
-  <div class="terminal" id="terminal">
-    SYSTEM STARTING...<br>
-    CONNECTION ESTABLISHED...<br>
-    UNKNOWN ROOM DETECTED...
+  <button class="nav-btn active" onclick="showPage('home',this)">⌂ الرئيسية</button>
+  <button class="nav-btn" onclick="showPage('cameras',this)">▣ كاميرات المراقبة</button>
+  <button class="nav-btn" onclick="showPage('files',this)">▤ الملفات المحظورة</button>
+  <button class="nav-btn" onclick="showPage('calls',this)">☎ الاتصالات الغامضة</button>
+  <button class="nav-btn" onclick="showPage('doors',this)">▥ الأبواب المجهولة</button>
+  <button class="nav-btn" onclick="showPage('puzzle',this)">◈ غرفة الألغاز</button>
+  <button class="nav-btn" onclick="showPage('terminal',this)">⌨ النظام المجهول</button>
+  <button class="nav-btn" onclick="showPage('story',this)">◉ الحكاية</button>
+  <button class="nav-btn" onclick="showPage('settings',this)">⚙ الإعدادات</button>
+</aside>
+
+
+<main>
+
+<!-- الرئيسية -->
+<section class="page active" id="home">
+
+  <div class="hero">
+    <h2>YOU HAVE ENTERED</h2>
+    <h1>THE UNKNOWN</h1>
+    <p>
+      مرحبًا بك في المنطقة المحظورة.
+      أمامك عدة أماكن، وكل مكان يحمل سرًا مختلفًا.
+      لا تتسرع في فتح كل شيء.
+    </p>
+    <button class="action-btn" onclick="showPage('doors')">اكتشف الأبواب</button>
   </div>
-  <button onclick="startTerminal()">تشغيل النظام</button>
+
+  <div class="grid">
+
+    <div class="card" onclick="showPage('cameras')">
+      <div class="card-icon">📹</div>
+      <h3>غرفة المراقبة</h3>
+      <p>شاشات تعرض مشاهد غير مألوفة.</p>
+      <span class="tag">LIVE SIMULATION</span>
+    </div>
+
+    <div class="card" onclick="showPage('files')">
+      <div class="card-icon">📁</div>
+      <h3>الملفات المحظورة</h3>
+      <p>سجلات وقصص مجهولة المصدر.</p>
+      <span class="tag">CLASSIFIED</span>
+    </div>
+
+    <div class="card" onclick="showPage('calls')">
+      <div class="card-icon">☎</div>
+      <h3>الاتصالات</h3>
+      <p>رسائل ومكالمات من مصادر مجهولة.</p>
+      <span class="tag">UNKNOWN SOURCE</span>
+    </div>
+
+    <div class="card" onclick="showPage('doors')">
+      <div class="card-icon">🚪</div>
+      <h3>الممرات</h3>
+      <p>أبواب لا تعرف ما وراءها.</p>
+      <span class="tag">EXPLORE</span>
+    </div>
+
+    <div class="card" onclick="showPage('puzzle')">
+      <div class="card-icon">🧩</div>
+      <h3>الألغاز</h3>
+      <p>اختبر ذكاءك وافتح الأسرار.</p>
+      <span class="tag">CHALLENGE</span>
+    </div>
+
+    <div class="card" onclick="showPage('terminal')">
+      <div class="card-icon">⌨️</div>
+      <h3>النظام المجهول</h3>
+      <p>أوامر مخفية ورسائل غريبة.</p>
+      <span class="tag">TERMINAL</span>
+    </div>
+
+  </div>
+
+  <div class="panel">
+    <div class="red">رسالة النظام الأخيرة</div>
+    <p id="homeMessage">لا تفتح الباب الذي لا يحمل رقمًا.</p>
+  </div>
+
+</section>
+
+
+<!-- الكاميرات -->
+<section class="page" id="cameras">
+
+  <div class="page-title">غرفة المراقبة</div>
+  <div class="page-desc">جميع المشاهد التالية محاكاة خيالية داخل اللعبة.</div>
+
+  <div class="grid">
+
+    <div class="camera">
+      <span class="camera-number">CAM 01</span>
+      <div class="camera-text">
+        <div class="shadow">◉</div>
+        <div>الممر الشرقي</div>
+        <div class="green">SIGNAL ACTIVE</div>
+      </div>
+    </div>
+
+    <div class="camera">
+      <span class="camera-number">CAM 02</span>
+      <div class="camera-text">
+        <div class="shadow">▥</div>
+        <div>الغرفة القديمة</div>
+        <div class="green">SIGNAL ACTIVE</div>
+      </div>
+    </div>
+
+    <div class="camera">
+      <span class="camera-number">CAM 03</span>
+      <div class="camera-text">
+        <div class="shadow">?</div>
+        <div>المكان المجهول</div>
+        <div class="red">SIGNAL UNSTABLE</div>
+      </div>
+    </div>
+
+    <div class="camera">
+      <span class="camera-number">CAM 04</span>
+      <div class="camera-text">
+        <div class="shadow">◌</div>
+        <div>الممر الأخير</div>
+        <div class="red">NO DATA</div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="action-btn" onclick="cameraEvent()">تحديث الكاميرات</button>
+  <div id="cameraResult" class="panel">النظام ينتظر أمرًا...</div>
+
+</section>
+
+
+<!-- الملفات -->
+<section class="page" id="files">
+
+  <div class="page-title">الأرشيف المحظور</div>
+  <div class="page-desc">بعض الملفات لا تظهر إلا بعد فتحها.</div>
+
+  <div class="file" onclick="openFile(1)">
+    📄 FILE_001 — الغرفة رقم 13
+    <span class="tag">CLASSIFIED</span>
+    <div class="file-content" id="file1">
+      التاريخ: غير معروف.<br>
+      المكان: الطابق السفلي.<br><br>
+      يقول السجل إن هناك غرفة لا تظهر في خريطة المبنى.
+      الغريب أن رقمها يتغير كلما حاول أحد تسجيله.
+    </div>
+  </div>
+
+  <div class="file" onclick="openFile(2)">
+    📄 FILE_002 — التسجيل المفقود
+    <span class="tag">RESTRICTED</span>
+    <div class="file-content" id="file2">
+      محتوى التسجيل:<br><br>
+      "إذا وجدت هذا الملف، فلا تبحث عن صاحبه.
+      لقد ترك خلفه رسالة واحدة فقط: الباب لم يكن مغلقًا."
+    </div>
+  </div>
+
+  <div class="file" onclick="openFile(3)">
+    📄 FILE_003 — الزائر
+    <span class="tag">UNKNOWN</span>
+    <div class="file-content" id="file3">
+      وصف الشخصية:<br>
+      لا اسم لها في السجلات.<br>
+      تظهر في الصور القديمة فقط.<br>
+      وفي كل صورة، تقف في مكان مختلف.
+    </div>
+  </div>
+
+  <div class="file" onclick="openFile(4)">
+    📄 FILE_004 — الرسالة الأخيرة
+    <span class="tag">ENCRYPTED</span>
+    <div class="file-content" id="file4">
+      "كنت أظن أنني أراقب المكان...
+      ثم اكتشفت أن المكان هو الذي يراقبني."
+    </div>
+  </div>
+
+</section>
+
+
+<!-- الاتصالات -->
+<section class="page" id="calls">
+
+  <div class="page-title">الاتصالات الغامضة</div>
+  <div class="page-desc">محاكاة لمحادثات ورسائل خيالية.</div>
+
+  <div class="panel">
+    <div class="red">INCOMING MESSAGE // UNKNOWN</div>
+    <p id="messageText">لديك رسالة واحدة غير مقروءة.</p>
+    <button class="action-btn" onclick="newMessage()">قراءة الرسالة</button>
+  </div>
+
+  <div class="panel">
+    <div class="red">VOICE ARCHIVE</div>
+    <p>هناك تسجيل صوتي خيالي محفوظ في الأرشيف.</p>
+    <button class="action-btn" onclick="voiceText()">تشغيل النص المسجل</button>
+    <div id="voiceResult" class="muted"></div>
+  </div>
+
+  <div class="panel">
+    <div class="red">UNKNOWN CALLER</div>
+    <p>المتصل: غير معروف</p>
+    <button class="action-btn" onclick="answerCall()">الرد على الاتصال</button>
+    <div id="callResult"></div>
+  </div>
+
+</section>
+
+
+<!-- الأبواب -->
+<section class="page" id="doors">
+
+  <div class="page-title">الممرات والأبواب</div>
+  <div class="page-desc">اختر بابًا لتكتشف ما وراءه.</div>
+
+  <div class="grid">
+
+    <div class="door" onclick="openDoor(1)">
+      <strong>01</strong>
+      <h3>الباب الأسود</h3>
+      <p class="muted">صوت غريب من الداخل.</p>
+    </div>
+
+    <div class="door" onclick="openDoor(2)">
+      <strong>02</strong>
+      <h3>الباب القديم</h3>
+      <p class="muted">رائحة الكتب والغبار.</p>
+    </div>
+
+    <div class="door" onclick="openDoor(3)">
+      <strong>03</strong>
+      <h3>الباب الأبيض</h3>
+      <p class="muted">لا يوجد مقبض.</p>
+    </div>
+
+    <div class="door" onclick="openDoor(4)">
+      <strong>?</strong>
+      <h3>الباب المجهول</h3>
+      <p class="muted">لا يوجد رقم.</p>
+    </div>
+
+  </div>
+
+  <div id="doorResult"></div>
+
+</section>
+
+
+<!-- الألغاز -->
+<section class="page" id="puzzle">
+
+  <div class="page-title">غرفة الألغاز</div>
+  <div class="page-desc">حل اللغز للوصول إلى الملف السري.</div>
+
+  <div class="panel">
+    <h3 class="red">PUZZLE 001</h3>
+    <h2>أنا شيء أملك مفاتيح كثيرة، لكنني لا أفتح أي باب. من أنا؟</h2>
+
+    <input id="answer" placeholder="اكتب إجابتك هنا..."
+      style="background:#111;border:1px solid #555;padding:12px;color:white;width:100%;margin:15px 0">
+
+    <button class="action-btn" onclick="checkAnswer()">تحقق من الإجابة</button>
+
+    <div id="puzzleResult"></div>
+  </div>
+
+  <div class="panel">
+    <h3>لغز إضافي</h3>
+    <p>ما الشيء الذي كلما أخذت منه كبر؟</p>
+    <button class="action-btn" onclick="extraHint()">تلميح</button>
+    <div id="hint" class="muted"></div>
+  </div>
+
+</section>
+
+
+<!-- التيرمنال -->
+<section class="page" id="terminal">
+
+  <div class="page-title">النظام المجهول</div>
+  <div class="page-desc">واجهة أوامر خيالية. لا تتصل بأي نظام خارجي.</div>
+
+  <div class="terminal" id="terminalOutput">
+    MAHMOUD UNKNOWN SYSTEM v1.0<br>
+    INITIALIZING...<br>
+    CONNECTION ESTABLISHED<br>
+    TYPE HELP TO VIEW COMMANDS<br>
+    <br>
+    <span id="terminalLines"></span>
+    <span style="color:#fff">></span>
+    <input class="terminal-input" id="command"
+      placeholder="enter command..."
+      onkeydown="if(event.key==='Enter')runCommand()">
+  </div>
+
+  <p class="muted">الأوامر المتاحة: help / status / scan / secret / clear</p>
+
+</section>
+
+
+<!-- الحكاية -->
+<section class="page" id="story">
+
+  <div class="page-title">الحكاية</div>
+  <div class="page-desc">ملف قصصي تفاعلي.</div>
+
+  <div class="panel">
+    <h2 class="red">THE LAST VISITOR</h2>
+    <p style="line-height:2.5">
+      في مكان لا يظهر على الخرائط، كان هناك مبنى قديم.
+      لم يكن المبنى مهجورًا تمامًا، فقد كانت الأنوار تضيء
+      أحيانًا رغم انقطاع الكهرباء.<br><br>
+
+      وجد شخص مجهول جهاز كمبيوتر يعمل داخل غرفة مغلقة.
+      ظهرت على الشاشة رسالة:<br><br>
+
+      <span class="red">"أخيرًا... لقد وصلت."</span><br><br>
+
+      حاول إغلاق الجهاز، لكن ظهرت رسالة أخرى:<br><br>
+
+      "قبل أن تغادر، اختر بابًا واحدًا."<br><br>
+
+      ومن هنا تبدأ الحكاية...
+    </p>
+
+    <button class="action-btn" onclick="storyChoice(1)">أفتح الباب</button>
+    <button class="action-btn" onclick="storyChoice(2)">أفحص الكمبيوتر</button>
+
+    <div id="storyResult"></div>
+  </div>
+
+</section>
+
+
+<!-- الإعدادات -->
+<section class="page" id="settings">
+
+  <div class="page-title">الإعدادات</div>
+  <div class="page-desc">تحكم في التجربة.</div>
+
+  <div class="panel">
+    <h3>المؤثرات الصوتية</h3>
+    <p class="muted">يمكنك تشغيل صوت خلفية هادئ أو إيقافه.</p>
+    <button class="action-btn" onclick="toggleSound()" id="soundBtn">
+      تشغيل الصوت
+    </button>
+    <p class="muted">الصوت اختياري ولا يعمل إلا بعد الضغط على الزر.</p>
+  </div>
+
+  <div class="panel">
+    <h3>إعادة التجربة</h3>
+    <button class="action-btn" onclick="resetGame()">إعادة ضبط اللعبة</button>
+  </div>
+
+  <div class="panel">
+    <h3>حول الموقع</h3>
+    <p class="muted">
+      MAHMOUD INFINITY — THE FORBIDDEN SITE<br>
+      إصدار تجريبي خيالي 1.0
+    </p>
+  </div>
+
+</section>
+
+</main>
 </div>
-
-<div class="card">
-  <h2>🚪 الباب المجهول</h2>
-  <div class="door" id="door" onclick="openDoor()">🚪</div>
-  <p style="text-align:center;color:#777">
-    هل تجرؤ على فتح الباب؟
-  </p>
-  <div id="message"></div>
-</div>
-
-<div class="card">
-  <h2>🔐 الغرفة السرية</h2>
-  <p style="color:#888">أدخل كلمة المرور لفتح الغرفة التجريبية.</p>
-
-  <input id="password" type="password"
-  placeholder="كلمة المرور">
-
-  <button onclick="unlock()">دخول</button>
-
-  <p id="secret" class="hidden"
-  style="color:#ff3333;margin-top:20px;line-height:2">
-  لقد وصلت إلى الغرفة السرية...<br>
-  لكن هذه ليست النهاية.
-  </p>
 </div>
 
 <footer>
-  MAHMOUD PRESENTS<br>
-  THE DARK ROOM — HORROR EXPERIENCE
+  MAHMOUD INFINITY © 2026 — THE UNKNOWN NEVER ENDS
 </footer>
 
-</div>
+<div id="toast"></div>
+
 
 <script>
 
-// حركة العيون مع الماوس
-document.addEventListener("mousemove",function(e){
+let soundOn=false;
+let audioContext=null;
+let oscillator=null;
+let gainNode=null;
 
-  document.querySelectorAll(".pupil").forEach(p=>{
+let openedFiles=[];
+let visitedDoors=[];
+let solved=false;
 
-    const eye=p.parentElement;
-    const rect=eye.getBoundingClientRect();
-
-    let x=e.clientX-(rect.left+rect.width/2);
-    let y=e.clientY-(rect.top+rect.height/2);
-
-    const angle=Math.atan2(y,x);
-
-    p.style.left=(27+Math.cos(angle)*9)+"px";
-    p.style.top=(10+Math.sin(angle)*7)+"px";
-
-  });
-
-});
-
-// رسائل النظام
-const messages=[
- "UNKNOWN USER DETECTED...",
- "SCANNING THE DARK ROOM...",
- "CONNECTION IS STABLE...",
- "A SHADOW WAS DETECTED...",
- "SYSTEM IS WATCHING...",
- "WELCOME TO THE DARK ROOM..."
+const homeMessages=[
+ "لا تفتح الباب الذي لا يحمل رقمًا.",
+ "هناك تسجيل لم تسمعه بعد.",
+ "الكاميرا الرابعة لا تعرض أي شيء.",
+ "هل لاحظت أن الغرفة تغيرت؟",
+ "بعض الملفات لا تحب أن تُفتح."
 ];
 
-function startTerminal(){
-
- const terminal=document.getElementById("terminal");
- terminal.innerHTML="";
-
- let i=0;
-
- const timer=setInterval(()=>{
-
-   if(i>=messages.length){
-     clearInterval(timer);
-     return;
-   }
-
-   terminal.innerHTML+=
-   "<br>> "+messages[i];
-
-   i++;
-
- },1100);
-
+function enterSite(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("app").style.display="block";
+  toast("تم فتح المنطقة المجهولة.");
+  document.getElementById("homeMessage").textContent=
+    homeMessages[Math.floor(Math.random()*homeMessages.length)];
 }
 
-// الباب الغامض
-let doorOpened=false;
+function showPage(id,btn){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
 
-function openDoor(){
-
- const door=document.getElementById("door");
- const message=document.getElementById("message");
-
- if(!doorOpened){
-
-   door.classList.add("open");
-
-   message.textContent=
-   "لقد فتحت الباب... ماذا يوجد بالداخل؟";
-
-   doorOpened=true;
-
- }else{
-
-   door.classList.remove("open");
-
-   message.textContent=
-   "أغلقت الباب مرة أخرى.";
-
-   doorOpened=false;
-
- }
-
-}
-
-// الغرفة السرية
-function unlock(){
-
- const pass=document.getElementById("password").value;
-
- if(pass==="DARK2026"){
-
-   document.getElementById("secret")
-   .classList.remove("hidden");
-
- }else{
-
-   alert("كلمة المرور غير صحيحة!");
-
- }
-
-}
-
-</script>
-
-</body>
-</html>
+  document.q
