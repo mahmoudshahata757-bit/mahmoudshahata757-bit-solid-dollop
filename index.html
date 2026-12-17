@@ -1,412 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><style data-metaai-safe-area>:root { scroll-padding-top: var(--safe-area-scroll-padding-top, 0px); }
-[data-safe-area-inset-root]::before {
-  background: inherit;
-  content: "";
-  height: var(--safe-area-inset-top, 0px);
-  inset: 0 0 auto;
-  pointer-events: none;
-  position: fixed;
-  z-index: 2147483647;
-}
-</style><script data-metaai-safe-area-runtime>// (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>تطبيق محمود</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{background:linear-gradient(180deg,#021A4D,#001030 60%,#000A24);color:#fff;min-height:100vh;overflow-x:hidden}
+button{cursor:pointer;border:0;font-family:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 90px}
+.page{display:none}.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* فوق */
+.top{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:6px 2px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .m{width:48px;height:48px;background:linear-gradient(180deg,#FFD700,#FFB800);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:900}
+.brand b{font-size:24px}
+.brand i{color:#FFD700;font-style:normal;margin-left:4px}
+/* زرارين الرئيسية والقايمة */
+.tabs{display:flex;gap:10px;justify-content:flex-end;margin:18px 0 22px}
+.tabs button{padding:13px 20px;border-radius:30px;font-weight:900;font-size:16px}
+.t-home{background:#FFC400;color:#fff;display:flex;align-items:center;gap:8px}
+.t-menu{background:rgba(255,255,255,.06);color:#fff;display:flex;align-items:center;gap:8px}
+/* العنوان الكبير */
+.big-title{font-size:40px;line-height:1.35;font-weight:900;color:#FFD700;text-align:right}
+.big-title span{color:#FFD700}
+.sub{color:#E0E0FF;font-size:15px;line-height:1.9;text-align:right;margin:10px 0 20px}
+/* الكارت البنفسجي */
+.hero{background:linear-gradient(135deg,#7A1CFF 0%,#5A1CFF 40%,#1E3A8A 100%);border-radius:32px;padding:28px 18px 20px;position:relative;overflow:hidden}
+.hero h2{font-size:36px;line-height:1.4;color:#FFD700;text-align:right}
+.hero p{font-size:15px;line-height:2;color:#F0E6FF;text-align:right;margin-top:14px}
+.two{display:flex;gap:12px;margin-top:22px}
+.two button{flex:1;border-radius:18px;padding:18px 8px;font-weight:900;font-size:16px;line-height:1.5;text-align:center}
+.gold-btn{background:linear-gradient(180deg,#FFD700,#B8860B);color:#fff}
+.purple-btn{background:linear-gradient(180deg,#6B21A8,#3B1A7A);color:#fff;border:1px solid rgba(255,255,255,.3)}
+/* القلب والبرق */
+.float-heart{position:absolute;left:-8px;bottom:88px;width:64px;height:64px;background:#FFC400;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 25px #FFC400;z-index:3}
+.float-bolt{position:absolute;left:-8px;bottom:18px;width:64px;height:64px;background:#00D4FF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 25px #00D4FF;z-index:3}
+/* الشريط اللي تحت */
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#001030;border-top:1px solid rgba(255,255,255,.15);z-index:30}
+.bottom-in{max-width:560px;margin:0 auto;display:flex;justify-content:space-around;padding:10px 6px 12px}
+.bottom-in button{background:none;color:#9CA3AF;text-align:center;font-size:12px;font-weight:bold;padding:4px 8px;line-height:1.5}
+.bottom-in button.active{color:#FFD700}
+.bottom-in button span{display:block;font-size:24px}
+/* باقي الصفحات */
+.page-head{background:rgba(255,255,255,.08);border:2px solid #FFD700;border-radius:22px;padding:18px;margin-bottom:14px}
+.page-head h1{font-size:24px}.page-head h1 b{color:#FFD700}.page-head p{color:#D0D0FF;line-height:1.9;font-size:13px;margin-top:6px}
+.back{background:#FFD700;color:#000;padding:14px;border-radius:14px;font-weight:900;width:100%;margin-top:14px}
+.mini{background:#fff;color:#111;border-radius:18px;padding:17px;margin:12px 0}.mini p{color:#555;line-height:1.9;font-size:13px;margin-top:6px}
+.mini button{background:#0A6CFF;color:#fff;padding:13px;border-radius:13px;font-weight:bold;margin-top:10px;width:100%}
+.inp{width:100%;background:#000020;border:1px solid #fff;border-radius:13px;padding:14px;color:#fff;margin-bottom:8px;outline:0;font-size:15px}
+.big{background:linear-gradient(135deg,#0A6CFF,#00A3FF);color:#fff;padding:16px;border-radius:15px;font-weight:900;width:100%}
+.exam-card{background:#fff;color:#111;border-radius:19px;padding:16px;margin:12px 0;border-top:5px solid #FFD700;text-align:right}
+.meta{display:inline-block;font-size:11px;font-weight:bold;background:#F1F5F9;color:#334155;padding:6px 10px;border-radius:20px;margin:8px 4px 8px 0}
+.btn-exam{background:#0A6CFF;color:#fff;padding:14px;border-radius:14px;font-weight:bold;text-align:center}
+.btn-locked{background:#F1F5F9;color:#888;padding:14px;border-radius:14px;font-weight:bold;text-align:center;border:1px dashed #999}
+details.lec{background:#000020;border:1px solid #FFD700;border-radius:17px;margin:11px 0}
+details.lec summary{padding:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none}
+details.lec summary::-webkit-details-marker{display:none}
+.lec-body{padding:0 16px 16px;line-height:1.9;color:#E0E0FF}.lec-body h4{color:#FFD700;margin:12px 0 4px}
+.lec-body .box{background:#000080;border-radius:13px;padding:12px;margin-top:11px}
+.qbox{background:#000020;border:1px solid #FFD700;border-radius:19px;padding:16px;margin:12px 0}
+.q{margin-bottom:18px}.q h3{line-height:1.8}
+.opt{display:block;background:#000080;color:#fff;border:1px solid #fff;padding:14px;border-radius:13px;margin:8px 0;font-size:14px}
+.opt input{width:18px;height:18px;vertical-align:middle;margin-left:8px}
+details.ai{background:#fff;color:#111;border-radius:16px;margin:10px 0}
+details.ai summary{padding:14px;cursor:pointer;list-style:none;font-weight:900;font-size:14px}
+details.ai p{padding:0 14px 14px;color:#444;line-height:1.9}
+.menu button{background:#fff;color:#000080;border-radius:14px;padding:15px;margin-bottom:9px;font-weight:bold;font-size:14px;width:100%;text-align:right}
+.search-item{background:#F1F5F9;border-radius:12px;padding:13px;margin-top:9px;font-weight:bold;color:#000080;width:100%;text-align:right}
+.table{width:100%;border-collapse:collapse;background:#fff;color:#111;border-radius:14px;overflow:hidden}
+.table td,.table th{padding:12px 8px;text-align:right;font-size:13px;border-bottom:1px solid #eee}
+.table th{background:#000080;color:#fff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;color:#111;border-radius:22px;padding:18px 10px;text-align:center;border-top:5px solid #FFD700;width:100%}
+.card b{display:block;margin:8px 0 4px;font-size:15px}.card small{color:#666;line-height:1.6}
+.tag{display:inline-block;margin-top:9px;padding:6px 11px;border-radius:11px;font-size:11px;font-weight:bold}
+.green{background:#DCFCE7;color:#15803D}.gold{background:#FEF3C7;color:#92400E}.blue{background:#DBEAFE;color:#1D4ED8}
+</style>
+</head>
+<body>
 
-(() => {
-  const params = new URLSearchParams(window.location.search);
-  const rawInset = params.get('top_inset_px');
-  const parsedInset = rawInset !== null && /^\d+$/.test(rawInset)
-    ? Number(rawInset)
-    : 0;
-  const topInset = params.get('has_top_banner') === '1'
-    ? Math.min(parsedInset, 256)
-    : 0;
-  document.documentElement.style.setProperty('--safe-area-inset-top', `${topInset}px`);
-  document.documentElement.style.setProperty('--safe-area-scroll-padding-top', `${topInset}px`);
+<div class="wrap">
 
-  function observeNavigation() {
-    const root = document.getElementById('root');
-    if (root === null) return;
-    const observed = new Set();
-    let scheduled = false;
+<!-- الرئيسية - نفس الصورة بالظبط -->
+<div id="home" class="page active">
+<div class="top"><div class="brand"><b>تطبيق محمود</b><i>👑</i><div class="m">م</div></div></div>
 
-    function syncScrollPadding() {
-      const elements = new Set(root.querySelectorAll('[data-safe-area-sticky-top]'));
-      for (const element of observed) {
-        if (!elements.has(element)) {
-          resizeObserver.unobserve(element);
-          observed.delete(element);
-        }
-      }
-      for (const element of elements) {
-        if (!observed.has(element)) {
-          resizeObserver.observe(element);
-          observed.add(element);
-        }
-      }
-      let padding = topInset;
-      for (const element of elements) {
-        const style = window.getComputedStyle(element);
-        if (style.position !== 'sticky' && style.position !== 'fixed') continue;
-        const top = Number.parseFloat(style.top);
-        if (Number.isFinite(top)) {
-          padding = Math.max(padding, top + element.getBoundingClientRect().height);
-        }
-      }
-      document.documentElement.style.setProperty(
-        '--safe-area-scroll-padding-top', `${Math.ceil(padding)}px`,
-      );
-    }
+<div class="tabs">
+<button class="t-menu" onclick="showPage('menu')">☰ القايمة</button>
+<button class="t-home" onclick="showPage('home')">🏠 الرئيسية</button>
+</div>
 
-    function scheduleUpdate() {
-      if (scheduled) return;
-      scheduled = true;
-      queueMicrotask(() => {
-        scheduled = false;
-        syncScrollPadding();
-      });
-    }
+<h1 class="big-title">انت جوه قسم: الرئيسية<br>بس</h1>
+<p class="sub">صفحة واحدة بس اللي ظاهرة دلوقتي. باقي الأقسام<br>مخفية لحد ما تختارها.</p>
 
-    const resizeObserver = new ResizeObserver(scheduleUpdate);
-    const mutationObserver = new MutationObserver(scheduleUpdate);
-    mutationObserver.observe(root, {
-      attributeFilter: ['class', 'data-safe-area-sticky-top', 'hidden', 'style'],
-      attributes: true,
-      childList: true,
-      subtree: true,
-    });
-    window.addEventListener('resize', scheduleUpdate);
-    scheduleUpdate();
-  }
+<div class="hero">
+<div class="float-heart">❤️</div>
+<div class="float-bolt">⚡</div>
+<h2>كل ما تحتاجه..<br>في مكان واحد</h2>
+<p>اتعلم، امتحن، وذاكر محاضراتك — كل قسم صفحة<br>لوحدها، وكل زرار بيفتح قسمه بس.</p>
+<div class="two">
+<button class="purple-btn" onclick="showPage('lectures')">📖<br>المحاضرات</button>
+<button class="gold-btn" onclick="showPage('exams')">🎓<br>منصة<br>الامتحانات</button>
+</div>
+</div>
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', observeNavigation, {once: true});
-  } else {
-    observeNavigation();
-  }
-})();
-</script><script data-metaai-records-guard>// (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+<div style="margin-top:16px" class="cards">
+<button class="card" onclick="showPage('ai')">🤖<br><b>ذكاء اصطناعي</b><br><small>اسأل واتعلم وافهم أي مادة</small><br><span class="tag blue">● شغّال الآن</span></button>
+<button class="card" onclick="showPage('exams')">📚<br><b>منصة الامتحانات</b><br><small>دخول بالكود والرقم السري</small><br><span class="tag green">● شغّال الآن</span></button>
+<button class="card" onclick="showPage('lectures')">📖<br><b>محاضرات</b><br><small>5 مواد - كل مادة لوحدها</small><br><span class="tag green">● شغّال الآن</span></button>
+<button class="card" onclick="showPage('schedule')">🗓️<br><b>جدول الامتحانات</b><br><small>المواعيد والقفل قبل 8 ساعات</small><br><span class="tag gold">⭐ مهم</span></button>
+<button class="card" onclick="showPage('notes')">📝<br><b>ملاحظاتي</b><br><small>اكتب اللي مش عايز تنساه</small><br><span class="tag blue">● جديد</span></button>
+<button class="card" onclick="showPage('calc')">🧮<br><b>آلة حاسبة</b><br><small>نقطة التعادل والتكاليف</small><br><span class="tag blue">● جديد</span></button>
+<button class="card" onclick="showPage('games')">🎮<br><b>ألعاب تعليمية</b><br><small>العب واتعلم في نفس الوقت</small><br><span class="tag gold">⭐ جديد</span></button>
+<button class="card" onclick="showPage('assistant')">🧭<br><b>مساعد المذاكرة</b><br><small>خطة قبل الامتحان بـ 8 ساعات</small><br><span class="tag green">● شغّال</span></button>
+</div>
+</div>
 
-// When the records API rejects a write because the app is at its record
-// limit, this page answers the next writes itself with the same rejection.
-// The answers come after a delay, under an exponential backoff, and one probe
-// write goes to the network per backoff window. A new record that the API
-// accepts, or a delete that removes a record, ends the backoff. The backoff
-// also ends when a write comes 60 s or more after the last window, and no probe
-// from the last 60 s is in flight. The state is in memory only.
-//
-// The compiled-HTML contract checks (`stateful_crud_contract.rs` and
-// `stateful_hosted_release.rs`) read this file as part of the app. So it must
-// not contain a quoted records action, a browser storage API, the JSON request
-// header or encoder, a quoted POST method, a collection argument, or a name
-// bound to a quoted word. It must also not call a network function with a
-// quoted URL.
-(() => {
-  const nativeFetch = window.fetch;
-  if (typeof nativeFetch !== 'function') return;
-  const NativeRequest = window.Request;
-  const NativeResponse = window.Response;
-  const NativeURL = window.URL;
-  const NativePromise = window.Promise;
-  const parseJson = JSON.parse;
-  const reflectApply = Reflect.apply;
-  const startTimer = window.setTimeout.bind(window);
-  const stopTimer = window.clearTimeout.bind(window);
-  const monotonicNow = window.performance.now.bind(window.performance);
+<!-- القايمة -->
+<div id="menu" class="page"><div class="page-head"><h1>☰ <b>القايمة</b></h1><p>انت جوه القايمة بس</p></div><div class="menu">
+<button onclick="showPage('home')">🏠 الرئيسية</button><button onclick="showPage('ai')">🤖 ذكاء اصطناعي</button><button onclick="showPage('exams')">📚 منصة الامتحانات</button><button onclick="showPage('lectures')">📖 المحاضرات - 5 مواد</button><button onclick="showPage('schedule')">🗓️ جدول الامتحانات</button><button onclick="showPage('notes')">📝 ملاحظاتي</button><button onclick="showPage('calc')">🧮 آلة حاسبة</button><button onclick="showPage('quiz')">🧪 الامتحان التجريبي</button><button onclick="showPage('search')">🔍 البحث - عدسة</button><button onclick="showPage('settings')">⚙️ الإعدادات</button><button onclick="showPage('profile')">👤 حسابي</button><button onclick="showPage('games')">🎮 ألعاب تعليمية</button><button onclick="showPage('assistant')">🧭 مساعد المذاكرة</button><button onclick="showPage('fav')">❤️ المفضلة</button><button onclick="showPage('camera')">📷 الكاميرا</button></div><button class="back" onclick="showPage('home')">↑ رجوع للرئيسية</button></div>
 
-  const CAPACITY_STATUS = 409;
-  const CAPACITY_BODY = '{"error":"artifact record limit reached"}';
-  const FIRST_WINDOW_MS = 1000;
-  const MAX_WINDOW_MS = 60000;
-  const LOCAL_ANSWER_DELAY_MS = 500;
-  const MAX_TRACKED_RECORDS = 2048;
-  const actionName = operation => ['records', operation].join('.');
-  const CREATE = actionName('create');
-  const PUT = actionName('put');
-  const GET = actionName('get');
-  const LIST = actionName('list');
-  const DELETE = actionName('delete');
-  const OBSERVED_ACTIONS = [CREATE, PUT, GET, LIST, DELETE];
-  const POST_METHOD = ['PO', 'ST'].join('');
-  const LOCAL_HEADERS = [
-    [['content', 'type'].join('-'), ['application', 'json'].join('/') + '; charset=utf-8'],
-    ['cache-control', 'no-store'],
-    ['x-metaai-records-guard', 'capacity'],
-  ];
+<!-- البحث -->
+<div id="search" class="page"><div class="page-head"><h1>🔍 <b>البحث - عدسة</b></h1><p>انت جوه البحث بس</p></div><div style="background:#fff;border-radius:16px;padding:14px"><input class="inp" style="color:#000;background:#fff;border:2px solid #0A6CFF" placeholder="اكتب هنا: تسويق، لوجستيات، امتحان...">
+<button class="search-item" onclick="showPage('lectures')">📖 محاضرات التسويق</button><button class="search-item" onclick="showPage('quiz')">🧪 الامتحان التجريبي - تسويق</button><button class="search-item" onclick="showPage('ai')">🤖 ذكاء اصطناعي</button><button class="search-item" onclick="showPage('lectures')">📖 محاضرات اللوجستيات</button><button class="search-item" onclick="showPage('lectures')">📖 محاضرات الاقتصاد الجزئي</button><button class="search-item" onclick="showPage('lectures')">📖 محاضرات تحليلات الأعمال</button><button class="search-item" onclick="showPage('lectures')">📖 محاضرات محاسبة التكاليف</button><button class="search-item" onclick="showPage('exams')">📚 منصة الامتحانات</button></div><button class="back" onclick="showPage('home')">↑ رجوع للرئيسية</button></div>
 
-  // `epoch` changes when a window opens or closes. A rejected or accepted write
-  // that was sent in an earlier epoch does not change the window, so the writes
-  // that were in flight when the limit was reached count as one rejection.
-  let streak = 0;
-  let windowEndsAt = 0;
-  let epoch = 0;
-  let activeProbe = null;
-  const knownIds = new Set();
-  const knownKeys = new Map();
+<!-- ذكاء اصطناعي -->
+<div id="ai" class="page"><div class="page-head"><h1>🤖 <b>قسم الذكاء الاصطناعي</b></h1><p>انت جوه الذكاء الاصطناعي بس</p></div>
+<div style="background:linear-gradient(135deg,#7C3AED,#0A6CFF);border-radius:20px;padding:18px"><h3>أهلاً يا محمود 👋<br>أنا مساعدك الذكي</h3><p style="opacity:.9;line-height:1.8;margin-top:6px">دوس على أي سؤال تحت، وهتلاقي الإجابة على طول.</p></div>
+<input class="inp" placeholder="اكتب سؤالك هنا...">
+<details class="ai"><summary>🤖 يعني إيه المزيج التسويقي؟</summary><p>المنتج، السعر، المكان، الترويج.</p></details>
+<details class="ai"><summary>🤖 يعني إيه تجزئة واستهداف وتمركز؟</summary><p>تجزئة: قسم السوق. استهداف: اختار الشريحة. تمركز: اثبت في دماغ العميل.</p></details>
+<details class="ai"><summary>🤖 يعني إيه نقطة التعادل؟</summary><p>تكاليف ثابتة ÷ هامش المساهمة. مثال: 10000 ÷ 20 = 500 وحدة.</p></details>
+<details class="ai"><summary>🤖 يعني إيه نقطة إعادة الطلب؟</summary><p>الاستهلاك اليومي × مدة التوريد. مثال: 10 × 3 = 30 قطعة.</p></details>
+<details class="ai"><summary>🤖 اشرحلي الطلب والعرض؟</summary><p>لو السعر زاد، الناس هتشتري أقل، ده الطلب. لو السعر زاد، الشركات هتنتج أكتر، ده العرض.</p></details>
+<details class="ai"><summary>🤖 أذاكر إزاي قبل الامتحان بثماني ساعات؟</summary><p>راجع الملخص بس، حل التجريبي مرة، نام كويس، جهز كودك ورقمك.</p></details>
+<details class="ai"><summary>🤖 يعني إيه تحليلات الأعمال؟</summary><p>وصفية، تشخيصية، تنبؤية، إرشادية. بيانات ← معلومات ← معرفة ← قرار.</p></details>
+<button class="back" onclick="showPage('home')">↑ رجوع للرئيسية</button></div>
 
-  function recordKey(collection, value) {
-    return `${collection}\n${value}`;
-  }
+<!-- الامتحانات -->
+<div id="exams" class="page"><div class="page-head"><h1>📚 <b>قسم منصة الامتحانات</b></h1><p>انت جوه الامتحانات بس</p></div>
+<div style="background:linear-gradient(135deg,#000080,#1a1aff);padding:22px 14px;text-align:center;border-radius:18px;border:1px solid #FFD700"><h2 style="line-height:1.7;font-size:17px">المعهد العالي للعلوم الادارية بجناكليس<br><b style="color:#FFD700">البحيرة - منصة الاختبارات الالكترونية</b></h2></div>
+<form style="background:#000020;border:1px solid #FFD700;margin:14px 0;border-radius:20px;padding:20px 14px" onsubmit="return false;">
+<label style="display:block;font-size:13px;color:#E0E0FF;margin-bottom:6px;font-weight:bold">كود الطالب / اسم المستخدم</label><input class="inp" placeholder="أدخل كود الطالب" autocomplete="off" value="" required minlength="3">
+<label style="display:block;font-size:13px;color:#E0E0FF;margin-bottom:6px;font-weight:bold">الرقم السري / كلمة المرور</label><input class="inp" type="password" placeholder="أدخل الرقم السري" autocomplete="off" value="" required minlength="3">
+<div style="color:#FFD700;font-size:13px;margin:10px 0;font-weight:bold">لو الخانات فاضية، مش هيدخلك.</div><button type="submit" class="big">دخول 🔒</button></form>
+<div class="exam-card"><b>📈 مبادئ التسويق</b><br><small>الثلاثاء - يقفل قبل الامتحان بثماني ساعات</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<button class="exam-card" onclick="showPage('quiz')" style="width:100%"><b>🧪 مبادئ التسويق (تجريبي)</b><br><small>للتدريب - شغال - دوس هنا</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-exam">ابدأ الامتحان التجريبي ←</div></button>
+<div class="exam-card"><b>🚚 إدارة اللوجستيات وسلاسل الإمداد</b><br><small>الأحد</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<div class="exam-card"><b>📊 مبادئ الاقتصاد الجزئي</b><br><small>الخميس</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<div class="exam-card"><b>💼 تحليلات الأعمال</b><br><small>الثلاثاء</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<div class="exam-card"><b>🧾 مبادئ محاسبة التكاليف</b><br><small>الاثنين</small><br><span class="meta">20 سؤال</span><span class="meta">25 دقيقة</span><div class="btn-locked">🔒 مقفول</div></div>
+<button class="back" onclick="showPage('home')">↑ رجوع للرئيسية</button></div>
 
-  function rememberId(collection, id) {
-    if (typeof id !== 'string') return;
-    const key = recordKey(collection, id);
-    knownIds.delete(key);
-    knownIds.add(key);
-    if (knownIds.size > MAX_TRACKED_RECORDS) knownIds.delete(knownIds.values().next().value);
-  }
-
-  // `savedId` is null when the outcome of the write is unknown. Then the key
-  // keeps the id that an earlier answer saved.
-  function rememberIdempotencyKey(collection, idempotencyKey, savedId) {
-    if (typeof idempotencyKey !== 'string') return;
-    const key = recordKey(collection, idempotencyKey);
-    const id = savedId ?? knownKeys.get(key) ?? null;
-    knownKeys.delete(key);
-    knownKeys.set(key, id);
-    if (knownKeys.size > MAX_TRACKED_RECORDS) knownKeys.delete(knownKeys.keys().next().value);
-  }
-
-  function forgetRecord(savedId) {
-    knownIds.delete(savedId);
-    for (const [idempotencyKey, keySavedId] of knownKeys) {
-      if (keySavedId === savedId) knownKeys.delete(idempotencyKey);
-    }
-  }
-
-  function forgetId(collection, id) {
-    if (typeof id === 'string') forgetRecord(recordKey(collection, id));
-  }
-
-  function targetsActions(input, init) {
-    const isRequest = input instanceof NativeRequest;
-    const method = init?.method ?? (isRequest ? input.method : 'GET');
-    if (String(method).toUpperCase() !== POST_METHOD) return false;
-    const base = window.location.href;
-    const url = isRequest ? input.url : String(input);
-    return new NativeURL(url, base).href === new NativeURL('actions', base).href;
-  }
-
-  // Returns the body text, a promise of it for a Request body, or null when
-  // the body cannot be JSON text.
-  function requestBody(input, init) {
-    const body = init?.body;
-    if (body !== undefined && body !== null) return typeof body === 'string' ? body : null;
-    return input instanceof NativeRequest ? input.clone().text() : null;
-  }
-
-  function requestSignal(input, init) {
-    if (init !== undefined && init !== null && init.signal !== undefined) return init.signal;
-    return input instanceof NativeRequest ? input.signal : null;
-  }
-
-  function parseAction(text) {
-    let payload;
-    try {
-      payload = parseJson(text);
-    } catch {
-      return null;
-    }
-    if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) return null;
-    const name = payload.action;
-    if (!OBSERVED_ACTIONS.includes(name)) return null;
-    const args = payload.args ?? {};
-    if (typeof args !== 'object' || Array.isArray(args)) return null;
-    const collection = args.collection ?? 'items';
-    if (typeof collection !== 'string') return null;
-    return {name, args, collection};
-  }
-
-  function isWrite(action) {
-    return action.name === CREATE || action.name === PUT;
-  }
-
-  // The records API accepts these writes at the limit when their record
-  // exists: a create that replays a known idempotency key, and a put to a known
-  // record. A key or id is known when this page saw its record saved, or sent
-  // it in a write whose outcome is unknown.
-  function mayStillSucceed(action) {
-    if (action.name === CREATE) {
-      const idempotencyKey = action.args.idempotency_key;
-      return typeof idempotencyKey === 'string'
-        && knownKeys.has(recordKey(action.collection, idempotencyKey));
-    }
-    const id = action.args.id;
-    return typeof id === 'string' && knownIds.has(recordKey(action.collection, id));
-  }
-
-  function rememberUnknownOutcome(action) {
-    if (action.name === CREATE) {
-      rememberIdempotencyKey(action.collection, action.args.idempotency_key, null);
-    } else {
-      rememberId(action.collection, action.args.id);
-    }
-  }
-
-  // The API rejects a known key or id for capacity only when its record does
-  // not exist.
-  function revokeExemption(action) {
-    if (action.name === PUT) {
-      forgetId(action.collection, action.args.id);
-      return;
-    }
-    const key = recordKey(action.collection, action.args.idempotency_key);
-    const savedId = knownKeys.get(key);
-    knownKeys.delete(key);
-    if (typeof savedId === 'string') forgetRecord(savedId);
-  }
-
-  // A probe that never settles stops holding writes back after the longest
-  // window.
-  function windowIsOpen(time) {
-    if (time < windowEndsAt) return true;
-    return activeProbe !== null && time - activeProbe.startedAt < MAX_WINDOW_MS;
-  }
-
-  function openWindow(sentEpoch) {
-    if (sentEpoch !== epoch) return;
-    streak += 1;
-    windowEndsAt = monotonicNow() + Math.min(MAX_WINDOW_MS, FIRST_WINDOW_MS * 2 ** (streak - 1));
-    epoch += 1;
-  }
-
-  function closeWindow() {
-    if (streak === 0) return;
-    streak = 0;
-    windowEndsAt = 0;
-    activeProbe = null;
-    epoch += 1;
-  }
-
-  // The delay keeps an awaited retry loop from running on every microtask.
-  function answerLocally(signal) {
-    return new NativePromise((resolve, reject) => {
-      if (signal?.aborted) {
-        reject(signal.reason);
-        return;
-      }
-      let timer = 0;
-      const abort = () => {
-        stopTimer(timer);
-        reject(signal.reason);
-      };
-      timer = startTimer(() => {
-        signal?.removeEventListener('abort', abort);
-        resolve(new NativeResponse(CAPACITY_BODY, {status: CAPACITY_STATUS, headers: LOCAL_HEADERS}));
-      }, LOCAL_ANSWER_DELAY_MS);
-      signal?.addEventListener('abort', abort, {once: true});
-    });
-  }
-
-  function responseData(text) {
-    try {
-      const payload = parseJson(text);
-      return payload !== null && typeof payload === 'object' ? payload.data : undefined;
-    } catch {
-      return undefined;
-    }
-  }
-
-  function track(action, data) {
-    const collection = action.collection;
-    switch (action.name) {
-      case LIST:
-        if (Array.isArray(data?.records)) {
-          for (const record of data.records) rememberId(collection, record?.id);
-        }
-        return;
-      case DELETE:
-        if (data === true) {
-          forgetId(collection, action.args.id);
-          closeWindow();
-        }
-        return;
-      case CREATE:
-        if (typeof data?.id === 'string') {
-          rememberIdempotencyKey(collection, action.args.idempotency_key, recordKey(collection, data.id));
-        }
-        rememberId(collection, data?.id);
-        return;
-      default:
-        rememberId(collection, data?.id);
-    }
-  }
-
-  async function observe(action, response, sent) {
-    try {
-      const status = response.status;
-      const succeeded = status >= 200 && status < 300;
-      // A write that the API accepts only below the limit proves free space.
-      if (succeeded && isWrite(action) && !sent.mayStillSucceed && sent.epoch === epoch) {
-        closeWindow();
-      }
-      const capacityCandidate = status === CAPACITY_STATUS && isWrite(action);
-      if (!succeeded && !capacityCandidate) return;
-      const text = await response.clone().text();
-      if (succeeded) {
-        track(action, responseData(text));
-      } else if (text === CAPACITY_BODY) {
-        if (sent.mayStillSucceed) revokeExemption(action);
-        openWindow(sent.epoch);
-      }
-    } finally {
-      if (sent.probe !== null && activeProbe === sent.probe) activeProbe = null;
-    }
-  }
-
-  function handle(action, send, signal) {
-    if (action === null) return send();
-    const sent = {epoch, mayStillSucceed: false, probe: null};
-    if (isWrite(action)) {
-      sent.mayStillSucceed = mayStillSucceed(action);
-      if (streak > 0 && !sent.mayStillSucceed) {
-        const time = monotonicNow();
-        if (windowIsOpen(time)) return answerLocally(signal);
-        if (time - windowEndsAt < MAX_WINDOW_MS) {
-          activeProbe = {startedAt: time};
-          sent.probe = activeProbe;
-        } else {
-          // Another client or the agent can free space where this page cannot
-          // see it. So after a quiet period the write goes out as a normal write.
-          closeWindow();
-          sent.epoch = epoch;
-        }
-      }
-    }
-    return send().then(
-      response => observe(action, response, sent).then(() => response, () => response),
-      error => {
-        if (sent.probe !== null && activeProbe === sent.probe) activeProbe = null;
-        // A write that fails or is aborted after it is sent can still save its
-        // record.
-        if (isWrite(action)) rememberUnknownOutcome(action);
-        throw error;
-      },
-    );
-  }
-
-  function guardedFetch(input, init) {
-    const self = this;
-    const args = arguments;
-    const send = () => reflectApply(nativeFetch, self, args);
-    let body;
-    let signal;
-    try {
-      if (!targetsActions(input, init)) return send();
-      body = requestBody(input, init);
-      signal = requestSignal(input, init);
-    } catch {
-      return send();
-    }
-    if (body === null) return send();
-    if (typeof body === 'string') return handle(parseAction(body), send, signal);
-    return body.then(text => handle(parseAction(text), send, signal), () => send());
-  }
-
-  try {
-    window.fetch = guardedFetch;
-  } catch {
-    // A page that made the network function read-only keeps its own function.
-  }
-})();
-</script><script data-metaai-app-links>(()=>{var at=Object.defineProperty;var r=(t,n)=>at(t,"name",{value:n,configurable:!0});(()=>{const t=window.open,n=window.fetch,o=HTMLAnchorElement.prototype.click,i=window.Worker,l=window.AbortController,a=URL.createObjectURL.bind(URL),c=Event.prototype.preventDefault,f=Event.prototype.stopPropagation,p=Event.prototype.stopImmediatePropagation,P=Object.getOwnPropertyDescriptor(Event.prototype,"defaultPrevented").get,k=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble"),u="/__metaai/blobs/",C="/assets/_metaai/pdfjs-5.4.296/",M=100,L=16777216,y=32*1024*1024,h=4e3,g=new WeakMap,A=new WeakSet,d=[];let s=null,x=null,w=null,m=null,b=null;function v(t){if(typeof t!="string"||t.trim()==="")return null;let e;try{e=new URL(t,document.baseURI)}catch{return null}return(e.protocol==="http:"||e.protocol==="https:")&&e.origin===window.location.origin?e:null}r(v,"sameAppUrl");function $(t){const e=t.trim(),n=e.toLowerCase();return n===""||n==="_self"||n==="_parent"||n==="_top"?!1:![...document.getElementsByName(e)].some(t=>/^(IFRAME|OBJECT|EMBED)$/.test(t.tagName))}r($,"opensNewContext");function H(t){return/^\/(__metaai|api|assets)\//.test(t.pathname)}r(H,"isFileRoute");function I(t){const e=new URL(window.location.href);return t.hash!==""&&!/^#!?\//.test(t.hash)&&t.pathname===e.pathname&&t.search===e.search}r(I,"samePage");function N(t){return(t.querySelector("img[alt]")?.getAttribute("alt")||t.getAttribute("aria-label")||t.textContent||"").trim().slice(0,200)}r(N,"labelFor");function E(t,e){const n=document.createElement(t);return n.style.cssText=e,n}r(E,"styled");function B(t){const e=Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),t=>t.charCodeAt(0));return new TextDecoder("utf-8",{fatal:!0}).decode(e)}r(B,"textOf");function W(t){let e={disposition:t.searchParams.get("disposition")};try{const n=t.searchParams.get("token");n&&t.pathname.startsWith(u)&&(e=JSON.parse(B(n.split(".")[0]))||e)}catch{}return e.disposition==="attachment"}r(W,"isAttachment");function _(){try{const t=document.querySelectorAll(":modal");return t[t.length-1]||document.body}catch{return document.body}}r(_,"layerHost");function z(t,e){m===null&&(m=E("div","position:fixed;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;"),m.setAttribute("role","status"),m.setAttribute("data-metaai-link-status","")),m.parentNode!==e&&e.append(m);const n=m;n.textContent="",window.setTimeout(()=>{n.textContent=t},100)}r(z,"announce");function V(){x?.remove();const t=_();w?.isConnected||(w=document.createElement("style"),w.textContent="[data-metaai-link-note]::backdrop{display:none!important;background:none!important;backdrop-filter:none!important}",(document.head||document.documentElement).append(w));const e="This app cannot open its pages in a new tab.",n=E("div","position:fixed;inset:auto 16px calc(var(--safe-area-inset-bottom, 0px) + 24px);z-index:2147483647;box-sizing:border-box;width:auto;height:auto;max-width:360px;margin:0 auto;padding:12px 16px;border:0;border-radius:10px;background:rgba(17,17,17,0.92);color:#fff;font:400 14px/1.4 system-ui,sans-serif;text-align:center;overflow:visible;pointer-events:none;");n.setAttribute("data-metaai-link-note",""),n.setAttribute("aria-hidden","true"),n.textContent=e;const o=typeof n.showPopover=="function";o&&n.setAttribute("popover","manual"),t.append(n),o&&n.showPopover(),x=n,z(e,t),window.setTimeout(()=>{n.remove(),x===n&&(x=null)},h)}r(V,"showNote");function q(t){for(const e of t)if(!(!(e instanceof Element)||e===document.body||!e.isConnected||typeof e.focus!="function")&&(e.focus({preventScroll:!0}),document.activeElement===e))return}r(q,"focusBack");function R(){if(s===null)return;const{root:t,opener:e,before:n,release:o}=s;s=null,t.open&&t.close(),t.remove();try{o?.()}catch{}q([e,n,...d.slice().reverse()])}r(R,"closeViewer");function T(t){const e=E("p","margin:0;font:400 15px/1.4 system-ui,sans-serif;text-align:center;");return e.textContent=t,e}r(T,"viewerMessage");function U(t){const e=Math.min(t.length-4,1024);for(let n=0;n<e;n++)if(t[n]===37&&t[n+1]===80&&t[n+2]===68&&t[n+3]===70&&t[n+4]===45)return!0;return!1}r(U,"isPdf");function j(t,e){const n=new Uint8Array(e);let o=0;for(const e of t)n.set(e,o),o+=e.length;return n}r(j,"joined");async function K(t){if(!t.body){const e=new Uint8Array(await t.arrayBuffer());if(e.length>y)throw new Error("The file is too large to show.");return U(e)?e:null}const e=t.body.getReader(),n=[];let o=0,i=!1;for(;;){const{done:t,value:l}=await e.read();if(t)break;if(n.push(l),o+=l.length,o>y)throw e.cancel().catch(()=>{}),new Error("The file is too large to show.");if(!i&&o>=1028){if(!U(j(n,o)))return e.cancel().catch(()=>{}),null;i=!0}}const l=j(n,o);return i||U(l)?l:null}r(K,"pdfBytes");function J(){if(b===null){const t=new URL(C,window.location.href).href;b=Promise.all([import(`${t}pdf.min.mjs`),Reflect.apply(n,window,[`${t}pdf.worker.min.mjs`]).then(t=>{if(!t.ok)throw new Error("The pdf.js worker is missing.");return t.blob()})]).then(([e,n])=>({pdfjs:e,base:t,workerUrl:a(new Blob([n],{type:"text/javascript"}))})),b.catch(()=>{b=null})}return b}r(J,"loadPdfLibrary");async function Y(t,o,a,c){if(s?.root!==o)return;const f=new l;s.r
+<!-- التجريبي -->
+<div id="quiz" class="page"><div class="page-head"><h1>🧪 <b>الامتحان التجريبي</b></h1><p>20 سؤال - 25 دقيقة - للتدريب</p></div><div class="qbox">
+<div class="q"><h3>1- ما هي عناصر المزيج التسويقي؟</h3><label class="opt"><input type="radio" name="q1"> المنتج، السعر، المكان، الترويج ✅</label><label class="opt"><input type="radio" name="q1"> الإنتاج، التخزين، البيع</label><label class="opt"><input type="radio" name="q1"> الجودة، الكمية، التكلفة</label></div>
+<div class="q"><h3>2- ماذا يعني تجزئة واستهداف وتمركز؟</h3><label class="opt"><input type="radio" name="q2"> بيع، شراء، توزيع</label><label class="opt"><input type="radio" name="q2"> تجزئة، استهداف، تمركز ✅</label><label class="opt"><input type="radio" name="q2"> تخطيط، تنفيذ، متابعة</label></div>
+<div class="q"><h3>3- أول مرحلة في دورة حياة المنتج؟</h3><label class="opt"><input type="radio" name="q3"> النضج</label><label class="opt"><input type="radio" name="q3"> التقديم ✅</label><label class="opt"><input type="radio" name="q3"> التدهور</label></div>
+<div class="q"><h3>4- التمركز الذهني معناه؟</h3><label class="opt"><input type="radio" name="q4"> مكان المنتج في ذهن العميل ✅</label><label class="opt"><input type="radio" name="q4"> مكان المخزن</label><label class="opt"><input type="radio" name="q4"> سعر المنتج</label></div>
+<div class="q"><h3>5- الترويج يشمل؟</h3><label class="opt"><input type="radio" name="q5"> الإعلان والبيع الشخصي فقط</label><label class="opt"><input type="radio" name="q5"> الإعلان، البيع الشخصي، العلاقات العامة، العروض ✅</label><label class="opt"><input type="radio" name="q5"> التخزين فقط</label></div>
+<div class="q"><h3>6- ما هو السوق؟</h3><label class="opt"><input type="radio" name="q6"> مكان بيع فقط</label><label class="opt"><input type="radio" name="q6"> مجموعة العملاء الحاليين والمحتملين ✅</label><label class="opt"><input type="radio" name="q6"> مخزن الشركة</label></div>
+<div class="q"><h3>7- تجزئة السوق تعني؟</h3><label class="opt"><input type="radio" name="q7"> تقسيم السوق لمجموعات متشابهة ✅</label><label class="opt"><input type="radio" name="q7"> بيع المنتج كله</label><label class="opt"><input type="radio" name="q7"> رفع السعر</label></div>
+<div class="q"><h3>8- الاستهداف هو؟</h3><label class="opt"><input type="radio" name="q8"> اختيار الشريحة المناسبة للشركة ✅</label><label class="opt"><input type="radio" name="q8"> بيع لأي حد</label><label class="opt"><input type="radio" name="q8"> تقليل الجودة</label></div>
+<div class="q"><h3>9- من وظائف التسويق؟</h3><label class="opt"><input type="radio" name="q9"> دراسة السوق وتحديد احتياجات العملاء ✅</label><label class="opt"><input type="radio" name="q9"> الإنتاج فقط</label><label class="opt"><input type="radio" name="q9"> التخزين فقط</label></div>
+<div class="q"><h3>10- المنتج هو؟</h3><label class="opt"><input type="radio" name="q10"> أي شيء يقدم لإشباع حاجة ✅</label><label class="opt"><input type="radio" name="q10"> السعر فقط</label><label class="opt"><input type="radio" name="q10"> الإعلان فقط</label></div>
+<div class="q"><h3>11- السعر هو؟</h3><label class="opt"><input type="radio" name="q11"> القيمة المدفوعة مقابل المنتج ✅</label><label class="opt"><input type="radio" name="q11"> مكان البيع</label><label class="opt"><input type="radio" name="q11"> نوع الإعلان</label></div>
+<div class="q"><h3>12- التوزيع يعني؟</h3><label class="opt"><input type="radio" name="q12"> توصيل المنتج للعميل في المكان والوقت المناسب ✅</label><label class="opt"><input type="radio" name="q12"> رفع السعر</label><label class="opt"><input type="radio" name="q12"> تقليل الجودة</label></div>
+<div class="q"><h3>13- سلوك المستهلك يدرس؟</h3><label class="opt"><input type="radio" name="q13"> ليه العميل بيشتري وازاي بيختار ✅</label><label class="opt"><input type="radio" name="q13"> سعر السهم</label><label class="opt"><input type="radio" name="q13"> عدد الموظفين</label></div>
+<div class="q"><h3>14- من مراحل قرار الشراء؟</h3><label class="opt"><input type="radio" name="q14"> الشعور بالحاجة، البحث، التقييم، الشراء ✅</label><label class="opt"><input type="radio" name="q14"> الإنتاج فقط</label><label class="opt"><input type="radio" name="q14"> التخزين</label></div>
+<div class="q"><h3>15- الميزة التنافسية هي؟</h3><label class="opt"><input type="radio" name="q15"> ما يميز شركتك عن المنافسين ✅</label><label class="opt"><input type="radio" name="q15"> اسم الشركة فقط</label><label class="opt"><input type="radio" name="q15"> لون المنتج</labe
