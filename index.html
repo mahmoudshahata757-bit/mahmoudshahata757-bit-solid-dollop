@@ -1,6 +1,170 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 
+void main() {
+  runApp(const MahmoudApp());
+}
+
+class MahmoudApp extends StatelessWidget {
+  const MahmoudApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'MAHMOUD SUPER APP',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.blue,
+      ),
+      home: const DustDemo(),
+    );
+  }
+}
+
+// الشاشة الرئيسية
+class DustDemo extends StatefulWidget {
+  const DustDemo({super.key});
+
+  @override
+  State<DustDemo> createState() => _DustDemoState();
+}
+
+class _DustDemoState extends State<DustDemo> {
+  final List<String> items = [
+    'Mahmoud Market',
+    'Mahmoud Edu',
+    'Mahmoud Services',
+    'Mahmoud Food',
+    'Mahmoud Jobs',
+  ];
+
+  final Set<String> deleting = {};
+
+  void deleteItem(String item) {
+    setState(() {
+      deleting.add(item);
+    });
+  }
+
+  void finishDelete(String item) {
+    setState(() {
+      items.remove(item);
+      deleting.remove(item);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        backgroundColor: const Color(0xFFF2F5FA),
+
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF0755D9),
+          foregroundColor: Colors.white,
+          title: const Text(
+            'MAHMOUD SUPER APP',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+        ),
+
+        body: ListView(
+          padding: const EdgeInsets.all(18),
+          children: [
+            const Text(
+              'تأثير الغبار السينمائي ✨',
+              style: TextStyle(
+                fontSize: 23,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            const Text('اضغط حذف وشاهد الجزيئات وهي تتطاير.'),
+
+            const SizedBox(height: 20),
+
+            ...items.map((item) {
+              if (deleting.contains(item)) {
+                return DustAnimation(
+                  key: ValueKey(item),
+                  onFinished: () => finishDelete(item),
+                  child: buildCard(item, false),
+                );
+              }
+
+              return buildCard(item, true);
+            }),
+
+            if (items.isEmpty)
+              const Padding(
+                padding: EdgeInsets.all(30),
+                child: Center(
+                  child: Text('تم حذف جميع العناصر!'),
+                ),
+              ),
+
+            const SizedBox(height: 20),
+
+            ElevatedButton.icon(
+              onPressed: () {
+                setState(() {
+                  items
+                    ..clear()
+                    ..addAll([
+                      'Mahmoud Market',
+                      'Mahmoud Edu',
+                      'Mahmoud Services',
+                      'Mahmoud Food',
+                      'Mahmoud Jobs',
+                    ]);
+                  deleting.clear();
+                });
+              },
+              icon: const Icon(Icons.refresh),
+              label: const Text('إعادة العناصر'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildCard(String title, bool showButton) {
+    return Card(
+      key: ValueKey('card_$title'),
+      margin: const EdgeInsets.only(bottom: 13),
+      elevation: 2,
+      color: Colors.white,
+      child: ListTile(
+        contentPadding: const EdgeInsets.all(15),
+        leading: const CircleAvatar(
+          backgroundColor: Color(0xFFE2EDFF),
+          child: Icon(Icons.apps, color: Colors.blue),
+        ),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        trailing: showButton
+            ? IconButton(
+                onPressed: () => deleteItem(title),
+                icon: const Icon(
+                  Icons.delete_outline,
+                  color: Colors.red,
+                ),
+              )
+            : null,
+      ),
+    );
+  }
+}
+
+// محرك تأثير الغبار
 class DustAnimation extends StatefulWidget {
   final Widget child;
   final VoidCallback onFinished;
@@ -19,8 +183,9 @@ class _DustAnimationState extends State<DustAnimation>
     with SingleTickerProviderStateMixin {
 
   late AnimationController controller;
+
   final Random random = Random();
-  final List<Offset> particles = [];
+  final List<DustParticle> particles = [];
 
   @override
   void initState() {
@@ -31,16 +196,23 @@ class _DustAnimationState extends State<DustAnimation>
       duration: const Duration(milliseconds: 1100),
     );
 
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < 160; i++) {
       particles.add(
-        Offset(
-          random.nextDouble() * 2 - 1,
-          random.nextDouble() * 2 - 1,
+        DustParticle(
+          x: random.nextDouble(),
+          y: random.nextDouble(),
+          dx: (random.nextDouble() - 0.5) * 2.8,
+          dy: (random.nextDouble() - 0.5) * 2.8,
+          size: random.nextDouble() * 3 + 1,
         ),
       );
     }
 
-    controller.forward().whenComplete(widget.onFinished);
+    controller.forward().whenComplete(() {
+      if (mounted) {
+        widget.onFinished();
+      }
+    });
   }
 
   @override
@@ -48,13 +220,17 @@ class _DustAnimationState extends State<DustAnimation>
     return AnimatedBuilder(
       animation: controller,
       builder: (context, child) {
+        final progress = Curves.easeOutCubic.transform(
+          controller.value,
+        );
+
         return CustomPaint(
           foregroundPainter: DustPainter(
-            progress: controller.value,
+            progress: progress,
             particles: particles,
           ),
           child: Opacity(
-            opacity: 1 - controller.value,
+            opacity: (1 - progress).clamp(0.0, 1.0),
             child: widget.child,
           ),
         );
@@ -69,9 +245,27 @@ class _DustAnimationState extends State<DustAnimation>
   }
 }
 
+// بيانات الجزيئات
+class DustParticle {
+  final double x;
+  final double y;
+  final double dx;
+  final double dy;
+  final double size;
+
+  DustParticle({
+    required this.x,
+    required this.y,
+    required this.dx,
+    required this.dy,
+    required this.size,
+  });
+}
+
+// رسم الغبار المتطاير
 class DustPainter extends CustomPainter {
   final double progress;
-  final List<Offset> particles;
+  final List<DustParticle> particles;
 
   DustPainter({
     required this.progress,
@@ -80,22 +274,29 @@ class DustPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint();
+    final paint = Paint()
+      ..style = PaintingStyle.fill;
 
     for (final particle in particles) {
-      final x = size.width / 2 +
+      final x = particle.x * size.width +
           particle.dx * size.width * progress;
 
-      final y = size.height / 2 +
+      final y = particle.y * size.height +
           particle.dy * size.height * progress;
 
-      paint.color = Colors.blueGrey.withOpacity(
-        (1 - progress).clamp(0.0, 1.0),
-      );
+      final opacity = (1 - progress).clamp(0.0, 1.0);
+
+      paint.color = Color.lerp(
+        const Color(0xFF176BFF),
+        const Color(0xFFB7C9E8),
+        particle.x,
+      )!.withOpacity(opacity);
+
+      final radius = particle.size * (1 - progress);
 
       canvas.drawCircle(
         Offset(x, y),
-        2.5 * (1 - progress),
+        radius,
         paint,
       );
     }
