@@ -8,10 +8,9 @@
 <style>
   :root {
     --gold: #ffd700;
+    --blue: #0a0a5c;
+    --blue2: #12127a;
     --primary: #0c4a6e;
-    --primary2: #0369a1;
-    --card: #ffffff;
-    --bg: #f1f5f9;
   }
 
   * {
@@ -23,158 +22,212 @@
 
   body {
     font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    background: var(--bg);
-    color: #1e293b;
-    min-height: 100vh;
-  }
-
-  /* ===== Login Page ===== */
-  #loginPage {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(180deg, #0c4a6e, #0369a1);
-    padding: 20px;
-  }
-
-  .login-box {
-    background: white;
-    width: 100%;
-    max-width: 380px;
-    border-radius: 16px;
-    padding: 30px 22px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-  }
-
-  .login-title {
-    text-align: center;
-    color: #0c4a6e;
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 8px;
-    line-height: 1.6;
-  }
-
-  .login-sub {
-    text-align: center;
-    color: #64748b;
-    font-size: 13px;
-    margin-bottom: 25px;
-  }
-
-  .form-group {
-    margin-bottom: 16px;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 14px;
-    margin-bottom: 6px;
-    color: #334155;
-  }
-
-  .form-group input {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
-  }
-
-  .form-group input:focus {
-    border-color: #0369a1;
-  }
-
-  .login-btn {
-    width: 100%;
-    padding: 14px;
-    background: #0369a1;
+    background: linear-gradient(180deg, #05053a 0%, #000028 100%);
     color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    margin-top: 10px;
+    min-height: 100vh;
+    overflow-x: hidden;
   }
 
-  .demo-note {
-    text-align: center;
-    margin-top: 18px;
-    font-size: 12px;
-    color: #94a3b8;
-  }
-
-  /* ===== App Header ===== */
-  .app-header {
-    background: #0c4a6e;
-    color: white;
-    padding: 14px 16px;
+  /* Header */
+  .header {
     position: sticky;
     top: 0;
     z-index: 50;
+    background: rgba(5, 5, 50, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--gold);
+    padding: 12px 14px;
+  }
+
+  .header-top {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
 
-  .app-header h1 {
-    font-size: 16px;
+  .logo {
+    text-align: center;
+    flex: 1;
+  }
+
+  .logo h1 {
+    font-size: 20px;
+    color: #7ec8ff;
+  }
+
+  .logo small {
+    display: block;
+    font-size: 11px;
+    color: #ccc;
+    margin-top: 2px;
+  }
+
+  .version {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--gold), #ffaa00);
+    color: #111;
+    font-size: 11px;
     font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 30px;
+    margin-top: 6px;
   }
 
-  .logout-btn {
-    background: #be123c;
-    color: white;
+  .head-btn {
+    background: linear-gradient(145deg, var(--gold), #e6b800);
+    color: #111;
     border: none;
-    padding: 7px 14px;
-    border-radius: 8px;
-    font-size: 13px;
+    border-radius: 14px;
+    padding: 9px 11px;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 65px;
   }
 
-  /* ===== Main Content ===== */
+  .head-btn span {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+
   .container {
-    max-width: 500px;
+    max-width: 480px;
     margin: 0 auto;
-    padding: 16px;
+    padding: 16px 14px 110px;
   }
 
   .page {
     display: none;
+    animation: fadeUp 0.3s ease;
   }
 
   .page.active {
     display: block;
-    animation: fade 0.3s ease;
   }
 
-  @keyframes fade {
-    from { opacity: 0; transform: translateY(10px); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .section-title {
-    font-size: 18px;
-    font-weight: bold;
-    color: #0c4a6e;
-    margin: 10px 0 16px;
-    text-align: center;
+  /* Shortcuts */
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+    margin: 16px 0;
   }
 
-  /* ===== Exam Cards ===== */
-  .exam-card {
-    background: white;
+  .shortcut {
+    background: linear-gradient(145deg, #1c1c8a, #0d0d55);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 18px;
+    padding: 16px 5px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+  }
+
+  .shortcut span {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 8px 0 16px;
+  }
+
+  .hero h1 {
+    font-size: 24px;
+    line-height: 1.5;
+  }
+
+  .hero h1 b {
+    color: var(--gold);
+  }
+
+  .hero p {
+    color: #bbb;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  /* Actions */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin: 16px 0;
+  }
+
+  .action {
+    padding: 15px 8px;
     border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+  }
+
+  .orange {
+    background: linear-gradient(135deg, #ff7a00, #ff5500);
+    color: white;
+  }
+
+  .white {
+    background: white;
+    color: #0a0a5c;
+  }
+
+  /* Section */
+  .section {
+    background: rgba(20, 20, 90, 0.75);
+    border: 1.5px solid rgba(255, 215, 0, 0.4);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 14px 0;
+  }
+
+  .section-title {
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .item {
+    display: block;
+    width: 100%;
+    text-align: right;
+    background: rgba(0,0,40,0.6);
+    color: white;
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 13px;
+    padding: 14px;
+    margin: 8px 0;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  /* Exam Platform Styles */
+  .exam-card {
+    background: rgba(255,255,255,0.95);
+    color: #1e293b;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
     border-right: 5px solid #0369a1;
   }
 
   .exam-card h3 {
-    font-size: 15px;
+    font-size: 14px;
     color: #0c4a6e;
     margin-bottom: 8px;
     line-height: 1.5;
@@ -183,36 +236,33 @@
   .exam-meta {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
+    font-size: 12px;
     color: #64748b;
-    margin-top: 10px;
   }
 
   .score {
     font-weight: bold;
     color: #059669;
-    font-size: 15px;
   }
 
   .score.low {
     color: #dc2626;
   }
 
-  /* ===== Detail Rows ===== */
   .detail-box {
-    background: white;
+    background: rgba(255,255,255,0.95);
+    color: #1e293b;
     border-radius: 14px;
-    padding: 6px 0;
-    margin-bottom: 16px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    overflow: hidden;
+    margin-bottom: 14px;
   }
 
   .detail-row {
     display: flex;
     justify-content: space-between;
-    padding: 13px 16px;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 14px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
   }
 
   .detail-row:last-child {
@@ -225,92 +275,146 @@
 
   .detail-row span:last-child {
     font-weight: 600;
-    color: #1e293b;
   }
 
-  .back-btn {
+  .back-btn, .login-btn {
     display: block;
     width: 100%;
     padding: 13px;
     background: #0369a1;
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     font-size: 15px;
     font-weight: bold;
-    margin-top: 10px;
     text-align: center;
+    margin-top: 8px;
   }
 
-  .user-info {
-    background: #e0f2fe;
-    padding: 12px 16px;
+  .user-banner {
+    background: rgba(3, 105, 161, 0.2);
+    border: 1px solid #0369a1;
+    padding: 12px;
     border-radius: 12px;
-    margin-bottom: 18px;
-    font-size: 14px;
-    color: #0c4a6e;
+    margin-bottom: 16px;
+    font-size: 13px;
   }
 
-  .badge {
-    display: inline-block;
-    background: #dcfce7;
-    color: #166534;
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: rgba(255, 240, 230, 0.95);
+    display: flex;
+    justify-content: space-around;
+    padding: 9px 5px;
+    border-top: 1px solid #ddd;
+  }
+
+  .bottom-nav button {
+    background: transparent;
+    border: none;
+    color: #222;
+    font-size: 20px;
+    padding: 4px 16px;
+  }
+
+  .bottom-nav button small {
+    display: block;
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 18px;
+    color: #777;
     font-size: 12px;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-top: 6px;
   }
 </style>
 </head>
 
 <body>
 
-<!-- ==================== صفحة تسجيل الدخول ==================== -->
-<div id="loginPage">
-  <div class="login-box">
-    <div class="login-title">
-      المعهد العالي للعلوم الإدارية<br>بجناكليس البحيرة
-    </div>
-    <div class="login-sub">منصة الاختبارات الإلكترونية (نسخة تجريبية)</div>
+<header class="header">
+  <div class="header-top">
+    <button class="head-btn" onclick="showPage('menu')">
+      <span>☰</span>القائمة
+    </button>
 
-    <div class="form-group">
-      <label>اسم المستخدم / الكود</label>
-      <input type="text" id="username" placeholder="مثال: 250980" value="250980">
-    </div>
-
-    <div class="form-group">
-      <label>كلمة المرور</label>
-      <input type="password" id="password" placeholder="أدخل كلمة المرور" value="123456">
+    <div class="logo">
+      <h1>MAHMOUD</h1>
+      <small>INFINITY EDITION</small>
+      <div class="version">UPDATE 32.0</div>
     </div>
 
-    <button class="login-btn" onclick="doLogin()">دخول</button>
-
-    <div class="demo-note">
-      نسخة تجريبية خاصة بك<br>
-      أي كود + أي كلمة مرور هتشتغل
-    </div>
+    <button class="head-btn" onclick="showPage('search')">
+      <span>🔍</span>بحث
+    </button>
   </div>
-</div>
+</header>
 
-<!-- ==================== التطبيق بعد الدخول ==================== -->
-<div id="app" style="display:none">
+<main class="container">
 
-  <div class="app-header">
-    <h1>منصة الامتحانات</h1>
-    <button class="logout-btn" onclick="logout()">خروج</button>
-  </div>
+  <!-- الرئيسية -->
+  <section id="home" class="page active">
+    <div class="shortcuts">
+      <button class="shortcut" onclick="showPage('settings')"><span>⚙️</span>الإعدادات</button>
+      <button class="shortcut" onclick="showPage('profile')"><span>👤</span>حسابي</button>
+      <button class="shortcut" onclick="showPage('games')"><span>🎮</span>الألعاب</button>
+      <button class="shortcut" onclick="showPage('assistant')"><span>🤖</span>المساعد</button>
+      <button class="shortcut" onclick="showPage('favorites')"><span>❤️</span>المفضلة</button>
+      <button class="shortcut" onclick="showPage('exams')"><span>📚</span>الامتحانات</button>
+    </div>
 
-  <div class="container">
+    <div class="hero">
+      <h1>تطبيق <b>محمود</b><br>عالمك الرقمي</h1>
+      <p>تعلم • اختبر نفسك • منصة امتحانات تجريبية</p>
+    </div>
 
-    <!-- قائمة الامتحانات -->
-    <div id="examsList" class="page active">
-      <div class="user-info">
+    <div class="actions">
+      <button class="action orange" onclick="showPage('exams')">📚 منصة الامتحانات</button>
+      <button class="action white" onclick="showPage('lectures')">📖 المحاضرات</button>
+    </div>
+
+    <div class="section">
+      <div class="section-title">✨ اكتشف خدمات محمود</div>
+      <button class="item" onclick="showPage('lectures')">📖 المحاضرات الدراسية</button>
+      <button class="item" onclick="showPage('exams')">📚 منصة الامتحانات</button>
+      <button class="item" onclick="showPage('games')">🎮 الألعاب التعليمية</button>
+      <button class="item" onclick="showPage('assistant')">🤖 مساعد محمود</button>
+    </div>
+  </section>
+
+  <!-- القائمة -->
+  <section id="menu" class="page">
+    <div class="section">
+      <div class="section-title">☰ قائمة التطبيق</div>
+      <button class="item" onclick="showPage('home')">🏠 الرئيسية</button>
+      <button class="item" onclick="showPage('lectures')">📖 المحاضرات</button>
+      <button class="item" onclick="showPage('exams')">📚 الامتحانات</button>
+      <button class="item" onclick="showPage('games')">🎮 الألعاب</button>
+      <button class="item" onclick="showPage('assistant')">🤖 المساعد</button>
+      <button class="item" onclick="showPage('profile')">👤 حسابي</button>
+      <button class="item" onclick="showPage('settings')">⚙️ الإعدادات</button>
+    </div>
+  </section>
+
+  <!-- منصة الامتحانات -->
+  <section id="exams" class="page">
+    <div class="section">
+      <div class="section-title">📚 منصة الامتحانات الإلكترونية</div>
+
+      <div class="user-banner">
         <div><strong>المستخدم:</strong> محمود شحاته عزالدين غازي ابراهيم</div>
         <div style="margin-top:4px"><strong>الكود:</strong> 250980</div>
-        <div class="badge">نسخة تجريبية</div>
+        <div style="margin-top:6px;font-size:11px;color:#94a3b8">نسخة تجريبية خاصة</div>
       </div>
 
-      <div class="section-title">قائمة الاختبارات</div>
+      <div style="margin-bottom:14px;font-size:14px;color:#e2e8f0">قائمة الاختبارات</div>
 
       <!-- امتحان 1 -->
       <div class="exam-card" onclick="showExamDetail(1)">
@@ -323,7 +427,7 @@
 
       <!-- امتحان 2 -->
       <div class="exam-card" onclick="showExamDetail(2)">
-        <h3>اختبار منتصف الفصل الدراسي الاول 2026-2027 مقرر تحليلات الاعمال</h3>
+        <h3>اختبار منتصف الفصل الدراسي الاول مقرر تحليلات الاعمال</h3>
         <div class="exam-meta">
           <span>16 نوفمبر 2026</span>
           <span class="score">20 / 20 (100%)</span>
@@ -332,7 +436,7 @@
 
       <!-- امتحان 3 -->
       <div class="exam-card" onclick="showExamDetail(3)">
-        <h3>اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي الترم الاول للعام الجامعي 2026-2027</h3>
+        <h3>اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي</h3>
         <div class="exam-meta">
           <span>14 نوفمبر 2026</span>
           <span class="score">19 / 20 (95%)</span>
@@ -341,147 +445,163 @@
 
       <!-- امتحان 4 -->
       <div class="exam-card" onclick="showExamDetail(4)">
-        <h3>اختبار منتصف الترم لمقرر إدارة اللوجستيات وسلاسل الإمداد 26-27م</h3>
+        <h3>اختبار منتصف الترم إدارة اللوجستيات وسلاسل الإمداد</h3>
         <div class="exam-meta">
           <span>13 نوفمبر 2026</span>
           <span class="score low">14 / 20 (70%)</span>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- تفاصيل الامتحان -->
-    <div id="examDetail" class="page">
+  <!-- تفاصيل الامتحان -->
+  <section id="examDetail" class="page">
+    <div class="section">
       <div class="section-title" id="detailTitle">تفاصيل الاختبار</div>
-
-      <div class="detail-box" id="detailContent">
-        <!-- هيتملأ بالجافاسكريبت -->
-      </div>
-
-      <button class="back-btn" onclick="showPage('examsList')">رجوع لقائمة الامتحانات</button>
+      <div class="detail-box" id="detailContent"></div>
+      <button class="back-btn" onclick="showPage('exams')">رجوع لقائمة الامتحانات</button>
     </div>
+  </section>
 
+  <!-- المحاضرات -->
+  <section id="lectures" class="page">
+    <div class="section">
+      <div class="section-title">📖 المحاضرات الدراسية</div>
+      <button class="item" onclick="alert('محتوى المحاضرة تجريبي')">📚 1. مبادئ التسويق</button>
+      <button class="item" onclick="alert('محتوى المحاضرة تجريبي')">🚚 2. إدارة اللوجستيات</button>
+      <button class="item" onclick="alert('محتوى المحاضرة تجريبي')">📈 3. مبادئ الاقتصاد الجزئي</button>
+      <button class="item" onclick="alert('محتوى المحاضرة تجريبي')">📊 4. تحليلات الأعمال</button>
+      <button class="item" onclick="alert('محتوى المحاضرة تجريبي')">🧾 5. محاسبة التكاليف</button>
+    </div>
+  </section>
+
+  <!-- باقي الصفحات البسيطة -->
+  <section id="games" class="page">
+    <div class="section">
+      <div class="section-title">🎮 الألعاب</div>
+      <button class="item" onclick="showPage('exams')">اذهب لمنصة الامتحانات</button>
+    </div>
+  </section>
+
+  <section id="assistant" class="page">
+    <div class="section">
+      <div class="section-title">🤖 المساعد</div>
+      <p style="color:#ccc;font-size:14px;line-height:1.8">المساعد التجريبي جاهز.</p>
+    </div>
+  </section>
+
+  <section id="profile" class="page">
+    <div class="section">
+      <div class="section-title">👤 حسابي</div>
+      <div class="user-banner">
+        محمود شحاته عزالدين غازي ابراهيم<br>
+        الكود: 250980
+      </div>
+    </div>
+  </section>
+
+  <section id="settings" class="page">
+    <div class="section">
+      <div class="section-title">⚙️ الإعدادات</div>
+      <button class="item" onclick="showPage('home')">🏠 العودة للرئيسية</button>
+    </div>
+  </section>
+
+  <section id="search" class="page">
+    <div class="section">
+      <div class="section-title">🔍 البحث</div>
+      <p style="color:#ccc;font-size:14px">قريبًا...</p>
+    </div>
+  </section>
+
+  <div class="footer">
+    MAHMOUD INFINITY EDITION<br>
+    جميع الحقوق محفوظة © 2026
   </div>
-</div>
+</main>
+
+<nav class="bottom-nav">
+  <button onclick="showPage('home')">⌂<small>الرئيسية</small></button>
+  <button onclick="showPage('exams')">📚<small>امتحانات</small></button>
+  <button onclick="showPage('menu')">☰<small>القائمة</small></button>
+</nav>
 
 <script>
-  // بيانات الامتحانات (تجريبية مستوحاة من الصور)
-  const exams = {
+  const examsData = {
     1: {
       title: "منتصف الترم محاسبة تكاليف مستوي تاني",
-      user: "محمود شحاته عزالدين غازي ابراهيم - 250980",
       start: "16:00:00 2026-11-18",
       end: "04:00:00 2026-11-19",
       duration: "30 دقيقة",
+      timeTaken: "00:26:59",
       score: "18.000",
       max: "20.000",
       percent: "90%",
       correct: "18",
       wrong: "2",
-      blank: "0",
-      timeTaken: "00:26:59"
+      blank: "0"
     },
     2: {
-      title: "اختبار منتصف الفصل الدراسي الاول 2026-2027 مقرر تحليلات الاعمال",
-      user: "محمود شحاته عزالدين غازي ابراهيم - 250980",
+      title: "اختبار منتصف الفصل الدراسي الاول مقرر تحليلات الاعمال",
       start: "16:00:00 2026-11-16",
       end: "04:00:00 2026-11-17",
       duration: "30 دقيقة",
+      timeTaken: "00:22:10",
       score: "20.000",
       max: "20.000",
       percent: "100%",
       correct: "20",
       wrong: "0",
-      blank: "0",
-      timeTaken: "00:22:10"
+      blank: "0"
     },
     3: {
       title: "اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي",
-      user: "محمود شحاته عزالدين غازي ابراهيم - 250980",
       start: "16:00:00 2026-11-14",
       end: "04:00:00 2026-11-15",
       duration: "30 دقيقة",
+      timeTaken: "00:24:45",
       score: "19.000",
       max: "20.000",
       percent: "95%",
       correct: "19",
       wrong: "1",
-      blank: "0",
-      timeTaken: "00:24:45"
+      blank: "0"
     },
     4: {
-      title: "اختبار منتصف الترم لمقرر إدارة اللوجستيات وسلاسل الإمداد",
-      user: "محمود شحاته عزالدين غازي ابراهيم - 250980",
+      title: "اختبار منتصف الترم إدارة اللوجستيات وسلاسل الإمداد",
       start: "16:00:00 2026-11-13",
       end: "04:00:00 2026-11-14",
       duration: "30 دقيقة",
+      timeTaken: "00:28:30",
       score: "14.000",
       max: "20.000",
       percent: "70%",
       correct: "14",
       wrong: "6",
-      blank: "0",
-      timeTaken: "00:28:30"
+      blank: "0"
     }
   };
 
-  function doLogin() {
-    // أي بيانات هتشتغل (نسخة تجريبية)
-    document.getElementById('loginPage').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    showPage('examsList');
-  }
-
-  function logout() {
-    document.getElementById('app').style.display = 'none';
-    document.getElementById('loginPage').style.display = 'flex';
-  }
-
   function showPage(id) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+    const page = document.getElementById(id);
+    if (page) page.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function showExamDetail(id) {
-    const exam = exams[id];
+    const exam = examsData[id];
     document.getElementById('detailTitle').textContent = exam.title;
 
     document.getElementById('detailContent').innerHTML = `
-      <div class="detail-row">
-        <span>المستخدم:</span>
-        <span>${exam.user}</span>
-      </div>
-      <div class="detail-row">
-        <span>وقت البدء:</span>
-        <span>${exam.start}</span>
-      </div>
-      <div class="detail-row">
-        <span>وقت الانتهاء:</span>
-        <span>${exam.end}</span>
-      </div>
-      <div class="detail-row">
-        <span>زمن الاختبار:</span>
-        <span>${exam.duration}</span>
-      </div>
-      <div class="detail-row">
-        <span>الزمن المستغرق:</span>
-        <span>${exam.timeTaken}</span>
-      </div>
-      <div class="detail-row">
-        <span>الدرجة:</span>
-        <span style="color:#059669;font-weight:bold">${exam.score} / \( {exam.max} ( \){exam.percent})</span>
-      </div>
-      <div class="detail-row">
-        <span>صحيح:</span>
-        <span>${exam.correct}</span>
-      </div>
-      <div class="detail-row">
-        <span>خاطئ:</span>
-        <span>${exam.wrong}</span>
-      </div>
-      <div class="detail-row">
-        <span>بدون إجابة:</span>
-        <span>${exam.blank}</span>
-      </div>
+      <div class="detail-row"><span>وقت البدء:</span><span>${exam.start}</span></div>
+      <div class="detail-row"><span>وقت الانتهاء:</span><span>${exam.end}</span></div>
+      <div class="detail-row"><span>زمن الاختبار:</span><span>${exam.duration}</span></div>
+      <div class="detail-row"><span>الزمن المستغرق:</span><span>${exam.timeTaken}</span></div>
+      <div class="detail-row"><span>الدرجة:</span><span style="color:#059669">${exam.score} / \( {exam.max} ( \){exam.percent})</span></div>
+      <div class="detail-row"><span>صحيح:</span><span>${exam.correct}</span></div>
+      <div class="detail-row"><span>خاطئ:</span><span>${exam.wrong}</span></div>
+      <div class="detail-row"><span>بدون إجابة:</span><span>${exam.blank}</span></div>
     `;
 
     showPage('examDetail');
@@ -489,4 +609,4 @@
 </script>
 
 </body>
-  </html>
+        </html>
