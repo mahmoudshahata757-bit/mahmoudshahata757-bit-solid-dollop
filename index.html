@@ -1,374 +1,638 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DarkDesire - موقع إباحي</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAHMOUD INFINITY EDITION</title>
 
-        body {
-            background: #0d0d0d;
-            color: #f0f0f0;
-            line-height: 1.6;
-        }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Tahoma,Arial,sans-serif;
+ background:#000080;color:white;
+ overflow-x:hidden;
+}
+button,input{font-family:inherit}
+button,a{cursor:pointer}
+button{border:0}
+:root{--gold:#ffd700;--blue:#08086f;--card:#17177e}
 
-        header {
-            background: linear-gradient(90deg, #1a0000, #330000);
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 2px solid #ff0033;
-        }
+.header{
+ position:sticky;top:0;z-index:20;
+ background:#05055d;border-bottom:3px solid var(--gold);
+ padding:15px 12px;text-align:center;
+}
+.header-top{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
+}
+.logo{font-size:27px;font-weight:bold;color:#78caff}
+.logo small{display:block;color:white;font-size:13px;margin-top:5px}
+.version{
+ background:var(--gold);color:#111;
+ border-radius:30px;padding:9px 15px;
+ font-weight:bold;font-size:12px;margin-top:12px;
+ display:inline-block;
+}
+.head-btn{
+ background:var(--gold);color:#111;
+ border-radius:16px;padding:12px 15px;
+ font-size:15px;font-weight:bold;
+}
+.head-btn span{display:block;font-size:25px;margin-bottom:4px}
 
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: #ff0033;
-            text-shadow: 0 0 10px #ff0033;
-        }
+.container{max-width:850px;margin:auto;padding:16px}
+.page{display:none;animation:appear .3s ease}
+.page.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
 
-        .logo span {
-            color: #fff;
-        }
+.shortcuts{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:20px 0;
+}
+.shortcut{
+ background:linear-gradient(145deg,#2727a9,#10105f);
+ border:1px solid #8585ff;border-radius:22px;
+ padding:20px 5px;text-align:center;
+ color:white;font-weight:bold;min-height:125px;
+}
+.shortcut span{display:block;font-size:38px;margin-bottom:12px}
 
-        nav a {
-            color: #ccc;
-            text-decoration: none;
-            margin: 0 12px;
-            font-size: 16px;
-            transition: 0.3s;
-        }
+.hero{padding:25px 5px;text-align:right}
+.hero h1{font-size:30px;line-height:1.7}
+.hero h1 b{color:var(--gold)}
+.hero p{color:#ddd;font-size:15px;line-height:2;margin-top:10px}
 
-        nav a:hover {
-            color: #ff0033;
-        }
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.action{
+ padding:19px 8px;border-radius:18px;
+ font-size:17px;font-weight:bold;text-align:center;
+}
+.orange{background:#ff7200;color:white}
+.white{background:white;color:#08086f}
 
-        .search-bar {
-            background: #1a1a1a;
-            padding: 20px;
-            text-align: center;
-        }
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:white;color:#08086f;padding:15px 5px;text-align:center;border-radius:18px}
+.stat b{display:block;font-size:25px}
+.stat small{color:#666}
 
-        .search-bar input {
-            width: 70%;
-            max-width: 500px;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 30px;
-            background: #2a2a2a;
-            color: white;
-            font-size: 16px;
-            outline: none;
-        }
+.section{
+ background:rgba(0,0,40,.55);
+ border:2px solid var(--gold);
+ border-radius:24px;padding:17px;margin:18px 0;
+}
+.section-title{
+ color:var(--gold);font-size:21px;
+ font-weight:bold;margin-bottom:16px;
+ padding-bottom:13px;border-bottom:1px solid #555;
+}
 
-        .search-bar button {
-            padding: 12px 25px;
-            background: #ff0033;
-            border: none;
-            border-radius: 30px;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            margin-right: 10px;
-        }
+.item{
+ display:block;width:100%;text-align:right;
+ background:#08082f;color:white;
+ border:1px solid var(--gold);
+ border-radius:17px;padding:18px;
+ margin:10px 0;font-size:16px;font-weight:bold;
+}
+.item:active,.shortcut:active{transform:scale(.97)}
 
-        .categories {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            padding: 25px 15px;
-            background: #111;
-        }
+.box{
+ background:white;color:#111;border-radius:20px;
+ padding:17px;margin:13px 0;
+}
+.box h3{font-size:18px;margin-bottom:10px}
+.box p{color:#555;line-height:1.9;font-size:14px}
 
-        .cat-btn {
-            background: #222;
-            color: #ff0033;
-            border: 1px solid #ff0033;
-            padding: 8px 18px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 14px;
-        }
+.btn{
+ display:block;width:100%;padding:15px;
+ background:#0878ed;color:white;
+ border-radius:14px;font-weight:bold;
+ font-size:16px;text-align:center;margin-top:12px;
+}
+.btn-gold{background:var(--gold);color:#111}
+.btn-red{background:#dc2626;color:white}
 
-        .cat-btn:hover {
-            background: #ff0033;
-            color: white;
-        }
+input[type=text],input[type=password],input[type=search]{
+ width:100%;padding:16px;border:2px solid #1684ff;
+ border-radius:14px;font-size:16px;
+ margin:8px 0;outline:none;
+}
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+.lecture-content{
+ display:none;background:#11114c;
+ padding:16px;border-radius:15px;
+ line-height:2;color:#eee;margin-top:8px;
+}
+.lecture-content.open{display:block}
+.lecture-content h4{color:var(--gold);margin:10px 0}
 
-        .section-title {
-            font-size: 24px;
-            margin: 30px 0 20px;
-            color: #ff0033;
-            border-right: 4px solid #ff0033;
-            padding-right: 12px;
-        }
+.question{
+ background:#11114c;border:1px solid #555;
+ border-radius:17px;padding:15px;margin:14px 0;
+}
+.question h3{font-size:16px;line-height:1.8;margin-bottom:10px}
+.option{
+ display:block;background:#202078;
+ padding:12px;border-radius:12px;margin:8px 0;
+}
+.option input{margin-left:8px}
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
+.result{
+ background:#fff;color:#111;padding:17px;
+ border-radius:15px;margin-top:15px;
+ font-weight:bold;display:none;
+}
 
-        .card {
-            background: #1a1a1a;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;
+ z-index:25;background:#ffe5dc;
+ display:flex;justify-content:space-around;
+ padding:12px 5px;
+}
+.bottom-nav button{
+ background:transparent;color:#171717;
+ font-size:25px;padding:5px 20px;
+}
+.bottom-nav button small{display:block;font-size:11px}
 
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 25px rgba(255, 0, 51, 0.3);
-        }
+.container{padding-bottom:100px}
+.footer{text-align:center;padding:25px;color:#ddd;font-size:12px;line-height:2}
 
-        .thumb {
-            width: 100%;
-            height: 180px;
-            background: linear-gradient(45deg, #330000, #1a0000);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
+/* الغبار المتحرك */
+.dust{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:100;overflow:hidden;
+}
+.particle{
+ position:absolute;width:7px;height:7px;
+ border-radius:50%;background:white;
+ box-shadow:0 0 12px 4px white;
+ animation:float 8s linear infinite;
+ opacity:0;
+}
+@keyframes float{
+ 10%{opacity:.8}
+ 100%{transform:translateY(-110vh) translateX(35px);opacity:0}
+}
+.burst{
+ position:fixed;width:8px;height:8px;
+ border-radius:50%;background:#fff;
+ box-shadow:0 0 12px 4px #fff;
+ pointer-events:none;z-index:999;
+ animation:explode .65s ease-out forwards;
+}
+@keyframes explode{
+ to{transform:translate(var(--x),var(--y)) scale(.1);opacity:0}
+}
 
-        .thumb::after {
-            content: "▶";
-            font-size: 50px;
-            color: #ff0033;
-            opacity: 0.8;
-        }
-
-        .card-info {
-            padding: 15px;
-        }
-
-        .card-info h3 {
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
-
-        .card-info p {
-            font-size: 13px;
-            color: #aaa;
-        }
-
-        .tags {
-            margin-top: 10px;
-        }
-
-        .tag {
-            display: inline-block;
-            background: #330000;
-            color: #ff6666;
-            font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 10px;
-            margin-left: 5px;
-        }
-
-        /* نافذة الفيديو */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.95);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            width: 90%;
-            max-width: 900px;
-            position: relative;
-        }
-
-        .modal video {
-            width: 100%;
-            border-radius: 10px;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: -40px;
-            left: 0;
-            color: white;
-            font-size: 30px;
-            cursor: pointer;
-            background: #ff0033;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        footer {
-            background: #0a0a0a;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 50px;
-            border-top: 1px solid #333;
-            color: #777;
-            font-size: 14px;
-        }
-
-        @media (max-width: 768px) {
-            nav { display: none; }
-            .grid {
-                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            }
-            .thumb { height: 140px; }
-        }
-    </style>
+@media(max-width:400px){
+ .logo{font-size:22px}
+ .shortcut{min-height:110px}
+ .shortcut span{font-size:32px}
+ .hero h1{font-size:25px}
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">Dark<span>Desire</span></div>
-        <nav>
-            <a href="#">الرئيسية</a>
-            <a href="#">الأكثر مشاهدة</a>
-            <a href="#">جديد</a>
-            <a href="#">فئات</a>
-        </nav>
-    </header>
+<div class="dust" id="dust"></div>
 
-    <div class="search-bar">
-        <input type="text" placeholder="ابحث عن فيديوهات...">
-        <button>بحث</button>
-    </div>
+<header class="header">
+ <div class="header-top">
+  <button class="head-btn" onclick="showPage('menu')">
+   <span>☰</span>القائمة
+  </button>
 
-    <div class="categories">
-        <button class="cat-btn">كل الفئات</button>
-        <button class="cat-btn">عربي</button>
-        <button class="cat-btn">أجنبي</button>
-        <button class="cat-btn">ميلف</button>
-        <button class="cat-btn">شابات</button>
-        <button class="cat-btn">ثلاثي</button>
-        <button class="cat-btn">ليسبان</button>
-    </div>
+  <div class="logo">
+   MAHMOUD
+   <small>INFINITY EDITION</small>
+  </div>
 
-    <div class="container">
-        <h2 class="section-title">الأكثر مشاهدة اليوم</h2>
-        <div class="grid">
+  <button class="head-btn" onclick="showPage('search')">
+   <span>🔍</span>بحث
+  </button>
+ </div>
+ <div class="version">UPDATE 30.1 • NEW VERSION ✨</div>
+</header>
 
-            <!-- فيديو 1 -->
-            <div class="card" onclick="openVideo('https://www.w3schools.com/html/mov_bbb.mp4', 'جلسة ساخنة في الفندق')">
-                <div class="thumb"></div>
-                <div class="card-info">
-                    <h3>جلسة ساخنة في الفندق</h3>
-                    <p>١٢٣ ألف مشاهدة • ٤:٣٢</p>
-                    <div class="tags">
-                        <span class="tag">عربي</span>
-                        <span class="tag">ميلف</span>
-                    </div>
-                </div>
-            </div>
+<main class="container">
 
-            <!-- فيديو 2 -->
-            <div class="card" onclick="openVideo('https://www.w3schools.com/html/movie.mp4', 'أول مرة مع صديقة أختي')">
-                <div class="thumb"></div>
-                <div class="card-info">
-                    <h3>أول مرة مع صديقة أختي</h3>
-                    <p>٨٩ ألف مشاهدة • ٦:١٥</p>
-                    <div class="tags">
-                        <span class="tag">شابات</span>
-                        <span class="tag">ثلاثي</span>
-                    </div>
-                </div>
-            </div>
+<!-- الرئيسية -->
+<section id="home" class="page active">
 
-            <!-- فيديو 3 -->
-            <div class="card" onclick="openVideo('https://www.w3schools.com/html/mov_bbb.mp4', 'مدلكة خاصة في المنزل')">
-                <div class="thumb"></div>
-                <div class="card-info">
-                    <h3>مدلكة خاصة في المنزل</h3>
-                    <p>٢١٠ ألف مشاهدة • ٨:٤٠</p>
-                    <div class="tags">
-                        <span class="tag">أجنبي</span>
-                        <span class="tag">ميلف</span>
-                    </div>
-                </div>
-            </div>
+ <div class="shortcuts">
+  <button class="shortcut" onclick="showPage('settings')"><span>⚙️</span>الإعدادات</button>
+  <button class="shortcut" onclick="showPage('profile')"><span>👤</span>حسابي</button>
+  <button class="shortcut" onclick="showPage('games')"><span>🎮</span>الألعاب</button>
+  <button class="shortcut" onclick="showPage('assistant')"><span>🤖</span>المساعد</button>
+  <button class="shortcut" onclick="showPage('favorites')"><span>❤️</span>المفضلة</button>
+  <button class="shortcut" onclick="showPage('exams')"><span>📚</span>الامتحانات</button>
+ </div>
 
-            <!-- فيديو 4 -->
-            <div class="card" onclick="openVideo('https://www.w3schools.com/html/movie.mp4', 'ليلة مجنونة في النادي')">
-                <div class="thumb"></div>
-                <div class="card-info">
-                    <h3>ليلة مجنونة في النادي</h3>
-                    <p>١٥٦ ألف مشاهدة • ٥:٢٠</p>
-                    <div class="tags">
-                        <span class="tag">حفلة</span>
-                        <span class="tag">جماعي</span>
-                    </div>
-                </div>
-            </div>
+ <div class="hero">
+  <h1>تطبيق <b>محمود</b><br>عالمك الرقمي في مكان واحد</h1>
+  <p>تعلم، اختبر معلوماتك، اكتشف الخدمات واستمتع بتجربة رقمية مختلفة.</p>
+ </div>
 
-        </div>
-    </div>
+ <div class="actions">
+  <button class="action orange" onclick="showPage('exams')">📚 منصة الامتحانات</button>
+  <button class="action white" onclick="showPage('lectures')">📖 المحاضرات</button>
+ </div>
 
-    <!-- نافذة تشغيل الفيديو -->
-    <div class="modal" id="videoModal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeVideo()">×</span>
-            <video id="player" controls autoplay>
-                <source src="" type="video/mp4">
-            </video>
-        </div>
-    </div>
+ <div class="stats">
+  <div class="stat"><b>24/7</b><small>متاح للتصفح</small></div>
+  <div class="stat"><b>5</b><small>مواد دراسية</small></div>
+  <div class="stat"><b>30.1</b><small>رقم التحديث</small></div>
+ </div>
 
-    <footer>
-        <p>© ٢٠٢٦ DarkDesire</p>
-        <p style="margin-top: 10px; font-size: 12px; color: #555;">هذا الموقع مخصص للبالغين فقط (١٨+)</p>
-    </footer>
+ <div class="section">
+  <div class="section-title">✨ اكتشف خدمات محمود</div>
+  <button class="item" onclick="showPage('lectures')">📖 المحاضرات الدراسية</button>
+  <button class="item" onclick="showPage('exams')">📚 منصة الامتحانات</button>
+  <button class="item" onclick="showPage('search')">🔍 البحث الذكي</button>
+  <button class="item" onclick="showPage('games')">🎮 الألعاب التعليمية</button>
+  <button class="item" onclick="showPage('assistant')">🤖 مساعد محمود</button>
+ </div>
+</section>
 
-    <script>
-        function openVideo(url, title) {
-            const modal = document.getElementById('videoModal');
-            const player = document.getElementById('player');
-            player.src = url;
-            modal.style.display = 'flex';
-            player.play();
-        }
+<!-- القائمة -->
+<section id="menu" class="page">
+ <div class="section">
+  <div class="section-title">☰ قائمة التطبيق</div>
+  <button class="item" onclick="showPage('home')">🏠 الرئيسية</button>
+  <button class="item" onclick="showPage('lectures')">📖 المحاضرات</button>
+  <button class="item" onclick="showPage('exams')">📚 الامتحانات</button>
+  <button class="item" onclick="showPage('search')">🔍 البحث</button>
+  <button class="item" onclick="showPage('games')">🎮 الألعاب</button>
+  <button class="item" onclick="showPage('assistant')">🤖 المساعد</button>
+  <button class="item" onclick="showPage('favorites')">❤️ المفضلة</button>
+  <button class="item" onclick="showPage('profile')">👤 حسابي</button>
+  <button class="item" onclick="showPage('settings')">⚙️ الإعدادات</button>
+ </div>
+</section>
 
-        function closeVideo() {
-            const modal = document.getElementById('videoModal');
-            const player = document.getElementById('player');
-            player.pause();
-            player.src = '';
-            modal.style.display = 'none';
-        }
+<!-- البحث -->
+<section id="search" class="page">
+ <div class="section">
+  <div class="section-title">🔍 البحث الذكي</div>
+  <input type="search" id="searchInput" placeholder="ابحث عن مادة أو قسم..." oninput="searchItems()">
+  <div id="searchResults"></div>
+ </div>
+</section>
 
-        // إغلاق لما تضغط برا الفيديو
-        document.getElementById('videoModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeVideo();
-            }
-        });
-    </script>
+<!-- المحاضرات -->
+<section id="lectures" class="page">
+ <div class="section">
+  <div class="section-title">📖 المحاضرات الدراسية</div>
+
+  <button class="item" onclick="toggleLecture(1)">📚 1. مبادئ التسويق ◀</button>
+  <div class="lecture-content" id="lec1">
+   <h4>المزيج التسويقي</h4>
+   المنتج، السعر، المكان، الترويج.
+   <h4>تجزئة واستهداف وتمركز</h4>
+   تقسيم السوق إلى شرائح، اختيار الشريحة المناسبة، وتحديد صورة المنتج في ذهن العميل.
+   <h4>دورة حياة المنتج</h4>
+   التقديم، النمو، النضج، التدهور.
+  </div>
+
+  <button class="item" onclick="toggleLecture(2)">🚚 2. إدارة اللوجستيات وسلاسل الإمداد ◀</button>
+  <div class="lecture-content" id="lec2">
+   <h4>الحقوق السبعة</h4>
+   المنتج الصحيح، الكمية الصحيحة، المكان الصحيح، الوقت الصحيح، الحالة الصحيحة، التكلفة المناسبة، والعميل الصحيح.
+   <h4>إدارة المخزون</h4>
+   مخزون الأمان ونقطة إعادة الطلب.
+  </div>
+
+  <button class="item" onclick="toggleLecture(3)">📈 3. مبادئ الاقتصاد الجزئي ◀</button>
+  <div class="lecture-content" id="lec3">
+   <h4>الطلب والعرض</h4>
+   غالبًا تنخفض الكمية المطلوبة عند ارتفاع السعر، بينما ترتفع الكمية المعروضة.
+   <h4>التوازن</h4>
+   النقطة التي تتساوى عندها الكمية المطلوبة والمعروضة.
+  </div>
+
+  <button class="item" onclick="toggleLecture(4)">📊 4. تحليلات الأعمال ◀</button>
+  <div class="lecture-content" id="lec4">
+   <h4>أنواع التحليل</h4>
+   التحليل الوصفي، التشخيصي، التنبؤي، والتوجيهي.
+   <h4>سلسلة القيمة</h4>
+   بيانات ← معلومات ← معرفة ← قرار.
+  </div>
+
+  <button class="item" onclick="toggleLecture(5)">🧾 5. مبادئ محاسبة التكاليف ◀</button>
+  <div class="lecture-content" id="lec5">
+   <h4>التكلفة الأولية</h4>
+   المواد المباشرة + الأجور المباشرة.
+   <h4>نقطة التعادل</h4>
+   التكاليف الثابتة ÷ هامش المساهمة للوحدة.
+  </div>
+ </div>
+</section>
+
+<!-- الامتحانات -->
+<section id="exams" class="page">
+ <div class="section">
+  <div class="section-title">📚 منصة الامتحانات</div>
+  <div class="box">
+   <h3>المعهد العالي للعلوم الإدارية بجناكليس</h3>
+   <p>منصة تدريبية للمراجعة والاختبارات التعليمية.</p>
+  </div>
+  <div class="box">
+   <h3>📈 مبادئ التسويق</h3>
+   <p>اختبار تدريبي للمراجعة.</p>
+   <button class="btn" onclick="showPage('quiz')">ابدأ الامتحان التجريبي ←</button>
+  </div>
+  <div class="box">
+   <h3>🚚 إدارة اللوجستيات</h3>
+   <p>مراجعة المادة والاستعداد للاختبار.</p>
+   <button class="btn" onclick="showPage('lectures')">افتح المحاضرات</button>
+  </div>
+  <div class="box">
+   <h3>📊 الاقتصاد الجزئي</h3>
+   <p>مراجعة المفاهيم الأساسية.</p>
+   <button class="btn" onclick="showPage('lectures')">افتح المحاضرات</button>
+  </div>
+  <p style="color:#ffd700;font-size:12px;line-height:2">
+   ملاحظة: هذه نسخة تدريبية. لا يوجد اتصال حقيقي بنظام المعهد أو تسجيل دخول رسمي.
+  </p>
+ </div>
+</section>
+
+<!-- الاختبار -->
+<section id="quiz" class="page">
+ <div class="section">
+  <div class="section-title">🧪 اختبار مبادئ التسويق</div>
+  <form id="quizForm">
+
+   <div class="question">
+    <h3>1- ما عناصر المزيج التسويقي؟</h3>
+    <label class="option"><input type="radio" name="q1" value="1"> المنتج والسعر والمكان والترويج</label>
+    <label class="option"><input type="radio" name="q1" value="0"> الإنتاج والتخزين فقط</label>
+   </div>
+
+   <div class="question">
+    <h3>2- ما معنى تجزئة السوق؟</h3>
+    <label class="option"><input type="radio" name="q2" value="1"> تقسيم السوق إلى مجموعات متشابهة</label>
+    <label class="option"><input type="radio" name="q2" value="0"> رفع سعر المنتج</label>
+   </div>
+
+   <div class="question">
+    <h3>3- ما أول مرحلة في دورة حياة المنتج؟</h3>
+    <label class="option"><input type="radio" name="q3" value="1"> التقديم</label>
+    <label class="option"><input type="radio" name="q3" value="0"> النضج</label>
+   </div>
+
+   <div class="question">
+    <h3>4- ماذا يعني التمركز الذهني؟</h3>
+    <label class="option"><input type="radio" name="q4" value="1"> صورة المنتج في ذهن العميل</label>
+    <label class="option"><input type="radio" name="q4" value="0"> مكان تخزين المنتج</label>
+   </div>
+
+   <div class="question">
+    <h3>5- ما وظيفة التسويق الأساسية؟</h3>
+    <label class="option"><input type="radio" name="q5" value="1"> فهم احتياجات العملاء وإشباعها</label>
+    <label class="option"><input type="radio" name="q5" value="0"> التخزين فقط</label>
+   </div>
+
+   <button class="btn btn-gold" type="button" onclick="checkQuiz()">اعرض النتيجة</button>
+  </form>
+  <div class="result" id="quizResult"></div>
+ </div>
+</section>
+
+<!-- الألعاب -->
+<section id="games" class="page">
+ <div class="section">
+  <div class="section-title">🎮 الألعاب التعليمية</div>
+  <div class="box">
+   <h3>🧠 تحدي المعلومات</h3>
+   <p>اختبر معلوماتك في التسويق.</p>
+   <button class="btn" onclick="showPage('quiz')">ابدأ التحدي</button>
+  </div>
+  <div class="box">
+   <h3>🎯 تحدي التركيز</h3>
+   <p id="gameText">اضغط الزر لتظهر لك كلمة جديدة.</p>
+   <button class="btn" onclick="newWord()">ابدأ اللعب</button>
+  </div>
+ </div>
+</section>
+
+<!-- المساعد -->
+<section id="assistant" class="page">
+ <div class="section">
+  <div class="section-title">🤖 مساعد محمود</div>
+  <div class="box">
+   <h3>أهلاً بك في مساعد محمود</h3>
+   <p>اكتب سؤالك وسأعرض لك ردًا تجريبيًا بسيطًا.</p>
+   <input type="text" id="askInput" placeholder="اكتب سؤالك هنا...">
+   <button class="btn" onclick="askAssistant()">إرسال</button>
+   <div class="result" id="answer" style="display:block;margin-top:15px">
+    المساعد المحلي جاهز لاستقبال سؤالك.
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- المفضلة -->
+<section id="favorites" class="page">
+ <div class="section">
+  <div class="section-title">❤️ المفضلة</div>
+  <div class="box">
+   <p id="favText">لا توجد عناصر في المفضلة حاليًا.</p>
+   <button class="btn" onclick="addFavorite()">⭐ أضف المحاضرات للمفضلة</button>
+   <button class="btn btn-red" onclick="clearFavorite()">🗑️ حذف المفضلة مع تأثير الغبار</button>
+  </div>
+ </div>
+</section>
+
+<!-- الحساب -->
+<section id="profile" class="page">
+ <div class="section">
+  <div class="section-title">👤 حسابي</div>
+  <div class="box">
+   <h3>حساب المستخدم</h3>
+   <input type="text" id="userName" placeholder="اكتب اسمك">
+   <button class="btn" onclick="saveName()">حفظ الاسم</button>
+   <p id="savedName" style="margin-top:12px"></p>
+  </div>
+ </div>
+</section>
+
+<!-- الإعدادات -->
+<section id="settings" class="page">
+ <div class="section">
+  <div class="section-title">⚙️ الإعدادات</div>
+  <button class="item" onclick="toggleDust()">✨ تشغيل / إيقاف الغبار</button>
+  <button class="item" onclick="showPage('home')">🏠 العودة للرئيسية</button>
+  <div class="box">
+   <h3>معلومات التطبيق</h3>
+   <p>MAHMOUD INFINITY EDITION</p>
+   <p>رقم التحديث: 30.1</p>
+  </div>
+ </div>
+</section>
+
+<div class="footer">
+ MAHMOUD INFINITY EDITION<br>
+ جميع الحقوق محفوظة © 2026
+</div>
+
+</main>
+
+<nav class="bottom-nav">
+ <button onclick="showPage('home')">⌂<small>الرئيسية</small></button>
+ <button onclick="showPage('search')">⌕<small>بحث</small></button>
+ <button onclick="showPage('menu')">☰<small>القائمة</small></button>
+</nav>
+
+<script>
+/* التنقل بين الصفحات */
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(page) page.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* فتح وإغلاق المحاضرات */
+function toggleLecture(n){
+ document.getElementById('lec'+n).classList.toggle('open');
+}
+
+/* تأثير الغبار عند الضغط */
+function dustBurst(x,y){
+ for(let i=0;i<18;i++){
+  const p=document.createElement('i');
+  p.className='burst';
+  p.style.left=x+'px';
+  p.style.top=y+'px';
+  p.style.setProperty('--x',(Math.random()*180-90)+'px');
+  p.style.setProperty('--y',(Math.random()*180-90)+'px');
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),700);
+ }
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('button')){
+  dustBurst(e.clientX,e.clientY);
+ }
+});
+
+/* الغبار الخلفي */
+let dustOn=true;
+function makeDust(){
+ const layer=document.getElementById('dust');
+ layer.innerHTML='';
+ if(!dustOn)return;
+ for(let i=0;i<22;i++){
+  const p=document.createElement('i');
+  p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.top=(70+Math.random()*40)+'%';
+  p.style.animationDuration=(5+Math.random()*8)+'s';
+  p.style.animationDelay=Math.random()*8+'s';
+  layer.appendChild(p);
+ }
+}
+function toggleDust(){
+ dustOn=!dustOn;
+ makeDust();
+ alert(dustOn?'تم تشغيل الغبار':'تم إيقاف الغبار');
+}
+makeDust();
+
+/* البحث */
+const searchable=[
+ {name:'مبادئ التسويق',page:'lectures'},
+ {name:'إدارة اللوجستيات وسلاسل الإمداد',page:'lectures'},
+ {name:'مبادئ الاقتصاد الجزئي',page:'lectures'},
+ {name:'تحليلات الأعمال',page:'lectures'},
+ {name:'مبادئ محاسبة التكاليف',page:'lectures'},
+ {name:'الامتحانات',page:'exams'},
+ {name:'الألعاب التعليمية',page:'games'},
+ {name:'المساعد',page:'assistant'}
+];
+function searchItems(){
+ const value=document.getElementById('searchInput').value.trim();
+ const result=document.getElementById('searchResults');
+ result.innerHTML='';
+ if(!value)return;
+ const found=searchable.filter(x=>x.name.includes(value));
+ if(!found.length){
+  result.innerHTML='<div class="box">لا توجد نتائج مطابقة.</div>';
+  return;
+ }
+ found.forEach(x=>{
+  const b=document.createElement('button');
+  b.className='item';
+  b.textContent='🔎 '+x.name;
+  b.onclick=()=>showPage(x.page);
+  result.appendChild(b);
+ });
+}
+
+/* نتيجة الاختبار */
+function checkQuiz(){
+ let score=0;
+ for(let i=1;i<=5;i++){
+  const answer=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!answer){
+   alert('جاوب على كل الأسئلة أولاً.');
+   return;
+  }
+  score+=Number(answer.value);
+ }
+ const result=document.getElementById('quizResult');
+ result.style.display='block';
+ result.innerHTML='نتيجتك: '+score+' من 5<br>'+
+ (score===5?'ممتاز! كل إجاباتك صحيحة 🎉':'أحسنت! راجع المحاضرة وحاول مرة أخرى.');
+}
+
+/* لعبة الكلمات */
+function newWord(){
+ const words=['التسويق','الإدارة','الاقتصاد','اللوجستيات','التحليل','المحاسبة'];
+ document.getElementById('gameText').textContent=
+ 'الكلمة: '+words[Math.floor(Math.random()*words.length)];
+}
+
+/* المساعد التجريبي */
+function askAssistant(){
+ const q=document.getElementById('askInput').value.trim();
+ const a=document.getElementById('answer');
+ if(!q){a.textContent='اكتب سؤالك أولاً.';return;}
+ a.textContent='استلمت سؤالك: '+q+
+ ' — هذه نسخة تجريبية، والمساعد غير متصل حاليًا بخدمة ذكاء اصطناعي.';
+}
+
+/* المفضلة */
+function addFavorite(){
+ localStorage.setItem('mahmoudFav','المحاضرات الدراسية');
+ document.getElementById('favText').textContent='⭐ المحاضرات الدراسية موجودة في المفضلة.';
+}
+function clearFavorite(){
+ localStorage.removeItem('mahmoudFav');
+ document.getElementById('favText').textContent='تم حذف المفضلة.';
+}
+
+/* حفظ الاسم على الجهاز */
+function saveName(){
+ const name=document.getElementById('userName').value.trim();
+ if(!name){alert('اكتب اسمك أولاً');return;}
+ localStorage.setItem('mahmoudName',name);
+ document.getElementById('savedName').textContent='أهلاً بك يا '+name;
+}
+const oldName=localStorage.getItem('mahmoudName');
+if(oldName){
+ document.getElementById('savedName').textContent='أهلاً بك يا '+oldName;
+}
+if(localStorage.getItem('mahmoudFav')){
+ document.getElementById('favText').textContent='⭐ المحاضرات الدراسية موجودة في المفضلة.';
+}
+</script>
 
 </body>
-                                                </html>
+      </html>
