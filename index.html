@@ -72,7 +72,7 @@ button:active{background:#74142e}
  <div class="startbox">
   <h1>FORBIDDEN WORLD</h1><div class="sub">MAHMOUD INFINITY — EXPERIMENT 02</div>
   <p class="intro">المبنى مغلق منذ سنوات. المصعد يعمل رغم انقطاع الكهرباء. وثلاثة أدلة فقط تفصلك عن معرفة ما حدث هنا.<br><br><span style="color:#ed3158">لا تثق بكل ما تراه.</span></p>
-  <button onclick="startGame()">ابدأ الاستكشاف</button>
+  <button id="startButton" onclick="window.startGame && window.startGame()">ابدأ الاستكشاف</button>
   <p style="font-size:10px;color:#666;margin-top:22px">لعبة رعب خيالية تعمل محليًا داخل المتصفح. لا تستخدم الكاميرا أو الميكروفون أو بيانات الهاتف.</p>
  </div>
 </div>
@@ -242,7 +242,15 @@ document.querySelectorAll('[data-turn]').forEach(b=>{
  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>turn=0));
 });
 function mobileLoop(){if(running&&!showing){for(const [d,v] of Object.entries(mobile))if(v)move(d);player.a+=turn*.045}requestAnimationFrame(mobileLoop)}
-loop();mobileLoop();
+// Expose handlers used by the HTML buttons.
+window.startGame = startGame;
+window.interact = interact;
+window.openHelp = openHelp;
+window.toggleSound = toggleSound;
+window.closeModal = closeModal;
+
+loop();
+mobileLoop();
 })();
 </script>
 </body>
