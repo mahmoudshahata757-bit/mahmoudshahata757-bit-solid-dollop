@@ -14,34 +14,34 @@ button,input{font:inherit}
 button{cursor:pointer}
 .app{max-width:760px;margin:auto;min-height:100vh;position:relative;overflow:hidden}
 .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:rgba(5,23,64,.8);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.04)}
-.brand{font-weight:900;letter-spacing:2px;font-size:21px;color:#fff}
-.brand small{display:block;font-size:10px;letter-spacing:0;color:var(--muted);font-weight:500;margin-top:4px}
+.brand{font-weight:900;letter-spacing:2px;font-size:1.3125rem;color:#fff}
+.brand small{display:block;font-size:.625rem;letter-spacing:0;color:var(--muted);font-weight:500;margin-top:4px}
 .top-actions{display:flex;gap:10px}
-.icon-btn{border:0;border-radius:50%;width:43px;height:43px;background:#172f67;color:white;font-size:20px}
+.icon-btn{border:0;border-radius:50%;width:43px;height:43px;background:#172f67;color:white;font-size:1.25rem}
 main{padding:20px 22px 30px}
 .page{display:none;animation:fade .25s ease}
 .page.active{display:block}
 @keyframes fade{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--gold);font-size:13px;font-weight:bold;margin:12px 0}
-.intro{font-size:23px;line-height:1.8;font-weight:800;margin:20px 0 28px}
+.eyebrow{color:var(--gold);font-size:.8125rem;font-weight:bold;margin:12px 0}
+.intro{font-size:1.4375rem;line-height:1.8;font-weight:800;margin:20px 0 28px}
 .hero{position:relative;border-radius:34px;padding:34px 28px 28px;background:linear-gradient(135deg,#7a17e8 0%,#5125c8 48%,#263d9d 100%);box-shadow:0 16px 40px rgba(48,20,140,.28);overflow:hidden;min-height:480px}
 .hero:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.07);left:-100px;top:-110px}
 .hero-icons{position:absolute;left:16px;top:42px;display:grid;gap:18px}
-.bubble{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:37px;border:8px solid rgba(255,255,255,.17);box-shadow:0 0 22px rgba(255,255,255,.16)}
+.bubble{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:2.3125rem;border:8px solid rgba(255,255,255,.17);box-shadow:0 0 22px rgba(255,255,255,.16)}
 .bubble.gold{background:#ffc900;color:white}.bubble.cyan{background:#75d8f6;color:white}
 .hero-copy{position:relative;z-index:1;padding-left:92px}
-.hero h1{font-size:clamp(32px,7vw,52px);line-height:1.35;color:var(--gold);margin:10px 0 18px;font-weight:900}
-.hero p{font-size:20px;line-height:1.9;margin:0;color:#fff}
+.hero h1{font-size:clamp(2rem,7vw,3.25rem);line-height:1.35;color:var(--gold);margin:10px 0 18px;font-weight:900}
+.hero p{font-size:1.25rem;line-height:1.9;margin:0;color:#fff}
 .hero-buttons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:38px 0 0 0;position:relative;z-index:2}
-.big-btn{border:0;border-radius:25px;padding:20px 12px;min-height:105px;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.big-btn{border:0;border-radius:25px;padding:20px 12px;min-height:105px;font-size:1.25rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px rgba(0,0,0,.16)}
 .big-btn.purple{background:#32147e;color:white}.big-btn.yellow{background:linear-gradient(135deg,#ffe000,#e6a900);color:#fff}
-.version{text-align:center;color:var(--muted);font-weight:bold;margin:32px 0 12px;font-size:17px}
-.section-title{font-size:24px;margin:12px 0 18px}
+.version{text-align:center;color:var(--muted);font-weight:bold;margin:32px 0 12px;font-size:1.0625rem}
+.section-title{font-size:1.5rem;margin:12px 0 18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .tile{border:1px solid var(--line);background:linear-gradient(145deg,#112e6b,#0c2458);border-radius:22px;padding:19px 14px;min-height:120px;color:white;text-align:right;transition:.2s}
 .tile:active,.big-btn:active,.icon-btn:active{transform:scale(.97)}
-.tile .emoji{font-size:27px;display:block;margin-bottom:10px}
-.tile b{font-size:17px}.tile small{display:block;color:var(--muted);margin-top:7px;line-height:1.5}
+.tile .emoji{font-size:1.6875rem;display:block;margin-bottom:10px}
+.tile b{font-size:1.0625rem}.tile small{display:block;color:var(--muted);margin-top:7px;line-height:1.5}
 .panel{background:#10295e;border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0}
 .panel h3{margin:0 0 10px}
 .muted{color:var(--muted);line-height:1.8}
@@ -50,18 +50,18 @@ main{padding:20px 22px 30px}
 .searchbox button,.action{border:0;border-radius:14px;padding:13px 18px;background:var(--gold);color:#17234d;font-weight:900}
 .item{padding:15px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
 .item:last-child{border:0}
-.tag{font-size:12px;color:var(--gold);background:rgba(255,212,0,.1);padding:6px 10px;border-radius:20px;white-space:nowrap}
+.tag{font-size:.75rem;color:var(--gold);background:rgba(255,212,0,.1);padding:6px 10px;border-radius:20px;white-space:nowrap}
 .bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,24,67,.97);border-top:1px solid rgba(255,255,255,.08);padding:10px 8px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(16px)}
-.nav-btn{border:0;background:none;color:#a7bad8;font-weight:bold;font-size:13px;padding:6px 2px;display:grid;gap:5px;justify-items:center}
-.nav-btn span{font-size:25px}.nav-btn.active{color:var(--gold)}
+.nav-btn{border:0;background:none;color:#a7bad8;font-weight:bold;font-size:.8125rem;padding:6px 2px;display:grid;gap:5px;justify-items:center}
+.nav-btn span{font-size:1.5625rem}.nav-btn.active{color:var(--gold)}
 .quiz-option{display:block;width:100%;text-align:right;border:1px solid var(--line);border-radius:14px;background:#0a2051;color:#fff;padding:14px;margin:9px 0}
 .quiz-option.selected{border-color:var(--gold);background:#25356a}
 .notice{padding:13px;border-radius:14px;background:rgba(255,212,0,.1);color:#ffe77a;line-height:1.7;margin:12px 0}
 .chatlog{height:260px;overflow:auto;background:#071b49;border-radius:16px;padding:12px;margin:12px 0}
 .msg{padding:10px 13px;border-radius:14px;margin:8px 0;max-width:90%;line-height:1.7}
 .msg.bot{background:#18356f;margin-left:auto}.msg.user{background:#4524a0;margin-right:auto}
-footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
-@media(max-width:480px){main{padding:17px 16px 28px}.topbar{padding:10px 17px}.intro{font-size:21px}.hero{padding:27px 18px 22px;min-height:430px;border-radius:30px}.hero-copy{padding-left:68px}.hero-icons{left:8px;top:38px}.bubble{width:72px;height:72px;font-size:30px;border-width:6px}.hero p{font-size:17px}.hero-buttons{gap:10px;margin-top:30px}.big-btn{font-size:16px;min-height:90px;padding:14px 8px}.grid{gap:10px}.tile{padding:15px 12px}}
+footer{text-align:center;color:#7187ad;font-size:.75rem;padding:20px}
+@media(max-width:480px){main{padding:17px 16px 28px}.topbar{padding:10px 17px}.intro{font-size:1.3125rem}.hero{padding:27px 18px 22px;min-height:430px;border-radius:30px}.hero-copy{padding-left:68px}.hero-icons{left:8px;top:38px}.bubble{width:72px;height:72px;font-size:1.875rem;border-width:6px}.hero p{font-size:1.0625rem}.hero-buttons{gap:10px;margin-top:30px}.big-btn{font-size:1rem;min-height:90px;padding:14px 8px}.grid{gap:10px}.tile{padding:15px 12px}}
 @media(min-width:650px){main{padding-top:28px}.hero{min-height:500px}.hero-copy{padding-left:115px}.hero-icons{left:25px}.bubble{width:96px;height:96px}}
 </style>
 </head>
@@ -144,7 +144,7 @@ footer{text-align:center;color:#7187ad;font-size:12px;padding:20px}
  <div class="panel"><div class="item"><span>اهتزاز الأزرار</span><button class="action" id="vibrateBtn" onclick="toggleVibrate()">مفعّل</button></div>
  <div class="item"><span>حجم الخط</span><div><button class="action" onclick="fontSize(-1)">−</button> <button class="action" onclick="fontSize(1)">+</button></div></div>
  <div class="item"><span>إعادة ضبط التفضيلات</span><button class="action" onclick="resetSettings()">إعادة ضبط</button></div></div>
- <p class="muted">الإعدادات تُحفظ على نفس الجهاز فقط.</p>
+ <p class="muted" id="settingsNotice">الإعدادات تُحفظ على هذا الجهاز.</p>
 </section>
 </main>
 <footer>MAHMOUD INFINITY • إصدار تجريبي يعمل محليًا داخل المتصفح</footer>
@@ -199,22 +199,42 @@ function renderQuestion(){
 }
 function chooseAnswer(i,el){chosen=i;document.querySelectorAll('.quiz-option').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');document.getElementById('nextQuestion').disabled=false}
 function nextQuestion(){if(chosen<0)return;if(chosen===questions[qi].c)score++;qi++;renderQuestion()}
-let vibrateOn=localStorage.getItem('mi-vibrate')!=='off',baseFont=16;
-function toggleVibrate(){vibrateOn=!vibrateOn;localStorage.setItem('mi-vibrate',vibrateOn?'on':'off');document.getElementById('vibrateBtn').textContent=vibrateOn?'مفعّل':'متوقف'}
-function fontSize(n){baseFont=Math.max(14,Math.min(20,baseFont+n));document.body.style.fontSize=baseFont+'px'}
-function resetSettings(){localStorage.removeItem('mi-vibrate');vibrateOn=true;baseFont=16;document.body.style.fontSize='';document.getElementById('vibrateBtn').textContent='مفعّل'}
+let storageAvailable=true;
+function updateSettingsNotice(){
+ const notice=document.getElementById('settingsNotice');
+ if(notice)notice.textContent=storageAvailable?'الإعدادات تُحفظ على هذا الجهاز.':'تعذّر الوصول إلى التخزين؛ ستبقى التفضيلات لهذه الجلسة فقط.';
+}
+function readSetting(key){
+ try{return window.localStorage.getItem(key)}
+ catch{storageAvailable=false;updateSettingsNotice();return null}
+}
+function writeSetting(key,value){
+ try{window.localStorage.setItem(key,value)}
+ catch{storageAvailable=false;updateSettingsNotice()}
+}
+function removeSetting(key){
+ try{window.localStorage.removeItem(key)}
+ catch{storageAvailable=false;updateSettingsNotice()}
+}
+const savedFont=Number(readSetting('mi-font-size'));
+let vibrateOn=readSetting('mi-vibrate')!=='off',baseFont=Number.isFinite(savedFont)&&savedFont>=14&&savedFont<=20?savedFont:16;
+function applyFontSize(){document.documentElement.style.fontSize=baseFont+'px'}
+function toggleVibrate(){vibrateOn=!vibrateOn;writeSetting('mi-vibrate',vibrateOn?'on':'off');document.getElementById('vibrateBtn').textContent=vibrateOn?'مفعّل':'متوقف'}
+function fontSize(n){baseFont=Math.max(14,Math.min(20,baseFont+n));applyFontSize();writeSetting('mi-font-size',String(baseFont))}
+function resetSettings(){removeSetting('mi-vibrate');removeSetting('mi-font-size');vibrateOn=true;baseFont=16;applyFontSize();document.getElementById('vibrateBtn').textContent='مفعّل'}
 function sendChat(){
  const input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;
  const log=document.getElementById('chatlog');log.innerHTML+=`<div class="msg user">${escapeHtml(q)}</div>`;
  let answer='أقدر أساعدك في المحاضرات والموضوعات والامتحان التجريبي. جرّب كتابة اسم مادة.';
- const found=materials.find(m=>m.name.includes(q)||m.topics.some(t=>t.includes(q)));
+ const terms=q.toLowerCase().split(/\s+/).filter(term=>term.length>=3);
+ const found=materials.find(m=>terms.some(term=>[m.name,...m.topics].some(text=>text.toLowerCase().includes(term))));
  if(/امتحان|اختبار/.test(q))answer='افتح قسم «الامتحانات» من الشريط السفلي لبدء الاختبار التجريبي.';
  else if(/محاضر|مادة|تسويق|اقتصاد|لوجست|تكاليف|تحليلات/.test(q)){answer=found?`المادة المناسبة: ${found.name}. موضوعاتها: ${found.topics.join('، ')}.`:'افتح قسم المحاضرات لاستعراض المواد الخمس.'}
  log.innerHTML+=`<div class="msg bot">${answer}</div>`;log.scrollTop=log.scrollHeight;input.value='';
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.addEventListener('click',e=>{if(vibrateOn&&e.target.closest('button')&&navigator.vibrate)navigator.vibrate(12)});
-renderLectures();document.getElementById('vibrateBtn').textContent=vibrateOn?'مفعّل':'متوقف';
+renderLectures();applyFontSize();updateSettingsNotice();document.getElementById('vibrateBtn').textContent=vibrateOn?'مفعّل':'متوقف';
 </script>
 </body>
  </html>
