@@ -2,408 +2,520 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>MAHMOUD INFINITY • منصة الامتحانات</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>MAHMOUD INFINITY EDITION</title>
 
 <style>
-  :root {
-    --gold: #ffd700;
-    --primary: #0c4a6e;
-  }
+:root{
+ --blue:#000080;
+ --dark:#000020;
+ --gold:#ffd700;
+ --white:#fff;
+ --light:#f1f5f9;
+ --accent:#0a6cff;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--blue);color:white;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+.dust{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.dust i{position:absolute;width:6px;height:6px;background:white;border-radius:50%;box-shadow:0 0 12px white;animation:fly 9s linear infinite}
+.dust i:nth-child(1){left:10%;animation-duration:8s}
+.dust i:nth-child(2){left:30%;animation-duration:11s;animation-delay:2s}
+.dust i:nth-child(3){left:50%;animation-duration:7s;animation-delay:1s}
+.dust i:nth-child(4){left:70%;animation-duration:10s;animation-delay:3s}
+.dust i:nth-child(5){left:90%;animation-duration:8s;animation-delay:2s}
+@keyframes fly{
+ 0%{top:100%;opacity:0;transform:translateX(0)}
+ 20%{opacity:1}
+ 100%{top:-10%;opacity:0;transform:translateX(35px)}
+}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.12;
+background-image:radial-gradient(#fff 1px,transparent 1px);background-size:25px 25px}
+.header{position:sticky;top:0;z-index:20;background:#00004f;border-bottom:3px solid var(--gold);padding:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{text-align:center;font-size:27px;font-weight:900;color:#7cc4ff}
+.logo small{display:block;color:white;font-size:12px;font-weight:normal;margin-top:5px}
+.topbtn{background:var(--gold);color:#000;border-radius:18px;padding:10px 13px;text-align:center;min-width:76px;font-weight:bold}
+.topbtn b{display:block;font-size:25px}
+.wrap{position:relative;z-index:2;max-width:650px;margin:auto;padding:14px}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.icon{background:rgba(255,255,255,.10);border:1px solid #7777ff;border-radius:24px;padding:18px 5px;text-align:center;transition:.2s}
+.icon:active{transform:scale(.95)}
+.icon span{display:block;font-size:38px;margin-bottom:10px}
+.icon b{font-size:14px}
+.hero{padding:25px 5px;text-align:right}
+.hero h1{font-size:30px;line-height:1.7}
+.hero h1 b{color:var(--gold)}
+.hero p{color:#ddd;font-size:15px;line-height:2;margin-top:12px}
+.update{display:block;background:var(--gold);color:#000;padding:12px;border-radius:30px;text-align:center;font-weight:900;margin:12px auto;max-width:270px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.quick a{padding:20px 8px;text-align:center;border-radius:20px;font-weight:bold;font-size:16px}
+.q1{background:#ff6a00}.q2{background:white;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:white;color:var(--blue);padding:16px 5px;border-radius:18px;text-align:center}
+.stat b{font-size:25px;display:block}
+.stat span{font-size:12px;color:#666}
+.section{background:rgba(0,0,40,.45);border:3px solid var(--gold);border-radius:28px;padding:17px;margin:25px 0;scroll-margin-top:100px}
+.section h2{color:var(--gold);font-size:20px;margin-bottom:18px;padding-bottom:13px;border-bottom:1px solid #555}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;color:#111;border-radius:18px;padding:18px 10px;text-align:center}
+.card span{font-size:32px;display:block;margin-bottom:8px}
+.card b{display:block;margin-bottom:7px}
+.card small{color:#666;line-height:1.6}
+.menu a{display:block;background:white;color:var(--blue);padding:15px;border-radius:13px;margin:9px 0;font-weight:bold}
+.searchbox{background:white;padding:14px;border-radius:16px}
+.searchbox input{width:100%;padding:15px;border:2px solid var(--accent);border-radius:12px;font-size:15px}
+.search-result{display:block;background:#f1f5f9;color:#123;padding:13px;margin-top:9px;border-radius:12px}
+details.lec{background:var(--dark);border:1px solid var(--gold);border-radius:17px;margin:12px 0;overflow:hidden}
+details.lec summary{padding:18px;font-weight:bold;cursor:pointer;list-style:none}
+details.lec summary:after{content:"◀";float:left;color:var(--gold)}
+.lec-body{padding:5px 17px 18px;line-height:2;color:#eee}
+.lec-body h4{color:var(--gold);margin-top:12px}
+.box{background:var(--blue);padding:12px;border-radius:12px;margin-top:12px}
+.up{display:block;background:var(--gold);color:#000;padding:13px;text-align:center;border-radius:12px;font-weight:bold;margin-top:16px}
+.footer{text-align:center;padding:25px 10px;color:#ddd;font-size:12px;line-height:2}
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+/* منصة الامتحانات */
+#loginPage{background:linear-gradient(180deg,#0c4a6e,#0369a1);border-radius:18px;padding:20px}
+.login-box{background:white;color:#111;border-radius:18px;padding:24px 17px;max-width:420px;margin:auto}
+.login-title{text-align:center;color:#0c4a6e;font-size:19px;font-weight:bold;line-height:1.7}
+.login-sub{text-align:center;color:#64748b;font-size:13px;margin:8px 0 22px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;color:#334155;font-size:14px;margin-bottom:7px}
+.form-group input{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+.login-btn,.back-btn{width:100%;padding:14px;border:0;border-radius:11px;background:#0369a1;color:white;font-weight:bold;font-size:16px}
+.demo-note{text-align:center;color:#64748b;font-size:11px;margin-top:14px}
+#examApp{display:none}
+.app-header{background:#0c4a6e;padding:14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.app-header h3{font-size:16px}
+.logout-btn{background:#be123c;color:white;border:0;padding:9px 13px;border-radius:8px}
+.page{display:none}
+.page.active{display:block}
+.exam-card{background:white;color:#1e293b;border-radius:14px;padding:16px;margin-bottom:13px;border-right:5px solid #0369a1;cursor:pointer}
+.exam-card h3{font-size:14px;color:#0c4a6e;line-height:1.7;margin-bottom:9px}
+.exam-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#64748b;flex-wrap:wrap}
+.score{color:#059669;font-weight:bold}
+.score.low{color:#dc2626}
+.detail-box{background:white;color:#1e293b;border-radius:14px;overflow:hidden;margin-bottom:15px}
+.detail-row{display:flex;justify-content:space-between;gap:10px;padding:13px;border-bottom:1px solid #e2e8f0;font-size:13px}
+.detail-row:last-child{border:0}
+.detail-row span:first-child{color:#64748b}
+.detail-title{color:var(--gold);font-size:16px;line-height:1.8;margin-bottom:12px}
+.platform-note{color:#ddd;font-size:12px;line-height:1.8;margin-top:12px}
+.hidden{display:none!important}
 
-  body {
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    background: #0f172a;
-    color: white;
-    min-height: 100vh;
-  }
-
-  /* ===== صفحة الدخول ===== */
-  #loginPage {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(180deg, #0c4a6e, #0369a1);
-    padding: 20px;
-  }
-
-  .login-box {
-    background: white;
-    width: 100%;
-    max-width: 380px;
-    border-radius: 16px;
-    padding: 30px 22px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-  }
-
-  .login-title {
-    text-align: center;
-    color: #0c4a6e;
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 6px;
-    line-height: 1.6;
-  }
-
-  .login-sub {
-    text-align: center;
-    color: #64748b;
-    font-size: 13px;
-    margin-bottom: 25px;
-  }
-
-  .form-group {
-    margin-bottom: 16px;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 14px;
-    margin-bottom: 6px;
-    color: #334155;
-  }
-
-  .form-group input {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
-  }
-
-  .form-group input:focus {
-    border-color: #0369a1;
-  }
-
-  .login-btn {
-    width: 100%;
-    padding: 14px;
-    background: #0369a1;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    margin-top: 8px;
-  }
-
-  .demo-note {
-    text-align: center;
-    margin-top: 16px;
-    font-size: 12px;
-    color: #94a3b8;
-  }
-
-  /* ===== بعد الدخول ===== */
-  #app {
-    display: none;
-  }
-
-  .app-header {
-    background: #0c4a6e;
-    color: white;
-    padding: 14px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-
-  .app-header h1 {
-    font-size: 16px;
-  }
-
-  .logout-btn {
-    background: #be123c;
-    color: white;
-    border: none;
-    padding: 7px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-  }
-
-  .container {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 16px;
-  }
-
-  .section-title {
-    font-size: 18px;
-    font-weight: bold;
-    color: #e2e8f0;
-    margin: 10px 0 16px;
-    text-align: center;
-  }
-
-  .exam-card {
-    background: white;
-    color: #1e293b;
-    border-radius: 14px;
-    padding: 15px;
-    margin-bottom: 12px;
-    border-right: 5px solid #0369a1;
-  }
-
-  .exam-card h3 {
-    font-size: 14px;
-    color: #0c4a6e;
-    margin-bottom: 8px;
-    line-height: 1.5;
-  }
-
-  .exam-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #64748b;
-  }
-
-  .score {
-    font-weight: bold;
-    color: #059669;
-  }
-
-  .score.low {
-    color: #dc2626;
-  }
-
-  .detail-box {
-    background: white;
-    color: #1e293b;
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 16px;
-  }
-
-  .detail-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 15px;
-    border-bottom: 1px solid #e2e8f0;
-    font-size: 13px;
-  }
-
-  .detail-row:last-child {
-    border-bottom: none;
-  }
-
-  .detail-row span:first-child {
-    color: #64748b;
-  }
-
-  .back-btn {
-    display: block;
-    width: 100%;
-    padding: 13px;
-    background: #0369a1;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
-  }
-
-  .page {
-    display: none;
-  }
-
-  .page.active {
-    display: block;
-  }
+@media(max-width:360px){
+ .logo{font-size:21px}
+ .hero h1{font-size:25px}
+ .icon span{font-size:30px}
+}
 </style>
 </head>
 
 <body>
 
-<!-- ==================== صفحة الدخول ==================== -->
-<div id="loginPage">
-  <div class="login-box">
+<div class="dust" aria-hidden="true">
+<i></i><i></i><i></i><i></i><i></i>
+</div>
+<div class="grain"></div>
+
+<header class="header" id="home">
+ <div class="topbar">
+  <a class="topbtn" href="#menu"><b>☰</b>القائمة</a>
+  <div class="logo">MAHMOUD<small>INFINITY EDITION</small></div>
+  <a class="topbtn" href="#search"><b>🔍</b>بحث</a>
+ </div>
+ <div class="update">UPDATE 30.0 • NEW VERSION</div>
+</header>
+
+<main class="wrap">
+
+ <div class="icons">
+  <a class="icon" href="#settings"><span>⚙️</span><b>الإعدادات</b></a>
+  <a class="icon" href="#profile"><span>👤</span><b>حسابي</b></a>
+  <a class="icon" href="#games"><span>🎮</span><b>الألعاب</b></a>
+  <a class="icon" href="#assistant"><span>🤖</span><b>المساعد</b></a>
+  <a class="icon" href="#fav"><span>❤️</span><b>المفضلة</b></a>
+  <a class="icon" href="#platform"><span>📚</span><b>الامتحانات</b></a>
+ </div>
+
+ <section class="hero">
+  <h1>تطبيق <b>محمود</b><br>عالمك الرقمي في مكان واحد</h1>
+  <p>تعلم، اختبر معلوماتك، اكتشف الخدمات واستمتع بتجربة رقمية مختلفة.</p>
+ </section>
+
+ <div class="quick">
+  <a class="q1" href="#platform">📚 منصة الامتحانات</a>
+  <a class="q2" href="#lectures">📖 المحاضرات</a>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><b>24/7</b><span>متاح للتصفح</span></div>
+  <div class="stat"><b>5</b><span>أقسام تعليمية</span></div>
+  <div class="stat"><b>30.0</b><span>رقم التحديث</span></div>
+ </div>
+
+ <section class="section">
+  <h2>✨ اكتشف خدمات محمود</h2>
+  <div class="cards">
+   <a class="card" href="#lectures"><span>📖</span><b>المحاضرات</b><small>المواد الدراسية الخمس</small></a>
+   <a class="card" href="#platform"><span>📚</span><b>منصة الامتحانات</b><small>الاختبارات والنتائج</small></a>
+   <a class="card" href="#search"><span>🔍</span><b>البحث الذكي</b><small>ابحث داخل الموقع</small></a>
+   <a class="card" href="#assistant"><span>🤖</span><b>المساعد</b><small>مساعدك التعليمي</small></a>
+  </div>
+ </section>
+
+ <section class="section" id="menu">
+  <h2>☰ القائمة الرئيسية</h2>
+  <div class="menu">
+   <a href="#home">🏠 الرئيسية</a>
+   <a href="#lectures">📖 المحاضرات</a>
+   <a href="#platform">📚 منصة الامتحانات</a>
+   <a href="#search">🔍 البحث</a>
+   <a href="#games">🎮 الألعاب</a>
+   <a href="#assistant">🤖 المساعد</a>
+   <a href="#settings">⚙️ الإعدادات</a>
+  </div>
+ </section>
+
+ <section class="section" id="search">
+  <h2>🔍 البحث الذكي</h2>
+  <div class="searchbox">
+   <input id="searchInput" type="search" placeholder="ابحث عن مادة أو قسم..." oninput="searchSite()">
+   <div id="searchResults"></div>
+  </div>
+ </section>
+
+ <section class="section" id="lectures">
+  <h2>📖 المحاضرات الدراسية</h2>
+
+  <details class="lec">
+   <summary>📚 1. مبادئ التسويق</summary>
+   <div class="lec-body">
+    <h4>المزيج التسويقي</h4>
+    المنتج، السعر، المكان، الترويج.
+    <h4>تجزئة واستهداف وتمركز</h4>
+    تقسيم السوق، اختيار الشريحة، وتحديد مكانة المنتج في ذهن العميل.
+    <h4>دورة حياة المنتج</h4>
+    التقديم، النمو، النضج، التدهور.
+    <div class="box">💡 مثال: شركة تحدد شريحة العملاء التي تستهدفها ثم تختار السعر والترويج المناسبين.</div>
+   </div>
+  </details>
+
+  <details class="lec">
+   <summary>🚚 2. إدارة اللوجستيات وسلاسل الإمداد</summary>
+   <div class="lec-body">
+    <h4>الحقوق السبعة</h4>
+    المنتج الصحيح، الكمية الصحيحة، المكان الصحيح، الوقت الصحيح، الحالة الصحيحة، السعر الصحيح، والعميل الصحيح.
+    <h4>إدارة المخزون</h4>
+    مخزون الأمان ونقطة إعادة الطلب.
+    <div class="box">💡 مثال: إذا كان الاستهلاك 10 وحدات يوميًا ومدة التوريد 3 أيام، فالاحتياج خلال التوريد 30 وحدة.</div>
+   </div>
+  </details>
+
+  <details class="lec">
+   <summary>📈 3. مبادئ الاقتصاد الجزئي</summary>
+   <div class="lec-body">
+    <h4>الطلب والعرض</h4>
+    غالبًا العلاقة بين السعر والكمية المطلوبة عكسية، وبين السعر والكمية المعروضة طردية.
+    <h4>التوازن</h4>
+    النقطة التي تتساوى عندها الكمية المطلوبة والمعروضة.
+    <h4>مرونة الطلب</h4>
+    تقيس مدى استجابة الكمية المطلوبة للتغير في السعر.
+   </div>
+  </details>
+
+  <details class="lec">
+   <summary>📊 4. تحليلات الأعمال</summary>
+   <div class="lec-body">
+    <h4>أنواع التحليل</h4>
+    وصفي، تشخيصي، تنبؤي، وإرشادي.
+    <h4>سلسلة القيمة</h4>
+    بيانات ← معلومات ← معرفة ← قرار.
+    <h4>تحليل الفجوات</h4>
+    مقارنة الوضع الحالي بالوضع المستهدف.
+   </div>
+  </details>
+
+  <details class="lec">
+   <summary>🧾 5. مبادئ محاسبة التكاليف</summary>
+   <div class="lec-body">
+    <h4>التكلفة الأولية</h4>
+    مواد مباشرة + أجور مباشرة.
+    <h4>تكلفة التحويل</h4>
+    أجور مباشرة + تكاليف صناعية غير مباشرة.
+    <h4>نقطة التعادل</h4>
+    التكاليف الثابتة ÷ هامش المساهمة للوحدة.
+   </div>
+  </details>
+ </section>
+
+ <!-- منصة الامتحانات المدمجة -->
+ <section class="section" id="platform">
+  <h2>📚 منصة الامتحانات الإلكترونية</h2>
+
+  <div id="loginPage">
+   <div class="login-box">
     <div class="login-title">
-      المعهد العالي للعلوم الإدارية<br>بجناكليس البحيرة
+     المعهد العالي للعلوم الإدارية<br>بجناكليس البحيرة
     </div>
     <div class="login-sub">منصة الاختبارات الإلكترونية</div>
 
     <div class="form-group">
-      <label>اسم المستخدم / الكود</label>
-      <input type="text" id="username" placeholder="أدخل الكود">
+     <label for="username">اسم المستخدم / الكود</label>
+     <input type="text" id="username" placeholder="أدخل الكود">
     </div>
 
     <div class="form-group">
-      <label>كلمة المرور</label>
-      <input type="password" id="password" placeholder="أدخل كلمة المرور">
+     <label for="password">كلمة المرور</label>
+     <input type="password" id="password" placeholder="أدخل كلمة المرور">
     </div>
 
-    <button class="login-btn" onclick="doLogin()">دخول</button>
+    <button class="login-btn" onclick="doLogin()">دخول إلى المنصة</button>
 
     <div class="demo-note">
-      نسخة تجريبية • أي بيانات هتشتغل
+     نسخة تجريبية • لا تستخدم كلمة مرورك الحقيقية هنا
     </div>
+   </div>
   </div>
-</div>
 
-<!-- ==================== بعد الدخول ==================== -->
-<div id="app">
-  <div class="app-header">
-    <h1>منصة الامتحانات</h1>
+  <div id="examApp">
+   <div class="app-header">
+    <h3>منصة الامتحانات</h3>
     <button class="logout-btn" onclick="logout()">خروج</button>
-  </div>
+   </div>
 
-  <div class="container">
+   <div class="page active" id="examsList">
+    <h3 class="detail-title">قائمة الاختبارات والنتائج</h3>
 
-    <!-- قائمة الامتحانات -->
-    <div id="examsList" class="page active">
-      <div class="section-title">قائمة الاختبارات</div>
-
-      <div class="exam-card" onclick="showExamDetail(1)">
-        <h3>منتصف الترم محاسبة تكاليف مستوي تاني</h3>
-        <div class="exam-meta">
-          <span>18 نوفمبر 2026</span>
-          <span class="score">18 / 20 (90%)</span>
-        </div>
-      </div>
-
-      <div class="exam-card" onclick="showExamDetail(2)">
-        <h3>اختبار منتصف الفصل الدراسي الاول مقرر تحليلات الاعمال</h3>
-        <div class="exam-meta">
-          <span>16 نوفمبر 2026</span>
-          <span class="score">20 / 20 (100%)</span>
-        </div>
-      </div>
-
-      <div class="exam-card" onclick="showExamDetail(3)">
-        <h3>اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي</h3>
-        <div class="exam-meta">
-          <span>14 نوفمبر 2026</span>
-          <span class="score">19 / 20 (95%)</span>
-        </div>
-      </div>
-
-      <div class="exam-card" onclick="showExamDetail(4)">
-        <h3>اختبار منتصف الترم إدارة اللوجستيات وسلاسل الإمداد</h3>
-        <div class="exam-meta">
-          <span>13 نوفمبر 2026</span>
-          <span class="score low">14 / 20 (70%)</span>
-        </div>
-      </div>
+    <div class="exam-card" onclick="showExamDetail(1)">
+     <h3>منتصف الترم محاسبة تكاليف مستوى تاني</h3>
+     <div class="exam-meta">
+      <span>18 نوفمبر 2026</span>
+      <span class="score">18 / 20 (90%)</span>
+     </div>
     </div>
 
-    <!-- تفاصيل الامتحان -->
-    <div id="examDetail" class="page">
-      <div class="section-title" id="detailTitle">تفاصيل الاختبار</div>
-      <div class="detail-box" id="detailContent"></div>
-      <button class="back-btn" onclick="showPage('examsList')">رجوع للقائمة</button>
+    <div class="exam-card" onclick="showExamDetail(2)">
+     <h3>اختبار منتصف الفصل الدراسي الأول مقرر تحليلات الأعمال</h3>
+     <div class="exam-meta">
+      <span>16 نوفمبر 2026</span>
+      <span class="score">20 / 20 (100%)</span>
+     </div>
     </div>
 
+    <div class="exam-card" onclick="showExamDetail(3)">
+     <h3>اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي</h3>
+     <div class="exam-meta">
+      <span>14 نوفمبر 2026</span>
+      <span class="score">19 / 20 (95%)</span>
+     </div>
+    </div>
+
+    <div class="exam-card" onclick="showExamDetail(4)">
+     <h3>اختبار منتصف الترم إدارة اللوجستيات وسلاسل الإمداد</h3>
+     <div class="exam-meta">
+      <span>13 نوفمبر 2026</span>
+      <span class="score low">14 / 20 (70%)</span>
+     </div>
+    </div>
+   </div>
+
+   <div class="page" id="examDetail">
+    <h3 class="detail-title" id="detailTitle">تفاصيل الاختبار</h3>
+    <div class="detail-box" id="detailContent"></div>
+    <button class="back-btn" onclick="showPage('examsList')">رجوع إلى قائمة الاختبارات</button>
+   </div>
   </div>
-</div>
+
+  <p class="platform-note">
+   تنبيه: هذه واجهة تجريبية لعرض النتائج. لا تتصل بقاعدة بيانات المعهد ولا تتحقق من بيانات الطلاب.
+  </p>
+ </section>
+
+ <section class="section" id="games">
+  <h2>🎮 الألعاب التعليمية</h2>
+  <div class="card">
+   <span>🧠</span>
+   <b>قريبًا</b>
+   <small>ألعاب وأسئلة تعليمية داخل التطبيق.</small>
+  </div>
+ </section>
+
+ <section class="section" id="assistant">
+  <h2>🤖 مساعد محمود</h2>
+  <div class="card">
+   <span>💡</span>
+   <b>المساعد التعليمي</b>
+   <small>قسم المساعد الذكي - سيتم ربطه بخدمة ذكاء اصطناعي لاحقًا.</small>
+  </div>
+ </section>
+
+ <section class="section" id="profile">
+  <h2>👤 حسابي</h2>
+  <div class="card">
+   <span>👤</span>
+   <b>الملف الشخصي</b>
+   <small>إدارة بيانات الحساب ستتوفر عند إضافة نظام حسابات حقيقي.</small>
+  </div>
+ </section>
+
+ <section class="section" id="fav">
+  <h2>❤️ المفضلة</h2>
+  <div class="card">
+   <span>⭐</span>
+   <b>قريبًا</b>
+   <small>ستتمكن من حفظ الأقسام والمحاضرات المفضلة.</small>
+  </div>
+ </section>
+
+ <section class="section" id="settings">
+  <h2>⚙️ الإعدادات</h2>
+  <div class="card">
+   <span>🔵</span>
+   <b>MAHMOUD INFINITY</b>
+   <small>الإصدار 30.0</small>
+  </div>
+ </section>
+
+ <a class="up" href="#home">⬆ العودة إلى الرئيسية</a>
+
+ <footer class="footer">
+  <b>MAHMOUD INFINITY EDITION</b><br>
+  UPDATE 30.0 • NEW VERSION<br>
+  جميع الحقوق محفوظة © 2026
+ </footer>
+
+</main>
 
 <script>
-  const examsData = {
-    1: {
-      title: "منتصف الترم محاسبة تكاليف مستوي تاني",
-      start: "16:00:00 2026-11-18",
-      end: "04:00:00 2026-11-19",
-      duration: "30 دقيقة",
-      timeTaken: "00:26:59",
-      score: "18.000",
-      max: "20.000",
-      percent: "90%",
-      correct: "18",
-      wrong: "2",
-      blank: "0"
-    },
-    2: {
-      title: "اختبار منتصف الفصل الدراسي الاول مقرر تحليلات الاعمال",
-      start: "16:00:00 2026-11-16",
-      end: "04:00:00 2026-11-17",
-      duration: "30 دقيقة",
-      timeTaken: "00:22:10",
-      score: "20.000",
-      max: "20.000",
-      percent: "100%",
-      correct: "20",
-      wrong: "0",
-      blank: "0"
-    },
-    3: {
-      title: "اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي",
-      start: "16:00:00 2026-11-14",
-      end: "04:00:00 2026-11-15",
-      duration: "30 دقيقة",
-      timeTaken: "00:24:45",
-      score: "19.000",
-      max: "20.000",
-      percent: "95%",
-      correct: "19",
-      wrong: "1",
-      blank: "0"
-    },
-    4: {
-      title: "اختبار منتصف الترم إدارة اللوجستيات وسلاسل الإمداد",
-      start: "16:00:00 2026-11-13",
-      end: "04:00:00 2026-11-14",
-      duration: "30 دقيقة",
-      timeTaken: "00:28:30",
-      score: "14.000",
-      max: "20.000",
-      percent: "70%",
-      correct: "14",
-      wrong: "6",
-      blank: "0"
-    }
-  };
+/* بيانات الاختبارات */
+const examsData = {
+ 1:{
+  title:"منتصف الترم محاسبة تكاليف مستوى تاني",
+  start:"16:00:00 2026-11-18",
+  end:"04:00:00 2026-11-19",
+  duration:"30 دقيقة",
+  timeTaken:"00:26:59",
+  score:"18.000",max:"20.000",percent:"90%",
+  correct:"18",wrong:"2",blank:"0"
+ },
+ 2:{
+  title:"اختبار منتصف الفصل الدراسي الأول مقرر تحليلات الأعمال",
+  start:"16:00:00 2026-11-16",
+  end:"04:00:00 2026-11-17",
+  duration:"30 دقيقة",
+  timeTaken:"00:22:10",
+  score:"20.000",max:"20.000",percent:"100%",
+  correct:"20",wrong:"0",blank:"0"
+ },
+ 3:{
+  title:"اختبار ميد ترم مقرر مبادئ الاقتصاد الجزئي",
+  start:"16:00:00 2026-11-14",
+  end:"04:00:00 2026-11-15",
+  duration:"30 دقيقة",
+  timeTaken:"00:24:45",
+  score:"19.000",max:"20.000",percent:"95%",
+  correct:"19",wrong:"1",blank:"0"
+ },
+ 4:{
+  title:"اختبار منتصف الترم إدارة اللوجستيات وسلاسل الإمداد",
+  start:"16:00:00 2026-11-13",
+  end:"04:00:00 2026-11-14",
+  duration:"30 دقيقة",
+  timeTaken:"00:28:30",
+  score:"14.000",max:"20.000",percent:"70%",
+  correct:"14",wrong:"6",blank:"0"
+ }
+};
 
-  function doLogin() {
-    // أي بيانات تدخل
-    document.getElementById('loginPage').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    showPage('examsList');
-  }
+/* تسجيل الدخول التجريبي */
+function doLogin(){
+ const username=document.getElementById("username").value.trim();
+ const password=document.getElementById("password").value.trim();
 
-  function logout() {
-    document.getElementById('app').style.display = 'none';
-    document.getElementById('loginPage').style.display = 'flex';
-    // مسح الحقول
-    document.getElementById('username').value = '';
-    document.getElementById('password').value = '';
-  }
+ if(!username || !password){
+  alert("من فضلك اكتب اسم المستخدم وكلمة المرور.");
+  return;
+ }
 
-  function showPage(id) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-  }
+ document.getElementById("loginPage").style.display="none";
+ document.getElementById("examApp").style.display="block";
+ showPage("examsList");
+}
 
-  function showExamDetail(id) {
-    const exam = examsData[id];
-    document.getElementById('detailTitle').textContent = exam.title;
+function logout(){
+ document.getElementById("examApp").style.display="none";
+ document.getElementById("loginPage").style.display="block";
+ document.getElementById("username").value="";
+ document.getElementById("password").value="";
+}
 
-    document.getElementById('detailContent').innerHTML = `
-      <div class="detail-row"><span>وقت البدء:</span><span>${exam.start}</span></div>
-      <div class="detail-row"><span>وقت الانتهاء:</span><span>${exam.end}</span></div>
-      <div class="detail-row"><span>زمن الاختبار:</span><span>${exam.duration}</span></div>
-      <div class="detail-row"><span>الزمن المستغرق:</span><span>${exam.timeTaken}</span></div>
-      <div class="detail-row"><span>الدرجة:</span><span style="color:#059669;font-weight:bold">${exam.score} / \( {exam.max} ( \){exam.percent})</span></div>
-      <div class="detail-row"><span>صحيح:</span><span>${exam.correct}</span></div>
-      <div class="detail-row"><span>خاطئ:</span><span>${exam.wrong}</span></div>
-      <div class="detail-row"><span>بدون إجابة:</span><span>${exam.blank}</span></div>
-    `;
+function showPage(id){
+ document.querySelectorAll("#examApp .page").forEach(page=>{
+  page.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+}
 
-    showPage('examDetail');
-  }
+function showExamDetail(id){
+ const exam=examsData[id];
+ if(!exam)return;
+
+ document.getElementById("detailTitle").textContent=exam.title;
+
+ document.getElementById("detailContent").innerHTML=`
+  <div class="detail-row"><span>وقت البدء:</span><span>${exam.start}</span></div>
+  <div class="detail-row"><span>وقت الانتهاء:</span><span>${exam.end}</span></div>
+  <div class="detail-row"><span>زمن الاختبار:</span><span>${exam.duration}</span></div>
+  <div class="detail-row"><span>الزمن المستغرق:</span><span>${exam.timeTaken}</span></div>
+  <div class="detail-row"><span>الدرجة:</span><span class="score">${exam.score} / ${exam.max} (${exam.percent})</span></div>
+  <div class="detail-row"><span>الإجابات الصحيحة:</span><span>${exam.correct}</span></div>
+  <div class="detail-row"><span>الإجابات الخاطئة:</span><span>${exam.wrong}</span></div>
+  <div class="detail-row"><span>بدون إجابة:</span><span>${exam.blank}</span></div>
+ `;
+
+ showPage("examDetail");
+}
+
+/* البحث داخل الموقع */
+function searchSite(){
+ const input=document.getElementById("searchInput").value.trim().toLowerCase();
+ const results=document.getElementById("searchResults");
+
+ const items=[
+  {name:"مبادئ التسويق",url:"#lectures"},
+  {name:"إدارة اللوجستيات وسلاسل الإمداد",url:"#lectures"},
+  {name:"مبادئ الاقتصاد الجزئي",url:"#lectures"},
+  {name:"تحليلات الأعمال",url:"#lectures"},
+  {name:"مبادئ محاسبة التكاليف",url:"#lectures"},
+  {name:"منصة الامتحانات",url:"#platform"},
+  {name:"الألعاب التعليمية",url:"#games"},
+  {name:"مساعد محمود",url:"#assistant"}
+ ];
+
+ results.innerHTML="";
+
+ if(!input)return;
+
+ const filtered=items.filter(item=>item.name.toLowerCase().includes(input));
+
+ if(filtered.length===0){
+  results.innerHTML='<div class="search-result">لا توجد نتائج مطابقة.</div>';
+  return;
+ }
+
+ filtered.forEach(item=>{
+  const link=document.createElement("a");
+  link.className="search-result";
+  link.href=item.url;
+  link.textContent="🔎 "+item.name;
+  results.appendChild(link);
+ });
+}
 </script>
 
 </body>
-  </html>
+    </html>
