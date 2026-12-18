@@ -2,26 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAHMOUD INFINITY</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#061329;color:white;font-family:Tahoma,Arial}
-header{background:#001b45;padding:18px;text-align:center;border-bottom:3px solid #d9ad43}
-header h1{color:#e9c45e;margin:0;font-size:25px}
-header p{color:#b9c9df}
-nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#0b2040;position:sticky;top:0;z-index:5}
-button,a.btn{background:#d9ad43;color:#07162c;border:0;padding:11px 15px;border-radius:9px;font-weight:bold;text-decoration:none;cursor:pointer;white-space:nowrap}
-main{padding:15px;max-width:950px;margin:auto}
-section{background:#102644;border:1px solid #b58d37;border-radius:14px;padding:18px;margin:15px 0;scroll-margin-top:80px}
-h2{color:#f1ce70}
-h3{color:#f1ce70}
-.card{background:#19365a;padding:15px;border-radius:12px;margin:12px 0}
-input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #d9ad43;font-size:16px}
-.answer{display:block;width:100%;text-align:right;margin:8px 0;background:#284568;color:white;border:1px solid #7890ae}
-.answer.selected{background:#d9ad43;color:#061329}
-.hidden{display:none}
-footer{text-align:center;padding:25px;color:#9eb2ce}
+body{margin:0;background:#07162e;color:white;font-family:Tahoma}
+header{background:#001b43;padding:22px;text-align:center;border-bottom:3px solid #d9b451}
+h1,h2{color:#e8c76d}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#102746;position:sticky;top:0}
+nav a{background:#d9b451;color:#07162e;padding:12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+main{max-width:950px;margin:auto;padding:15px}
+section{background:#102746;border:1px solid #b99b4b;border-radius:13px;padding:20px;margin:15px 0;scroll-margin-top:75px}
+.card{background:#1a385e;padding:15px;border-radius:10px;margin:12px 0}
+button{background:#d9b451;color:#07162e;border:0;padding:12px;border-radius:8px;margin:5px;cursor:pointer}
+input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:0}
+#userInfo{color:#e8c76d}
 </style>
 </head>
 <body>
@@ -29,54 +24,146 @@ footer{text-align:center;padding:25px;color:#9eb2ce}
 <header>
 <h1>MAHMOUD INFINITY</h1>
 <p>منصة التعليم والخدمات الذكية</p>
+<div id="userInfo">جاري التحقق من الحساب...</div>
 </header>
 
 <nav>
-<a class="btn" href="#home">الرئيسية</a>
-<a class="btn" href="#courses">المحاضرات</a>
-<a class="btn" href="#exams">الامتحانات</a>
-<a class="btn" href="#assistant">مساعد محمود</a>
-<a class="btn" href="#about">عن المنصة</a>
+<a href="#home">الرئيسية</a>
+<a href="#account">حسابي</a>
+<a href="#courses">المحاضرات</a>
+<a href="#exams">الامتحانات</a>
+<a href="#assistant">مساعد محمود</a>
 </nav>
 
 <main>
 
 <section id="home">
 <h2>مرحباً بك في MAHMOUD INFINITY</h2>
-<p>منصتك التعليمية المتكاملة للوصول إلى المحاضرات والاختبارات والمراجعات.</p>
-<div class="card">📚 5 مواد دراسية</div>
-<div class="card">📝 منصة امتحانات تفاعلية</div>
+<p>منصة تعليمية متكاملة للمحاضرات والاختبارات والخدمات.</p>
+<div class="card">📚 المكتبة التعليمية</div>
+<div class="card">📝 الاختبارات الإلكترونية</div>
 <div class="card">🤖 مساعد محمود</div>
-<a class="btn" href="#courses">ابدأ التعلم الآن</a>
+</section>
+
+<section id="account">
+<h2>إدارة الحساب</h2>
+<button onclick="loginGoogle()">تسجيل الدخول باستخدام Google</button>
+<button onclick="linkGoogle()">ربط حساب Google</button>
+<button onclick="reauthenticateGoogle()">إعادة التحقق من الهوية</button>
+<button onclick="logout()">تسجيل الخروج</button>
+<p id="authMessage">لم يتم تسجيل الدخول بعد.</p>
 </section>
 
 <section id="courses">
-<h2>📚 مكتبة المحاضرات</h2>
-
+<h2>المحاضرات</h2>
 <div class="card">
-<h3>1- مبادئ التسويق</h3>
-<p><b>المحاضرة الأولى: المزيج التسويقي</b></p>
-<p>المزيج التسويقي هو مجموعة الأدوات التي تستخدمها المؤسسة لتحقيق أهدافها التسويقية، ويتكون من أربعة عناصر:</p>
-<p>1. المنتج Product: السلعة أو الخدمة التي تقدمها الشركة لإشباع احتياجات العملاء.</p>
-<p>2. السعر Price: المقابل المالي الذي يدفعه العميل للحصول على المنتج.</p>
-<p>3. المكان Place: قنوات توزيع المنتج وإيصاله إلى المستهلك.</p>
-<p>4. الترويج Promotion: الأنشطة التي تستخدمها الشركة لتعريف العملاء بالمنتج وإقناعهم به.</p>
-<p><b>تجزئة السوق:</b> تقسيم السوق إلى مجموعات من العملاء المتشابهين في الاحتياجات أو الخصائص.</p>
-<p><b>الاستهداف:</b> اختيار الفئة التي تريد الشركة خدمتها.</p>
-<p><b>التموضع:</b> بناء صورة مميزة للمنتج في ذهن العميل.</p>
-<p><b>دورة حياة المنتج:</b> التقديم، النمو، النضج، الانحدار.</p>
+<h3>مبادئ التسويق</h3>
+<p>المزيج التسويقي: المنتج والسعر والمكان والترويج.</p>
 </div>
-
 <div class="card">
-<h3>2- إدارة اللوجستيات وسلاسل الإمداد</h3>
-<p><b>مفهوم اللوجستيات:</b> تخطيط وتنفيذ ومراقبة حركة المنتجات والمعلومات من نقطة المنشأ إلى المستهلك.</p>
-<p><b>الحقوق السبعة:</b> المنتج الصحيح، الكمية الصحيحة، الحالة الصحيحة، المكان الصحيح، الوقت الصحيح، العميل الصحيح، والتكلفة الصحيحة.</p>
-<p><b>مخزون الأمان:</b> كمية إضافية تحتفظ بها المؤسسة لمواجهة زيادة الطلب أو تأخر التوريد.</p>
-<p><b>نقطة إعادة الطلب:</b> المستوى الذي عنده يجب إصدار طلب شراء جديد.</p>
-<p><b>3PL:</b> الاستعانة بشركة خارجية لتنفيذ خدمات مثل النقل والتخزين والتوزيع.</p>
+<h3>إدارة اللوجستيات وسلاسل الإمداد</h3>
+<p>إدارة النقل والتخزين والمخزون وتدفق المنتجات.</p>
 </div>
-
 <div class="card">
-<h3>3- مبادئ الاقتصاد الجزئي</h3>
-<p><b>الطلب:</b> الكميات التي يرغب المستهلكون في شرائها ويستطيعون شراءها عند أسعار مختلفة.</p>
-<p><b>العرض:</b> الكميات التي يرغب
+<h3>مبادئ الاقتصاد الجزئي</h3>
+<p>دراسة العرض والطلب وتوازن السوق والمرونة.</p>
+</div>
+<div class="card">
+<h3>تحليلات الأعمال</h3>
+<p>التحليلات الوصفية والتشخيصية والتنبؤية والتوجيهية.</p>
+</div>
+<div class="card">
+<h3>مبادئ محاسبة التكاليف</h3>
+<p>التكاليف المباشرة وغير المباشرة ونقطة التعادل.</p>
+</div>
+</section>
+
+<section id="exams">
+<h2>منصة الامتحانات</h2>
+<p>سيتم ربط الامتحانات بحساب الطالب وقاعدة البيانات.</p>
+</section>
+
+<section id="assistant">
+<h2>مساعد محمود</h2>
+<input id="question" placeholder="اكتب سؤالك">
+<button onclick="askAssistant()">إرسال</button>
+<div class="card" id="answer">مرحباً بك في مساعد محمود.</div>
+</section>
+
+</main>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+getAuth,
+GoogleAuthProvider,
+signInWithPopup,
+linkWithPopup,
+reauthenticateWithPopup,
+signOut,
+onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+// استبدل هذه القيم ببيانات مشروع Firebase الخاص بك
+const firebaseConfig = {
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_PROJECT.firebaseapp.com",
+projectId: "YOUR_PROJECT_ID",
+appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+window.loginGoogle = async () => {
+try {
+const result = await signInWithPopup(auth, provider);
+document.getElementById("authMessage").textContent =
+"مرحباً " + result.user.displayName;
+} catch(e) {
+document.getElementById("authMessage").textContent = e.message;
+}
+};
+
+window.linkGoogle = async () => {
+if(!auth.currentUser) return alert("سجل الدخول أولاً");
+try {
+await linkWithPopup(auth.currentUser, provider);
+alert("تم ربط الحساب بنجاح");
+} catch(e) { alert(e.message); }
+};
+
+window.reauthenticateGoogle = async () => {
+if(!auth.currentUser) return alert("سجل الدخول أولاً");
+try {
+await reauthenticateWithPopup(auth.currentUser, provider);
+alert("تم التحقق من الهوية");
+} catch(e) { alert(e.message); }
+};
+
+window.logout = async () => {
+try {
+await signOut(auth);
+alert("تم تسجيل الخروج");
+} catch(e) { alert(e.message); }
+};
+
+onAuthStateChanged(auth, user => {
+document.getElementById("userInfo").textContent =
+user ? "مرحباً " + (user.displayName || user.email)
+: "زائر — لم تسجل الدخول";
+});
+
+window.askAssistant = () => {
+const q = document.getElementById("question").value;
+document.getElementById("answer").textContent =
+"سؤالك: " + q + " — مساعد محمود يحتاج إلى ربط خدمة ذكاء اصطناعي للإجابة الفعلية.";
+};
+</script>
+
+</body>
+</html>
