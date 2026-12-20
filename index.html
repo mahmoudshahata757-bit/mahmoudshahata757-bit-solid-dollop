@@ -1,117 +1,112 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>MAHMOUD CITY</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MAHMOUD CITY — Neon Coast</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;font-family:Tahoma,Arial,sans-serif;touch-action:none}
-canvas{display:block;width:100vw;height:100vh;background:#263238}
-#hud{position:fixed;inset:0;pointer-events:none;color:white}
-.panel{position:absolute;top:10px;right:10px;background:#071522d9;border:1px solid #ffd54f;border-radius:12px;padding:9px 12px;line-height:1.7;font-size:13px;max-width:72vw}
-#mission{position:absolute;top:10px;left:10px;background:#071522e8;border:1px solid #64dd17;border-radius:12px;padding:9px 12px;font-size:12px;max-width:48vw;line-height:1.6}
-#toast{position:absolute;top:92px;left:50%;transform:translateX(-50%);background:#000c;padding:9px 14px;border-radius:20px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .2s}
-#map{position:absolute;right:10px;bottom:12px;width:112px;height:112px;border:2px solid #ffd54f;border-radius:10px;background:#101820cc}
-#controls{position:absolute;bottom:18px;left:12px;display:grid;grid-template-columns:58px 58px 58px;grid-template-rows:58px 58px;gap:5px;pointer-events:auto}
-.ctrl{border:1px solid #ffffff99;background:#071522bb;color:white;border-radius:15px;font-size:22px;touch-action:none;user-select:none}
-.ctrl:active,.action:active{background:#b8860b}
-#actions{position:absolute;bottom:22px;right:135px;display:flex;gap:8px;pointer-events:auto}
-.action{border:1px solid #ffd54f;background:#071522dd;color:white;border-radius:14px;padding:13px 12px;font-size:13px;font-weight:bold;touch-action:none}
-#start{position:fixed;inset:0;background:linear-gradient(#06111deF,#142b3aee);display:flex;align-items:center;justify-content:center;color:white;text-align:center;padding:22px}
-.card{max-width:420px;border:2px solid #ffd54f;border-radius:22px;padding:25px;background:#071522}
-.card h1{color:#ffd54f;margin:0 0 8px;font-size:30px}.card p{line-height:1.8;font-size:14px}
-#play{background:#ffd54f;color:#17212b;border:0;border-radius:12px;padding:14px 30px;font-size:18px;font-weight:bold}
-.small{font-size:11px;color:#b0bec5}
-@media(min-width:800px){#controls{left:25px;bottom:25px}.ctrl{width:64px;height:64px}#actions{right:155px}}
-</style>
-</head>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17132c;font-family:Tahoma,Arial,sans-serif;touch-action:none}
+canvas{display:block;width:100vw;height:100vh}
+#hud{position:fixed;inset:0;color:white;pointer-events:none;text-shadow:0 2px 5px #000}
+.brand{position:absolute;top:12px;right:14px;font-weight:900;font-size:20px;letter-spacing:2px;color:#fff;text-shadow:0 0 8px #ff4fa3,0 0 18px #ff4fa3}
+.stats{position:absolute;top:48px;right:14px;background:#100d29b8;border:1px solid #ff66b3;border-radius:12px;padding:8px 11px;font-size:12px;line-height:1.8}
+.mission{position:absolute;top:12px;left:12px;background:#100d29b8;border:1px solid #5ffbf1;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.7;max-width:48vw}
+#msg{position:absolute;top:112px;left:50%;transform:translateX(-50%);padding:8px 14px;background:#100d29d9;border:1px solid #5ffbf1;border-radius:20px;font-size:12px;opacity:0;transition:.2s;white-space:nowrap}
+.controls{position:absolute;bottom:16px;left:12px;display:flex;gap:8px;pointer-events:auto}
+button{font-family:inherit;touch-action:none;user-select:none}
+.ctrl{width:58px;height:58px;border-radius:17px;border:1px solid #fff8;background:#100d29bd;color:white;font-size:23px;box-shadow:0 0 12px #ff4fa355}
+.ctrl:active,.gas:active{background:#ec3d92}
+.actions{position:absolute;bottom:22px;right:14px;display:flex;gap:7px;pointer-events:auto}
+.gas{border:1px solid #5ffbf1;border-radius:14px;background:#100d29d9;color:white;padding:13px 14px;font-weight:bold}
+#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#160f35ed,#391448eF);z-index:4;padding:20px;text-align:center;color:white}
+.box{width:min(440px,95vw);padding:27px 22px;border:1px solid #ff69b4;border-radius:24px;background:linear-gradient(145deg,#21113b,#111a36);box-shadow:0 0 35px #fa42a766}
+h1{font-size:clamp(30px,8vw,46px);margin:0;color:#fff;text-shadow:0 0 8px #ff4fa3,0 0 25px #ff4fa3;letter-spacing:2px}
+.sub{color:#5ffbf1;letter-spacing:4px;font-size:12px;margin:4px 0 15px}
+.box p{font-size:14px;line-height:1.9;color:#e7def5}
+#play{background:linear-gradient(90deg,#ff4fa3,#ff9966);border:0;color:#1b1230;border-radius:13px;padding:14px 34px;font-weight:900;font-size:18px}
+.note{font-size:10px!important;color:#aaa!important}
+@media(min-width:800px){.ctrl{width:66px;height:66px}.controls{left:25px;bottom:25px}.actions{right:25px;bottom:25px}}
+</style></head>
 <body>
-<canvas id="game"></canvas>
+<canvas id="c"></canvas>
 <div id="hud">
- <div class="panel"><b style="color:#ffd54f">MAHMOUD CITY</b><br>💵 الرصيد: <span id="money">0</span> جنيه<br>🚗 الحالة: <span id="state">ماشي</span></div>
- <div id="mission">🎯 المهمة: اجمع الطرد الأخضر<br>اتجه إلى العلامة الخضراء.</div>
- <div id="toast"></div>
- <canvas id="map" width="112" height="112"></canvas>
- <div id="controls">
-  <button class="ctrl" data-key="up" style="grid-column:2;grid-row:1">▲</button>
-  <button class="ctrl" data-key="left" style="grid-column:1;grid-row:2">◀</button>
-  <button class="ctrl" data-key="down" style="grid-column:2;grid-row:2">▼</button>
-  <button class="ctrl" data-key="right" style="grid-column:3;grid-row:2">▶</button>
+ <div class="brand">MAHMOUD CITY</div>
+ <div class="stats">🚘 NEON COAST<br>السرعة: <span id="speed">0</span> كم/س<br>💵 الرصيد: <span id="cash">0</span>$</div>
+ <div class="mission">⭐ المهمة: جولة في المدينة<br>اجمع حلقات النيون على الطريق.</div>
+ <div id="msg"></div>
+ <div class="controls">
+  <button class="ctrl" data-k="left">◀</button><button class="ctrl" data-k="right">▶</button>
  </div>
- <div id="actions"><button class="action" id="enter">🚘 ركوب / نزول</button><button class="action" id="hint">؟ مساعدة</button></div>
+ <div class="actions"><button class="gas" data-k="brake">فرامل</button><button class="gas" data-k="gas">دعس 🚀</button></div>
 </div>
-<div id="start"><div class="card"><h1>MAHMOUD CITY</h1><p>مدينة مفتوحة صغيرة — قد سيارتك، تجوّل بين الشوارع، واجمع الطرود لإكمال المهمات.</p><p>على الكمبيوتر: الأسهم أو WASD للحركة، و E لركوب السيارة أو النزول.<br>على الموبايل: استخدم أزرار الاتجاهات وزر ركوب / نزول.</p><button id="play">ابدأ اللعب</button><p class="small">نسخة تجريبية أولى — عالم ثنائي الأبعاد قابل للتطوير.</p></div></div>
+<div id="intro"><div class="box"><h1>MAHMOUD CITY</h1><div class="sub">NEON COAST • 1980s</div>
+<p>ليلة صيفية على ساحل المدينة. قد سيارتك بين أضواء النيون وأبراج المدينة، واجمع حلقات المكافآت.</p>
+<p>التحكم: الأسهم أو A / D للتوجيه، W للتسارع، S للفرامل. على الهاتف استخدم الأزرار.</p>
+<button id="play">ابدأ الجولة</button><p class="note">نسخة تجريبية قابلة للعب — تصميم أصلي مستوحى من أجواء ألعاب المدن الساحلية القديمة.</p></div></div>
 <script>
 (()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),map=document.getElementById('map'),mctx=map.getContext('2d');
-let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
-function resize(){W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
-const world={w:2200,h:1800}, roadW=116, roadsX=[260,700,1140,1580,2020], roadsY=[220,620,1020,1420];
-const buildings=[];
-for(let x=35;x<world.w-120;x+=220){for(let y=35;y<world.h-120;y+=200){
- if(roadsX.some(rx=>Math.abs((x+75)-rx)<roadW/2+95)||roadsY.some(ry=>Math.abs((y+65)-ry)<roadW/2+85))continue;
- buildings.push({x,y,w:125+Math.random()*40,h:100+Math.random()*55,c:['#607d8b','#795548','#546e7a','#8d6e63','#455a64'][Math.floor(Math.random()*5)]});
-}}
-const player={x:350,y:350,a:0,r:12},car={x:420,y:350,a:0,w:48,h:26};
-let inCar=false,money=0,keys={},cam={x:0,y:0},mission=0,packagePos={x:850,y:350};
-const trees=[];for(let i=0;i<90;i++)trees.push({x:Math.random()*world.w,y:Math.random()*world.h,r:9+Math.random()*8});
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.opacity=1;clearTimeout(toast.tm);toast.tm=setTimeout(()=>el.style.opacity=0,1800)}
-function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
-function blocked(x,y,r){if(x<r||y<r||x>world.w-r||y>world.h-r)return true;return buildings.some(b=>x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h)}
-function nearRoad(x,y){return roadsX.some(rx=>Math.abs(x-rx)<roadW/2)||roadsY.some(ry=>Math.abs(y-ry)<roadW/2)}
-function toggleCar(){
- if(!inCar&&dist(player,car)<62){inCar=true;toast('ركبت السيارة! انطلق بحذر.');}
- else if(inCar){inCar=false;player.x=car.x+Math.cos(car.a+Math.PI/2)*42;player.y=car.y+Math.sin(car.a+Math.PI/2)*42;toast('نزلت من السيارة.');}
- else toast('اقترب من السيارة أولاً.');
- document.getElementById('state').textContent=inCar?'تقود السيارة':'ماشي';
-}
-document.getElementById('enter').onclick=toggleCar;
-document.getElementById('hint').onclick=()=>toast('اجمع الطرد الأخضر، ثم انتقل للطرد التالي. استخدم زر ركوب / نزول بجانب السيارة.');
-document.getElementById('play').onclick=()=>document.getElementById('start').style.display='none';
-addEventListener('keydown',e=>{let k=e.key.toLowerCase();keys[k]=true;if(k==='e')toggleCar()});
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.querySelectorAll('.ctrl').forEach(b=>{
- const k=b.dataset.key,down=e=>{e.preventDefault();keys[k]=true},up=e=>{e.preventDefault();keys[k]=false};
- b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
-});
-function update(){
- let up=keys['arrowup']||keys.w||keys.up,down=keys['arrowdown']||keys.s||keys.down,left=keys['arrowleft']||keys.a||keys.left,right=keys['arrowright']||keys.d||keys.right;
- if(inCar){
-  if(left)car.a-=.045;if(right)car.a+=.045;
-  let speed=(up?3.8:0)-(down?2.4:0);
-  let nx=car.x+Math.cos(car.a)*speed,ny=car.y+Math.sin(car.a)*speed;
-  if(!blocked(nx,ny,18)){car.x=nx;car.y=ny}else toast('انتبه! يوجد مبنى أمامك.');
- }else{
-  let dx=(right?1:0)-(left?1:0),dy=(down?1:0)-(up?1:0),len=Math.hypot(dx,dy)||1;
-  dx=dx/len*2.5;dy=dy/len*2.5;
-  if(dx||dy){player.a=Math.atan2(dy,dx);if(!blocked(player.x+dx,player.y,10))player.x+=dx;if(!blocked(player.x,player.y+dy,10))player.y+=dy;}
- }
- let actor=inCar?car:player;
- if(dist(actor,packagePos)<38){money+=100;mission++;packagePos={x:180+Math.random()*1840,y:150+Math.random()*1500};toast('أحسنت! حصلت على 100 جنيه. الطرد التالي ظهر.');document.getElementById('money').textContent=money;document.getElementById('mission').innerHTML='🎯 المهمة '+(mission+1)+': اجمع الطرد الأخضر<br>مكافأة كل طرد: 100 جنيه.';}
- cam.x=clamp(actor.x-W/2,0,world.w-W);cam.y=clamp(actor.y-H/2,0,world.h-H);
-}
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,D;
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*D;canvas.height=H*D;ctx.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
+let keys={},steer=0,speed=0,offset=0,road=0,cash=0,dist=0,ringX=.35,ringZ=0,started=false;
+const skyline=[];
+for(let i=0;i<30;i++)skyline.push({x:i/30,w:.012+Math.random()*.025,h:.08+Math.random()*.2,c:['#31224f','#392750','#253253','#4a2752'][i%4]});
+function msg(t){let e=document.getElementById('msg');e.textContent=t;e.style.opacity=1;clearTimeout(msg.t);msg.t=setTimeout(()=>e.style.opacity=0,1700)}
+document.getElementById('play').onclick=()=>{document.getElementById('intro').style.display='none';started=true;msg('أهلاً بك في Neon Coast!')};
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,e=>{keys[k]=false}))});
+function poly(points,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let p of points.slice(1))ctx.lineTo(p[0],p[1]);ctx.closePath();ctx.fill()}
+function line(x1,y1,x2,y2,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function drawPalm(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);line(0,0,2,-48,'#261c36',5);for(let i=0;i<7;i++){let a=-Math.PI*.95+i*.3;line(2,-48,2+Math.cos(a)*28,-48+Math.sin(a)*19,'#123f46',4)}ctx.restore()}
 function draw(){
- ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(-cam.x,-cam.y);
- ctx.fillStyle='#4f8050';ctx.fillRect(0,0,world.w,world.h);
- // road grid
- ctx.fillStyle='#343b40';roadsX.forEach(x=>ctx.fillRect(x-roadW/2,0,roadW,world.h));roadsY.forEach(y=>ctx.fillRect(0,y-roadW/2,world.w,roadW));
- ctx.strokeStyle='#d8c77a';ctx.lineWidth=2;ctx.setLineDash([18,18]);roadsX.forEach(x=>{ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,world.h);ctx.stroke()});roadsY.forEach(y=>{ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(world.w,y);ctx.stroke()});ctx.setLineDash([]);
- // sidewalks and blocks
- buildings.forEach(b=>{ctx.fillStyle='#26323855';ctx.fillRect(b.x+7,b.y+8,b.w,b.h);ctx.fillStyle='#b0bec5';ctx.fillRect(b.x-5,b.y-5,b.w+10,b.h+10);ctx.fillStyle=b.c;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='#cfd8dc';for(let wx=b.x+14;wx<b.x+b.w-8;wx+=28)for(let wy=b.y+14;wy<b.y+b.h-8;wy+=27){ctx.fillStyle='#263b4a';ctx.fillRect(wx,wy,13,12)}});
- trees.forEach(t=>{ctx.fillStyle='#285c36';ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4c8c4a';ctx.beginPath();ctx.arc(t.x-3,t.y-3,t.r*.65,0,Math.PI*2);ctx.fill()});
- // package marker
- ctx.fillStyle='#b2ff59';ctx.beginPath();ctx.arc(packagePos.x,packagePos.y,20+Math.sin(Date.now()/180)*4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#234';ctx.fillRect(packagePos.x-8,packagePos.y-7,16,14);ctx.fillStyle='white';ctx.font='12px Tahoma';ctx.fillText('طرد',packagePos.x-12,packagePos.y-27);
- // car
- ctx.save();ctx.translate(car.x,car.y);ctx.rotate(car.a);ctx.fillStyle='#111';ctx.fillRect(-25,-15,50,30);ctx.fillStyle='#e53935';ctx.fillRect(-23,-12,46,24);ctx.fillStyle='#90caf9';ctx.fillRect(-8,-10,17,20);ctx.fillStyle='#ffeb3b';ctx.fillRect(18,-9,5,6);ctx.fillRect(18,3,5,6);ctx.restore();
- // player
- ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle='#222';ctx.beginPath();ctx.arc(1,3,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#29b6f6';ctx.beginPath();ctx.arc(0,0,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffcc80';ctx.beginPath();ctx.arc(0,-3,5,0,Math.PI*2);ctx.fill();ctx.restore();
- ctx.restore();
- // minimap
- mctx.clearRect(0,0,112,112);mctx.fillStyle='#35633c';mctx.fillRect(0,0,112,112);mctx.fillStyle='#4b5055';roadsX.forEach(x=>mctx.fillRect(x/world.w*112-3,0,6,112));roadsY.forEach(y=>mctx.fillRect(0,y/world.h*112-3,112,6));mctx.fillStyle='#b2ff59';mctx.beginPath();mctx.arc(packagePos.x/world.w*112,packagePos.y/world.h*112,3,0,7);mctx.fill();mctx.fillStyle='#fff';let actor=inCar?car:player;mctx.beginPath();mctx.arc(actor.x/world.w*112,actor.y/world.h*112,3,0,7);mctx.fill();
+ let sky=ctx.createLinearGradient(0,0,0,H*.7);sky.addColorStop(0,'#211342');sky.addColorStop(.45,'#a63878');sky.addColorStop(.75,'#ff986f');sky.addColorStop(1,'#f9c18a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // sun
+ let sx=W*.73,sy=H*.37;let sun=ctx.createRadialGradient(sx,sy,5,sx,sy,H*.22);sun.addColorStop(0,'#fff6c9');sun.addColorStop(.25,'#ffcb91');sun.addColorStop(1,'#ff6c9e00');ctx.fillStyle=sun;ctx.fillRect(sx-H*.22,sy-H*.22,H*.44,H*.44);
+ ctx.fillStyle='#ffdbb0';ctx.beginPath();ctx.arc(sx,sy,H*.065,0,Math.PI*2);ctx.fill();
+ // distant sea and skyline
+ ctx.fillStyle='#32456c';ctx.fillRect(0,H*.51,W,H*.13);
+ for(let b of skyline){let x=b.x*W,y=H*.51-b.h*H;ctx.fillStyle=b.c;ctx.fillRect(x,y,b.w*W,b.h*H);ctx.fillStyle='#ffbd8b';for(let wy=y+9;wy<H*.5-3;wy+=13)for(let wx=x+5;wx<x+b.w*W-3;wx+=9)ctx.fillRect(wx,wy,3,4)}
+ // road perspective with curve
+ let horizon=H*.52, bottom=H*1.08,cx=W*.5;
+ let curve=Math.sin(dist*.0007)*W*.12;
+ poly([[cx-W*.07+curve,horizon],[cx+W*.07+curve,horizon],[W*.96,bottom],[W*.04,bottom]],'#33313d');
+ // sidewalks
+ poly([[0,horizon],[cx-W*.07+curve,horizon],[W*.04,bottom],[0,bottom]],'#e5a27e');
+ poly([[cx+W*.07+curve,horizon],[W,horizon],[W,bottom],[W*.96,bottom]],'#e5a27e');
+ // lane edges and center dashes
+ line(cx-W*.07+curve,horizon,W*.04,bottom,'#f7d7aa',3);line(cx+W*.07+curve,horizon,W*.96,bottom,'#f7d7aa',3);
+ for(let i=0;i<10;i++){let z=((i/10+offset)%1),y=horizon+(z*z)*(bottom-horizon),half=(W*.07+(W*.43*z))+curve*z;let dashH=2+z*17;ctx.fillStyle='#ffe7bd';ctx.fillRect(cx+curve*z-dashH/2,y,dashH,dashH*1.7)}
+ // road neon edge glow
+ ctx.shadowColor='#ff4fa3';ctx.shadowBlur=12;line(cx-W*.07+curve,horizon,W*.04,bottom,'#ff6ba9',2);line(cx+W*.07+curve,horizon,W*.96,bottom,'#ff6ba9',2);ctx.shadowBlur=0;
+ // palm trees sides
+ for(let i=0;i<9;i++){let z=((i/9+offset*.55)%1),y=horizon+z*z*(bottom-horizon),s=.2+z*1.25;let x1=cx-(W*.08+z*W*.49)+curve*z,x2=cx+(W*.08+z*W*.49)+curve*z;drawPalm(x1,y,s);drawPalm(x2,y,s)}
+ // neon rings collectible
+ let rz=ringZ;let ry=horizon+rz*rz*(bottom-horizon),rx=cx+curve*rz+ringX*(W*.07+rz*W*.39),rr=8+rz*45;
+ if(rz>0){ctx.save();ctx.strokeStyle='#5ffbf1';ctx.lineWidth=4+rz*3;ctx.shadowColor='#5ffbf1';ctx.shadowBlur=18;ctx.beginPath();ctx.ellipse(rx,ry,rr*.65,rr,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
+ // car rear view
+ const carY=H*.83,carX=cx+steer*W*.22;let cw=Math.min(W*.34,190),ch=cw*.62;
+ // shadow
+ ctx.fillStyle='#140e24aa';ctx.beginPath();ctx.ellipse(carX,carY+ch*.42,cw*.65,ch*.2,0,0,Math.PI*2);ctx.fill();
+ // wheels
+ ctx.fillStyle='#11101a';ctx.fillRect(carX-cw*.48,carY-ch*.1,cw*.17,ch*.48);ctx.fillRect(carX+cw*.31,carY-ch*.1,cw*.17,ch*.48);
+ // body
+ poly([[carX-cw*.5,carY],[carX-cw*.39,carY-ch*.48],[carX-cw*.23,carY-ch*.68],[carX+cw*.23,carY-ch*.68],[carX+cw*.39,carY-ch*.48],[carX+cw*.5,carY],[carX+cw*.42,carY+ch*.26],[carX-cw*.42,carY+ch*.26]],'#e83d83');
+ poly([[carX-cw*.28,carY-ch*.49],[carX-cw*.17,carY-ch*.64],[carX+cw*.17,carY-ch*.64],[carX+cw*.28,carY-ch*.49]],'#243b59');
+ line(carX-cw*.17,carY-ch*.63,carX-cw*.12,carY-ch*.49,'#78e9ec',2);line(carX+cw*.17,carY-ch*.63,carX+cw*.12,carY-ch*.49,'#78e9ec',2);
+ ctx.fillStyle='#ffefc4';ctx.fillRect(carX-cw*.43,carY-ch*.08,cw*.13,ch*.11);ctx.fillRect(carX+cw*.3,carY-ch*.08,cw*.13,ch*.11);
+ ctx.fillStyle='#ff1d5e';ctx.fillRect(carX-cw*.38,carY+ch*.06,cw*.14,ch*.11);ctx.fillRect(carX+cw*.24,carY+ch*.06,cw*.14,ch*.11);
+ ctx.fillStyle='#ffc0dc';ctx.fillRect(carX-cw*.1,carY+ch*.13,cw*.2,ch*.07);
+ // vignette
+ let vg=ctx.createRadialGradient(W/2,H/2,H*.15,W/2,H/2,H*.8);vg.addColorStop(.55,'#0000');vg.addColorStop(1,'#09051d99');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+}
+function update(){
+ if(!started)return;
+ let gas=keys.w||keys.arrowup||keys.gas,brake=keys.s||keys.arrowdown||keys.brake,left=keys.a||keys.arrowleft||keys.left,right=keys.d||keys.arrowright||keys.right;
+ speed=Math.max(0,Math.min(180,speed+(gas?1.1:brake?-2.8:-.45)));
+ if(left)steer=Math.max(-1,steer-.045);if(right)steer=Math.min(1,steer+.045);if(!left&&!right)steer*=.94;
+ dist+=speed;offset=(offset+speed*.00013)%1;
+ if(ringZ===0){ringZ=.18+Math.random()*.25;ringX=(Math.random()-.5)*.75}
+ else {ringZ-=speed*.00017;if(ringZ<.025){if(Math.abs(steer-ringX*.9)<.22&&speed>25){cash+=50;document.getElementById('cash').textContent=cash;msg('جميل! +50$ جمعت حلقة نيون.')}ringZ=0;ringX=(Math.random()-.5)*.75}}
+ document.getElementById('speed').textContent=Math.round(speed);
 }
 function loop(){update();draw();requestAnimationFrame(loop)}loop();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
