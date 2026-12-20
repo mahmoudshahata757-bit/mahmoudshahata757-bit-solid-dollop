@@ -2,88 +2,116 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07152f">
-<title>MAHMOUD INFINITY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MAHMOUD CITY</title>
 <style>
-:root{--bg:#07152f;--panel:#102448;--panel2:#142d55;--gold:#f5c84c;--text:#f4f7ff;--muted:#b8c5dc;--line:#29436c;--red:#ff7777;--green:#6de0a5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#173663 0,#07152f 48%,#050d1d 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:#08162fee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:12px 16px}
-.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:0;font-weight:400;margin-top:4px}
-button,input{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;background:var(--gold);color:#17213a;font-weight:800;cursor:pointer}button.secondary{background:#203b65;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
-.wrap{max-width:1100px;margin:auto;padding:18px 14px 90px}.hero{padding:26px 20px;border:1px solid #4d6590;border-radius:22px;background:linear-gradient(135deg,#173a6d,#0c1e3c 70%);box-shadow:0 18px 50px #0004}.hero h1{font-size:clamp(25px,5vw,42px);margin:0 0 10px}.hero p{color:var(--muted);line-height:1.9;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-top:17px}.card,.panel{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:17px}.card h3{margin:7px 0;color:var(--gold)}.card p{color:var(--muted);line-height:1.7;font-size:14px}.icon{font-size:26px}.section{display:none;margin-top:18px}.section.active{display:block}.section h2{color:var(--gold);margin:0 0 14px}
-nav{display:flex;gap:8px;overflow:auto;padding:12px 0;position:sticky;top:65px;background:#07152ff0;z-index:4}nav button{white-space:nowrap;flex-shrink:0}nav button.active{outline:2px solid #fff}
-input{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#08172e;color:white;margin:7px 0 12px;outline:none}label{font-size:13px;color:var(--muted)}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.notice{padding:12px;border-radius:12px;background:#091a35;border:1px solid var(--line);color:var(--muted);line-height:1.8;margin:12px 0}.status{font-size:13px;color:var(--muted);margin-top:9px}.lesson{border:1px solid var(--line);border-radius:13px;margin:9px 0;overflow:hidden}.lesson summary{padding:14px;cursor:pointer;color:var(--gold);font-weight:bold}.lesson p{padding:0 14px;color:var(--muted);line-height:1.8}.q{padding:14px;border:1px solid var(--line);border-radius:13px;margin:12px 0}.q label{display:block;padding:8px;cursor:pointer;color:var(--text)}.q input{width:auto;margin:0 7px 0 0}.hide{display:none!important}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#213e68;color:var(--gold);font-size:12px}
-footer{text-align:center;color:#8495b3;padding:25px;font-size:12px}
-@media(max-width:500px){.head{align-items:flex-start}.hero{padding:21px 16px}nav{top:62px}.wrap{padding-inline:11px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;font-family:Tahoma,Arial,sans-serif;touch-action:none}
+canvas{display:block;width:100vw;height:100vh;background:#263238}
+#hud{position:fixed;inset:0;pointer-events:none;color:white}
+.panel{position:absolute;top:10px;right:10px;background:#071522d9;border:1px solid #ffd54f;border-radius:12px;padding:9px 12px;line-height:1.7;font-size:13px;max-width:72vw}
+#mission{position:absolute;top:10px;left:10px;background:#071522e8;border:1px solid #64dd17;border-radius:12px;padding:9px 12px;font-size:12px;max-width:48vw;line-height:1.6}
+#toast{position:absolute;top:92px;left:50%;transform:translateX(-50%);background:#000c;padding:9px 14px;border-radius:20px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .2s}
+#map{position:absolute;right:10px;bottom:12px;width:112px;height:112px;border:2px solid #ffd54f;border-radius:10px;background:#101820cc}
+#controls{position:absolute;bottom:18px;left:12px;display:grid;grid-template-columns:58px 58px 58px;grid-template-rows:58px 58px;gap:5px;pointer-events:auto}
+.ctrl{border:1px solid #ffffff99;background:#071522bb;color:white;border-radius:15px;font-size:22px;touch-action:none;user-select:none}
+.ctrl:active,.action:active{background:#b8860b}
+#actions{position:absolute;bottom:22px;right:135px;display:flex;gap:8px;pointer-events:auto}
+.action{border:1px solid #ffd54f;background:#071522dd;color:white;border-radius:14px;padding:13px 12px;font-size:13px;font-weight:bold;touch-action:none}
+#start{position:fixed;inset:0;background:linear-gradient(#06111deF,#142b3aee);display:flex;align-items:center;justify-content:center;color:white;text-align:center;padding:22px}
+.card{max-width:420px;border:2px solid #ffd54f;border-radius:22px;padding:25px;background:#071522}
+.card h1{color:#ffd54f;margin:0 0 8px;font-size:30px}.card p{line-height:1.8;font-size:14px}
+#play{background:#ffd54f;color:#17212b;border:0;border-radius:12px;padding:14px 30px;font-size:18px;font-weight:bold}
+.small{font-size:11px;color:#b0bec5}
+@media(min-width:800px){#controls{left:25px;bottom:25px}.ctrl{width:64px;height:64px}#actions{right:155px}}
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand">MAHMOUD INFINITY<small>منصة التعليم والخدمات الذكية</small></div><button class="secondary" onclick="showSection('account')">حسابي</button></div></header>
-<div class="wrap">
-<nav id="nav">
-<button class="active" data-go="home">الرئيسية</button><button data-go="lectures">المحاضرات</button><button data-go="exams">الامتحانات</button><button data-go="search">البحث</button><button data-go="account">تسجيل الدخول</button><button data-go="assistant">Mahmoud AI</button><button data-go="admin">الإدارة</button>
-</nav>
-<section id="home" class="section active">
-<div class="hero"><span class="tag">الإصدار الأول المتصل بـ Firebase</span><h1>أهلاً بك في MAHMOUD INFINITY</h1><p>منصة تعليمية تجمع المحاضرات والاختبارات والبحث في مكان واحد. ابدأ من المواد الدراسية أو سجّل الدخول لحفظ حسابك ونتائجك.</p><button onclick="showSection('lectures')">استكشف المواد</button> <button class="secondary" onclick="showSection('exams')">ابدأ اختبارًا</button></div>
-<div class="grid">
-<div class="card"><div class="icon">📚</div><h3>المكتبة التعليمية</h3><p>خمس مواد دراسية مع موضوعات منظمة للمراجعة.</p><button class="secondary" onclick="showSection('lectures')">فتح المحاضرات</button></div>
-<div class="card"><div class="icon">📝</div><h3>الامتحانات</h3><p>اختبار تجريبي مع تصحيح فوري وعرض النتيجة.</p><button class="secondary" onclick="showSection('exams')">دخول الامتحان</button></div>
-<div class="card"><div class="icon">🔐</div><h3>حساب الطالب</h3><p>إنشاء حساب أو تسجيل الدخول بالبريد الإلكتروني.</p><button class="secondary" onclick="showSection('account')">حسابي</button></div>
-<div class="card"><div class="icon">🤖</div><h3>Mahmoud AI</h3><p>بحث مبدئي داخل موضوعات المواد الدراسية.</p><button class="secondary" onclick="showSection('assistant')">اسأل المساعد</button></div>
-</div></section>
-
-<section id="lectures" class="section"><h2>📚 المواد والمحاضرات</h2><div id="lectureList"></div></section>
-<section id="exams" class="section"><h2>📝 امتحان تجريبي — مبادئ التسويق</h2><div class="notice">اختبار تدريبي من 5 أسئلة. النتيجة المعروضة للتدريب، ولا تُعد اعتمادًا رسميًا من المعهد.</div><div id="quiz"></div><button onclick="gradeQuiz()">تصحيح الاختبار</button><div id="quizResult" class="notice hide"></div></section>
-<section id="search" class="section"><h2>🔎 البحث في المنصة</h2><input id="searchInput" placeholder="ابحث عن مادة أو موضوع..." oninput="doSearch()"><div id="searchResults" class="grid"></div></section>
-<section id="account" class="section"><h2>🔐 حساب الطالب</h2><div class="panel"><div class="row"><div><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div><div><label>كلمة المرور (6 أحرف على الأقل)</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div></div><button onclick="signUp()">إنشاء حساب</button> <button class="secondary" onclick="signIn()">تسجيل الدخول</button> <button class="secondary" onclick="signOutUser()">تسجيل الخروج</button><div id="authStatus" class="status">لم يتم تسجيل الدخول بعد.</div></div><div class="notice">استخدم بريدك الإلكتروني الحقيقي. لا تشارك كلمة المرور مع أي شخص. تفعيل Firebase Authentication وقواعد Firestore مطلوبان حتى تعمل الحسابات والحفظ عبر الإنترنت.</div></section>
-<section id="assistant" class="section"><h2>🤖 Mahmoud AI — البحث الدراسي</h2><div class="panel"><p style="color:var(--muted);line-height:1.8">اكتب اسم موضوع، وسيعرض لك المساعد المادة المرتبطة به. هذه نسخة بحث داخل محتوى المنصة وليست اتصالًا بنموذج ذكاء اصطناعي خارجي بعد.</p><input id="aiInput" placeholder="مثال: نقطة التعادل أو المزيج التسويقي"><button onclick="askAssistant()">ابحث في المعرفة</button><div id="aiAnswer" class="notice hide"></div></div></section>
-<section id="admin" class="section"><h2>⚙️ لوحة الإدارة</h2><div class="notice">لوحة الإدارة محجوزة للمشرفين. لم نفعّل صلاحيات الإدارة من المتصفح حتى لا يستطيع أي مستخدم منح نفسه صلاحية. تفعيل الإدارة يحتاج حسابًا موثوقًا وCustom Claims من بيئة خادم آمنة.</div><div id="adminStatus" class="status">تسجيل الدخول وحده لا يمنح صلاحية الإدارة.</div></section>
-<footer>MAHMOUD INFINITY © 2026 — نسخة تأسيسية قابلة للتطوير</footer>
+<canvas id="game"></canvas>
+<div id="hud">
+ <div class="panel"><b style="color:#ffd54f">MAHMOUD CITY</b><br>💵 الرصيد: <span id="money">0</span> جنيه<br>🚗 الحالة: <span id="state">ماشي</span></div>
+ <div id="mission">🎯 المهمة: اجمع الطرد الأخضر<br>اتجه إلى العلامة الخضراء.</div>
+ <div id="toast"></div>
+ <canvas id="map" width="112" height="112"></canvas>
+ <div id="controls">
+  <button class="ctrl" data-key="up" style="grid-column:2;grid-row:1">▲</button>
+  <button class="ctrl" data-key="left" style="grid-column:1;grid-row:2">◀</button>
+  <button class="ctrl" data-key="down" style="grid-column:2;grid-row:2">▼</button>
+  <button class="ctrl" data-key="right" style="grid-column:3;grid-row:2">▶</button>
+ </div>
+ <div id="actions"><button class="action" id="enter">🚘 ركوب / نزول</button><button class="action" id="hint">؟ مساعدة</button></div>
 </div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDYjvaNrLntVwxZ7ygX2fiEPKZBFFoUMxM",
-  authDomain: "mahmoud-infinity.firebaseapp.com",
-  projectId: "mahmoud-infinity",
-  storageBucket: "mahmoud-infinity.firebasestorage.app",
-  messagingSenderId: "527835569338",
-  appId: "1:527835569338:web:499fb26042217929ea3683",
-  measurementId: "G-FFVW45VDDS"
-};
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
-const subjects=[
-{title:"مبادئ التسويق",day:"الثلاثاء",topics:[["المزيج التسويقي 4Ps","المنتج والسعر والمكان والترويج هي عناصر المزيج التسويقي، وتُستخدم معًا لتقديم قيمة مناسبة للعميل."],["تجزئة السوق والاستهداف والتموضع","تجزئة السوق تقسيم العملاء إلى مجموعات متشابهة، ثم اختيار الشريحة المستهدفة وبناء صورة واضحة للمنتج في ذهنها."],["دورة حياة المنتج","تمر غالبًا بمراحل التقديم والنمو والنضج والانحدار، وتختلف القرارات التسويقية في كل مرحلة."]]},
-{title:"إدارة اللوجستيات وسلاسل الإمداد",day:"الأحد",topics:[["الحقوق السبعة","المنتج الصحيح، بالكمية والحالة والمكان والوقت والعميل والتكلفة المناسبة."],["مخزون الأمان ونقطة إعادة الطلب","مخزون الأمان يحمي من تقلب الطلب أو تأخر التوريد. نقطة إعادة الطلب تحدد متى نطلب كمية جديدة."],["الخدمات اللوجستية للغير 3PL","الاستعانة بمزود خارجي لتنفيذ خدمات مثل النقل والتخزين والتوزيع."]]},
-{title:"مبادئ الاقتصاد الجزئي",day:"الخميس",topics:[["الطلب والعرض","الطلب يوضح الكميات التي يرغب المستهلكون في شرائها، والعرض يوضح الكميات التي يرغب المنتجون في بيعها."],["توازن السوق","يتحقق عند تساوي الكمية المطلوبة مع الكمية المعروضة عند سعر التوازن."],["المرونة السعرية","تقيس مدى استجابة الكمية المطلوبة للتغير في السعر."]]},
-{title:"تحليلات الأعمال",day:"الثلاثاء",topics:[["أنواع التحليلات","الوصفية: ماذا حدث؟ التشخيصية: لماذا حدث؟ التنبؤية: ماذا قد يحدث؟ التوجيهية: ما الإجراء الأنسب؟"],["سلسلة القيمة","مجموعة الأنشطة التي تضيف قيمة للمنتج أو الخدمة من المدخلات حتى وصولها للعميل."],["تحليل الفجوة","مقارنة الوضع الحالي بالوضع المستهدف لتحديد ما ينقص وخطوات التحسين."]]},
-{title:"مبادئ محاسبة التكاليف",day:"الاثنين",topics:[["التكلفة الأولية","مجموع المواد المباشرة والأجور المباشرة."],["تكلفة التحويل","مجموع الأجور المباشرة والتكاليف الصناعية غير المباشرة."],["نقطة التعادل","المستوى الذي تتساوى عنده الإيرادات الكلية مع التكاليف الكلية، فلا يتحقق ربح أو خسارة."]]}
-];
-window.showSection=(id)=>{document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));window.scrollTo({top:0,behavior:"smooth"});};
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showSection(b.dataset.go)));
-document.getElementById("lectureList").innerHTML=subjects.map((s,i)=>`<div class="card" style="margin-bottom:12px"><h3>${i+1}. ${s.title}</h3><span class="tag">يوم المحاضرة: ${s.day}</span>${s.topics.map(t=>`<details class="lesson"><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("")}</div>`).join("");
-const allTopics=subjects.flatMap(s=>s.topics.map(t=>({subject:s.title,title:t[0],body:t[1]})));
-window.doSearch=()=>{let q=document.getElementById("searchInput").value.trim().toLowerCase();let found=allTopics.filter(x=>(x.subject+x.title+x.body).toLowerCase().includes(q));document.getElementById("searchResults").innerHTML=q?(found.length?found.map(x=>`<div class="card"><span class="tag">${x.subject}</span><h3>${x.title}</h3><p>${x.body}</p></div>`).join(""):"<div class='notice'>لا توجد نتائج. جرّب كلمة أخرى.</div>"):"";};
-window.askAssistant=()=>{let q=document.getElementById("aiInput").value.trim().toLowerCase();let found=allTopics.filter(x=>(x.subject+x.title+x.body).toLowerCase().includes(q));let box=document.getElementById("aiAnswer");box.classList.remove("hide");box.innerHTML=!q?"اكتب موضوعًا أولًا.":found.length?found.map(x=>`<b style="color:var(--gold)">${x.subject} — ${x.title}</b><br>${x.body}`).join("<hr>"):"لم أجد الموضوع في محتوى المواد الحالي. جرّب مصطلحًا مثل العرض والطلب أو التكلفة الأولية.";};
-const questions=[
-["ما عناصر المزيج التسويقي التقليدي؟",["المنتج والسعر والمكان والترويج","الطلب والعرض","التخزين والنقل"],0],
-["ما المقصود بتجزئة السوق؟",["زيادة السعر","تقسيم العملاء إلى مجموعات متشابهة","إلغاء الترويج"],1],
-["أي مرحلة تأتي عادة بعد التقديم؟",["النمو","الانحدار","التوقف"],0],
-["ما الهدف من الاستهداف؟",["اختيار الشريحة المناسبة","تغيير اسم المنتج","تقليل الجودة"],0],
-["ما المقصود بالتموضع؟",["مكان تخزين البضاعة","الصورة الذهنية للمنتج لدى العميل","تكلفة النقل"],1]
-];
-document.getElementById("quiz").innerHTML=questions.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>${q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}">${a}</label>`).join("")}</div>`).join("");
-window.gradeQuiz=()=>{let score=0,answered=0;questions.forEach((q,i)=>{let a=document.querySelector(`input[name="q${i}"]:checked`);if(a){answered++;if(Number(a.value)===q[2])score++;}});let r=document.getElementById("quizResult");r.classList.remove("hide");r.innerHTML=`أجبت عن ${answered} من ${questions.length} أسئلة.<br><b style="color:var(--gold)">نتيجتك: ${score} من ${questions.length}</b>${answered<questions.length?"<br>يمكنك إكمال الأسئلة التي لم تجب عنها ثم إعادة التصحيح.":""}`;};
-function setStatus(t){document.getElementById("authStatus").textContent=t;}
-window.signUp=async()=>{let email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;if(!email||password.length<6){setStatus("أدخل بريدًا صحيحًا وكلمة مرور من 6 أحرف على الأقل.");return;}try{let cred=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,"students",cred.user.uid),{email:cred.user.email,createdAt:serverTimestamp(),active:true});setStatus("تم إنشاء الحساب وتسجيل الدخول بنجاح.");}catch(e){setStatus("تعذر إنشاء الحساب: "+friendly(e));}};
-window.signIn=async()=>{let email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;try{await signInWithEmailAndPassword(auth,email,password);setStatus("تم تسجيل الدخول بنجاح.");}catch(e){setStatus("تعذر تسجيل الدخول: "+friendly(e));}};
-window.signOutUser=async()=>{try{await signOut(auth);setStatus("تم تسجيل الخروج.");}catch(e){setStatus("تعذر تسجيل الخروج.");}};
-function friendly(e){return ({ "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.","auth/email-already-in-use":"هذا البريد مسجل بالفعل.","auth/weak-password":"كلمة المرور ضعيفة؛ استخدم 6 أحرف على الأقل.","auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة.","permission-denied":"قواعد Firestore لا تسمح بهذه العملية بعد. اضبط القواعد المرفقة."})[e.code]||e.message;}
-onAuthStateChanged(auth,user=>{if(user)setStatus("تم تسجيل الدخول: "+user.email+" — UID: "+user.uid);else setStatus("لم يتم تسجيل الدخول.");});
+<div id="start"><div class="card"><h1>MAHMOUD CITY</h1><p>مدينة مفتوحة صغيرة — قد سيارتك، تجوّل بين الشوارع، واجمع الطرود لإكمال المهمات.</p><p>على الكمبيوتر: الأسهم أو WASD للحركة، و E لركوب السيارة أو النزول.<br>على الموبايل: استخدم أزرار الاتجاهات وزر ركوب / نزول.</p><button id="play">ابدأ اللعب</button><p class="small">نسخة تجريبية أولى — عالم ثنائي الأبعاد قابل للتطوير.</p></div></div>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),map=document.getElementById('map'),mctx=map.getContext('2d');
+let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+function resize(){W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const world={w:2200,h:1800}, roadW=116, roadsX=[260,700,1140,1580,2020], roadsY=[220,620,1020,1420];
+const buildings=[];
+for(let x=35;x<world.w-120;x+=220){for(let y=35;y<world.h-120;y+=200){
+ if(roadsX.some(rx=>Math.abs((x+75)-rx)<roadW/2+95)||roadsY.some(ry=>Math.abs((y+65)-ry)<roadW/2+85))continue;
+ buildings.push({x,y,w:125+Math.random()*40,h:100+Math.random()*55,c:['#607d8b','#795548','#546e7a','#8d6e63','#455a64'][Math.floor(Math.random()*5)]});
+}}
+const player={x:350,y:350,a:0,r:12},car={x:420,y:350,a:0,w:48,h:26};
+let inCar=false,money=0,keys={},cam={x:0,y:0},mission=0,packagePos={x:850,y:350};
+const trees=[];for(let i=0;i<90;i++)trees.push({x:Math.random()*world.w,y:Math.random()*world.h,r:9+Math.random()*8});
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.opacity=1;clearTimeout(toast.tm);toast.tm=setTimeout(()=>el.style.opacity=0,1800)}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function blocked(x,y,r){if(x<r||y<r||x>world.w-r||y>world.h-r)return true;return buildings.some(b=>x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h)}
+function nearRoad(x,y){return roadsX.some(rx=>Math.abs(x-rx)<roadW/2)||roadsY.some(ry=>Math.abs(y-ry)<roadW/2)}
+function toggleCar(){
+ if(!inCar&&dist(player,car)<62){inCar=true;toast('ركبت السيارة! انطلق بحذر.');}
+ else if(inCar){inCar=false;player.x=car.x+Math.cos(car.a+Math.PI/2)*42;player.y=car.y+Math.sin(car.a+Math.PI/2)*42;toast('نزلت من السيارة.');}
+ else toast('اقترب من السيارة أولاً.');
+ document.getElementById('state').textContent=inCar?'تقود السيارة':'ماشي';
+}
+document.getElementById('enter').onclick=toggleCar;
+document.getElementById('hint').onclick=()=>toast('اجمع الطرد الأخضر، ثم انتقل للطرد التالي. استخدم زر ركوب / نزول بجانب السيارة.');
+document.getElementById('play').onclick=()=>document.getElementById('start').style.display='none';
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();keys[k]=true;if(k==='e')toggleCar()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('.ctrl').forEach(b=>{
+ const k=b.dataset.key,down=e=>{e.preventDefault();keys[k]=true},up=e=>{e.preventDefault();keys[k]=false};
+ b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
+});
+function update(){
+ let up=keys['arrowup']||keys.w||keys.up,down=keys['arrowdown']||keys.s||keys.down,left=keys['arrowleft']||keys.a||keys.left,right=keys['arrowright']||keys.d||keys.right;
+ if(inCar){
+  if(left)car.a-=.045;if(right)car.a+=.045;
+  let speed=(up?3.8:0)-(down?2.4:0);
+  let nx=car.x+Math.cos(car.a)*speed,ny=car.y+Math.sin(car.a)*speed;
+  if(!blocked(nx,ny,18)){car.x=nx;car.y=ny}else toast('انتبه! يوجد مبنى أمامك.');
+ }else{
+  let dx=(right?1:0)-(left?1:0),dy=(down?1:0)-(up?1:0),len=Math.hypot(dx,dy)||1;
+  dx=dx/len*2.5;dy=dy/len*2.5;
+  if(dx||dy){player.a=Math.atan2(dy,dx);if(!blocked(player.x+dx,player.y,10))player.x+=dx;if(!blocked(player.x,player.y+dy,10))player.y+=dy;}
+ }
+ let actor=inCar?car:player;
+ if(dist(actor,packagePos)<38){money+=100;mission++;packagePos={x:180+Math.random()*1840,y:150+Math.random()*1500};toast('أحسنت! حصلت على 100 جنيه. الطرد التالي ظهر.');document.getElementById('money').textContent=money;document.getElementById('mission').innerHTML='🎯 المهمة '+(mission+1)+': اجمع الطرد الأخضر<br>مكافأة كل طرد: 100 جنيه.';}
+ cam.x=clamp(actor.x-W/2,0,world.w-W);cam.y=clamp(actor.y-H/2,0,world.h-H);
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(-cam.x,-cam.y);
+ ctx.fillStyle='#4f8050';ctx.fillRect(0,0,world.w,world.h);
+ // road grid
+ ctx.fillStyle='#343b40';roadsX.forEach(x=>ctx.fillRect(x-roadW/2,0,roadW,world.h));roadsY.forEach(y=>ctx.fillRect(0,y-roadW/2,world.w,roadW));
+ ctx.strokeStyle='#d8c77a';ctx.lineWidth=2;ctx.setLineDash([18,18]);roadsX.forEach(x=>{ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,world.h);ctx.stroke()});roadsY.forEach(y=>{ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(world.w,y);ctx.stroke()});ctx.setLineDash([]);
+ // sidewalks and blocks
+ buildings.forEach(b=>{ctx.fillStyle='#26323855';ctx.fillRect(b.x+7,b.y+8,b.w,b.h);ctx.fillStyle='#b0bec5';ctx.fillRect(b.x-5,b.y-5,b.w+10,b.h+10);ctx.fillStyle=b.c;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='#cfd8dc';for(let wx=b.x+14;wx<b.x+b.w-8;wx+=28)for(let wy=b.y+14;wy<b.y+b.h-8;wy+=27){ctx.fillStyle='#263b4a';ctx.fillRect(wx,wy,13,12)}});
+ trees.forEach(t=>{ctx.fillStyle='#285c36';ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4c8c4a';ctx.beginPath();ctx.arc(t.x-3,t.y-3,t.r*.65,0,Math.PI*2);ctx.fill()});
+ // package marker
+ ctx.fillStyle='#b2ff59';ctx.beginPath();ctx.arc(packagePos.x,packagePos.y,20+Math.sin(Date.now()/180)*4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#234';ctx.fillRect(packagePos.x-8,packagePos.y-7,16,14);ctx.fillStyle='white';ctx.font='12px Tahoma';ctx.fillText('طرد',packagePos.x-12,packagePos.y-27);
+ // car
+ ctx.save();ctx.translate(car.x,car.y);ctx.rotate(car.a);ctx.fillStyle='#111';ctx.fillRect(-25,-15,50,30);ctx.fillStyle='#e53935';ctx.fillRect(-23,-12,46,24);ctx.fillStyle='#90caf9';ctx.fillRect(-8,-10,17,20);ctx.fillStyle='#ffeb3b';ctx.fillRect(18,-9,5,6);ctx.fillRect(18,3,5,6);ctx.restore();
+ // player
+ ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle='#222';ctx.beginPath();ctx.arc(1,3,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#29b6f6';ctx.beginPath();ctx.arc(0,0,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffcc80';ctx.beginPath();ctx.arc(0,-3,5,0,Math.PI*2);ctx.fill();ctx.restore();
+ ctx.restore();
+ // minimap
+ mctx.clearRect(0,0,112,112);mctx.fillStyle='#35633c';mctx.fillRect(0,0,112,112);mctx.fillStyle='#4b5055';roadsX.forEach(x=>mctx.fillRect(x/world.w*112-3,0,6,112));roadsY.forEach(y=>mctx.fillRect(0,y/world.h*112-3,112,6));mctx.fillStyle='#b2ff59';mctx.beginPath();mctx.arc(packagePos.x/world.w*112,packagePos.y/world.h*112,3,0,7);mctx.fill();mctx.fillStyle='#fff';let actor=inCar?car:player;mctx.beginPath();mctx.arc(actor.x/world.w*112,actor.y/world.h*112,3,0,7);mctx.fill();
+}
+function loop(){update();draw();requestAnimationFrame(loop)}loop();
+})();
 </script>
-</body></html>
+</body>
+</html>
