@@ -1,435 +1,325 @@
-import 'dotenv/config';
-import express, { type NextFunction, type Request, type Response } from 'express';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { GoogleGenAI } from '@google/genai';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const PORT = Number(process.env.PORT) || 3000;
-const HOST = '0.0.0.0';
-const DIST_DIR = path.resolve(__dirname, 'dist');
-
-const MODEL_STANDARD = 'gemini-helium';
-const MODEL_DATA_SAVER = 'gemini-3.5-flash-lite';
-
-const ALLOWED_IMAGE_MIMES = new Set([
-  'image/png',
-  'image/jpeg',
-  'image/webp',
-  'image/gif',
-]);
-
-const MAX_MESSAGE_CHARS = 4000;
-const MAX_ATTACHMENTS = 3;
-const MAX_BINARY_BYTES_STANDARD = 6 * 1024 * 1024;
-const MAX_BINARY_BYTES_SAVER = Math.floor(1.5 * 1024 * 1024);
-const MAX_TEXT_ATTACH_STANDARD = 12000;
-const MAX_TEXT_ATTACH_SAVER = 4000;
-const MAX_HISTORY_STANDARD = 10;
-const MAX_HISTORY_SAVER = 4;
-const MAX_HISTORY_ITEM_CHARS = 2500;
-
-interface IncomingHistoryItem {
-  role?: unknown;
-  content?: unknown;
-}
-
-interface IncomingAttachment {
-  name?: unknown;
-  mimeType?: unknown;
-  kind?: unknown;
-  base64Data?: unknown;
-  textContent?: unknown;
-}
-
-interface StudyAssistantBody {
-  courseTitle?: unknown;
-  courseCode?: unknown;
-  courseDescription?: unknown;
-  topics?: unknown;
-  message?: unknown;
-  history?: unknown;
-  attachments?: unknown;
-  dataSaver?: unknown;
-}
-
-type InteractionContentBlock =
-  | { type: 'text'; text: string }
-  | { type: 'image'; mime_type: string; data: string }
-  | { type: 'document'; mime_type: string; data: string };
-
-let cachedAiClient: GoogleGenAI | null = null;
-let cachedApiKey = '';
-
-function getGeminiClient(): GoogleGenAI | null {
-  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    return null;
-  }
-
-  if (!cachedAiClient || cachedApiKey !== apiKey) {
-    cachedAiClient = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: { 'User-Agent': 'aistudio-build' },
-      },
-    });
-    cachedApiKey = apiKey;
-  }
-
-  return cachedAiClient;
-}
-
-function asCleanString(value: unknown, maxLen: number): string {
-  if (typeof value !== 'string') return '';
-  return value.trim().slice(0, maxLen);
-}
-
-function cleanBase64Data(value: unknown): string {
-  if (typeof value !== 'string') return '';
-  return value.replace(/^data:[^;]+;base64,/i, '').replace(/\s+/g, '');
-}
-
-function estimateBase64Bytes(cleanBase64: string): number {
-  const padding = cleanBase64.endsWith('==') ? 2 : cleanBase64.endsWith('=') ? 1 : 0;
-  return Math.max(0, Math.floor((cleanBase64.length * 3) / 4) - padding);
-}
-
-function extractStatusCode(err: unknown): number {
-  if (typeof err === 'object' && err !== null) {
-    const rec = err as { status?: unknown; code?: unknown; response?: { status?: unknown } };
-    if (typeof rec.status === 'number') return rec.status;
-    if (typeof rec.response?.status === 'number') return rec.response.status;
-    if (typeof rec.code === 'number') return rec.code;
-  }
-
-  const msg = err instanceof Error ? err.message : String(err ?? '');
-  if (/\b429\b/.test(msg) || msg.includes('RESOURCE_EXHAUSTED')) return 429;
-  if (/\b403\b/.test(msg) || msg.includes('PERMISSION_DENIED')) return 403;
-  if (/\b404\b/.test(msg) || msg.includes('NOT_FOUND')) return 404;
-  if (/\b400\b/.test(msg) || msg.includes('API_KEY_INVALID')) return 400;
-  return 500;
-}
-
-function mapGeminiErrorMessage(err: unknown): { status: number; message: string } {
-  const status = extractStatusCode(err);
-  const raw = err instanceof Error ? err.message : String(err ?? '');
-
-  if (status === 403 || raw.includes('API_KEY_INVALID') || raw.includes('PERMISSION_DENIED')) {
-    return {
-      status: status === 403 ? 403 : 400,
-      message:
-        'تعذر التحقق من صلاحية مفتاح Gemini API. يرجى التحقق من المفتاح في إعدادات Secrets داخل AI Studio.',
-    };
-  }
-
-  if (status === 429 || raw.includes('RESOURCE_EXHAUSTED')) {
-    return {
-      status: 429,
-      message:
-        'تم تجاوز حد الطلبات المؤقت (Quota). يرجى الانتظار قليلاً أو تفعيل وضع توفير البيانات والمحاولة مجدداً.',
-    };
-  }
-
-  if (status === 404) {
-    return {
-      status: 404,
-      message: 'تعذر الوصول إلى نموذج الذكاء الاصطناعي المطلوب حالياً.',
-    };
-  }
-
-  return {
-    status: status >= 400 && status < 600 ? status : 500,
-    message: 'حدث خطأ أثناء توليد الرد من مساعد جمناي الدراسي. يرجى المحاولة مرة أخرى.',
-  };
-}
-
-function buildSystemInstruction(params: {
-  courseTitle: string;
-  courseCode: string;
-  courseDescription: string;
-  topics: string[];
-  dataSaver: boolean;
-}): string {
-  const topicsBlock =
-    params.topics.length > 0 ? `محاور المقرر الأساسية:\n- ${params.topics.join('\n- ')}` : '';
-  const descBlock = params.courseDescription ? `وصف المادة: ${params.courseDescription}` : '';
-  const styleRule = params.dataSaver
-    ? 'أجب بإيجاز شديد ومباشر (نقاط مختصرة ومركزة فقط لتوفير البيانات والوقت)، دون إطالة.'
-    : 'قدّم شرحاً واضحاً ومنظماً باستخدام تنسيق Markdown (عناوين فرعية، قوائم نقطية، جداول للمقارنة عند الحاجة، وأمثلة تطبيقية)، وضع أي معادلات أو أكواد داخل code blocks.';
-
-  return [
-    'أنت «مساعد جمناي الدراسي» المدمج داخل منصة MAHMOUD INFINITY الأكاديمية.',
-    `المادة الحالية: ${params.courseTitle}${params.courseCode ? ` (${params.courseCode})` : ''}.`,
-    descBlock,
-    topicsBlock,
-    '',
-    'قواعد الإجابة:',
-    '- استخدم اللغة العربية الواضحة والاحترافية المناسبة للطلاب الجامعيين، مع إبقاء المصطلحات الإنجليزية المهمة بين قوسين.',
-    '- التزم بسياق المادة الحالية عند الشرح أو التلخيص أو كتابة أسئلة المراجعة.',
-    '- إذا أرفق الطالب صورة أو ملف PDF أو نصاً، فاقرأ محتواه بعناية واربط الإجابة به مباشرة.',
-    `- ${styleRule}`,
-  ]
-    .filter((line) => line !== undefined)
-    .join('\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-}
-
-const app = express();
-app.disable('x-powered-by');
-app.use(express.json({ limit: '28mb' }));
-
-app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
-  if (res.headersSent) {
-    next(err);
-    return;
-  }
-
-  if (typeof err === 'object' && err !== null) {
-    const bodyErr = err as { type?: unknown; status?: unknown };
-    if (bodyErr.type === 'entity.too.large') {
-      res.status(413).json({
-        error: 'حجم الطلب الإجمالي مع المرفقات يتجاوز الحد المسموح به.',
-      });
-      return;
-    }
-    if (err instanceof SyntaxError && bodyErr.status === 400) {
-      res.status(400).json({ error: 'صيغة البيانات المرسلة (JSON) غير صالحة.' });
-      return;
-    }
-  }
-
-  next(err);
-});
-
-app.get('/api/health', (_req: Request, res: Response) => {
-  res.json({ ok: true });
-});
-
-app.post('/api/study-assistant', async (req: Request, res: Response) => {
-  const ai = getGeminiClient();
-  if (!ai) {
-    res.status(503).json({
-      error:
-        'مفتاح Gemini API غير مهيأ على الخادم بعد. يرجى التحقق من إضافته في Settings > Secrets ثم إعادة المحاولة.',
-    });
-    return;
-  }
-
-  const body = (req.body && typeof req.body === 'object' ? req.body : {}) as StudyAssistantBody;
-  const dataSaver = body.dataSaver === true;
-  const courseTitle = asCleanString(body.courseTitle, 140) || 'المادة الدراسية';
-  const courseCode = asCleanString(body.courseCode, 32);
-  const courseDescription = asCleanString(body.courseDescription, 1000);
-  const message = asCleanString(body.message, MAX_MESSAGE_CHARS);
-
-  const topics = Array.isArray(body.topics)
-    ? body.topics
-        .map((t) => asCleanString(t, 140))
-        .filter(Boolean)
-        .slice(0, 15)
-    : [];
-
-  const rawAttachments = Array.isArray(body.attachments) ? body.attachments : [];
-  if (rawAttachments.length > MAX_ATTACHMENTS) {
-    res.status(400).json({
-      error: `الحد الأقصى للمرفقات في الرسالة الواحدة هو ${MAX_ATTACHMENTS} ملفات.`,
-    });
-    return;
-  }
-
-  const maxBinaryBytes = dataSaver ? MAX_BINARY_BYTES_SAVER : MAX_BINARY_BYTES_STANDARD;
-  const maxTextChars = dataSaver ? MAX_TEXT_ATTACH_SAVER : MAX_TEXT_ATTACH_STANDARD;
-  const contentBlocks: InteractionContentBlock[] = [];
-  const textAttachmentParts: string[] = [];
-
-  for (const raw of rawAttachments) {
-    const item = (raw && typeof raw === 'object' ? raw : {}) as IncomingAttachment;
-    const name = asCleanString(item.name, 120) || 'attachment';
-    const mimeType = asCleanString(item.mimeType, 80).toLowerCase();
-    const kind = asCleanString(item.kind, 16).toLowerCase();
-
-    if (kind === 'text') {
-      const textContent = asCleanString(item.textContent, maxTextChars);
-      if (textContent) {
-        textAttachmentParts.push(`[محتوى الملف المرفق: ${name}]\n${textContent}`);
-      }
-      continue;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محمود شحاتة | موقع احترافي</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    const isPdf = kind === 'pdf' && mimeType === 'application/pdf';
-    const isImage = kind === 'image' && ALLOWED_IMAGE_MIMES.has(mimeType);
-
-    if (isPdf || isImage) {
-      const base64Data = cleanBase64Data(item.base64Data);
-      if (!base64Data) {
-        res.status(400).json({ error: `الملف المرفق "${name}" فارغ أو غير صالح.` });
-        return;
-      }
-
-      const bytes = estimateBase64Bytes(base64Data);
-      if (bytes > maxBinaryBytes) {
-        const limitMb = dataSaver ? '1.5' : '6';
-        res.status(413).json({
-          error: `حجم الملف "${name}" يتجاوز الحد المسموح (${limitMb} ميجابايت).`,
-        });
-        return;
-      }
-
-      if (isPdf) {
-        contentBlocks.push({
-          type: 'document',
-          mime_type: 'application/pdf',
-          data: base64Data,
-        });
-      } else {
-        contentBlocks.push({
-          type: 'image',
-          mime_type: mimeType,
-          data: base64Data,
-        });
-      }
-      continue;
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.7;
     }
 
-    res.status(400).json({
-      error: `نوع الملف "${name}" غير مدعوم. الأنواع المدعومة: الصور وPDF والملفات النصية.`,
-    });
-    return;
-  }
-
-  if (!message && contentBlocks.length === 0 && textAttachmentParts.length === 0) {
-    res.status(400).json({ error: 'يرجى كتابة سؤالك أو إرفاق ملف قبل الإرسال.' });
-    return;
-  }
-
-  const maxHistory = dataSaver ? MAX_HISTORY_SAVER : MAX_HISTORY_STANDARD;
-  const rawHistory = Array.isArray(body.history) ? body.history : [];
-  const historyLines = rawHistory
-    .slice(-maxHistory)
-    .map((entry) => {
-      const item = (entry && typeof entry === 'object' ? entry : {}) as IncomingHistoryItem;
-      const role = item.role === 'assistant' ? 'المساعد' : item.role === 'user' ? 'الطالب' : '';
-      const content = asCleanString(item.content, MAX_HISTORY_ITEM_CHARS);
-      if (!role || !content) return '';
-      return `${role}: ${content}`;
-    })
-    .filter(Boolean);
-
-  const promptSegments: string[] = [];
-  if (historyLines.length > 0) {
-    promptSegments.push(
-      `[سياق المحادثة السابقة لهذه المادة]\n${historyLines.join('\n\n')}\n[نهاية السياق السابق]`
-    );
-  }
-  if (textAttachmentParts.length > 0) {
-    promptSegments.push(textAttachmentParts.join('\n\n'));
-  }
-  promptSegments.push(
-    message
-      ? `سؤال الطالب الحالي:\n${message}`
-      : 'يرجى تحليل الملف أو الصورة المرفقة وشرحها بوضوح.'
-  );
-
-  contentBlocks.push({
-    type: 'text',
-    text: promptSegments.join('\n\n'),
-  });
-
-  const model = dataSaver ? MODEL_DATA_SAVER : MODEL_STANDARD;
-  const thinkingLevel = dataSaver ? 'minimal' : 'low';
-  const systemInstruction = buildSystemInstruction({
-    courseTitle,
-    courseCode,
-    courseDescription,
-    topics,
-    dataSaver,
-  });
-
-  try {
-    let reply = '';
-    const maxRetries = 2;
-
-    for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
-      try {
-        const interaction = await ai.interactions.create({
-          model,
-          input: contentBlocks,
-          system_instruction: systemInstruction,
-          generation_config: { thinking_level: thinkingLevel },
-          store: false,
-        });
-        reply = (interaction.output_text ?? '').trim();
-        break;
-      } catch (err) {
-        const status = extractStatusCode(err);
-        const isTransient = status === 500 || status === 502 || status === 503 || status === 504;
-        if (!isTransient || attempt >= maxRetries) {
-          throw err;
-        }
-        const delayMs = 450 * 2 ** attempt;
-        await new Promise((resolve) => setTimeout(resolve, delayMs));
-      }
+    /* ===== Header ===== */
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1e293b;
+      padding: 15px 20px;
     }
 
-    if (!reply) {
-      res.status(502).json({
-        error: 'لم يُعد النموذج نصاً في هذه المحاولة. يرجى إعادة صياغة السؤال والمحاولة مجدداً.',
-      });
-      return;
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    res.json({ reply, model, dataSaver });
-  } catch (err) {
-    const mapped = mapGeminiErrorMessage(err);
-    console.error(
-      'Study assistant Gemini error:',
-      mapped.status,
-      err instanceof Error ? err.message : err
-    );
-    res.status(mapped.status).json({ error: mapped.message });
-  }
-});
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #fbbf24;
+    }
 
-async function startServer() {
-  const isProd = process.env.NODE_ENV === 'production';
-  const indexHtmlPath = path.join(DIST_DIR, 'index.html');
-  const hasDist = fs.existsSync(indexHtmlPath);
+    .logo span {
+      color: #38bdf8;
+    }
 
-  if (!isProd) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else if (hasDist) {
-    app.use(express.static(DIST_DIR));
-    app.use((req: Request, res: Response) => {
-      if (req.path.startsWith('/api/')) {
-        res.status(404).json({ error: 'API route not found' });
-        return;
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-right: 22px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #fbbf24;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 20px 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-content h1 {
+      font-size: 42px;
+      line-height: 1.3;
+      margin-bottom: 15px;
+    }
+
+    .hero-content h1 span {
+      color: #fbbf24;
+    }
+
+    .hero-content p {
+      color: #94a3b8;
+      font-size: 17px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 260px;
+      height: 320px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border-radius: 20px;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      color: #38bdf8;
+    }
+
+    /* ===== Sections ===== */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #fbbf24;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      right: 0;
+      width: 60%;
+      height: 3px;
+      background: #38bdf8;
+      border-radius: 2px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .about-card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+    }
+
+    .about-card h3 {
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      background: #1e293b;
+      padding: 30px 25px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #fbbf24;
+    }
+
+    .service-card .icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .service-card h3 {
+      color: #fbbf24;
+      margin-bottom: 10px;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: #1e293b;
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid #334155;
+      text-align: center;
+    }
+
+    .contact-box p {
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 30px 20px;
+      color: #64748b;
+      font-size: 14px;
+      border-top: 1px solid #1e293b;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 32px;
       }
-      if (req.method !== 'GET' && req.method !== 'HEAD') {
-        res.status(404).json({ error: 'Route not found' });
-        return;
+      .about-grid {
+        grid-template-columns: 1fr;
       }
-      res.sendFile(indexHtmlPath);
-    });
-  } else {
-    console.warn(`Warning: ${indexHtmlPath} not found in production mode.`);
-  }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
 
-  app.listen(PORT, HOST, () => {
-    console.log(`MAHMOUD INFINITY server running on http://${HOST}:${PORT}`);
-  });
-}
+  <!-- Header -->
+  <header>
+    <div class="nav">
+      <div class="logo">محمود <span>شحاتة</span></div>
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">عني</a>
+        <a href="#services">خدماتي</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>مرحباً، أنا <span>محمود شحاتة</span></h1>
+      <p>
+        مطور ومصمم مواقع • أهتم بإنشاء تجارب رقمية احترافية وبسيطة.
+        أحول الأفكار إلى مواقع أنيقة وسهلة الاستخدام.
+      </p>
+      <a href="#contact" class="btn">تواصل معي</a>
+    </div>
+    <div class="hero-image">👨‍💻</div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title">عني</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>من أنا؟</h3>
+        <p>
+          أنا محمود شحاتة، مهتم بمجال تطوير المواقع وتصميم الواجهات.
+          أسعى دائماً لتقديم حلول رقمية عملية وجميلة في نفس الوقت.
+        </p>
+      </div>
+      <div class="about-card">
+        <h3>مهاراتي</h3>
+        <p>
+          HTML • CSS • JavaScript<br>
+          تصميم واجهات • تجربة مستخدم<br>
+          بناء مواقع متجاوبة وسريعة
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2 class="section-title">خدماتي</h2>
+    <div class="services">
+      <div class="service-card">
+        <div class="icon">💻</div>
+        <h3>تصميم مواقع</h3>
+        <p>مواقع احترافية متجاوبة تناسب الجوال والكمبيوتر.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🎨</div>
+        <h3>واجهات مستخدم</h3>
+        <p>تصميم واجهات نظيفة وسهلة الاستخدام.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">⚡</div>
+        <h3>تحسين الأداء</h3>
+        <p>مواقع سريعة وخفيفة على التحميل.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="section-title">تواصل معي</h2>
+    <div class="contact-box">
+      <p>هل لديك مشروع أو فكرة؟ يسعدني التواصل معك.</p>
+      <a href="mailto:example@email.com" class="btn">أرسل رسالة</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 محمود شحاتة • جميع الحقوق محفوظة</p>
+  </footer>
+
+</body>
+</html>
