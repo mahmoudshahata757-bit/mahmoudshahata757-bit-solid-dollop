@@ -1,1 +1,390 @@
+import 'dotenv/config';
+import express, { type Request, type Response } from 'express';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { GoogleGenAI } from '@google/genai';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = '0.0.0.0';
+const DIST_DIR = path.resolve(__dirname, 'dist');
+
+const MODEL_STANDARD = 'gemini-helium';
+const MODEL_DATA_SAVER = 'gemini-3.5-flash-lite';
+
+const ALLOWED_BINARY_MIMES = new Set([
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+  'image/gif',
+  'application/pdf',
+]);
+
+const MAX_MESSAGE_CHARS = 4000;
+const MAX_ATTACHMENTS = 3;
+const MAX_BINARY_BYTES_STANDARD = 6 * 1024 * 1024;
+const MAX_BINARY_BYTES_SAVER = Math.floor(1.5 * 1024 * 1024);
+const MAX_TEXT_ATTACH_STANDARD = 12000;
+const MAX_TEXT_ATTACH_SAVER = 4000;
+const MAX_HISTORY_STANDARD = 10;
+const MAX_HISTORY_SAVER = 4;
+const MAX_HISTORY_ITEM_CHARS = 2500;
+
+interface IncomingHistoryItem {
+  role?: unknown;
+  content?: unknown;
+}
+
+interface IncomingAttachment {
+  name?: unknown;
+  mimeType?: unknown;
+  kind?: unknown;
+  base64Data?: unknown;
+  textContent?: unknown;
+}
+
+interface StudyAssistantBody {
+  courseTitle?: unknown;
+  courseCode?: unknown;
+  courseDescription?: unknown;
+  topics?: unknown;
+  message?: unknown;
+  history?: unknown;
+  attachments?: unknown;
+  dataSaver?: unknown;
+}
+
+type InteractionContentBlock =
+  | { type: 'text'; text: string }
+  | { type: 'image'; mime_type: string; data: string }
+  | { type: 'document'; mime_type: string; data: string };
+
+let cachedAiClient: GoogleGenAI | null = null;
+let cachedApiKey = '';
+
+function getGeminiClient(): GoogleGenAI | null {
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    return null;
+  }
+  if (!cachedAiClient || cachedApiKey !== apiKey) {
+    cachedAiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+    cachedApiKey = apiKey;
+  }
+  return cachedAiClient;
+}
+
+function asCleanString(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value.trim().slice(0, maxLen);
+}
+
+function estimateBase64Bytes(base64: string): number {
+  const clean = base64.replace(/\s+/g, '');
+  const padding = clean.endsWith('==') ? 2 : clean.endsWith('=') ? 1 : 0;
+  return Math.max(0, Math.floor((clean.length * 3) / 4) - padding);
+}
+
+function extractStatusCode(err: unknown): number {
+  if (typeof err === 'object' && err !== null) {
+    const rec = err as { status?: unknown; code?: unknown; response?: { status?: unknown } };
+    if (typeof rec.status === 'number') return rec.status;
+    if (typeof rec.response?.status === 'number') return rec.response.status;
+    if (typeof rec.code === 'number') return rec.code;
+  }
+  const msg = err instanceof Error ? err.message : String(err ?? '');
+  if (msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED')) return 429;
+  if (msg.includes('403') || msg.includes('PERMISSION_DENIED')) return 403;
+  if (msg.includes('404') || msg.includes('NOT_FOUND')) return 404;
+  if (msg.includes('400') || msg.includes('API_KEY_INVALID')) return 400;
+  return 500;
+}
+
+function mapGeminiErrorMessage(err: unknown): { status: number; message: string } {
+  const status = extractStatusCode(err);
+  const raw = err instanceof Error ? err.message : String(err ?? '');
+
+  if (status === 403 || raw.includes('API_KEY_INVALID') || raw.includes('PERMISSION_DENIED')) {
+    return {
+      status: status === 403 ? 403 : 400,
+      message:
+        'تعذر التحقق من صلاحية مفتاح Gemini API. يرجى التحقق من المفتاح في إعدادات Secrets داخل AI Studio.',
+    };
+  }
+  if (status === 429 || raw.includes('RESOURCE_EXHAUSTED')) {
+    return {
+      status: 429,
+      message:
+        'تم تجاوز حد الطلبات المؤقت (Quota). يرجى الانتظار قليلاً أو تفعيل وضع توفير البيانات والمحاولة مجدداً.',
+    };
+  }
+  if (status === 404) {
+    return {
+      status: 404,
+      message: 'تعذر الوصول إلى نموذج الذكاء الاصطناعي المطلوب حالياً.',
+    };
+  }
+  return {
+    status: status >= 400 && status < 600 ? status : 500,
+    message: 'حدث خطأ أثناء توليد الرد من مساعد جمناي الدراسي. يرجى المحاولة مرة أخرى.',
+  };
+}
+
+async function callWithRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
+  let attempt = 0;
+  while (true) {
+    try {
+      return await fn();
+    } catch (err) {
+      const status = extractStatusCode(err);
+      const isTransient = status === 500 || status === 502 || status === 503 || status === 504;
+      if (!isTransient || attempt >= maxRetries) {
+        throw err;
+      }
+      attempt += 1;
+      const delayMs = 450 * 2 ** (attempt - 1);
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
+function buildSystemInstruction(params: {
+  courseTitle: string;
+  courseCode: string;
+  courseDescription: string;
+  topics: string[];
+  dataSaver: boolean;
+}): string {
+  const topicsBlock =
+    params.topics.length > 0 ? `\nمحاور المقرر الأساسية:\n- ${params.topics.join('\n- ')}` : '';
+  const descBlock = params.courseDescription ? `\nوصف المادة: ${params.courseDescription}` : '';
+  const styleRule = params.dataSaver
+    ? 'أجب بإيجاز شديد ومباشر (نقاط مختصرة ومركزة فقط لتوفير البيانات والوقت)، دون إطالة.'
+    : 'قدّم شرحاً واضحاً ومنظماً باستخدام تنسيق Markdown (عناوين فرعية، قوائم نقطية، جداول للمقارنة عند الحاجة، وأمثلة تطبيقية)، وضع أي معادلات أو أكواد داخل code blocks.';
+
+  return [
+    'أنت «مساعد جمناي الدراسي» المدمج داخل منصة MAHMOUD INFINITY الأكاديمية.',
+    `المادة الحالية: ${params.courseTitle}${params.courseCode ? ` (${params.courseCode})` : ''}.`,
+    descBlock,
+    topicsBlock,
+    '',
+    'قواعد الإجابة:',
+    '- استخدم اللغة العربية الواضحة والاحترافية المناسبة للطلاب الجامعيين، مع إبقاء المصطلحات الإنجليزية المهمة بين قوسين.',
+    '- التزم بسياق المادة الحالية عند الشرح أو التلخيص أو كتابة أسئلة المراجعة.',
+    '- إذا أرفق الطالب صورة أو ملف PDF أو نصاً، فاقرأ محتواه بعناية واربط الإجابة به مباشرة.',
+    `- ${styleRule}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+const app = express();
+app.disable('x-powered-by');
+app.use(express.json({ limit: '12mb' }));
+
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ ok: true });
+});
+
+app.post('/api/study-assistant', async (req: Request, res: Response) => {
+  const ai = getGeminiClient();
+  if (!ai) {
+    res.status(503).json({
+      error:
+        'مفتاح Gemini API غير مهيأ على الخادم بعد. يرجى التحقق من إضافته في Settings > Secrets ثم إعادة المحاولة.',
+    });
+    return;
+  }
+
+  const body = (req.body && typeof req.body === 'object' ? req.body : {}) as StudyAssistantBody;
+  const dataSaver = body.dataSaver === true;
+  const courseTitle = asCleanString(body.courseTitle, 140) || 'المادة الدراسية';
+  const courseCode = asCleanString(body.courseCode, 32);
+  const courseDescription = asCleanString(body.courseDescription, 1000);
+  const message = asCleanString(body.message, MAX_MESSAGE_CHARS);
+
+  const topics = Array.isArray(body.topics)
+    ? body.topics
+        .map((t) => asCleanString(t, 140))
+        .filter(Boolean)
+        .slice(0, 15)
+    : [];
+
+  const rawAttachments = Array.isArray(body.attachments) ? body.attachments : [];
+  if (rawAttachments.length > MAX_ATTACHMENTS) {
+    res.status(400).json({
+      error: `الحد الأقصى للمرفقات في الرسالة الواحدة هو ${MAX_ATTACHMENTS} ملفات.`,
+    });
+    return;
+  }
+
+  const maxBinaryBytes = dataSaver ? MAX_BINARY_BYTES_SAVER : MAX_BINARY_BYTES_STANDARD;
+  const maxTextChars = dataSaver ? MAX_TEXT_ATTACH_SAVER : MAX_TEXT_ATTACH_STANDARD;
+
+  const contentBlocks: InteractionContentBlock[] = [];
+  const textAttachmentParts: string[] = [];
+
+  for (const raw of rawAttachments) {
+    const item = (raw && typeof raw === 'object' ? raw : {}) as IncomingAttachment;
+    const name = asCleanString(item.name, 120) || 'attachment';
+    const mimeType = asCleanString(item.mimeType, 80).toLowerCase();
+    const kind = asCleanString(item.kind, 16);
+
+    if (kind === 'text') {
+      const textContent = asCleanString(item.textContent, maxTextChars);
+      if (textContent) {
+        textAttachmentParts.push(`[محتوى الملف المرفق: ${name}]\n${textContent}`);
+      }
+      continue;
+    }
+
+    if ((kind === 'image' || kind === 'pdf') && ALLOWED_BINARY_MIMES.has(mimeType)) {
+      const base64Data = typeof item.base64Data === 'string' ? item.base64Data.trim() : '';
+      if (!base64Data) {
+        res.status(400).json({ error: `الملف المرفق "${name}" فارغ أو غير صالح.` });
+        return;
+      }
+      const bytes = estimateBase64Bytes(base64Data);
+      if (bytes > maxBinaryBytes) {
+        const limitMb = dataSaver ? '1.5' : '6';
+        res.status(413).json({
+          error: `حجم الملف "${name}" يتجاوز الحد المسموح (${limitMb} ميجابايت).`,
+        });
+        return;
+      }
+      if (kind === 'pdf' || mimeType === 'application/pdf') {
+        contentBlocks.push({
+          type: 'document',
+          mime_type: 'application/pdf',
+          data: base64Data,
+        });
+      } else {
+        contentBlocks.push({
+          type: 'image',
+          mime_type: mimeType,
+          data: base64Data,
+        });
+      }
+      continue;
+    }
+
+    res.status(400).json({
+      error: `نوع الملف "${name}" غير مدعوم. الأنواع المدعومة: الصور وPDF والملفات النصية.`,
+    });
+    return;
+  }
+
+  if (!message && contentBlocks.length === 0 && textAttachmentParts.length === 0) {
+    res.status(400).json({ error: 'يرجى كتابة سؤالك أو إرفاق ملف قبل الإرسال.' });
+    return;
+  }
+
+  const maxHistory = dataSaver ? MAX_HISTORY_SAVER : MAX_HISTORY_STANDARD;
+  const rawHistory = Array.isArray(body.history) ? body.history : [];
+  const historyLines = rawHistory
+    .slice(-maxHistory)
+    .map((entry) => {
+      const item = (entry && typeof entry === 'object' ? entry : {}) as IncomingHistoryItem;
+      const role = item.role === 'assistant' ? 'المساعد' : item.role === 'user' ? 'الطالب' : '';
+      const content = asCleanString(item.content, MAX_HISTORY_ITEM_CHARS);
+      if (!role || !content) return '';
+      return `${role}: ${content}`;
+    })
+    .filter(Boolean);
+
+  const promptSegments: string[] = [];
+  if (historyLines.length > 0) {
+    promptSegments.push(
+      `[سياق المحادثة السابقة لهذه المادة]\n${historyLines.join('\n\n')}\n[نهاية السياق السابق]`
+    );
+  }
+  if (textAttachmentParts.length > 0) {
+    promptSegments.push(textAttachmentParts.join('\n\n'));
+  }
+  promptSegments.push(
+    message ? `سؤال الطالب الحالي:\n${message}` : 'يرجى تحليل الملف أو الصورة المرفقة وشرحها بوضوح.'
+  );
+
+  contentBlocks.push({
+    type: 'text',
+    text: promptSegments.join('\n\n'),
+  });
+
+  const model = dataSaver ? MODEL_DATA_SAVER : MODEL_STANDARD;
+  const thinkingLevel = dataSaver ? 'minimal' : 'low';
+  const systemInstruction = buildSystemInstruction({
+    courseTitle,
+    courseCode,
+    courseDescription,
+    topics,
+    dataSaver,
+  });
+
+  try {
+    const interaction = await callWithRetry(() =>
+      ai.interactions.create({
+        model,
+        input: contentBlocks,
+        system_instruction: systemInstruction,
+        generation_config: { thinking_level: thinkingLevel },
+        store: false,
+      })
+    );
+
+    const reply = (interaction.output_text ?? '').trim();
+    if (!reply) {
+      res.status(502).json({
+        error: 'لم يُعد النموذج نصاً في هذه المحاولة. يرجى إعادة صياغة السؤال والمحاولة مجدداً.',
+      });
+      return;
+    }
+
+    res.json({
+      reply,
+      model,
+      dataSaver,
+    });
+  } catch (err) {
+    const mapped = mapGeminiErrorMessage(err);
+    console.error('Study assistant Gemini error:', mapped.status, err instanceof Error ? err.message : err);
+    res.status(mapped.status).json({ error: mapped.message });
+  }
+});
+
+async function startServer() {
+  const isProd = process.env.NODE_ENV === 'production';
+  const hasDist = fs.existsSync(path.join(DIST_DIR, 'index.html'));
+
+  if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else if (hasDist) {
+    app.use(express.static(DIST_DIR));
+    app.get('*', (req: Request, res: Response) => {
+      if (req.path.startsWith('/api/')) {
+        res.status(404).json({ error: 'API route not found' });
+        return;
+      }
+      res.sendFile(path.join(DIST_DIR, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, HOST, () => {
+    console.log(`MAHMOUD INFINITY server running on http://${HOST}:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
