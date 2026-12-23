@@ -1,158 +1,982 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>MAHMOUD CITY 3D</title>
-<style>
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8ec9e8;font-family:Tahoma,Arial,sans-serif;touch-action:none}
-canvas{display:block}
-#hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 4px #000}
-.logo{position:absolute;top:12px;right:12px;font-size:19px;font-weight:bold;color:#ffdf7e;text-shadow:0 0 10px #f45c9b}
-.info{position:absolute;top:42px;right:12px;background:#10182dcc;border:1px solid #ffdf7e;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.8}
-.mission{position:absolute;top:12px;left:12px;max-width:48%;background:#10182dcc;border:1px solid #65f2db;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.7}
-#notice{position:absolute;top:100px;left:50%;transform:translateX(-50%);background:#10182de8;border-radius:20px;padding:8px 13px;font-size:12px;opacity:0;transition:.2s;white-space:nowrap}
-#pad{position:absolute;bottom:18px;left:12px;display:grid;grid-template-columns:56px 56px 56px;grid-template-rows:56px 56px;gap:5px;pointer-events:auto}
-button{font-family:inherit;touch-action:none;user-select:none}
-.ctrl,.act{border:1px solid #ffffffaa;background:#11182dcc;color:white;border-radius:14px;font-size:21px}
-.ctrl:active,.act:active{background:#b43e79}
-#pad [data-k=forward]{grid-column:2;grid-row:1}#pad [data-k=left]{grid-column:1;grid-row:2}#pad [data-k=back]{grid-column:2;grid-row:2}#pad [data-k=right]{grid-column:3;grid-row:2}
-#actions{position:absolute;bottom:20px;right:12px;display:flex;gap:7px;pointer-events:auto}
-.act{font-size:13px;padding:12px 13px;border-color:#ffdf7e}
-#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#14142beF,#51264beF);z-index:5;padding:20px;text-align:center;color:white}
-.card{max-width:430px;border:1px solid #ffdf7e;border-radius:22px;background:#11182dee;padding:25px;box-shadow:0 0 35px #f45c9b55}
-h1{margin:0;color:#ffdf7e;font-size:31px}.card p{line-height:1.8;font-size:14px}
-#play{background:linear-gradient(90deg,#ffdf7e,#ff7cac);border:0;border-radius:12px;padding:14px 30px;font-size:17px;font-weight:bold}
-.small{font-size:11px!important;color:#c4c4d0}
-@media(min-width:800px){#pad{left:25px;bottom:25px}.ctrl{width:64px;height:64px}#actions{right:25px;bottom:25px}}
-</style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
-</head>
-<body>
-<div id="hud">
- <div class="logo">MAHMOUD CITY 3D</div>
- <div class="info">🌴 NEON BAY<br>الحالة: <span id="mode">ماشي</span><br>💵 <span id="cash">0</span>$</div>
- <div class="mission">🎯 المهمة الأولى<br>استكشف المدينة واجمع النجمة الذهبية.</div>
- <div id="notice"></div>
- <div id="pad">
-  <button class="ctrl" data-k="forward">▲</button><button class="ctrl" data-k="left">◀</button>
-  <button class="ctrl" data-k="back">▼</button><button class="ctrl" data-k="right">▶</button>
- </div>
- <div id="actions"><button class="act" id="carBtn">🚘 ركوب السيارة</button><button class="act" id="jumpBtn">قفز</button></div>
-</div>
-<div id="start"><div class="card">
-<h1>MAHMOUD CITY 3D</h1>
-<p>مدينة ساحلية ثلاثية الأبعاد بمنظور خلف الشخصية. امشِ في الشوارع، اقترب من السيارة واضغط ركوب، واستكشف المدينة.</p>
-<p>التحكم: الأسهم أو WASD للحركة، E لركوب السيارة، Space للقفز. على الهاتف استخدم الأزرار.</p>
-<button id="play">ابدأ اللعبة</button>
-<p class="small">نموذج أولي ثلاثي الأبعاد أصلي، وليس نسخة من ملفات GTA Vice City.</p>
-</div></div>
-<script type="module">
-import * as THREE from 'three';
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x8dc9e8);
-scene.fog=new THREE.Fog(0x8dc9e8,65,230);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xcceeff,0x6a5848,2.0));
-const sun=new THREE.DirectionalLight(0xffe0b2,2.4);sun.position.set(-35,65,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
-const mat=(color,rough=.85)=>new THREE.MeshStandardMaterial({color,roughness:rough});
-const ground= new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(0x668b58));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-function box(parent,x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-const roadMat=mat(0x343941),sideMat=mat(0xc4b69d),lineMat=mat(0xf3dfa6),white=mat(0xffffff),windowMat=new THREE.MeshStandardMaterial({color:0x5b9eae,metalness:.25,roughness:.25});
-box(scene,0,.015,0,18,.03,360,roadMat);
-box(scene,-11,.03,0,4,.06,360,sideMat);box(scene,11,.03,0,4,.06,360,sideMat);
-for(let z=-175;z<180;z+=12)box(scene,0,.04,z, .18,.04,5,lineMat);
-for(let x of [-9,9])box(scene,x,.05,0,.12,.06,360,white);
-const buildingMats=[0xd58c72,0xe3c29a,0x8c9fb0,0xc4a1a4,0xe5d6b4,0x78969b].map(c=>mat(c));
-const buildings=[];
-for(let side of [-1,1])for(let z=-155;z<165;z+=24){
- let x=side*(17+Math.random()*4),w=8+Math.random()*5,d=13+Math.random()*6,h=9+Math.random()*23;
- let b=new THREE.Group();b.position.set(x,0,z+Math.random()*5);scene.add(b);
- box(b,0,h/2,0,w,h,d,buildingMats[Math.floor(Math.random()*buildingMats.length)]);
- // roof lip and facade windows
- box(b,0,h+.15,0,w+.35,.3,d+.35,mat(0xeee1c9));
- let facade=side<0?1:-1;
- for(let yy=2.5;yy<h-1;yy+=3.2)for(let xx=-w/2+1.3;xx<w/2-1;xx+=2.2){
-  let win=box(b,xx,yy,facade*(d/2+.02),1.15,1.55,.08,windowMat);win.castShadow=false;
- }
- buildings.push({x:b.position.x,z:b.position.z,w,d});
+import 'dotenv/config';
+import express, { type Request, type Response } from 'express';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { GoogleGenAI } from '@google/genai';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = '0.0.0.0';
+const DIST_DIR = path.resolve(__dirname, 'dist');
+
+const MODEL_STANDARD = 'gemini-helium';
+const MODEL_DATA_SAVER = 'gemini-3.5-flash-lite';
+
+const ALLOWED_BINARY_MIMES = new Set([
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+  'image/gif',
+  'application/pdf',
+]);
+
+const MAX_MESSAGE_CHARS = 4000;
+const MAX_ATTACHMENTS = 3;
+const MAX_BINARY_BYTES_STANDARD = 6 * 1024 * 1024;
+const MAX_BINARY_BYTES_SAVER = Math.floor(1.5 * 1024 * 1024);
+const MAX_TEXT_ATTACH_STANDARD = 12000;
+const MAX_TEXT_ATTACH_SAVER = 4000;
+const MAX_HISTORY_STANDARD = 10;
+const MAX_HISTORY_SAVER = 4;
+const MAX_HISTORY_ITEM_CHARS = 2500;
+
+interface IncomingHistoryItem {
+  role?: unknown;
+  content?: unknown;
 }
-// beach / sea to the east side
-const sea=new THREE.Mesh(new THREE.PlaneGeometry(100,400),new THREE.MeshStandardMaterial({color:0x248ba5,roughness:.35,metalness:.1}));sea.rotation.x=-Math.PI/2;sea.position.set(70,.02,0);scene.add(sea);
-const sand=new THREE.Mesh(new THREE.PlaneGeometry(18,400),mat(0xe8c38e));sand.rotation.x=-Math.PI/2;sand.position.set(15,.025,0);scene.add(sand);
-function palm(x,z,s=1){let g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.32*s,5*s,7),mat(0x805335));trunk.position.y=2.5*s;trunk.rotation.z=-.12;trunk.castShadow=true;g.add(trunk);
- for(let i=0;i<7;i++){let a=i*Math.PI*2/7;let leaf=new THREE.Mesh(new THREE.ConeGeometry(.42*s,5*s,5),mat(0x24734d));leaf.position.set(Math.cos(a)*1.65*s,5*s,Math.sin(a)*1.65*s);leaf.rotation.z=Math.PI/2-Math.atan2(Math.sin(a),Math.cos(a));leaf.rotation.x=.35;leaf.castShadow=true;g.add(leaf)}
+
+interface IncomingAttachment {
+  name?: unknown;
+  mimeType?: unknown;
+  kind?: unknown;
+  base64Data?: unknown;
+  textContent?: unknown;
 }
-for(let z=-160;z<165;z+=17){palm(-13,z,.8+Math.random()*.3);palm(17,z,.9)}
-// decorative street lights
-for(let z=-150;z<160;z+=28)for(let side of [-1,1]){
- let x=side*10.7;box(scene,x,2.6,z,.12,5.2,.12,mat(0x30343c));let lamp=box(scene,x,5.2,z,.8,.16,.4,mat(0xffd88a));lamp.material.emissive=new THREE.Color(0xffa84d);lamp.material.emissiveIntensity=.6;
+
+interface StudyAssistantBody {
+  courseTitle?: unknown;
+  courseCode?: unknown;
+  courseDescription?: unknown;
+  topics?: unknown;
+  message?: unknown;
+  history?: unknown;
+  attachments?: unknown;
+  dataSaver?: unknown;
 }
-// player model
-const player=new THREE.Group();scene.add(player);
-const skin=mat(0xd69a70),shirt=mat(0x2f5f9a),pants=mat(0x242b3a),shoe=mat(0x171717);
-const torso=box(player,0,1.35,0,.72,.95,.38,shirt);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),skin);head.position.y=2.05;head.castShadow=true;player.add(head);
-const legs=[];
-for(let s of [-1,1]){let leg=box(player,s*.19,.48,0,.23,.85,.27,pants);legs.push(leg);box(player,s*.19,.12,.08,.28,.2,.42,shoe)}
-player.position.set(0,0,18);
-function makeCar(){
- const g=new THREE.Group();scene.add(g);
- box(g,0,.65,0,2.15,.72,4.1,mat(0xd72f65,.35));
- box(g,0,1.2,-.25,1.72,.75,2.05,mat(0x243c59,.3));
- box(g,0,1.18,1.48,1.75,.38,.16,mat(0xffe3a1));
- for(let x of [-1.08,1.08])for(let z of [-1.35,1.35]){let wh=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.22,18),mat(0x171820));wh.rotation.z=Math.PI/2;wh.position.set(x,.42,z);wh.castShadow=true;g.add(wh)}
- for(let x of [-.78,.78]){let l=box(g,x,.72,2.08,.35,.22,.08,mat(0xffe7a6));l.material.emissive=new THREE.Color(0xffc66a);l.material.emissiveIntensity=.5}
- return g;
+
+type InteractionContentBlock =
+  | { type: 'text'; text: string }
+  | { type: 'image'; mime_type: string; data: string }
+  | { type: 'document'; mime_type: string; data: string };
+
+let cachedAiClient: GoogleGenAI | null = null;
+let cachedApiKey = '';
+
+function getGeminiClient(): GoogleGenAI | null {
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    return null;
+  }
+  if (!cachedAiClient || cachedApiKey !== apiKey) {
+    cachedAiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+    cachedApiKey = apiKey;
+  }
+  return cachedAiClient;
 }
-const car=makeCar();car.position.set(3,0,13);
-let driving=false,speed=0,heading=0,cash=0,keys={},jumpV=0,groundY=0;
-const star=new THREE.Group();scene.add(star);star.position.set(-5,1.4,-34);
-const starMesh=new THREE.Mesh(new THREE.TorusGeometry(.7,.14,10,24),new THREE.MeshStandardMaterial({color:0xffd447,emissive:0x996600,emissiveIntensity:1}));star.add(starMesh);
-const glow=new THREE.PointLight(0xffc83d,2,7);star.add(glow);
-function toast(t){const e=document.getElementById('notice');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,1800)}
-function enterCar(){if(!driving&&player.position.distanceTo(car.position)<4.5){driving=true;player.visible=false;document.getElementById('mode').textContent='تقود السيارة';toast('أنت الآن تقود السيارة!')}else if(driving){driving=false;player.visible=true;player.position.copy(car.position).add(new THREE.Vector3(2,0,0));document.getElementById('mode').textContent='ماشي';toast('نزلت من السيارة')}else toast('اقترب من السيارة الوردية أولاً')}
-document.getElementById('carBtn').onclick=enterCar;
-document.getElementById('jumpBtn').onclick=()=>{if(!driving&&player.position.y<.05)jumpV=.16};
-document.getElementById('play').onclick=()=>document.getElementById('start').style.display='none';
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')enterCar()});
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,e=>keys[k]=false))});
-const clock=new THREE.Clock();
-function blocked(pos){return buildings.some(b=>Math.abs(pos.x-b.x)<b.w/2+1.1&&Math.abs(pos.z-b.z)<b.d/2+1.1)}
-function update(dt){
- let forward=keys.w||keys.arrowup||keys.forward,back=keys.s||keys.arrowdown||keys.back,left=keys.a||keys.arrowleft||keys.left,right=keys.d||keys.arrowright||keys.right;
- if(driving){
-  speed=THREE.MathUtils.clamp(speed+(forward?13:back?-20:-5)*dt,-8,28);
-  heading+=(left?1:0)-(right?1:0);car.rotation.y=heading;
-  const next=car.position.clone();next.x+=Math.sin(heading)*speed*dt;next.z+=Math.cos(heading)*speed*dt;
-  if(!blocked(next)){car.position.copy(next)}else speed=0;
- }else{
-  let v=new THREE.Vector3((left?-1:0)+(right?1:0),0,(forward?-1:0)+(back?1:0));
-  if(v.lengthSq()>0){v.normalize();let target=Math.atan2(v.x,v.z);player.rotation.y=target;v.multiplyScalar(7*dt);let next=player.position.clone().add(v);if(!blocked(next))player.position.copy(next)}
-  if(jumpV!==0||player.position.y>0){player.position.y+=jumpV;jumpV-=.009;if(player.position.y<=0){player.position.y=0;jumpV=0}}
- }
- let actor=driving?car:player;
- if(actor.position.distanceTo(star.position)<2.4){cash+=100;document.getElementById('cash').textContent=cash;star.position.set((Math.random()-.5)*9,1.4,-60-Math.random()*80);toast('جمعت النجمة! +100$')}
- document.getElementById('mode').textContent=driving?'تقود السيارة':'ماشي';
+
+function asCleanString(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value.trim().slice(0, maxLen);
 }
-function animate(){
- requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);update(dt);
- let target=driving?car:player;
- const behind=new THREE.Vector3(0,5.3,driving?9:7.5).applyAxisAngle(new THREE.Vector3(0,1,0),target.rotation.y);
- const desired=target.position.clone().add(behind);camera.position.lerp(desired,.09);
- camera.lookAt(target.position.x,target.position.y+1.25,target.position.z-2.5);
- star.rotation.y+=.025;
- renderer.render(scene,camera);
-}animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script>
-</body></html>
+
+function estimateBase64Bytes(base64: string): number {
+  const clean = base64.replace(/\s+/g, '');
+  const padding = clean.endsWith('==') ? 2 : clean.endsWith('=') ? 1 : 0;
+  return Math.max(0, Math.floor((clean.length * 3) / 4) - padding);
+}
+
+function extractStatusCode(err: unknown): number {
+  if (typeof err === 'object' && err !== null) {
+    const rec = err as { status?: unknown; code?: unknown; response?: { status?: unknown } };
+    if (typeof rec.status === 'number') return rec.status;
+    if (typeof rec.response?.status === 'number') return rec.response.status;
+    if (typeof rec.code === 'number') return rec.code;
+  }
+  const msg = err instanceof Error ? err.message : String(err ?? '');
+  if (msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED')) return 429;
+  if (msg.includes('403') || msg.includes('PERMISSION_DENIED')) return 403;
+  if (msg.includes('404') || msg.includes('NOT_FOUND')) return 404;
+  if (msg.includes('400') || msg.includes('API_KEY_INVALID')) return 400;
+  return 500;
+}
+
+function mapGeminiErrorMessage(err: unknown): { status: number; message: string } {
+  const status = extractStatusCode(err);
+  const raw = err instanceof Error ? err.message : String(err ?? '');
+
+  if (status === 403 || raw.includes('API_KEY_INVALID') || raw.includes('PERMISSION_DENIED')) {
+    return {
+      status: status === 403 ? 403 : 400,
+      message:
+        'تعذر التحقق من صلاحية مفتاح Gemini API. يرجى التحقق من المفتاح في إعدادات Secrets داخل AI Studio.',
+    };
+  }
+  if (status === 429 || raw.includes('RESOURCE_EXHAUSTED')) {
+    return {
+      status: 429,
+      message:
+        'تم تجاوز حد الطلبات المؤقت (Quota). يرجى الانتظار قليلاً أو تفعيل وضع توفير البيانات والمحاولة مجدداً.',
+    };
+  }
+  if (status === 404) {
+    return {
+      status: 404,
+      message: 'تعذر الوصول إلى نموذج الذكاء الاصطناعي المطلوب حالياً.',
+    };
+  }
+  return {
+    status: status >= 400 && status < 600 ? status : 500,
+    message: 'حدث خطأ أثناء توليد الرد من مساعد جمناي الدراسي. يرجى المحاولة مرة أخرى.',
+  };
+}
+
+async function callWithRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
+  let attempt = 0;
+  while (true) {
+    try {
+      return await fn();
+    } catch (err) {
+      const status = extractStatusCode(err);
+      const isTransient = status === 500 || status === 502 || status === 503 || status === 504;
+      if (!isTransient || attempt >= maxRetries) {
+        throw err;
+      }
+      attempt += 1;
+      const delayMs = 450 * 2 ** (attempt - 1);
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
+function buildSystemInstruction(params: {
+  courseTitle: string;
+  courseCode: string;
+  courseDescription: string;
+  topics: string[];
+  dataSaver: boolean;
+}): string {
+  const topicsBlock =
+    params.topics.length > 0 ? `\nمحاور المقرر الأساسية:\n- ${params.topics.join('\n- ')}` : '';
+  const descBlock = params.courseDescription ? `\nوصف المادة: ${params.courseDescription}` : '';
+  const styleRule = params.dataSaver
+    ? 'أجب بإيجاز شديد ومباشر (نقاط مختصرة ومركزة فقط لتوفير البيانات والوقت)، دون إطالة.'
+    : 'قدّم شرحاً واضحاً ومنظماً باستخدام تنسيق Markdown (عناوين فرعية، قوائم نقطية، جداول للمقارنة عند الحاجة، وأمثلة تطبيقية)، وضع أي معادلات أو أكواد داخل code blocks.';
+
+  return [
+    'أنت «مساعد جمناي الدراسي» المدمج داخل منصة MAHMOUD INFINITY الأكاديمية.',
+    `المادة الحالية: ${params.courseTitle}${params.courseCode ? ` (${params.courseCode})` : ''}.`,
+    descBlock,
+    topicsBlock,
+    '',
+    'قواعد الإجابة:',
+    '- استخدم اللغة العربية الواضحة والاحترافية المناسبة للطلاب الجامعيين، مع إبقاء المصطلحات الإنجليزية المهمة بين قوسين.',
+    '- التزم بسياق المادة الحالية عند الشرح أو التلخيص أو كتابة أسئلة المراجعة.',
+    '- إذا أرفق الطالب صورة أو ملف PDF أو نصاً، فاقرأ محتواه بعناية واربط الإجابة به مباشرة.',
+    `- ${styleRule}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+const app = express();
+app.disable('x-powered-by');
+app.use(express.json({ limit: '12mb' }));
+
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({ ok: true });
+});
+
+app.post('/api/study-assistant', async (req: Request, res: Response) => {
+  const ai = getGeminiClient();
+  if (!ai) {
+    res.status(503).json({
+      error:
+        'مفتاح Gemini API غير مهيأ على الخادم بعد. يرجى التحقق من إضافته في Settings > Secrets ثم إعادة المحاولة.',
+    });
+    return;
+  }
+
+  const body = (req.body && typeof req.body === 'object' ? req.body : {}) as StudyAssistantBody;
+  const dataSaver = body.dataSaver === true;
+  const courseTitle = asCleanString(body.courseTitle, 140) || 'المادة الدراسية';
+  const courseCode = asCleanString(body.courseCode, 32);
+  const courseDescription = asCleanString(body.courseDescription, 1000);
+  const message = asCleanString(body.message, MAX_MESSAGE_CHARS);
+
+  const topics = Array.isArray(body.topics)
+    ? body.topics
+        .map((t) => asCleanString(t, 140))
+        .filter(Boolean)
+        .slice(0, 15)
+    : [];
+
+  const rawAttachments = Array.isArray(body.attachments) ? body.attachments : [];
+  if (rawAttachments.length > MAX_ATTACHMENTS) {
+    res.status(400).json({
+      error: `الحد الأقصى للمرفقات في الرسالة الواحدة هو ${MAX_ATTACHMENTS} ملفات.`,
+    });
+    return;
+  }
+
+  const maxBinaryBytes = dataSaver ? MAX_BINARY_BYTES_SAVER : MAX_BINARY_BYTES_STANDARD;
+  const maxTextChars = dataSaver ? MAX_TEXT_ATTACH_SAVER : MAX_TEXT_ATTACH_STANDARD;
+
+  const contentBlocks: InteractionContentBlock[] = [];
+  const textAttachmentParts: string[] = [];
+
+  for (const raw of rawAttachments) {
+    const item = (raw && typeof raw === 'object' ? raw : {}) as IncomingAttachment;
+    const name = asCleanString(item.name, 120) || 'attachment';
+    const mimeType = asCleanString(item.mimeType, 80).toLowerCase();
+    const kind = asCleanString(item.kind, 16);
+
+    if (kind === 'text') {
+      const textContent = asCleanString(item.textContent, maxTextChars);
+      if (textContent) {
+        textAttachmentParts.push(`[محتوى الملف المرفق: ${name}]\n${textContent}`);
+      }
+      continue;
+    }
+
+    if ((kind === 'image' || kind === 'pdf') && ALLOWED_BINARY_MIMES.has(mimeType)) {
+      const base64Data = typeof item.base64Data === 'string' ? item.base64Data.trim() : '';
+      if (!base64Data) {
+        res.status(400).json({ error: `الملف المرفق "${name}" فارغ أو غير صالح.` });
+        return;
+      }
+      const bytes = estimateBase64Bytes(base64Data);
+      if (bytes > maxBinaryBytes) {
+        const limitMb = dataSaver ? '1.5' : '6';
+        res.status(413).json({
+          error: `حجم الملف "${name}" يتجاوز الحد المسموح (${limitMb} ميجابايت).`,
+        });
+        return;
+      }
+      if (kind === 'pdf' || mimeType === 'application/pdf') {
+        contentBlocks.push({
+          type: 'document',
+          mime_type: 'application/pdf',
+          data: base64Data,
+        });
+      } else {
+        contentBlocks.push({
+          type: 'image',
+          mime_type: mimeType,
+          data: base64Data,
+        });
+      }
+      continue;
+    }
+
+    res.status(400).json({
+      error: `نوع الملف "${name}" غير مدعوم. الأنواع المدعومة: الصور وPDF والملفات النصية.`,
+    });
+    return;
+  }
+
+  if (!message && contentBlocks.length === 0 && textAttachmentParts.length === 0) {
+    res.status(400).json({ error: 'يرجى كتابة سؤالك أو إرفاق ملف قبل الإرسال.' });
+    return;
+  }
+
+  const maxHistory = dataSaver ? MAX_HISTORY_SAVER : MAX_HISTORY_STANDARD;
+  const rawHistory = Array.isArray(body.history) ? body.history : [];
+  const historyLines = rawHistory
+    .slice(-maxHistory)
+    .map((entry) => {
+      const item = (entry && typeof entry === 'object' ? entry : {}) as IncomingHistoryItem;
+      const role = item.role === 'assistant' ? 'المساعد' : item.role === 'user' ? 'الطالب' : '';
+      const content = asCleanString(item.content, MAX_HISTORY_ITEM_CHARS);
+      if (!role || !content) return '';
+      return `${role}: ${content}`;
+    })
+    .filter(Boolean);
+
+  const promptSegments: string[] = [];
+  if (historyLines.length > 0) {
+    promptSegments.push(
+      `[سياق المحادثة السابقة لهذه المادة]\n${historyLines.join('\n\n')}\n[نهاية السياق السابق]`
+    );
+  }
+  if (textAttachmentParts.length > 0) {
+    promptSegments.push(textAttachmentParts.join('\n\n'));
+  }
+  promptSegments.push(
+    message ? `سؤال الطالب الحالي:\n${message}` : 'يرجى تحليل الملف أو الصورة المرفقة وشرحها بوضوح.'
+  );
+
+  contentBlocks.push({
+    type: 'text',
+    text: promptSegments.join('\n\n'),
+  });
+
+  const model = dataSaver ? MODEL_DATA_SAVER : MODEL_STANDARD;
+  const thinkingLevel = dataSaver ? 'minimal' : 'low';
+  const systemInstruction = buildSystemInstruction({
+    courseTitle,
+    courseCode,
+    courseDescription,
+    topics,
+    dataSaver,
+  });
+
+  try {
+    const interaction = await callWithRetry(() =>
+      ai.interactions.create({
+        model,
+        input: contentBlocks,
+        system_instruction: systemInstruction,
+        generation_config: { thinking_level: thinkingLevel },
+        store: false,
+      })
+    );
+
+    const reply = (interaction.output_text ?? '').trim();
+    if (!reply) {
+      res.status(502).json({
+        error: 'لم يُعد النموذج نصاً في هذه المحاولة. يرجى إعادة صياغة السؤال والمحاولة مجدداً.',
+      });
+      return;
+    }
+
+    res.json({
+      reply,
+      model,
+      dataSaver,
+    });
+  } catch (err) {
+    const mapped = mapGeminiErrorMessage(err);
+    console.error('Study assistant Gemini error:', mapped.status, err instanceof Error ? err.message : err);
+    res.status(mapped.status).json({ error: mapped.message });
+  }
+});
+
+async function startServer() {
+  const isProd = process.env.NODE_ENV === 'production';
+  const hasDist = fs.existsSync(path.join(DIST_DIR, 'index.html'));
+
+  if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else if (hasDist) {
+    app.use(express.static(DIST_DIR));
+    app.get('*', (req: Request, res: Response) => {
+      if (req.path.startsWith('/api/')) {
+        res.status(404).json({ error: 'API route not found' });
+        return;
+      }
+      res.sendFile(path.join(DIST_DIR, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, HOST, () => {
+    console.log(`MAHMOUD INFINITY server running on http://${HOST}:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});export type AssistantAttachmentKind = 'image' | 'pdf' | 'text';
+
+export interface AssistantAttachmentMeta {
+  name: string;
+  mimeType: string;
+  sizeBytes: number;
+  kind: AssistantAttachmentKind;
+  previewUrl?: string;
+}
+
+export interface AssistantPendingAttachment {
+  name: string;
+  mimeType: string;
+  sizeBytes: number;
+  kind: AssistantAttachmentKind;
+  base64Data?: string;
+  textContent?: string;
+  previewUrl?: string;
+}
+
+export interface AssistantMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  createdAtMs: number;
+  attachments?: AssistantAttachmentMeta[];
+  modelUsed?: string;
+  dataSaver?: boolean;
+  error?: boolean;
+}
+
+export interface AssistantCourseSummary {
+  id: string;
+  code: string;
+  title: string;
+  day: CourseDay;
+  description: string;
+  topics?: string[];
+}import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import {
+  Check,
+  Copy,
+  Download,
+  FileText,
+  Image as ImageIcon,
+  Paperclip,
+  Search,
+  Send,
+  Sparkles,
+  Square,
+  Trash2,
+  Volume2,
+  VolumeX,
+  X,
+  Zap,
+} from 'lucide-react';
+import {
+  buildAssistantCourseCatalog,
+  buildAssistantMessageId,
+  exportCourseChatToMarkdown,
+  fileToPendingAttachment,
+  formatFileSize,
+  getMaxAttachmentsCount,
+  loadAllCourseChats,
+  loadDataSaverPreference,
+  saveAllCourseChats,
+  saveDataSaverPreference,
+  sendStudyAssistantMessage,
+  stripMarkdownForSpeech,
+} from '../services/studyAssistantService';
+import type {
+  AssistantCourseSummary,
+  AssistantMessage,
+  AssistantPendingAttachment,
+  LectureCourse,
+} from '../types/platform';
+
+interface StudyAssistantViewProps {
+  uid: string;
+  courses: LectureCourse[];
+  preselectedCourseId?: string | null;
+  onClearPreselectedCourse?: () => void;
+}
+
+const QUICK_PROMPTS = [
+  'اشرح لي أهم مفاهيم هذه المادة بطريقة مبسطة ومنظمة.',
+  'أعطني ملخصاً مركزاً للمراجعة السريعة قبل الامتحان.',
+  'اختبرني بـ 3 أسئلة سريعة في هذه المادة مع توضيح الإجابة.',
+  'وضّح الفرق بين أهم المصطلحات في هذه المادة داخل جدول مقارنة.',
+];
+
+function CodeBlock({
+  className,
+  children,
+}: {
+  className?: string;
+  children?: React.ReactNode;
+}) {
+  const [copied, setCopied] = useState(false);
+  const rawText = String(children ?? '').replace(/\n$/, '');
+  const match = /language-([\w-]+)/.exec(className || '');
+  const language = match?.[1] || 'code';
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(rawText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Ignore clipboard permission errors silently
+    }
+  };
+
+  return (
+    <div className="my-3 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 text-slate-100" dir="ltr">
+      <div className="flex items-center justify-between px-3 py-1.5 bg-slate-800 border-b border-slate-700 text-[11px] text-slate-300">
+        <span className="font-mono uppercase">{language}</span>
+        <button
+          type="button"
+          onClick={() => void handleCopy()}
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-100 transition-colors cursor-pointer"
+        >
+          {copied ? (
+            <>
+              <Check className="w-3 h-3 text-emerald-400" />
+              <span>تم النسخ</span>
+            </>
+          ) : (
+            <>
+              <Copy className="w-3 h-3" />
+              <span>نسخ الكود</span>
+            </>
+          )}
+        </button>
+      </div>
+      <pre className="p-3 overflow-x-auto text-xs leading-relaxed font-mono">
+        <code>{rawText}</code>
+      </pre>
+    </div>
+  );
+}
+
+function formatMessageTime(ms: number): string {
+  return new Intl.DateTimeFormat('ar-EG', {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(ms));
+}
+
+export function StudyAssistantView({
+  uid,
+  courses,
+  preselectedCourseId,
+  onClearPreselectedCourse,
+}: StudyAssistantViewProps) {
+  const catalog = useMemo<AssistantCourseSummary[]>(
+    () => buildAssistantCourseCatalog(courses),
+    [courses]
+  );
+
+  const [selectedCourseId, setSelectedCourseId] = useState<string>(
+    preselectedCourseId || catalog[0]?.id || 'marketing-principles'
+  );
+  const [chatsByCourse, setChatsByCourse] = useState<Record<string, AssistantMessage[]>>({});
+  const [loadedUid, setLoadedUid] = useState<string>('');
+  const [dataSaver, setDataSaver] = useState<boolean>(() => loadDataSaverPreference());
+  const [searchQuery, setSearchQuery] = useState('');
+  const [draft, setDraft] = useState('');
+  const [pendingAttachments, setPendingAttachments] = useState<AssistantPendingAttachment[]>([]);
+  const [attachmentError, setAttachmentError] = useState<string | null>(null);
+  const [sendingByCourse, setSendingByCourse] = useState<Record<string, boolean>>({});
+  const [confirmClearCourseId, setConfirmClearCourseId] = useState<string | null>(null);
+  const [speakingMessageId, setSpeakingMessageId] = useState<string | null>(null);
+  const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
+
+  const abortControllersRef = useRef<Record<string, AbortController>>({});
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const chatsRef = useRef<Record<string, AssistantMessage[]>>({});
+
+  chatsRef.current = chatsByCourse;
+
+  useEffect(() => {
+    const loaded = loadAllCourseChats(uid);
+    setChatsByCourse(loaded);
+    setLoadedUid(uid);
+  }, [uid]);
+
+  useEffect(() => {
+    if (!uid || loadedUid !== uid) return;
+    saveAllCourseChats(uid, chatsByCourse);
+  }, [uid, loadedUid, chatsByCourse]);
+
+  useEffect(() => {
+    if (preselectedCourseId && catalog.some((c) => c.id === preselectedCourseId)) {
+      setSelectedCourseId(preselectedCourseId);
+      setSearchQuery('');
+      setConfirmClearCourseId(null);
+      onClearPreselectedCourse?.();
+    }
+  }, [preselectedCourseId, catalog, onClearPreselectedCourse]);
+
+  useEffect(() => {
+    if (catalog.length === 0) return;
+    if (!catalog.some((c) => c.id === selectedCourseId)) {
+      setSelectedCourseId(catalog[0].id);
+    }
+  }, [catalog, selectedCourseId]);
+
+  useEffect(() => {
+    return () => {
+      Object.values(abortControllersRef.current).forEach((ctrl) => ctrl.abort());
+      abortControllersRef.current = {};
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  const activeCourse = useMemo<AssistantCourseSummary | null>(() => {
+    return catalog.find((c) => c.id === selectedCourseId) ?? catalog[0] ?? null;
+  }, [catalog, selectedCourseId]);
+
+  const activeMessages = useMemo<AssistantMessage[]>(() => {
+    if (!activeCourse) return [];
+    return chatsByCourse[activeCourse.id] ?? [];
+  }, [chatsByCourse, activeCourse]);
+
+  const filteredMessages = useMemo<AssistantMessage[]>(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return activeMessages;
+    return activeMessages.filter((msg) => {
+      const attMatch = msg.attachments?.some((a) => a.name.toLowerCase().includes(q));
+      return msg.content.toLowerCase().includes(q) || Boolean(attMatch);
+    });
+  }, [activeMessages, searchQuery]);
+
+  const isCurrentCourseSending = Boolean(activeCourse && sendingByCourse[activeCourse.id]);
+
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+  }, [activeMessages.length, isCurrentCourseSending, searchQuery]);
+
+  const stopSpeech = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeakingMessageId(null);
+  };
+
+  const handleToggleSpeech = (msg: AssistantMessage) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      return;
+    }
+    if (speakingMessageId === msg.id) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+    const text = stripMarkdownForSpeech(msg.content);
+    if (!text) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const arabicVoice = voices.find((v) => v.lang.toLowerCase().startsWith('ar'));
+    if (arabicVoice) {
+      utterance.voice = arabicVoice;
+      utterance.lang = arabicVoice.lang;
+    } else {
+      utterance.lang = 'ar-EG';
+    }
+    utterance.rate = 1;
+    utterance.onend = () => setSpeakingMessageId((curr) => (curr === msg.id ? null : curr));
+    utterance.onerror = () => setSpeakingMessageId((curr) => (curr === msg.id ? null : curr));
+    setSpeakingMessageId(msg.id);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const handleCopyMessage = async (msg: AssistantMessage) => {
+    try {
+      await navigator.clipboard.writeText(msg.content);
+      setCopiedMessageId(msg.id);
+      window.setTimeout(() => {
+        setCopiedMessageId((curr) => (curr === msg.id ? null : curr));
+      }, 1800);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
+  const handleToggleDataSaver = () => {
+    const next = !dataSaver;
+    setDataSaver(next);
+    saveDataSaverPreference(next);
+    setAttachmentError(null);
+  };
+
+  const handleSelectCourse = (courseId: string) => {
+    if (courseId === selectedCourseId) return;
+    stopSpeech();
+    setSelectedCourseId(courseId);
+    setSearchQuery('');
+    setConfirmClearCourseId(null);
+    setAttachmentError(null);
+  };
+
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = '';
+    if (files.length === 0) return;
+
+    setAttachmentError(null);
+    const maxCount = getMaxAttachmentsCount();
+    const remaining = maxCount - pendingAttachments.length;
+    if (remaining <= 0) {
+      setAttachmentError(`الحد الأقصى للمرفقات في الرسالة الواحدة هو ${maxCount} ملفات.`);
+      return;
+    }
+
+    const toProcess = files.slice(0, remaining);
+    const added: AssistantPendingAttachment[] = [];
+    for (const file of toProcess) {
+      try {
+        const processed = await fileToPendingAttachment(file, dataSaver);
+        added.push(processed);
+      } catch (err) {
+        setAttachmentError(
+          err instanceof Error ? err.message : 'تعذر إرفاق أحد الملفات المحددة.'
+        );
+      }
+    }
+
+    if (added.length > 0) {
+      setPendingAttachments((prev) => [...prev, ...added].slice(0, maxCount));
+    }
+  };
+
+  const handleAbortCourseRequest = (courseId: string) => {
+    const ctrl = abortControllersRef.current[courseId];
+    if (ctrl) {
+      ctrl.abort();
+      delete abortControllersRef.current[courseId];
+    }
+    setSendingByCourse((prev) => ({ ...prev, [courseId]: false }));
+  };
+
+  const handleSend = async (overrideText?: string) => {
+    if (!activeCourse) return;
+    const courseId = activeCourse.id;
+    if (sendingByCourse[courseId]) return;
+
+    const text = (overrideText ?? draft).trim();
+    const attachmentsToSend = overrideText ? [] : pendingAttachments;
+    if (!text && attachmentsToSend.length === 0) return;
+
+    setAttachmentError(null);
+    const userMessage: AssistantMessage = {
+      id: buildAssistantMessageId('usr'),
+      role: 'user',
+      content: text || 'يرجى تحليل الملف المرفق وشرح محتواه.',
+      createdAtMs: Date.now(),
+      attachments: attachmentsToSend.map((att) => ({
+        name: att.name,
+        mimeType: att.mimeType,
+        sizeBytes: att.sizeBytes,
+        kind: att.kind,
+        previewUrl: dataSaver ? undefined : att.previewUrl,
+      })),
+    };
+
+    const priorHistory = chatsRef.current[courseId] ?? [];
+    setChatsByCourse((prev) => ({
+      ...prev,
+      [courseId]: [...(prev[courseId] ?? []), userMessage],
+    }));
+
+    if (!overrideText) {
+      setDraft('');
+      setPendingAttachments([]);
+    }
+
+    const controller = new AbortController();
+    abortControllersRef.current[courseId] = controller;
+    setSendingByCourse((prev) => ({ ...prev, [courseId]: true }));
+
+    try {
+      const result = await sendStudyAssistantMessage({
+        course: activeCourse,
+        message: text,
+        history: priorHistory,
+        attachments: attachmentsToSend,
+        dataSaver,
+        signal: controller.signal,
+      });
+
+      const assistantMessage: AssistantMessage = {
+        id: buildAssistantMessageId('ai'),
+        role: 'assistant',
+        content: result.reply,
+        createdAtMs: Date.now(),
+        modelUsed: result.model,
+        dataSaver: result.dataSaver,
+      };
+
+      setChatsByCourse((prev) => ({
+        ...prev,
+        [courseId]: [...(prev[courseId] ?? []), assistantMessage],
+      }));
+    } catch (err) {
+      if (controller.signal.aborted) {
+        return;
+      }
+      const errMessage =
+        err instanceof Error ? err.message : 'حدث خطأ غير متوقع أثناء الاتصال بمساعد جمناي الدراسي.';
+      const errorBubble: AssistantMessage = {
+        id: buildAssistantMessageId('err'),
+        role: 'assistant',
+        content: errMessage,
+        createdAtMs: Date.now(),
+        error: true,
+      };
+      setChatsByCourse((prev) => ({
+        ...prev,
+        [courseId]: [...(prev[courseId] ?? []), errorBubble],
+      }));
+    } finally {
+      if (abortControllersRef.current[courseId] === controller) {
+        delete abortControllersRef.current[courseId];
+      }
+      setSendingByCourse((prev) => ({ ...prev, [courseId]: false }));
+    }
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      void handleSend();
+    }
+  };
+
+  const handleClearCurrentChat = () => {
+    if (!activeCourse) return;
+    stopSpeech();
+    handleAbortCourseRequest(activeCourse.id);
+    setChatsByCourse((prev) => ({
+      ...prev,
+      [activeCourse.id]: [],
+    }));
+    setConfirmClearCourseId(null);
+    setSearchQuery('');
+  };
+
+  const canUseSpeech =
+    typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start" dir="rtl">
+      <aside className="lg:col-span-4 xl:col-span-3 bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Sparkles className="w-4 h-4 text-sky-600 shrink-0" />
+            <h2 className="text-sm font-bold text-slate-900 truncate">محادثات المواد</h2>
+          </div>
+          <span className="text-xs text-slate-500 tabular-nums">{catalog.length}</span>
+        </div>
+
+        <div className="divide-y divide-slate-100 max-h-[300px] lg:max-h-[620px] overflow-y-auto">
+          {catalog.map((course) => {
+            const count = chatsByCourse[course.id]?.length ?? 0;
+            const isSelected = activeCourse?.id === course.id;
+            const isBusy = Boolean(sendingByCourse[course.id]);
+
+            return (
+              <button
+                key={course.id}
+                type="button"
+                onClick={() => handleSelectCourse(course.id)}
+                className={`w-full text-right px-4 py-3.5 transition-colors cursor-pointer ${
+                  isSelected ? 'bg-sky-50 border-r-2 border-r-sky-600' : 'hover:bg-slate-50'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="text-[11px] font-mono text-slate-500" dir="ltr">
+                    {course.code}
+                  </span>
+                  <span className="text-[11px] text-slate-500 tabular-nums inline-flex items-center gap-1.5">
+                    {isBusy && (
+                      <span
+                        className="w-2 h-2 rounded-full bg-sky-600 animate-pulse"
+                        title="جاري توليد الرد"
+                      />
+                    )}
+                    <span>{count === 0 ? 'جديدة' : `${count} رسالة`}</span>
+                  </span>
+                </div>
+                <div className="text-sm font-semibold text-slate-900 truncate">
+                  {course.title}
+                </div>
+                <div className="text-[11px] text-slate-500 mt-0.5 truncate">
+                  يوم {course.day}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </aside>
+
+      <section className="lg:col-span-8 xl:col-span-9 bg-white border border-slate-200 rounded-xl flex flex-col min-h-[600px] lg:h-[calc(100vh-148px)] overflow-hidden">
+        {activeCourse ? (
+          <>
+            <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 space-y-3 shrink-0">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-xs font-mono text-sky-700" dir="ltr">
+                    {activeCourse.code}
+                  </div>
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900 truncate">
+                    {activeCourse.title}
+                  </h2>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleToggleDataSaver}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                      dataSaver
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                        : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <Zap className="w-3.5 h-3.5" />
+                    <span>{dataSaver ? 'توفير البيانات: مفعّل' : 'وضع توفير البيانات'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={activeMessages.length === 0}
+                    onClick={() => exportCourseChatToMarkdown(activeCourse, activeMessages)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>تصدير .md</span>
+                  </button>
+
+                  {confirmClearCourseId === activeCourse.id ? (
+                    <div className="inline-flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={handleClearCurrentChat}
+                        className="px-2.5 py-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg cursor-pointer"
+                      >
+                        تأكيد المسح
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmClearCourseId(null)}
+                        className="px-2 py-1.5 text-xs text-slate-600 hover:text-slate-900 cursor-pointer"
+                      >
+                        إلغاء
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={activeMessages.length === 0}
+                      onClick={() => setConfirmClearCourseId(activeCourse.id)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-red-700 hover:bg-red-50 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>مسح المحادثة</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={`بحث داخل محادثة ${activeCourse.title}...`}
+                  className="w-full pr-9 pl-16 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600 focus:bg-white"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => se
