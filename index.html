@@ -1,677 +1,238 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAHMOUD INFINITY | امتحان اللوجستيات وسلاسل الإمداد</title>
-  <style>
-    :root {
-      --bg: #070b14;
-      --bg-grad: radial-gradient(circle at top, #121d38 0%, #070b14 60%);
-      --card: rgba(17, 25, 45, 0.94);
-      --card-solid: #11192d;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --ok: #22c55e;
-      --bad: #ef4444;
-      --warn: #f59e0b;
-      --border: rgba(148, 163, 184, 0.22);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg-grad);
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.7;
-      padding: 16px 12px 48px;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #070b14;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      direction: ltr;
-      display: inline-block;
-    }
-
-    .version-badge {
-      display: inline-block;
-      margin-right: 8px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #052e16;
-      background: var(--ok);
-      vertical-align: middle;
-    }
-
-    .brand-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .timer-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-variant-numeric: tabular-nums;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .timer-box.danger {
-      color: #fecaca;
-      border-color: var(--bad);
-      background: rgba(239, 68, 68, 0.22);
-      animation: pulse 1s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px 20px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-      margin-bottom: 18px;
-    }
-
-    .error-banner {
-      background: rgba(239, 68, 68, 0.18);
-      border: 1px solid var(--bad);
-      color: #fecaca;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
-      direction: ltr;
-      text-align: left;
-      word-break: break-word;
-    }
-
-    .hidden { display: none !important; }
-
-    .start-screen { text-align: center; padding: 30px 20px; }
-    .start-screen h1 {
-      font-size: 1.65rem;
-      margin-bottom: 8px;
-      background: linear-gradient(90deg, var(--accent), #c4b5fd);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .start-screen p { color: var(--muted); margin-bottom: 20px; }
-
-    .rules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .rule-pill {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 0.9rem;
-    }
-    .rule-pill strong {
-      display: block;
-      color: var(--accent);
-      font-size: 1.05rem;
-      margin-bottom: 2px;
-    }
-
-    .input-wrap {
-      max-width: 340px;
-      margin: 0 auto 20px;
-      text-align: right;
-    }
-    .input-wrap label {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .input-wrap input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #0b1220;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 1rem;
-      outline: none;
-    }
-    .input-wrap input:focus { border-color: var(--accent); }
-
-    .version-foot {
-      margin-top: 14px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .progress-wrap {
-      background: #0b1220;
-      border-radius: 999px;
-      height: 8px;
-      overflow: hidden;
-      margin-bottom: 10px;
-      border: 1px solid var(--border);
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.25s ease;
-    }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .q-dots {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-    .q-dot {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #0b1220;
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .q-dot.active {
-      border-color: var(--accent);
-      color: var(--text);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
-    }
-    .q-dot.confirmed {
-      background: rgba(34, 197, 94, 0.2);
-      border-color: var(--ok);
-      color: #dcfce7;
-    }
-
-    .q-badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 11px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .q-text {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: right;
-      background: #0b1220;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px 15px;
-      font-size: 0.98rem;
-      font-family: inherit;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .option-btn:hover {
-      border-color: var(--accent);
-      background: #13203b;
-    }
-    .option-btn.selected {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.18);
-      color: #e0f2fe;
-      font-weight: 600;
-    }
-    .opt-letter {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(148, 163, 184, 0.15);
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .option-btn.selected .opt-letter {
-      background: var(--accent);
-      color: #070b14;
-    }
-
-    .status-note {
-      text-align: center;
-      font-size: 0.86rem;
-      margin-bottom: 14px;
-      min-height: 22px;
-      color: var(--ok);
-      font-weight: 600;
-    }
-    .status-note.warn {
-      color: var(--warn);
-    }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr 1fr;
-      gap: 10px;
-      align-items: start;
-    }
-
-    .center-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: transform 0.08s, opacity 0.2s, background 0.2s;
-      width: 100%;
-      touch-action: manipulation;
-    }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #070b14;
-    }
-    .btn-nav {
-      background: #1e293b;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-nav:hover:not(:disabled) { background: #334155; }
-
-    .btn-confirm {
-      background: var(--ok);
-      color: #052e16;
-    }
-    .btn-confirm:hover:not(:disabled) { background: #16a34a; color: #fff; }
-
-    .btn-finish {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fecaca;
-      border: 1px solid rgba(239, 68, 68, 0.55);
-    }
-    .btn-finish:hover:not(:disabled) {
-      background: var(--bad);
-      color: #fff;
-    }
-
-    .result-head {
-      text-align: center;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .score-big {
-      font-size: 2.8rem;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1.2;
-      margin: 8px 0;
-    }
-    .badge-locked {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .review-list { margin-top: 18px; }
-    .review-item {
-      background: #0b1220;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-    }
-    .review-item.ok { border-right: 4px solid var(--ok); }
-    .review-item.bad { border-right: 4px solid var(--bad); }
-    .r-q { font-weight: 700; margin-bottom: 6px; font-size: 0.98rem; }
-    .r-ans { font-size: 0.9rem; color: var(--muted); }
-    .tag-ok { color: var(--ok); font-weight: 700; }
-    .tag-bad { color: var(--bad); font-weight: 700; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-box {
-      background: var(--card-solid);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      max-width: 400px;
-      width: 100%;
-      padding: 22px;
-      text-align: center;
-    }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    @media (max-width: 520px) {
-      .brand-bar { flex-direction: column; align-items: stretch; text-align: center; }
-      .brand { justify-content: center; }
-      .timer-box { justify-content: center; }
-      .controls-grid { grid-template-columns: 1fr 1.35fr 1fr; gap: 7px; }
-      .btn { padding: 11px 8px; font-size: 0.86rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHMOUD INFINITY | امتحان اللوجستيات</title>
+<style>
+:root{--bg:#070b14;--card:rgba(17,25,45,.94);--solid:#11192d;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--accent2:#818cf8;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;--border:rgba(148,163,184,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#121d38 0%,#070b14 60%) var(--bg);color:var(--text);min-height:100vh;line-height:1.7;padding:16px 12px 48px}
+.container{max-width:780px;margin:0 auto}
+.brand-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 18px;margin-bottom:18px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#070b14;flex-shrink:0}
+.brand-title{font-size:1.15rem;font-weight:800;letter-spacing:.6px;direction:ltr;display:inline-block}
+.vbadge{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;color:#052e16;background:var(--ok);vertical-align:middle}
+.brand-sub{font-size:.82rem;color:var(--muted)}
+.timer-box{display:flex;align-items:center;gap:8px;background:rgba(15,23,42,.9);border:1px solid var(--border);padding:8px 14px;border-radius:12px;font-variant-numeric:tabular-nums;font-weight:800;font-size:1.1rem;color:var(--accent);flex-shrink:0}
+.timer-box.danger{color:#fecaca;border-color:var(--bad);background:rgba(239,68,68,.22);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:18px}
+.err-box{background:rgba(239,68,68,.2);border:1px solid var(--bad);color:#fecaca;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.85rem;direction:ltr;text-align:left;word-break:break-word}
+.hidden{display:none!important}
+.start-screen{text-align:center;padding:30px 20px}
+.start-screen h1{font-size:1.65rem;margin-bottom:8px;background:linear-gradient(90deg,var(--accent),#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.start-screen p{color:var(--muted);margin-bottom:20px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.pill{background:rgba(15,23,42,.85);border:1px solid var(--border);border-radius:14px;padding:12px;font-size:.9rem}
+.pill strong{display:block;color:var(--accent);font-size:1.05rem;margin-bottom:2px}
+.inwrap{max-width:340px;margin:0 auto 20px;text-align:right}
+.inwrap label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+.inwrap input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-family:inherit;font-size:1rem;outline:none}
+.inwrap input:focus{border-color:var(--accent)}
+.js-stat{margin-top:12px;font-size:.8rem;font-weight:700;color:var(--warn)}
+.js-stat.ok{color:var(--ok)}
+.pwrap{background:#0b1220;border-radius:999px;height:8px;overflow:hidden;margin-bottom:10px;border:1px solid var(--border)}
+.pbar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s ease}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.dot{width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:#0b1220;color:var(--muted);font-size:.82rem;font-weight:700;cursor:pointer}
+.dot.active{border-color:var(--accent);color:var(--text);box-shadow:0 0 0 2px rgba(56,189,248,.25)}
+.dot.confirmed{background:rgba(34,197,94,.2);border-color:var(--ok);color:#dcfce7}
+.badge{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);padding:3px 11px;border-radius:999px;margin-bottom:12px}
+.qtext{font-size:1.12rem;font-weight:700;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.opt{width:100%;text-align:right;background:#0b1220;color:var(--text);border:1px solid var(--border);border-radius:13px;padding:13px 15px;font-size:.98rem;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:10px}
+.opt:hover{border-color:var(--accent);background:#13203b}
+.opt.selected{border-color:var(--accent);background:rgba(56,189,248,.18);color:#e0f2fe;font-weight:600}
+.ol{width:28px;height:28px;border-radius:8px;background:rgba(148,163,184,.15);display:grid;place-items:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.opt.selected .ol{background:var(--accent);color:#070b14}
+.note{text-align:center;font-size:.86rem;margin-bottom:14px;min-height:22px;color:var(--ok);font-weight:600}
+.note.warn{color:var(--warn)}
+.cgrid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;align-items:start}
+.cstack{display:flex;flex-direction:column;gap:10px}
+.btn{border:none;border-radius:12px;padding:12px 14px;font-size:.95rem;font-weight:700;font-family:inherit;cursor:pointer;width:100%;touch-action:manipulation}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.bp{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#070b14}
+.bn{background:#1e293b;color:var(--text);border:1px solid var(--border)}
+.bc{background:var(--ok);color:#052e16}
+.bf{background:rgba(239,68,68,.16);color:#fecaca;border:1px solid rgba(239,68,68,.55)}
+.rhead{text-align:center;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.sbig{font-size:2.8rem;font-weight:900;color:var(--accent);line-height:1.2;margin:8px 0}
+.lock{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.45);color:#fde68a;font-size:.84rem;font-weight:700}
+.rlist{margin-top:18px}
+.ritem{background:#0b1220;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.ritem.ok{border-right:4px solid var(--ok)}
+.ritem.bad{border-right:4px solid var(--bad)}
+.rq{font-weight:700;margin-bottom:6px;font-size:.98rem}
+.ra{font-size:.9rem;color:var(--muted)}
+.tok{color:var(--ok);font-weight:700}
+.tbad{color:var(--bad);font-weight:700}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;z-index:100}
+.mbox{background:var(--solid);border:1px solid var(--border);border-radius:18px;max-width:400px;width:100%;padding:22px;text-align:center}
+.mact{display:flex;gap:10px;margin-top:18px}
+@media(max-width:520px){.brand-bar{flex-direction:column;align-items:stretch;text-align:center}.brand,.timer-box{justify-content:center}.cgrid{grid-template-columns:1fr 1.35fr 1fr;gap:7px}.btn{padding:11px 8px;font-size:.86rem}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header class="brand-bar">
-      <div class="brand">
-        <div class="logo">∞</div>
-        <div>
-          <div>
-            <span class="brand-title">MAHMOUD INFINITY</span>
-            <span class="version-badge">v3.0</span>
-          </div>
-          <div class="brand-sub">امتحان إدارة اللوجستيات وسلاسل الإمداد (المحاضرات 1 – 10)</div>
-        </div>
-      </div>
-      <div class="timer-box hidden" id="timerBox">
-        <span>⏱</span>
-        <span id="timerText">25:00</span>
-      </div>
-    </header>
-
-    <div class="error-banner hidden" id="errorBanner"></div>
-
-    <section class="card start-screen" id="startScreen">
-      <h1>الامتحان الشامل</h1>
-      <p>امتحان واقعي متكامل لتقييم مستواك في المنهج بالكامل قبل دخول اللجنة.</p>
-
-      <div class="rules-grid">
-        <div class="rule-pill"><strong>20 سؤال</strong>اختيار من متعدد شامل المنهج</div>
-        <div class="rule-pill"><strong>25 دقيقة</strong>وقت محدد ويُسلّم تلقائيًا</div>
-        <div class="rule-pill"><strong>محاولة واحدة</strong>يُقفل الامتحان بعد الإنهاء</div>
-      </div>
-
-      <div class="input-wrap">
-        <label for="studentName">اسم الطالب (اختياري):</label>
-        <input type="text" id="studentName" placeholder="اكتب اسمك هنا..." maxlength="40" />
-      </div>
-
-      <button type="button" class="btn btn-primary" id="startBtn" style="max-width: 260px;">ابدأ الامتحان الآن</button>
-      <div class="version-foot">رقم التحديث: v3.0 • MAHMOUD INFINITY</div>
-    </section>
-
-    <main class="card hidden" id="examScreen">
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
-      <div class="meta-row">
-        <span id="qCounter">السؤال 1 من 20</span>
-        <span id="confirmedCounter">تم تأكيد: 0 / 20</span>
-      </div>
-
-      <div class="q-dots" id="qDots"></div>
-
-      <div class="q-badge" id="qBadge">سؤال 1</div>
-      <div class="q-text" id="qText"></div>
-      <div class="options" id="optionsBox"></div>
-
-      <div class="status-note" id="statusNote"></div>
-
-      <div class="controls-grid">
-        <button type="button" class="btn btn-nav" id="prevBtn">السابق ❯</button>
-
-        <div class="center-stack">
-          <button type="button" class="btn btn-confirm" id="confirmBtn">تأكيد الإجابة</button>
-          <button type="button" class="btn btn-finish" id="finishBtn">إنهاء الامتحان</button>
-        </div>
-
-        <button type="button" class="btn btn-nav" id="nextBtn">❮ التالي</button>
-      </div>
-    </main>
-
-    <section class="card hidden" id="resultScreen">
-      <div class="result-head">
-        <h2>نتيجة الامتحان النهائية</h2>
-        <p id="studentLabel" style="color: var(--muted); margin-top: 4px;"></p>
-        <div class="score-big" id="finalScore">0 / 20</div>
-        <p id="resultMsg" style="color: var(--text); font-weight: 600;"></p>
-        <div class="badge-locked">تم أداء الامتحان مسبقًا (محاولة واحدة فقط)</div>
-      </div>
-
-      <div class="review-list" id="reviewList"></div>
-    </section>
-  </div>
-
-  <div class="modal-backdrop hidden" id="finishModal">
-    <div class="modal-box">
-      <h3 style="margin-bottom: 8px;">تأكيد إنهاء الامتحان</h3>
-      <p id="modalMsg" style="color: var(--muted); font-size: 0.95rem;"></p>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-finish" id="confirmFinishBtn">نعم، إنهاء الآن</button>
-        <button type="button" class="btn btn-nav" id="cancelFinishBtn">العودة للامتحان</button>
-      </div>
+<div class="container">
+<header class="brand-bar">
+  <div class="brand">
+    <div class="logo">∞</div>
+    <div>
+      <div><span class="brand-title">MAHMOUD INFINITY</span><span class="vbadge">v4.0</span></div>
+      <div class="brand-sub">امتحان إدارة اللوجستيات وسلاسل الإمداد (1 – 10)</div>
     </div>
   </div>
-
-  <script>
-    (function () {
-      var errorBanner = document.getElementById("errorBanner");
-
-      function showError(msg) {
-        if (!errorBanner) return;
-        errorBanner.textContent = "JS Error (v3.0): " + String(msg);
-        errorBanner.classList.remove("hidden");
-      }
-
-      window.addEventListener("error", function (e) {
-        showError(e && e.message ? e.message : "Unknown error");
-      });
-
-      try {
-        var STORAGE_KEY = "mahmoud_infinity_logistics_exam_v3";
-        var TOTAL_SECONDS = 25 * 60;
-        var LETTERS = ["أ", "ب", "ج", "د"];
-
-        var questions = [
-          {
-            q: "عندما تتيح الشركة لعملائها خدمة الدفع الإلكتروني بالتقسيط وتُسلمهم العقود الرسمية فور الشراء، فأي منفعة لوجستية تتحقق للعميل مباشرة؟",
-            options: ["المنفعة الحيازية", "المنفعة الزمنية", "المنفعة المكانية", "المنفعة التحويلية"],
-            answer: 0
-          },
-          {
-            q: "أي منفعة تتحقق للعميل عند تحويل المواد الخام إلى منتج نهائي ذي قيمة صالحة للاستخدام؟",
-            options: ["المنفعة المكانية", "المنفعة التحويلية (الشكلية)", "المنفعة الزمنية", "المنفعة الحيازية"],
-            answer: 1
-          },
-          {
-            q: "اضطرار المنظمة لدفع مبالغ إضافية مقابل الشراء العاجل، وحدوث توتر في علاقتها مع الموزعين يُعد من أبرز أعراض:",
-            options: ["الإسراف في الشراء", "التقتير في الشراء", "الشراء المقدم", "الشراء الدوري"],
-            answer: 1
-          },
-          {
-            q: "يشير مفهوم «السعر المناسب» إلى السعر الذي:",
-            options: [
-              "يخفض النفقات إلى أدنى مستوى مع التضحية بالجودة",
-              "يكون هو الأرخص دائمًا في السوق",
-              "يخفض النفقات إلى أدنى مستوى مع عدم التضحية بالعناصر الأخرى ومراعاة العلاقة مع الموردين",
-              "يرفع النفقات لأقصى مستوى لضمان السمعة"
-            ],
-            answer: 2
-          },
-          {
-            q: "يرجع سبب مبالغة المنظمات المعاصرة في تقدير سعر شراء مدخلات الإنتاج إلى كونه ذا تأثير:",
-            options: ["مباشر على التكلفة والربح", "غير مباشر على التكلفة والربح", "محدود على جودة المنتج فقط", "مؤقت في أوقات الكساد فقط"],
-            answer: 0
-          },
-          {
-            q: "لماذا تحرص بعض المنظمات المعاصرة على الشراء بسعر مرتفع من مورد مهدد بالخروج من السوق؟",
-            options: [
-              "لزيادة تكاليف التخزين والمرتجعات",
-              "لمنع الاحتكار والحفاظ على المنافسة وضمان استمرارية التوريد",
-              "لتقليل الاعتماد على العقود الرسمية",
-              "لتجنب الاستفادة من خصومات الكمية"
-            ],
-            answer: 1
-          },
-          {
-            q: "يكون سعر الشراء «الأرخص» هو المناسب عندما:",
-            options: [
-              "تؤثر جودة المدخلات مباشرة على جودة المنتج النهائي",
-              "يخفي السعر وراءه تكاليف نقل وصيانة أخرى",
-              "لا تؤثر جودة المدخلات على المنتج النهائي وتتوافر الكمية الكافية",
-              "يكون السوق احتكاريًا بالكامل"
-            ],
-            answer: 2
-          },
-          {
-            q: "إذا كان الشراء يتم خلال موسم الكساد، ومع وجود منافسة قوية بين عدد كبير من الموردين، فإن ذلك يمكّن المنظمة من الشراء:",
-            options: ["بالسعر الأعلى", "بالسعر الأرخص", "بالأمر المباشر فقط", "دون الحاجة لتحديد مواصفات"],
-            answer: 1
-          },
-          {
-            q: "يشير مفهوم «الوقت المناسب» إلى نقطة تلاقي الحاجة والقدرة (السيولة المالية) والفرصة، ويُقصد بالفرصة:",
-            options: ["ندرة مدخلات الإنتاج في السوق", "وفرة مدخلات الإنتاج في السوق", "ارتفاع أسعار الفائدة البنكية", "تأخير مواعيد التسليم"],
-            answer: 1
-          },
-          {
-            q: "إذا توفرت لدى المنظمة إمكانيات نقل داخلية واتجهت أسعار المدخلات للهبوط، فما القرار الأنسب؟",
-            options: ["الإسراع بالشراء فورًا", "تأجيل الشراء لأبعد وقت ممكن", "الشراء بكميات ضخمة للمضاربة", "إيقاف الإنتاج تمامًا"],
-            answer: 1
-          },
-          {
-            q: "أي سياسة لتحديد وقت الشراء تقوم على الشراء عند وصول رصيد المخزون إلى نقطة إعادة الطلب؟",
-            options: ["الشراء الدوري", "الشراء حسب الحاجة", "الشراء المقدم", "الشراء وفقًا لمستوى المخزون"],
-            answer: 3
-          },
-          {
-            q: "الفرق الجوهري بين «الشراء المقدم» و«المضاربة» هو أن:",
-            options: [
-              "الشراء المقدم والمضاربة وجهان لعملة واحدة",
-              "الشراء المقدم لتأمين الإنتاج ومخاطرته محدودة، أما المضاربة فلإعادة البيع والتربح ومخاطرتها عالية",
-              "المضاربة لتأمين الإنتاج دون مخاطر",
-              "الشراء المقدم يتم بدون أي سيولة مالية"
-            ],
-            answer: 1
-          },
-          {
-            q: "تزويد المورد لإدارة اللوجستيات بمعلومات استباقية عن تحركات المنافسين واتجاهات السوق يُعد من مواصفة:",
-            options: [
-              "الالتزام القانوني والأخلاقي",
-              "الاعتمادية والسمعة التجارية",
-              "الشراكة الاستراتيجية للمعلومات",
-              "القدرة المالية والتشغيلية"
-            ],
-            answer: 2
-          },
-          {
-            q: "التعاقد المباشر مع الجهة الصانعة دون أي وسطاء يُسمى بسياسة:",
-            options: ["الشراء من الموزع", "الشراء من المنتج", "تعدد المصادر", "المصادر الدولية"],
-            answer: 1
-          },
-          {
-            q: "يتحقق «الأداء اللوجستي المتميز» عندما تنجح المنظمة في تحقيق:",
+  <div class="timer-box hidden" id="timerBox"><span>⏱</span><span id="timerText">25:00</span></div>
+</header>
+<noscript><div class="err-box">JavaScript is disabled in your browser!</div></noscript>
+<div class="err-box hidden" id="errBox"></div>
+<section class="card start-screen" id="startScreen">
+  <h1>الامتحان الشامل</h1>
+  <p>امتحان واقعي متكامل لتقييم مستواك في المنهج قبل دخول اللجنة.</p>
+  <div class="rules">
+    <div class="pill"><strong>20 سؤال</strong>اختيار من متعدد</div>
+    <div class="pill"><strong>25 دقيقة</strong>تسليم تلقائي</div>
+    <div class="pill"><strong>محاولة واحدة</strong>يُقفل بعد الإنهاء</div>
+  </div>
+  <div class="inwrap">
+    <label for="sName">اسم الطالب (اختياري):</label>
+    <input type="text" id="sName" placeholder="اكتب اسمك هنا..." maxlength="40">
+  </div>
+  <button type="button" class="btn bp" id="startBtn" style="max-width:260px">ابدأ الامتحان الآن</button>
+  <div class="js-stat" id="jsStat">v4.0 • جاري تحميل السكربت...</div>
+</section>
+<main class="card hidden" id="examScreen">
+  <div class="pwrap"><div class="pbar" id="pbar"></div></div>
+  <div class="meta"><span id="qCnt">السؤال 1 من 20</span><span id="cCnt">تم تأكيد: 0 / 20</span></div>
+  <div class="dots" id="dots"></div>
+  <div class="badge" id="qBadge">سؤال 1</div>
+  <div class="qtext" id="qText"></div>
+  <div class="opts" id="optsBox"></div>
+  <div class="note" id="note"></div>
+  <div class="cgrid">
+    <button type="button" class="btn bn" id="prevBtn">السابق ❯</button>
+    <div class="cstack">
+      <button type="button" class="btn bc" id="confBtn">تأكيد الإجابة</button>
+      <button type="button" class="btn bf" id="finBtn">إنهاء الامتحان</button>
+    </div>
+    <button type="button" class="btn bn" id="nextBtn">❮ التالي</button>
+  </div>
+</main>
+<section class="card hidden" id="resScreen">
+  <div class="rhead">
+    <h2>نتيجة الامتحان النهائية</h2>
+    <p id="sLabel" style="color:var(--muted);margin-top:4px"></p>
+    <div class="sbig" id="fScore">0 / 20</div>
+    <p id="rMsg" style="color:var(--text);font-weight:600"></p>
+    <div class="lock">تم أداء الامتحان مسبقًا (محاولة واحدة فقط)</div>
+  </div>
+  <div class="rlist" id="rList"></div>
+</section>
+</div>
+<div class="mbg hidden" id="fModal">
+  <div class="mbox">
+    <h3 style="margin-bottom:8px">تأكيد إنهاء الامتحان</h3>
+    <p id="mMsg" style="color:var(--muted);font-size:.95rem"></p>
+    <div class="mact">
+      <button type="button" class="btn bf" id="cfBtn">نعم، إنهاء الآن</button>
+      <button type="button" class="btn bn" id="ccBtn">العودة للامتحان</button>
+    </div>
+  </div>
+</div>
+<script>
+window.onerror=function(m,s,l){var b=document.getElementById("errBox");if(b){b.textContent="Error v4.0 line "+l+": "+m;b.classList.remove("hidden");}};
+</script>
+<script>
+(function(){
+var KEY="mi_logistics_v4",SECS=1500,L=["أ","ب","ج","د"];
+var Q=[
+["عندما تتيح الشركة لعملائها خدمة الدفع الإلكتروني بالتقسيط وتُسلمهم العقود الرسمية فور الشراء، فأي منفعة لوجستية تتحقق للعميل مباشرة؟",["المنفعة الحيازية","المنفعة الزمنية","المنفعة المكانية","المنفعة التحويلية"],0],
+["أي منفعة تتحقق للعميل عند تحويل المواد الخام إلى منتج نهائي ذي قيمة صالحة للاستخدام؟",["المنفعة المكانية","المنفعة التحويلية (الشكلية)","المنفعة الزمنية","المنفعة الحيازية"],1],
+["اضطرار المنظمة لدفع مبالغ إضافية مقابل الشراء العاجل، وحدوث توتر في علاقتها مع الموزعين يُعد من أبرز أعراض:",["الإسراف في الشراء","التقتير في الشراء","الشراء المقدم","الشراء الدوري"],1],
+["يشير مفهوم «السعر المناسب» إلى السعر الذي:",["يخفض النفقات إلى أدنى مستوى مع التضحية بالجودة","يكون هو الأرخص دائمًا في السوق","يخفض النفقات إلى أدنى مستوى مع عدم التضحية بالعناصر الأخرى ومراعاة العلاقة مع الموردين","يرفع النفقات لأقصى مستوى لضمان السمعة"],2],
+["يرجع سبب مبالغة المنظمات المعاصرة في تقدير سعر شراء مدخلات الإنتاج إلى كونه ذا تأثير:",["مباشر على التكلفة والربح","غير مباشر على التكلفة والربح","محدود على جودة المنتج فقط","مؤقت في أوقات الكساد فقط"],0],
+["لماذا تحرص بعض المنظمات المعاصرة على الشراء بسعر مرتفع من مورد مهدد بالخروج من السوق؟",["لزيادة تكاليف التخزين والمرتجعات","لمنع الاحتكار والحفاظ على المنافسة وضمان استمرارية التوريد","لتقليل الاعتماد على العقود الرسمية","لتجنب الاستفادة من خصومات الكمية"],1],
+["يكون سعر الشراء «الأرخص» هو المناسب عندما:",["تؤثر جودة المدخلات مباشرة على جودة المنتج النهائي","يخفي السعر وراءه تكاليف نقل وصيانة أخرى","لا تؤثر جودة المدخلات على المنتج النهائي وتتوافر الكمية الكافية","يكون السوق احتكاريًا بالكامل"],2],
+["إذا كان الشراء يتم خلال موسم الكساد، ومع وجود منافسة قوية بين عدد كبير من الموردين، فإن ذلك يمكّن المنظمة من الشراء:",["بالسعر الأعلى","بالسعر الأرخص","بالأمر المباشر فقط","دون الحاجة لتحديد مواصفات"],1],
+["يشير مفهوم «الوقت المناسب» إلى نقطة تلاقي الحاجة والقدرة (السيولة المالية) والفرصة، ويُقصد بالفرصة:",["ندرة مدخلات الإنتاج في السوق","وفرة مدخلات الإنتاج في السوق","ارتفاع أسعار الفائدة البنكية","تأخير مواعيد التسليم"],1],
+["إذا توفرت لدى المنظمة إمكانيات نقل داخلية واتجهت أسعار المدخلات للهبوط، فما القرار الأنسب؟",["الإسراع بالشراء فورًا","تأجيل الشراء لأبعد وقت ممكن","الشراء بكميات ضخمة للمضاربة","إيقاف الإنتاج تمامًا"],1],
+["أي سياسة لتحديد وقت الشراء تقوم على الشراء عند وصول رصيد المخزون إلى نقطة إعادة الطلب؟",["الشراء الدوري","الشراء حسب الحاجة","الشراء المقدم","الشراء وفقًا لمستوى المخزون"],3],
+["الفرق الجوهري بين «الشراء المقدم» و«المضاربة» هو أن:",["الشراء المقدم والمضاربة وجهان لعملة واحدة","الشراء المقدم لتأمين الإنتاج ومخاطرته محدودة، أما المضاربة فلإعادة البيع والتربح ومخاطرتها عالية","المضاربة لتأمين الإنتاج دون مخاطر","الشراء المقدم يتم بدون أي سيولة مالية"],1],
+["تزويد المورد لإدارة اللوجستيات بمعلومات استباقية عن تحركات المنافسين واتجاهات السوق يُعد من مواصفة:",["الالتزام القانوني والأخلاقي","الاعتمادية والسمعة التجارية","الشراكة الاستراتيجية للمعلومات","القدرة المالية والتشغيلية"],2],
+["التعاقد المباشر مع الجهة الصانعة دون أي وسطاء يُسمى بسياسة:",["الشراء من الموزع","الشراء من المنتج","تعدد المصادر","المصادر الدولية"],1],
+["يتحقق «الأداء اللوجستي المتميز» عندما تنجح المنظمة في تحقيق:",["أعلى تكلفة كلية + أعلى خدمة عملاء","أقل تكلفة كلية + أقل خدمة عملاء","أقل تكلفة كلية + أعلى مستوى خدمة عملاء","أعلى تكلفة كلية + أقل خدمة عملاء"],2],
+["ما الترتيب الصحيح لأول ثلاث مراحل في أداء الأنشطة اللوجستية؟",["البرنامج الزمني ← الموازنة التخطيطية ← توفير المدخلات","توفير المدخلات ← الموازنة التخطيطية ← البرنامج الزمني","الموازنة التخطيطية ← البرنامج الزمني ← توفير المدخلات","اللوجستيات الداخلية ← البرنامج الزمني ← الموازنة التخطيطية"],2],
+["النموذج اللوجستي الذي يعتمد على الإنتاج والتوزيع استجابةً للطلب الفعلي للعميل بعد حدوثه هو:",["نموذج الدفع (Push)","نموذج السحب (Pull)","الشراء المقدم","اللوجستيات العكسية"],1],
+["لجأت منظمة إلى أسلوب تعاقد فوري استثنائي مع مورد واحد دون منافسة لمواجهة عطل طارئ، فما اسم هذا الأسلوب؟",["المناقصات","الممارسات","الأمر المباشر","المزادات"],2],
+["الاعتماد على الوعود الشفهية وإهمال تدوين وتوثيق البنود المتفق عليها خلال جلسات التفاوض يُعرف بخطأ:",["إغفال البنود الجوهرية","عدم تثبيت المخرجات","إظهار الإلحاح والاستعجال","القصور في الإعداد"],1],
+["تعمّد إبطاء وتيرة التفاوض لامتصاص حماسة الطرف الآخر وممارسة ضغط نفسي عليه يُعرف باستراتيجية:",["الأمر الواقع","المماطلة (الوقت)","التهديد بالانسحاب","الصمت"],1]
+];
+function g(id){return document.getElementById(id);}
+var startS=g("startScreen"),examS=g("examScreen"),resS=g("resScreen"),tBox=g("timerBox"),tTxt=g("timerText"),sName=g("sName"),sBtn=g("startBtn"),pbar=g("pbar"),qCnt=g("qCnt"),cCnt=g("cCnt"),dots=g("dots"),qBadge=g("qBadge"),qText=g("qText"),oBox=g("optsBox"),note=g("note"),prevB=g("prevBtn"),confB=g("confBtn"),finB=g("finBtn"),nextB=g("nextBtn"),sLab=g("sLabel"),fScore=g("fScore"),rMsg=g("rMsg"),rList=g("rList"),fMod=g("fModal"),mMsg=g("mMsg"),cfB=g("cfBtn"),ccB=g("ccBtn"),jsStat=g("jsStat");
+var tid=null,st=mk("");
+function mk(n){var a=[],b=[],i;for(i=0;i < Q.length;i++){a.push(null);b.push(null);}return{n:n||"",s:0,f:0,a:0,e:0,i:0,sel:a,ok:b};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(x){}}
+function load(){try{var p=JSON.parse(localStorage.getItem(KEY)||"null");if(p&&p.sel&&p.ok&&p.sel.length===Q.length&&p.ok.length===Q.length)return p;}catch(x){}return null;}
+function p2(n){return n<10?"0"+n:""+n;}
+function fmt(s){s=Math.max(0,s);return p2(Math.floor(s/60))+":"+p2(s%60);}
+function cOk(){var c=0,i;for(i=0;i < st.ok.length;i++)if(st.ok[i]!==null)c++;return c;}
+function setNote(t,w){note.textContent=t;note.classList.toggle("warn",!!w);}
+function rDots(){dots.innerHTML="";for(var i=0;i < Q.length;i++){(function(k){var b=document.createElement("button");b.type="button";b.className="dot"+(k===st.i?" active":"")+(st.ok[k]!==null?" confirmed":"");b.textContent=""+(k+1);b.onclick=function(){st.i=k;save();rQ();};dots.appendChild(b);})(i);}}
+function rQ(){
+var i=st.i,it=Q[i],cn=cOk(),sv=st.sel[i],ov=st.ok[i];
+pbar.style.width=(cn/Q.length*100)+"%";
+qCnt.textContent="السؤال "+(i+1)+" من "+Q.length;
+cCnt.textContent="تم تأكيد: "+cn+" / "+Q.length;
+qBadge.textContent="سؤال "+(i+1);
+qText.textContent=it[0];
+oBox.innerHTML="";
+for(var j=0;j < it[1].length;j++){(function(oj){
+var b=document.createElement("button");b.type="button";b.className="opt"+(sv===oj?" selected":"");
+var l=document.createElement("span");l.className="ol";l.textContent=L[oj]||""+(oj+1);
+var tx=document.createElement("span");tx.textContent=it[1][oj];
+b.appendChild(l);b.appendChild(tx);
+b.onclick=function(){st.sel[i]=oj;save();rQ();};
+oBox.appendChild(b);
+})(j);}
+if(ov!==null&&sv===ov){setNote("✓ تم تأكيد إجابتك لهذا السؤال",0);confB.textContent="تم التأكيد ✓";}
+else if(sv!==null&&ov!==null){setNote("غيّرت اختيارك — اضغط «تحديث التأكيد»",1);confB.textContent="تحديث التأكيد";}
+else if(sv!==null){setNote("اضغط «تأكيد الإجابة» لاعتماد اختيارك",1);confB.textContent="تأكيد الإجابة";}
+else{setNote("",0);confB.textContent="تأكيد الإجابة";}
+prevB.disabled=(i===0);nextB.disabled=(i===Q.length-1);rDots();
+}
+function stopT(){if(tid!==null){clearInterval(tid);tid=null;}}
+function tick(){var r=Math.ceil((st.e-Date.now())/1000);if(r<=0){tTxt.textContent="00:00";tBox.classList.add("danger");fin(1);return;}tTxt.textContent=fmt(r);tBox.classList.toggle("danger",r<=120);}
+function startT(){stopT();tick();tid=setInterval(tick,1000);}
+function showE(){startS.classList.add("hidden");resS.classList.add("hidden");examS.classList.remove("hidden");tBox.classList.remove("hidden");rQ();try{window.scrollTo(0,0);}catch(x){}}
+function fin(auto){if(st.f)return;stopT();fMod.classList.add("hidden");st.f=1;st.a=auto?1:0;save();showR();}
+function showR(){
+stopT();startS.classList.add("hidden");examS.classList.add("hidden");tBox.classList.add("hidden");fMod.classList.add("hidden");resS.classList.remove("hidden");
+var sc=0;rList.innerHTML="";
+for(var i=0;i < Q.length;i++){
+var it=Q[i],ua=st.ok[i],good=(ua!==null&&ua===it[2]);if(good)sc++;
+var d=document.createElement("div");d.className="ritem "+(good?"ok":"bad");
+var dq=document.createElement("div");dq.className="rq";dq.textContent=(i+1)+". "+it[0];
+var da=document.createElement("div");da.className="ra";
+var sp1=document.createElement("span");sp1.textContent="إجابتك: ";
+var sp2=document.createElement("span");sp2.className=good?"tok":"tbad";sp2.textContent=ua!==null?it[1][ua]:"لم يتم تأكيد إجابة";
+da.appendChild(sp1);da.appendChild(sp2);
+if(!good){var br=document.createElement("br"),s3=document.createElement("span"),s4=document.createElement("span");s3.textContent="الإجابة الصحيحة: ";s4.className="tok";s4.textContent=it[1][it[2]];da.appendChild(br);da.appendChild(s3);da.appendChild(s4);}
+d.appendChild(dq);d.appendChild(da);rList.appendChild(d);
+}
+var pc=Math.round(sc/Q.length*100);
+sLab.textContent=st.n?"الطالب: "+st.n:"MAHMOUD INFINITY";
+fScore.textContent=sc+" / "+Q.length+" ("+pc+"%)";
+var msg=pc>=90?"ممتاز جدًا! أداء رائع ومستعد للامتحان بجدارة.":pc>=75?"جيد جدًا! ركّز على مراجعة الأخطاء البسيطة.":pc>=60?"جيد — محتاج مراجعة بسيطة لبعض المحاضرات.":"راجع المحاضرات والإجابات الصحيحة بالأسفل.";
+rMsg.textContent=(st.a?"انتهى الوقت وتم التسليم تلقائيًا. ":"")+msg;
+try{window.scrollTo(0,0);}catch(x){}
+}
+function doStart(){st=mk(sName.value.trim());st.s=1;st.e=Date.now()+SECS*1000;save();showE();startT();}
+sBtn.onclick=doStart;
+sName.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();doStart();}};
+prevB.onclick=function(){if(st.i>0){st.i--;save();rQ();}};
+nextB.onclick=function(){if(st.i < Q.length-1){st.i++;save();rQ();}};
+confB.onclick=function(){var i=st.i;if(st.sel[i]===null){setNote("يرجى اختيار إجابة أولاً ثم الضغط على تأكيد.",1);return;}st.ok[i]=st.s
