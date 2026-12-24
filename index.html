@@ -123,6 +123,7 @@
       margin-bottom: 8px;
       background: linear-gradient(90deg, var(--accent), #c4b5fd);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .start-screen p { color: var(--muted); margin-bottom: 20px; }
@@ -299,8 +300,10 @@
       color: var(--ok);
       font-weight: 600;
     }
+    .status-note.warn {
+      color: var(--warn);
+    }
 
-    /* ترتيب الأزرار (RTL): يمين=السابق | نص=تأكيد وتحته إنهاء | شمال=التالي */
     .controls-grid {
       display: grid;
       grid-template-columns: 1fr 1.25fr 1fr;
@@ -547,7 +550,7 @@
           answer: 2
         },
         {
-          q: "يرجع سبب مبالغة المنظمات المعاصرة في تقدير سعر شراء مدخلات الإنتاج إلى كونه ذو تأثير:",
+          q: "يرجع سبب مبالغة المنظمات المعاصرة في تقدير سعر شراء مدخلات الإنتاج إلى كونه ذا تأثير:",
           options: ["مباشر على التكلفة والربح", "غير مباشر على التكلفة والربح", "محدود على جودة المنتج فقط", "مؤقت في أوقات الكساد فقط"],
           answer: 0
         },
@@ -653,4 +656,4 @@
         },
         {
           q: "تعمّد إبطاء وتيرة التفاوض لامتصاص حماسة الطرف الآخر وممارسة ضغط نفسي عليه يُعرف باستراتيجية:",
-          options: ["الأمر الواقع",
+          options: ["الأمر الو
