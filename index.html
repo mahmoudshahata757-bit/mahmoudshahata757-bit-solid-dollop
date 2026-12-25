@@ -14,10 +14,13 @@ button,input{font:inherit}.container{max-width:780px;margin:auto}.brand-bar{disp
 </head>
 <body>
 <div class="container">
+<button type="button" class="btn btn-secondary" id="testSoundBtn">🔊 جرب الصوت هنا الأول</button>
+<p id="soundStatus" style="text-align:center;color:var(--muted);margin-top:6px">دوس جرب الصوت عشان تتأكد</p>
+<button type="button" class="btn btn-secondary" id="soundBtn">🔊 الصوت: شغال</button>
 <header class="brand-bar"><div class="brand"><div class="logo">∞</div><div><div><span class="brand-title">MAHMOUD INFINITY</span><span class="version-badge">v4.1</span></div><div class="brand-sub">3 امتحانات لوجستيات - أسئلة مختلفة</div></div></div><div class="timer-box hidden" id="timerBox"><span>⏱</span><span id="timerText">20:00</span></div></header>
 <section class="card start-screen" id="homeScreen"><h1>أهلاً بيك في MAHMOUD INFINITY</h1><p>3 امتحانات لوجستيات، كل امتحان أسئلة مختلفة، وكل امتحان محاولة واحدة بس.</p><div class="input-wrap"><label for="studentName">اسم الطالب (إجباري - مش هيدخلك من غيره):</label><input type="text" id="studentName" placeholder="اكتب اسمك بالكامل..." maxlength="40" autocomplete="name"></div><div id="nameError" style="color:var(--bad);font-size:.82rem;margin-bottom:14px;min-height:18px"></div><div class="exams-grid" id="examsGrid"></div><button type="button" class="btn btn-secondary" id="progressBtn">📊 تقدمي - شوف درجاتك القديمة</button><p style="margin-top:14px;font-size:.78rem;color:var(--muted)">MAHMOUD INFINITY • v4.1 • محاولة واحدة لكل امتحان</p></section>
 <section class="card hidden" id="progressScreen"><h2 style="text-align:center;margin-bottom:6px">📊 تقدمي</h2><p id="progressSummary" style="text-align:center;color:var(--muted);margin-bottom:16px"></p><div id="progressList"></div><button type="button" class="btn btn-prev" id="backFromProgress" style="margin-top:12px">العودة للواجهة</button></section>
-<main class="card hidden" id="examScreen"><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div><div class="meta-row"><span id="qCounter"></span><span id="confirmedCounter"></span></div><div class="q-badge" id="qBadge"></div><div class="q-text" id="qText"></div><div class="options" id="optionsBox"></div><div id="explainBox" class="explain-box hidden"></div><div class="status-note" id="statusNote"></div><div class="controls"><button type="button" class="btn btn-prev" id="prevBtn">❮ السابق</button><button type="button" class="btn btn-next" id="nextBtn">التالي ❯</button><button type="button" class="btn btn-confirm" id="confirmBtn">✓ تأكيد الإجابة</button><button type="button" class="btn btn-finish" id="finishBtn">إنهاء الامتحان</button></div></main>
+<main class="card hidden" id="examScreen"><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div><div class="meta-row"><span id="qCounter"></span><span id="confirmedCounter"></span></div><div class="q-badge" id="qBadge"></div><div class="q-text" id="qText"></div><button type="button" class="btn btn-secondary" id="readQuestionBtn">🔊 اسمع السؤال بصوت</button><div class="options" id="optionsBox"></div><div id="explainBox" class="explain-box hidden"></div><div class="status-note" id="statusNote"></div><div class="controls"><button type="button" class="btn btn-prev" id="prevBtn">❮ السابق</button><button type="button" class="btn btn-next" id="nextBtn">التالي ❯</button><button type="button" class="btn btn-confirm" id="confirmBtn">✓ تأكيد الإجابة</button><button type="button" class="btn btn-finish" id="finishBtn">إنهاء الامتحان</button></div></main>
 <section class="card hidden" id="resultScreen"><div class="result-head"><h2>نتيجة الامتحان النهائية</h2><p id="studentLabel" style="color:var(--muted);margin-top:4px"></p><div class="score-big" id="finalScore"></div><p id="resultMsg" style="font-weight:600"></p><p style="font-size:.85rem;color:var(--warn);margin-top:8px">⚠️ الامتحان ده خلص، مينفعش تعيده تاني</p></div><div style="text-align:center;margin:14px 0"><button type="button" class="btn btn-secondary" id="goProgressFromResult" style="margin:0 auto">📊 شوف تقدمك</button><button type="button" class="btn btn-primary" id="backHomeFromResult" style="margin-top:10px">🏠 العودة للواجهة</button></div><div class="review-list" id="reviewList"></div></section>
 </div>
 <div class="modal-backdrop hidden" id="finishModal"><div class="modal-box"><h3 style="margin-bottom:8px">تأكيد إنهاء الامتحان</h3><p id="modalMsg" style="color:var(--muted);font-size:.95rem"></p><div class="modal-actions"><button type="button" class="btn btn-finish" id="confirmFinishBtn">نعم، إنهاء - ومش هعرف أعيده</button><button type="button" class="btn btn-prev" id="cancelFinishBtn">العودة</button></div></div></div>
@@ -97,6 +100,110 @@ function showProgress(){history=readHistory();const completed=EXAMS.filter(e=>hi
 $("prevBtn").addEventListener("click",()=>{if(index>0){index--;renderQuestion()}});$("nextBtn").addEventListener("click",()=>{if(index<currentExam.questions.length-1){index++;renderQuestion()}});$("confirmBtn").addEventListener("click",()=>{if(answers[index]!==null){confirmed[index]=true;renderQuestion()}});$("finishBtn").addEventListener("click",openFinishModal);$("confirmFinishBtn").addEventListener("click",()=>finishExam(false));$("cancelFinishBtn").addEventListener("click",()=>$("finishModal").classList.add("hidden"));$("progressBtn").addEventListener("click",showProgress);$("backFromProgress").addEventListener("click",()=>{renderExams();showScreen($("homeScreen"))});$("goProgressFromResult").addEventListener("click",showProgress);$("backHomeFromResult").addEventListener("click",()=>{renderExams();showScreen($("homeScreen"))});$("studentName").addEventListener("input",()=>$("nameError").textContent="");
 renderExams();
 })();
+</script>
+<script>
+let soundOn=true;
+let audioCtx=null;
+
+function ensureAudio(){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass){
+    document.getElementById("soundStatus").textContent="متصفحك لا يدعم تشغيل الصوت";
+    return null;
+  }
+  try{
+    if(!audioCtx) audioCtx=new AudioContextClass();
+    if(audioCtx.state==="suspended"){
+      audioCtx.resume().catch(error=>{
+        console.error("تعذر تشغيل الصوت",error);
+        document.getElementById("soundStatus").textContent="تعذر تشغيل الصوت في هذا المتصفح";
+      });
+    }
+  }catch(error){
+    console.error("تعذر تهيئة الصوت",error);
+    document.getElementById("soundStatus").textContent="تعذر تشغيل الصوت في هذا المتصفح";
+    return null;
+  }
+  return audioCtx;
+}
+
+function beep(freq,dur,type){
+  if(!soundOn) return;
+  const ctx=ensureAudio();
+  if(!ctx) return;
+  try{
+    const oscillator=ctx.createOscillator();
+    const gain=ctx.createGain();
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+    oscillator.frequency.value=freq;
+    oscillator.type=type||"sine";
+    gain.gain.setValueAtTime(0.12,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    oscillator.start(ctx.currentTime);
+    oscillator.stop(ctx.currentTime+dur);
+  }catch(error){
+    console.error("تعذر تشغيل النغمة",error);
+    document.getElementById("soundStatus").textContent="تعذر تشغيل الصوت في هذا المتصفح";
+  }
+}
+
+function playClick(){beep(600,0.08,"sine")}
+function playCorrect(){beep(880,0.15,"sine");setTimeout(()=>beep(1320,0.25,"sine"),130)}
+function playWrong(){beep(200,0.25,"sawtooth")}
+function playFinish(){beep(523,0.15,"sine");setTimeout(()=>beep(659,0.15,"sine"),160);setTimeout(()=>beep(784,0.3,"sine"),320)}
+
+function speakText(text){
+  if(!soundOn) return;
+  ensureAudio();
+  if(!("speechSynthesis" in window)){
+    document.getElementById("soundStatus").textContent="النطق مش متاح، جرب كروم";
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="ar-EG";
+  utterance.rate=0.9;
+  utterance.onstart=()=>document.getElementById("soundStatus").textContent="✅ جاري تشغيل الصوت";
+  utterance.onerror=event=>{
+    console.error("تعذر نطق النص",event.error);
+    document.getElementById("soundStatus").textContent="تعذر تشغيل النطق في هذا المتصفح";
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
+function testSound(){
+  soundOn=true;
+  document.getElementById("soundBtn").textContent="🔊 الصوت: شغال";
+  document.getElementById("soundStatus").textContent="جاري اختبار الصوت...";
+  beep(880,0.2,"sine");
+  setTimeout(()=>speakText("أهلا بيك في محمود إنفينيتي، الصوت شغال"),250);
+}
+
+function toggleSound(){
+  soundOn=!soundOn;
+  document.getElementById("soundBtn").textContent=soundOn?"🔊 الصوت: شغال":"🔇 الصوت: مقفول";
+  if(!soundOn&&"speechSynthesis" in window) window.speechSynthesis.cancel();
+  if(soundOn) beep(880,0.15,"sine");
+}
+
+document.getElementById("testSoundBtn").addEventListener("click",testSound);
+document.getElementById("soundBtn").addEventListener("click",toggleSound);
+document.getElementById("readQuestionBtn").addEventListener("click",()=>{
+  const question=document.getElementById("qText").textContent;
+  const options=[...document.querySelectorAll("#optionsBox .option-btn")].map(option=>option.textContent.trim());
+  speakText(`السؤال: ${question}. الاختيارات: ${options.join(". ")}`);
+});
+document.addEventListener("click",event=>{
+  if(!(event.target instanceof Element)) return;
+  if(event.target.closest("#optionsBox .option-btn")) playClick();
+  if(event.target.closest("#confirmBtn")){
+    const explanation=document.getElementById("explainBox");
+    if(explanation.classList.contains("good")) playCorrect();
+    else if(explanation.classList.contains("bad")) playWrong();
+  }
+  if(event.target.closest("#confirmFinishBtn")) playFinish();
+});
 </script>
 </body>
 </html>
