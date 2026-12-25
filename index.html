@@ -1,1 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <title>MAHMOUD INFINITY | امتحان اللوجستيات</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(17, 25, 45, 0.96);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      padding: 16px 12px 40px;
+      color: var(--text);
+      background: radial-gradient(circle at top, #121d38 0%, var(--bg) 60%);
+      font: 16px/1.7 "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .brand-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 18px; padding: 14px 18px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    }
+    .brand, .brand-info { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px;
+      color: var(--bg); background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-radius: 12px; font-size: 1.4rem; font-weight: 900;
+    }
+    .brand-title { display: inline-block; direction: ltr; font-size: 1.1rem; font-weight: 800; }
+    .version-badge {
+      display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 999px;
+      color: #052e16; background: var(--ok); font-size: 0.7rem; font-weight: 700;
+    }
+    .brand-sub { color: var(--muted); font-size: 0.8rem; }
+    .timer-box {
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+      color: var(--accent); background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border); border-radius: 12px; font-weight: 800;
+    }
+    .timer-box.danger {
+      color: #fecaca; background: rgba(239, 68, 68, 0.22); border-color: var(--bad);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 50% { transform: scale(1.04); } }
+    .card {
+      margin-bottom: 16px; padding: 24px 20px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    }
+    .hidden { display: none !important; }
+    .start-screen { padding: 28px 16px; text-align: center; }
+    .start-screen h1 {
+      margin-bottom: 8px; color: var(--accent);
+      background: linear-gradient(90deg, var(--accent), #c4b5fd);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .start-screen > p { margin-bottom: 18px; color: var(--muted); }
+    .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .rule-pill { padding: 12px; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border); border-radius: 14px; font-size: 0.88rem; }
+    .rule-pill strong { display: block; color: var(--accent); font-size: 1.05rem; }
+    .input-wrap { max-width: 340px; margin: 0 auto 8px; text-align: right; }
+    .input-wrap label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.85rem; }
+    .input-wrap input {
+      width: 100%; padding: 12px 14px; color: var(--text); background: #0b1220;
+      border: 1px solid var(--border); border-radius: 12px; outline: none;
+    }
+    .input-wrap input:focus, button:focus-visible, .option-btn:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .name-error { min-height: 18px; margin-bottom: 14px; color: var(--bad); font-size: 0.82rem; }
+    .btn {
+      width: 100%; padding: 13px 14px; border: 0; border-radius: 14px;
+      font-weight: 700; cursor: pointer; transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { cursor: not-allowed; opacity: 0.4; }
+    .btn-primary, .btn-secondary { display: block; max-width: 280px; margin: 0 auto; }
+    .btn-primary { color: var(--bg); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .btn-secondary { margin-top: 10px; color: #e2e8f0; background: #1e293b; border: 1px solid #475569; }
+    .btn-prev { color: #e2e8f0; background: linear-gradient(135deg, #334155, #1e293b); border: 1px solid #475569; }
+    .btn-next { color: #fff; background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .btn-confirm { color: #052e16; background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .btn-finish { color: #fff; background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .progress-wrap { height: 8px; margin-bottom: 12px; overflow: hidden; background: #0b1220; border: 1px solid var(--border); border-radius: 999px; }
+    .progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s ease; }
+    .meta-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 16px; color: var(--muted); font-size: 0.88rem; }
+    .q-badge { display: inline-block; margin-bottom: 14px; padding: 4px 14px; color: var(--accent); background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+    .q-text { margin-bottom: 18px; font-size: 1.12rem; font-weight: 700; }
+    .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .option-btn {
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 15px;
+      color: var(--text); background: #0b1220; border: 1px solid var(--border);
+      border-radius: 13px; text-align: right; cursor: pointer;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .option-btn.selected { background: rgba(56, 189, 248, 0.18); border-color: var(--accent); font-weight: 600; }
+    .option-btn:disabled { cursor: default; }
+    .opt-letter { display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; background: rgba(148, 163, 184, 0.15); border-radius: 8px; font-weight: 700; }
+    .option-btn.selected .opt-letter { color: var(--bg); background: var(--accent); }
+    .status-note { min-height: 22px; margin-bottom: 14px; color: var(--ok); font-size: 0.86rem; font-weight: 600; text-align: center; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .controls .btn-confirm, .controls .btn-finish { grid-column: 1 / -1; }
+    .explain-box { margin-bottom: 16px; padding: 14px 16px; border-radius: 14px; font-size: 0.92rem; }
+    .explain-box.bad { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.5); }
+    .explain-box.good { background: rgba(34, 197, 94, 0.13); border: 1px solid rgba(34, 197, 94, 0.5); }
+    .explain-box b { display: block; margin-bottom: 4px; }
+    .progress-item, .review-item { margin-bottom: 10px; padding: 12px 14px; background: #0b1220; border: 1px solid var(--border); border-radius: 14px; }
+    .progress-item { text-align: right; }
+    .progress-item .bar-bg { height: 10px; margin-top: 6px; overflow: hidden; background: #1e293b; border-radius: 999px; }
+    .progress-item .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .result-head { padding-bottom: 16px; border-bottom: 1px solid var(--border); text-align: center; }
+    .score-big { margin: 8px 0; color: var(--accent); font-size: 2.6rem; font-weight: 900; }
+    .review-list { margin-top: 16px; }
+    .review-item.ok { border-right: 4px solid var(--ok); }
+    .review-item.bad { border-right: 4px solid var(--bad); }
+    .r-q { margin-bottom: 6px; font-weight: 700; }
+    .r-ans { color: var(--muted); font-size: 0.9rem; }
+    .tag-ok { color: var(--ok); font-weight: 700; }
+    .tag-bad { color: var(--bad); font-weight: 700; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.72); }
+    .modal-box { width: 100%; max-width: 400px; padding: 22px; background: #11192d; border: 1px solid var(--border); border-radius: 18px; text-align: center; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+    @media (max-width: 520px) {
+      .brand-bar { flex-direction: column; text-align: center; }
+      .brand { justify-content: center; }
+      .meta-row { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brand-bar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">∞</div>
+        <div>
+          <div><span class="brand-title">MAHMOUD INFINITY</span><span class="version-badge">v3.3</span></div>
+          <div class="brand-sub">امتحان إدارة اللوجستيات وسلاسل الإمداد</div>
+        </div>
+      </div>
+      <div class="timer-box hidden" id="timerBox" role="timer" aria-live="off">
+        <span aria-hidden="true">⏱</span><span id="timerText">25:00</span>
+      </div>
+    </header>
 
+    <section class="card start-screen" id="startScreen">
+      <h1>الامتحان الشامل</h1>
+      <p>امتحان واقعي لتقييم مستواك في منهج اللوجستيات وسلاسل الإمداد.</p>
+      <div class="rules-grid">
+        <div class="rule-pill"><strong>20 سؤال</strong>اختيار من متعدد</div>
+        <div class="rule-pill"><strong>25 دقيقة</strong>يُسلّم تلقائيًا</div>
+        <div class="rule-pill"><strong>شرح فوري</strong>بعد كل إجابة</div>
+      </div>
+      <div class="input-wrap">
+        <label for="studentName">اسم الطالب (إجباري):</label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك بالكامل..." maxlength="40" autocomplete="name" />
+      </div>
+      <div class="name-error" id="nameError" role="alert"></div>
+      <button type="button" class="btn btn-primary" id="startBtn">ابدأ الامتحان الآن</button>
+      <button type="button" class="btn btn-secondary" id="progressBtn">📊 تقدمي - شوف درجاتك القديمة</button>
+      <p style="margin-top:14px;font-size:0.78rem;color:var(--muted)">MAHMOUD INFINITY • v3.3</p>
+    </section>
+
+    <section class="card hidden" id="progressScreen">
+      <h2 style="text-align:center;margin-bottom:6px;">📊 تقدمي</h2>
+      <p id="progressSummary" style="text-align:center;color:var(--muted);margin-bottom:16px;"></p>
+      <div id="progressList"></div>
+      <button type="button" class="btn btn-prev" id="backFromProgress" style="margin-top:12px;">العودة</button>
+      <button type="button" class="btn btn-finish" id="clearProgress" style="margin-top:10px;">مسح السجل</button>
+    </section>
+
+    <main class="card hidden" id="examScreen">
+      <div class="progress-wrap" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="20">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="meta-row"><span id="qCounter"></span><span id="confirmedCounter"></span></div>
+      <div class="q-badge" id="qBadge"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div id="explainBox" class="explain-box hidden" aria-live="polite"></div>
+      <div class="status-note" id="statusNote" aria-live="polite"></div>
+      <div class="controls">
+        <button type="button" class="btn btn-prev" id="prevBtn">❮ السابق</button>
+        <button type="button" class="btn btn-next" id="nextBtn">التالي ❯</button>
+        <button type="button" class="btn btn-confirm" id="confirmBtn">✓ تأكيد الإجابة</button>
+        <button type="button" class="btn btn-finish" id="finishBtn">إنهاء الامتحان</button>
+      </div>
+    </main>
+
+    <section class="card hidden" id="resultScreen">
+      <div class="result-head">
+        <h2>نتيجة الامتحان النهائية</h2>
+        <p id="studentLabel" style="color:var(--muted);margin-top:4px;"></p>
+        <div class="score-big" id="finalScore"></div>
+        <p id="resultMsg" style="font-weight:600;"></p>
+        <div style="margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.45);color:#fde68a;font-size:0.84rem;font-weight:700;display:inline-block;">تم أداء الامتحان</div>
+      </div>
+      <div style="text-align:center;margin:14px 0;">
+        <button type="button" class="btn btn-secondary" id="goProgressFromResult" style="margin:0 auto;">📊 شوف تقدمك</button>
+        <button type="button" class="btn btn-primary" id="newExamBtn" style="margin:10px auto 0;">ابدأ امتحانًا جديدًا</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin-bottom:8px;">تأكيد إنهاء الامتحان</h3>
+      <p id="modalMsg" style="color:var(--muted);font-size:0.95rem;"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-finish" id="confirmFinishBtn">نعم، إنهاء</button>
+        <button type="button" class="btn btn-prev" id="cancelFinishBtn">العودة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const HISTORY_KEY = "mahmoud_infinity_history_v33";
+    const TOTAL_SECONDS = 25 * 60;
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const questions = [
+      { q: "عندما تتيح الشركة لعملائها خدمة الدفع الإلكتروني بالتقسيط وتُسلمهم العقود الرسمية فور الشراء، فأي منفعة لوجستية تتحقق للعميل مباشرة؟", options: ["المنفعة الحيازية", "المنفعة الزمنية", "المنفعة المكانية", "المنفعة التحويلية"], answer: 0, explanation: "طالما استلم العقد فور الشراء يبقى امتلكها = حيازية. التحويلية دي لما المادة الخام تتحول لمنتج تاني." },
+      { q: "أي منفعة تتحقق للعميل عند تحويل المواد الخام إلى منتج نهائي ذي قيمة صالحة للاستخدام؟", options: ["المنفعة المكانية", "المنفعة التحويلية (الشكلية)", "المنفعة الزمنية", "المنفعة الحيازية"], answer: 1, explanation: "تحويل خام لمنتج نهائي = تغيير في الشكل = منفعة تحويلية." },
+      { q: "اضطرار المنظمة لدفع مبالغ إضافية مقابل الشراء العاجل، وحدوث توتر في علاقتها مع الموزعين يُعد من أبرز أعراض:", options: ["الإسراف في الشراء", "التقتير في الشراء", "الشراء المقدم", "الشراء الدوري"], answer: 1, explanation: "التقتير = بتشتري قليل أوي، فبتضطر تشتري عاجل بسعر غالي وعلاقتك بالموزعين تبوظ." },
+      { q: "يشير مفهوم «السعر المناسب» إلى السعر الذي:", options: ["يخفض النفقات إلى أدنى مستوى مع التضحية بالجودة", "يكون هو الأرخص دائمًا في السوق", "يخفض النفقات إلى أدنى مستوى مع عدم التضحية بالعناصر الأخرى ومراعاة العلاقة مع الموردين", "يرفع النفقات لأقصى مستوى لضمان السمعة"], answer: 2, explanation: "المناسب مش الأرخص وخلاص، لازم تحافظ على الجودة وعلاقتك بالمورد." },
+      { q: "يرجع سبب مبالغة المنظمات المعاصرة في تقدير سعر شراء مدخلات الإنتاج إلى كونه ذا تأثير:", options: ["مباشر على التكلفة والربح", "غير مباشر على التكلفة والربح", "محدود على جودة المنتج فقط", "مؤقت في أوقات الكساد فقط"], answer: 0, explanation: "سعر الخامة لو زاد، التكلفة هتزيد على طول والربح هيقل على طول، يبقى تأثير مباشر." },
+      { q: "لماذا تحرص بعض المنظمات على الشراء بسعر مرتفع من مورد مهدد بالخروج من السوق؟", options: ["لزيادة تكاليف التخزين", "لمنع الاحتكار والحفاظ على المنافسة وضمان استمرارية التوريد", "لتقليل الاعتماد على العقود", "لتجنب خصومات الكمية"], answer: 1, explanation: "لو المورد ده خرج، هتفضل تحت رحمة مورد واحد محتكر، فبتدعمه عشان المنافسة تفضل موجودة." },
+      { q: "يكون سعر الشراء «الأرخص» هو المناسب عندما:", options: ["تؤثر جودة المدخلات مباشرة على جودة المنتج النهائي", "يخفي السعر وراءه تكاليف نقل وصيانة", "لا تؤثر جودة المدخلات على المنتج النهائي وتتوافر الكمية الكافية", "يكون السوق احتكاريًا"], answer: 2, explanation: "لو الجودة مش هتفرق في المنتج النهائي والكمية موجودة، ساعتها اختار الأرخص." },
+      { q: "إذا كان الشراء خلال موسم الكساد، مع منافسة قوية بين موردين كثر، فإن المنظمة تتمكن من الشراء:", options: ["بالسعر الأعلى", "بالسعر الأرخص", "بالأمر المباشر فقط", "دون تحديد مواصفات"], answer: 1, explanation: "كساد + موردين كتير بيتخانقوا = هيدوك أرخص سعر." },
+      { q: "يشير مفهوم «الوقت المناسب» إلى نقطة تلاقي الحاجة والقدرة والفرصة، ويُقصد بالفرصة:", options: ["ندرة المدخلات", "وفرة مدخلات الإنتاج في السوق", "ارتفاع أسعار الفائدة", "تأخير مواعيد التسليم"], answer: 1, explanation: "الفرصة يعني الخامة متوفرة كتير في السوق، فده وقت مناسب تشتري." },
+      { q: "إذا توفرت إمكانيات نقل داخلية واتجهت أسعار المدخلات للهبوط، فما القرار الأنسب؟", options: ["الإسراع بالشراء فورًا", "تأجيل الشراء لأبعد وقت ممكن", "الشراء بكميات ضخمة للمضاربة", "إيقاف الإنتاج"], answer: 1, explanation: "الأسعار بتنزل، يبقى استنى واشتري بعدين أرخص، وانت عندك نقل داخلي فمش هتتزنق." },
+      { q: "أي سياسة لتحديد وقت الشراء تقوم على الشراء عند وصول رصيد المخزون إلى نقطة إعادة الطلب؟", options: ["الشراء الدوري", "الشراء حسب الحاجة", "الشراء المقدم", "الشراء وفقًا لمستوى المخزون"], answer: 3, explanation: "أول ما المخزون يوصل لنقطة معينة، تشتري. دي سياسة مستوى المخزون." },
+      { q: "الفرق الجوهري بين «الشراء المقدم» و«المضاربة» هو أن:", options: ["هما وجهان لعملة واحدة", "الشراء المقدم لتأمين الإنتاج ومخاطرته محدودة، أما المضاربة فلإعادة البيع ومخاطرتها عالية", "المضاربة لتأمين الإنتاج دون مخاطر", "الشراء المقدم يتم بدون سيولة"], answer: 1, explanation: "المقدم = عشان تأمن إنتاجك ومخاطره قليلة. المضاربة = عشان تبيع وتكسب ومخاطرها عالية." },
+      { q: "تزويد المورد لإدارة اللوجستيات بمعلومات استباقية عن تحركات المنافسين يُعد من مواصفة:", options: ["الالتزام القانوني", "الاعتمادية والسمعة", "الشراكة الاستراتيجية للمعلومات", "القدرة المالية"], answer: 2, explanation: "أول ما تشوف كلمة معلومات + مورد = شراكة استراتيجية للمعلومات على طول." },
+      { q: "التعاقد المباشر مع الجهة الصانعة دون وسطاء يُسمى سياسة:", options: ["الشراء من الموزع", "الشراء من المنتج", "تعدد المصادر", "المصادر الدولية"], answer: 1, explanation: "بتتعاقد مع المصنع نفسه من غير وسيط = الشراء من المنتج." },
+      { q: "يتحقق الأداء اللوجستي المتميز عندما تنجح المنظمة في تحقيق:", options: ["أقل تكلفة فقط", "أعلى جودة فقط", "التوازن بين التكلفة والجودة والوقت والخدمة", "أكبر مخزون ممكن"], answer: 2, explanation: "المتميز مش أرخص بس ولا أجود بس، هو التوازن بين كله." },
+      { q: "من أهم أهداف إدارة سلاسل الإمداد:", options: ["زيادة المخزون لأقصى حد", "تحقيق تدفق سلس للمواد والمعلومات من المورد إلى العميل", "الاعتماد على مورد واحد فقط", "إلغاء النقل تمامًا"], answer: 1, explanation: "سلاسل الإمداد هدفها التدفق السلس من المورد لحد العميل." },
+      { q: "نقطة إعادة الطلب هي:", options: ["أعلى مستوى للمخزون", "المستوى الذي عنده يجب إصدار أمر شراء جديد", "أقل سعر شراء", "نهاية الموسم"], answer: 1, explanation: "زي لمبة البنزين، أول ما المخزون يوصلها لازم تطلب جديد قبل ما يخلص." },
+      { q: "مخزون الأمان يُستخدم لـ:", options: ["زيادة الأرباح مباشرة", "مواجهة التقلبات غير المتوقعة في الطلب أو التوريد", "تقليل عدد الموردين", "إلغاء التخطيط"], answer: 1, explanation: "مخزون الأمان = احتياطي عشان لو الطلب زاد فجأة أو التوريد اتأخر." },
+      { q: "من فوائد تعدد مصادر التوريد:", options: ["زيادة خطر الانقطاع", "تقليل الاعتماد على مورد واحد وتقوية القدرة التفاوضية", "رفع الأسعار دائمًا", "تعقيد العمليات دون فائدة"], answer: 1, explanation: "لو عندك كذا مورد، مش هتوقف على واحد، وهتقدر تفاصل في السعر." },
+      { q: "المنفعة الزمنية في اللوجستيات تعني:", options: ["تغيير شكل المنتج", "توفير المنتج في الوقت الذي يحتاجه العميل", "نقل المنتج لمكان آخر", "نقل ملكية المنتج"], answer: 1, explanation: "زمنية = في الوقت الصح. مكانية = في المكان الصح. حيازية = الملكية." }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const screens = ["startScreen", "examScreen", "resultScreen", "progressScreen"].map($);
+    const timerBox = $("timerBox");
+    const timerText = $("timerText");
+    let current = 0;
+    let answers = Array(questions.length).fill(null);
+    let confirmed = Array(questions.length).fill(false);
+    let remaining = TOTAL_SECONDS;
+    let timerId = null;
+    let studentName = "";
+    let finished = false;
+
+    function getHistory() {
+      try {
+        const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+        return Array.isArray(history) ? history : [];
+      } catch (error) {
+        console.error("تعذر قراءة سجل النتائج المحفوظ.", error);
+        return [];
+      }
+    }
+
+    function showScreen(screen) {
+      screens.forEach(item => item.classList.toggle("hidden", item !== screen));
+    }
+
+    function renderQuestion() {
+      const question = questions[current];
+      $("qCounter").textContent = `السؤال ${current + 1} من ${questions.length}`;
+      $("confirmedCounter").textContent = `تم تأكيد: ${confirmed.filter(Boolean).length} / ${questions.length}`;
+      $("qBadge").textContent = `سؤال ${current + 1}`;
+      $("qText").textContent = question.q;
+      $("progressBar").style.width = `${((current + 1) / questions.length) * 100}%`;
+      $("examScreen").querySelector('[role="progressbar"]').setAttribute("aria-valuenow", String(current + 1));
+      $("prevBtn").disabled = current === 0;
+      $("nextBtn").disabled = current === questions.length - 1;
+
+      const optionsBox = $("optionsBox");
+      optionsBox.replaceChildren();
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `option-btn${answers[current] === index ? " selected" : ""}`;
+        button.disabled = confirmed[current];
+        button.setAttribute("aria-pressed", String(answers[current] === index));
+        const letter = document.createElement("span");
+        letter.className = "opt-letter";
+        letter.textContent = LETTERS[index];
+        const label = document.createElement("span");
+        label.textContent = option;
+        button.append(letter, label);
+        button.addEventListener("click", () => {
+          if (confirmed[current] || finished) return;
+          answers[current] = index;
+          renderQuestion();
+        });
+        optionsBox.append(button);
+      });
+
+      const explainBox = $("explainBox");
+      const statusNote = $("statusNote");
+      const confirmBtn = $("confirmBtn");
+      explainBox.classList.add("hidden");
+      explainBox.replaceChildren();
+      if (confirmed[current]) {
+        const isCorrect = answers[current] === question.answer;
+        explainBox.className = `explain-box ${isCorrect ? "good" : "bad"}`;
+        const heading = document.createElement("b");
+        heading.textContent = isCorrect ? "إجابة صحيحة!" : "إجابة غير صحيحة";
+        const detail = document.createElement("span");
+        detail.textContent = question.explanation;
+        explainBox.append(heading, detail);
+        explainBox.classList.remove("hidden");
+        statusNote.textContent = "تم تأكيد إجابتك، لا يمكن تغييرها.";
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "✓ تم التأكيد";
+      } else {
+        statusNote.textContent = answers[current] === null ? "اختر إجابة ثم اضغط تأكيد." : "";
+        confirmBtn.disabled = answers[current] === null;
+        confirmBtn.textContent = "✓ تأكيد الإجابة";
+      }
+    }
+
+    function updateTimer() {
+      const minutes = Math.floor(remaining / 60);
+      const seconds = remaining % 60;
+      timerText.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      timerBox.classList.toggle("danger", remaining <= 60);
+      if (remaining <= 0) {
+        finishExam();
+        return;
+      }
+      remaining -= 1;
+    }
+
+    function saveHistory(score) {
+      const history = getHistory();
+      const attempt = {
+        name: studentName,
+        score,
+        total: questions.length,
+        date: new Date().toLocaleString("ar-EG")
+      };
+      history.push(attempt);
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+      } catch (error) {
+        $("resultMsg").textContent += " تعذر حفظ المحاولة في هذا المتصفح.";
+      }
+    }
+
+    function finishExam() {
+      if (finished) return;
+      finished = true;
+      clearInterval(timerId);
+      timerId = null;
+      timerBox.classList.add("hidden");
+      const score = questions.reduce((sum, question, index) => sum + (answers[index] === question.answer ? 1 : 0), 0);
+      $("studentLabel").textContent = `الطالب: ${studentName}`;
+      $("finalScore").textContent = `${score} / ${questions.length}`;
+      $("resultMsg").textContent = score >= 16 ? "ممتاز! مستواك رائع 👏" : score >= 10 ? "أداء جيد، واصل المراجعة والتدريب." : "لا بأس، راجع الإجابات وحاول مرة أخرى.";
+      saveHistory(score);
+
+      const reviewList = $("reviewList");
+      reviewList.replaceChildren();
+      questions.forEach((question, index) => {
+        const correct = answers[index] === question.answer;
+        const item = document.createElement("article");
+        item.className = `review-item ${correct ? "ok" : "bad"}`;
+        const title = document.createElement("div");
+        title.className = "r-q";
+        title.textContent = `${index + 1}. ${question.q}`;
+        const answer = document.createElement("div");
+        answer.className = "r-ans";
+        const result = document.createElement("span");
+        result.className = correct ? "tag-ok" : "tag-bad";
+        result.textContent = correct ? "إجابة صحيحة" : "إجابة غير صحيحة";
+        answer.append(result, document.createElement("br"));
+        const picked = document.createElement("span");
+        picked.textContent = `إجابتك: ${answers[index] === null ? "لم تتم الإجابة" : question.options[answers[index]]}`;
+        const expected = document.createElement("span");
+        expected.textContent = `الإجابة الصحيحة: ${question.options[question.answer]}`;
+        answer.append(picked, document.createElement("br"), expected, document.createElement("br"));
+        const explanation = document.createElement("span");
+        explanation.textContent = `التوضيح: ${question.explanation}`;
+        answer.append(explanation);
+        item.append(title, answer);
+        reviewList.append(item);
+      });
+      showScreen($("resultScreen"));
+    }
+
+    function showProgressScreen() {
+      const history = getHistory();
+      showScreen($("progressScreen"));
+      const list = $("progressList");
+      list.replaceChildren();
+      if (history.length === 0) {
+        $("progressSummary").textContent = "لسه مفيش محاولات. ابدأ أول امتحان دلوقتي!";
+        return;
+      }
+      const validHistory = history.filter(item => item && Number.isFinite(item.score) && Number.isFinite(item.total) && item.total > 0);
+      if (validHistory.length === 0) {
+        $("progressSummary").textContent = "لا توجد محاولات محفوظة صالحة للعرض.";
+        return;
+      }
+      const first = validHistory[0];
+      const last = validHistory[validHistory.length - 1];
+      const diff = last.score / last.total - first.score / first.total;
+      const progressMessage = diff > 0 ? "📈 بتتحسن، كمل!" : diff < 0 ? "📉 راجع أخطاءك وحاول تاني!" : "💪 حافظ على مستواك وواصل التدريب!";
+      $("progressSummary").textContent = `عملت ${validHistory.length} محاولة. أول درجة: ${first.score}/${first.total} - آخر درجة: ${last.score}/${last.total} ${progressMessage}`;
+      validHistory.slice().reverse().forEach((attempt, index) => {
+        const item = document.createElement("article");
+        item.className = "progress-item";
+        const heading = document.createElement("div");
+        heading.textContent = `${attempt.name || "طالب"} — ${attempt.score}/${attempt.total}`;
+        const date = document.createElement("div");
+        date.style.color = "var(--muted)";
+        date.style.fontSize = "0.82rem";
+        date.textContent = attempt.date || "";
+        const barBg = document.createElement("div");
+        barBg.className = "bar-bg";
+        barBg.setAttribute("role", "progressbar");
+        barBg.setAttribute("aria-label", `درجة المحاولة ${validHistory.length - index}`);
+        barBg.setAttribute("aria-valuemin", "0");
+        barBg.setAttribute("aria-valuemax", String(attempt.total));
+        barBg.setAttribute("aria-valuenow", String(attempt.score));
+        const bar = document.createElement("div");
+        bar.className = "bar-fill";
+        bar.style.width = `${Math.max(0, Math.min(100, (attempt.score / attempt.total) * 100))}%`;
+        barBg.append(bar);
+        item.append(heading, date, barBg);
+        list.append(item);
+      });
+    }
+
+    function beginExam() {
+      const name = $("studentName").value.trim();
+      if (!name) {
+        $("nameError").textContent = "من فضلك اكتب اسمك قبل بدء الامتحان.";
+        $("studentName").focus();
+        return;
+      }
+      studentName = name;
+      $("nameError").textContent = "";
+      current = 0;
+      answers = Array(questions.length).fill(null);
+      confirmed = Array(questions.length).fill(false);
+      remaining = TOTAL_SECONDS;
+      finished = false;
+      timerBox.classList.remove("hidden");
+      updateTimer();
+      showScreen($("examScreen"));
+      renderQuestion();
+      timerId = setInterval(updateTimer, 1000);
+    }
+
+    $("startBtn").addEventListener("click", beginExam);
+    $("studentName").addEventListener("keydown", event => {
+      if (event.key === "Enter") beginExam();
+    });
+    $("studentName").addEventListener("input", () => { $("nameError").textContent = ""; });
+    $("progressBtn").addEventListener("click", showProgressScreen);
+    $("backFromProgress").addEventListener("click", () => showScreen($("startScreen")));
+    $("clearProgress").addEventListener("click", () => {
+      if (!getHistory().length) return;
+      if (window.confirm("هل تريد مسح سجل النتائج بالكامل؟")) {
+        try {
+          localStorage.removeItem(HISTORY_KEY);
+          showProgressScreen();
+        } catch (error) {
+          console.error("تعذر مسح سجل النتائج المحفوظ.", error);
+          $("progressSummary").textContent = "تعذر مسح سجل النتائج. حاول مرة أخرى.";
+        }
+      }
+    });
+    $("prevBtn").addEventListener("click", () => {
+      if (current > 0) { current -= 1; renderQuestion(); }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      if (current < questions.length - 1) { current += 1; renderQuestion(); }
+    });
+    $("confirmBtn").addEventListener("click", () => {
+      if (answers[current] === null || confirmed[current] || finished) return;
+      confirmed[current] = true;
+      renderQuestion();
+    });
+    $("finishBtn").addEventListener("click", () => {
+      const unanswered = answers.filter(answer => answer === null).length;
+      $("modalMsg").textContent = unanswered
+        ? `لديك ${unanswered} سؤال بدون إجابة. هل تريد إنهاء الامتحان وعرض النتيجة؟`
+        : "هل أنت متأكد من إنهاء الامتحان وعرض النتيجة؟";
+      $("finishModal").classList.remove("hidden");
+      $("confirmFinishBtn").focus();
+    });
+    $("confirmFinishBtn").addEventListener("click", () => {
+      $("finishModal").classList.add("hidden");
+      finishExam();
+    });
+    $("cancelFinishBtn").addEventListener("click", () => {
+      $("finishModal").classList.add("hidden");
+      $("finishBtn").focus();
+    });
+    $("finishModal").addEventListener("click", event => {
+      if (event.target === $("finishModal")) $("finishModal").classList.add("hidden");
+    });
+    $("goProgressFromResult").addEventListener("click", showProgressScreen);
+    $("newExamBtn").addEventListener("click", () => {
+      $("studentName").value = studentName;
+      showScreen($("startScreen"));
+      $("studentName").focus();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !$("finishModal").classList.contains("hidden")) {
+        $("finishModal").classList.add("hidden");
+        $("finishBtn").focus();
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
