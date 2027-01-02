@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAHMOUD INFINITY</title>
+<title>MAHMOUD INFINITY v4.12</title>
 <style>
 :root{--bg:#070b14;--card:rgba(17,25,45,.96);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--accent2:#818cf8;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;--border:rgba(148,163,184,.22)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -17,13 +17,14 @@ button,input{font:inherit}.container{max-width:780px;margin:auto}.brand-bar{disp
 <button type="button" class="btn btn-secondary" id="testSoundBtn">🔊 جرب الصوت هنا الأول</button>
 <p id="soundStatus" style="text-align:center;color:var(--muted);margin-top:6px">دوس جرب الصوت عشان تتأكد</p>
 <button type="button" class="btn btn-secondary" id="soundBtn">🔊 الصوت: شغال</button>
-<header class="brand-bar"><div class="brand"><div class="logo">∞</div><div><div><span class="brand-title">MAHMOUD INFINITY</span><span class="version-badge">v4.2</span></div><div class="brand-sub">امتحانات MAHMOUD INFINITY</div></div></div><div class="timer-box hidden" id="timerBox"><span>⏱</span><span id="timerText">60:00</span></div></header>
-<section class="card start-screen" id="homeScreen"><h1>أهلاً بيك في MAHMOUD INFINITY</h1><p>اختر الامتحان الذي تريد البدء به</p><div class="input-wrap"><label for="studentName">اسم الطالب (إجباري - مش هيدخلك من غيره):</label><input type="text" id="studentName" placeholder="اكتب اسمك بالكامل..." maxlength="40" autocomplete="name"></div><div id="nameError" style="color:var(--bad);font-size:.82rem;margin-bottom:14px;min-height:18px"></div><div class="exams-grid" id="examsGrid"></div><button type="button" class="btn btn-secondary" id="progressBtn">📊 تقدمي - شوف درجاتك القديمة</button><p style="margin-top:14px;font-size:.78rem;color:var(--muted)">MAHMOUD INFINITY • v4.2 • الامتحانات متاحة</p></section>
+<header class="brand-bar"><div class="brand"><div class="logo">∞</div><div><div><span class="brand-title">MAHMOUD INFINITY</span><span class="version-badge">v4.12</span></div><div class="brand-sub">امتحانات MAHMOUD INFINITY</div></div></div><div class="timer-box hidden" id="timerBox"><span>⏱</span><span id="timerText">60:00</span></div></header>
+<section class="card start-screen" id="homeScreen"><h1>أهلاً بيك في MAHMOUD INFINITY</h1><p>اختر الامتحان الذي تريد البدء به</p><div class="input-wrap"><label for="studentName">اسم الطالب (إجباري - مش هيدخلك من غيره):</label><input type="text" id="studentName" placeholder="اكتب اسمك بالكامل..." maxlength="40" autocomplete="name"></div><div id="nameError" style="color:var(--bad);font-size:.82rem;margin-bottom:14px;min-height:18px"></div><div class="exams-grid" id="examsGrid"></div><button type="button" class="btn btn-secondary" id="progressBtn">📊 تقدمي - شوف درجاتك القديمة</button><p style="margin-top:14px;font-size:.78rem;color:var(--muted)">MAHMOUD INFINITY • v4.12 • الامتحانات متاحة</p></section>
 <section class="card hidden" id="progressScreen"><h2 style="text-align:center;margin-bottom:6px">📊 تقدمي</h2><p id="progressSummary" style="text-align:center;color:var(--muted);margin-bottom:16px"></p><div id="progressList"></div><button type="button" class="btn btn-prev" id="backFromProgress" style="margin-top:12px">العودة للواجهة</button></section>
 <main class="card hidden" id="examScreen"><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div><div class="meta-row"><span id="qCounter"></span><span id="confirmedCounter"></span></div><div class="q-badge" id="qBadge"></div><div class="q-text" id="qText"></div><button type="button" class="btn btn-secondary" id="readQuestionBtn">🔊 اسمع السؤال بصوت</button><div class="options" id="optionsBox"></div><div id="ecoPalette" class="eco-palette hidden"></div><div id="explainBox" class="explain-box hidden"></div><div class="status-note" id="statusNote"></div><div class="controls"><button type="button" class="btn btn-prev" id="prevBtn">❮ السابق</button><button type="button" class="btn btn-next" id="nextBtn">التالي ❯</button><button type="button" class="btn btn-confirm" id="confirmBtn">✓ تأكيد الإجابة</button><button type="button" class="btn btn-finish" id="finishBtn">إنهاء الامتحان</button></div></main>
 <section class="card hidden" id="resultScreen"><div class="result-head"><h2>نتيجة الامتحان النهائية</h2><p id="studentLabel" style="color:var(--muted);margin-top:4px"></p><div class="score-big" id="finalScore"></div><p id="resultMsg" style="font-weight:600"></p><p id="attemptStatusNote" style="font-size:.85rem;margin-top:8px"></p></div><div style="text-align:center;margin:14px 0"><button type="button" class="btn btn-secondary" id="goProgressFromResult" style="margin:0 auto">📊 شوف تقدمك</button><button type="button" class="btn btn-primary" id="backHomeFromResult" style="margin-top:10px">🏠 العودة للواجهة</button></div><div class="review-list" id="reviewList"></div><section id="studyCardsSection" class="hidden"><h3 style="text-align:right;margin:20px 0 10px;color:var(--accent)">البطاقات التعليمية المتدرجة</h3><div id="studyDeckPills" class="study-deck-pills"></div><div class="study-card" id="studyCard"><div id="studyCardLabel" class="study-card-label"></div><div id="studyCardContent"></div><div id="studyCardHint" class="study-card-hint hidden"></div></div><div class="study-card-actions"><button type="button" class="btn btn-secondary" id="studyHintBtn">💡 تلميح</button><button type="button" class="btn btn-primary" id="studyFlipBtn">اقلب البطاقة</button><button type="button" class="btn btn-confirm" id="studyKnowBtn">فهمتها ✓</button></div><div class="controls"><button type="button" class="btn btn-prev" id="studyPrevBtn">❮ السابق</button><button type="button" class="btn btn-next" id="studyNextBtn">التالي ❯</button></div></section></section>
 </div>
 <div class="modal-backdrop hidden" id="finishModal"><div class="modal-box"><h3 style="margin-bottom:8px">تأكيد إنهاء الامتحان</h3><p id="modalMsg" style="color:var(--muted);font-size:.95rem"></p><div class="modal-actions"><button type="button" class="btn btn-finish" id="confirmFinishBtn">نعم، إنهاء الامتحان</button><button type="button" class="btn btn-prev" id="cancelFinishBtn">العودة</button></div></div></div>
+<script src="business-analytics-questions.js"></script>
 <script>
 (()=> {
 "use strict";
@@ -117,6 +118,18 @@ const EXAMS=[
 {type:"اختر الإجابة الصحيحة",q:"من أهم القضايا التي يهتم بها الاقتصاد الكلي:",options:["توازن المستهلك","توازن المنتج","توازن المستهلك وتوازن المنتج معاً","لا شيء مما سبق"],answer:3,explanation:"لا شيء مما سبق — لأن توازن المستهلك والمنتج من موضوعات الاقتصاد الجزئي."}
 ]}
 ];
+EXAMS.forEach(exam=>{
+  if(exam.id==="eco102"||exam.id==="micro-platform-full") exam.visible=false;
+});
+EXAMS.push({
+  id:"business-analytics",
+  title:"امتحان تحليلات الأعمال الشامل",
+  desc:"20 سؤالًا • الاختبار الكامل أو اختبار سريع من 10 أسئلة عشوائية • 25 دقيقة",
+  time:25,
+  openType:"always",
+  quickQuestionCount:10,
+  questions:window.BUSINESS_ANALYTICS_QUESTIONS
+});
 const $=id=>document.getElementById(id), screens=[$("homeScreen"),$("progressScreen"),$("examScreen"),$("resultScreen")];
 let history=readHistory(),attemptStore=readAttempts(),currentExam=null,answers=[],confirmed=[],index=0,student="",timer=null,remaining=0,lastResult=null,studyDeckIndex=0,studyCardIndex=0,studyFlipped=false,studyMastered=[];
 function readHistory(){try{const value=JSON.parse(localStorage.getItem(HISTORY_KEY)||"{}");return value&&typeof value==="object"?value:{}}catch(error){console.error("تعذر قراءة سجل الدرجات",error);return {}}}
@@ -128,8 +141,6 @@ function getAttempts(examId,name){const key=attemptKey(examId,name);return Array
 function shuffledQuestions(exam){const copy=[...exam.questions];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
 function showScreen(target){screens.forEach(s=>s.classList.toggle("hidden",s!==target));$("timerBox").classList.toggle("hidden",target!==$("examScreen"))}
 function examStatus(exam){return{state:"open",label:"متاح الآن"}}
-function renderExams(){const grid=$("examsGrid");grid.replaceChildren();student=$("studentName").value.trim();if(EXAMS.length===0){const empty=document.createElement("p");empty.textContent="لا توجد امتحانات متاحة حاليًا";empty.style.cssText="text-align:center;color:var(--muted);margin:18px 0";grid.append(empty);return}EXAMS.filter(exam=>exam.visible!==false).forEach(exam=>{const attempts=student?getAttempts(exam.id,student):[];const remainingAttempts=MAX_ATTEMPTS-attempts.length;const exhausted=student&&remainingAttempts<=0;const status=examStatus(exam),card=document.createElement("div");card.className=`exam-card ${exhausted?"attempt-exhausted":""}`;const detail=document.createElement("div"),heading=document.createElement("h3"),description=document.createElement("p"),summary=document.createElement("div"),tag=document.createElement("span"),button=document.createElement("button");heading.textContent=exam.title;description.textContent=exam.desc;summary.className="attempt-summary";summary.innerHTML=student?`<span>المحاولات: ${attempts.length}/${MAX_ATTEMPTS}</span><span>${exhausted?"استنفدت المحاولات":`متبقي ${remainingAttempts} محاولة`}</span>`:"<span>المحاولات: 0/3</span><span>اكتب اسمك لبدء المحاولات</span>";tag.className=exhausted?"tag done-tag":"tag open-tag";tag.textContent=exhausted?"محاولات مستنفدة":status.label;detail.append(heading,description,summary);button.type="button";button.className="btn btn-primary";button.textContent=exhausted?"عرض محاولاتي":"ابدأ الامتحان";button.disabled=false;button.addEventListener("click",()=>exhausted?showAttemptHistory(exam):startExam(exam));card.append(detail,tag,button);grid.append(card)})}
-function startExam(exam){student=$("studentName").value.trim();if(!student){$("nameError").textContent="اكتب اسمك الأول عشان تبدأ الامتحان."; $("studentName").focus();return}$("nameError").textContent="";const attempts=getAttempts(exam.id,student);if(attempts.length>=MAX_ATTEMPTS){showAttemptHistory(exam);return}currentExam={...exam,questions:shuffledQuestions(exam)};answers=Array(currentExam.questions.length).fill(null);confirmed=Array(currentExam.questions.length).fill(false);index=0;remaining=currentExam.time*60;showScreen($("examScreen"));renderQuestion();updateTimer();clearInterval(timer);timer=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timer);finishExam(true)}},1000)}
 function updateTimer(){const mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("timerText").textContent=`${mm}:${ss}`;$("timerBox").classList.toggle("danger",remaining<=60)}
 function renderQuestion(){const question=currentExam.questions[index];$("qCounter").textContent=`السؤال ${index+1} من ${currentExam.questions.length}`;$("confirmedCounter").textContent=`تم تأكيد: ${confirmed.filter(Boolean).length}`;$("qBadge").textContent=question.type||`سؤال ${index+1}`;$("qText").textContent=question.q;$("progressBar").style.width=`${((index+1)/currentExam.questions.length)*100}%`;const box=$("optionsBox");box.replaceChildren();question.options.forEach((option,i)=>{const button=document.createElement("button");button.type="button";button.className=`option-btn ${answers[index]===i?"selected":""}`;button.disabled=confirmed[index];const letter=document.createElement("span"),text=document.createElement("span");letter.className="opt-letter";letter.textContent=currentExam.id==="eco102"||currentExam.id==="micro-platform-full"?i+1:LETTERS[i];text.textContent=option;button.append(letter,text);button.addEventListener("click",()=>{answers[index]=i;renderQuestion()});box.append(button)});const palette=$("ecoPalette");palette.replaceChildren();if(currentExam.id==="eco102"||currentExam.id==="micro-platform-full"){palette.classList.remove("hidden");currentExam.questions.forEach((_,i)=>{const dot=document.createElement("button");dot.type="button";dot.textContent=i+1;if(i===index)dot.className="active";else if(confirmed[i])dot.className="confirmed";dot.addEventListener("click",()=>{index=i;renderQuestion()});palette.append(dot)})}else palette.classList.add("hidden");const explanation=$("explainBox");if(confirmed[index]){const correct=answers[index]===question.answer;explanation.className=`explain-box ${correct?"good":"bad"}`;explanation.innerHTML=`<b>${correct?"إجابة صحيحة ✓":"إجابة غير صحيحة"}</b>${escapeHtml(question.explanation)}`}else explanation.className="explain-box hidden";$("statusNote").textContent=confirmed[index]?"تم تسجيل إجابتك ولا يمكن تعديلها.":"";$("prevBtn").disabled=index===0;$("nextBtn").disabled=index===currentExam.questions.length-1;$("confirmBtn").disabled=confirmed[index]||answers[index]===null}
 function escapeHtml(value){const el=document.createElement("div");el.textContent=value;return el.innerHTML}
@@ -141,6 +152,162 @@ function showAttemptHistory(exam){student=$("studentName").value.trim();const at
 function showProgress(){history=readHistory();attemptStore=readAttempts();student=$("studentName").value.trim();const entries=Object.values(history).filter(result=>result&&typeof result==="object");$("progressSummary").textContent=entries.length?`لديك ${entries.length} نتيجة قديمة محفوظة.`:"لا توجد نتائج قديمة محفوظة.";const list=$("progressList");list.replaceChildren();entries.forEach(result=>{const item=document.createElement("div");item.className="progress-item";const title=document.createElement("strong"),info=document.createElement("div");title.textContent=result.title||"امتحان سابق";info.textContent=`الطالب: ${result.student||"غير محدد"} • الدرجة: ${result.score} / ${result.total}${result.completedAt?` • ${new Date(result.completedAt).toLocaleDateString("ar-EG")}`:""}`;item.append(title,info);if(Number.isFinite(result.score)&&Number.isFinite(result.total)&&result.total>0){const bar=document.createElement("div"),fill=document.createElement("div");bar.className="bar-bg";fill.className="bar-fill";fill.style.width=`${(result.score/result.total)*100}%`;bar.append(fill);item.append(bar)}list.append(item)});if(student){EXAMS.forEach(exam=>{const attempts=getAttempts(exam.id,student);if(!attempts.length)return;const item=document.createElement("div");item.className="progress-item";const best=Math.max(...attempts.map(a=>a.score));const latest=attempts[attempts.length-1];item.innerHTML=`<strong>${exam.title}</strong><div>محاولاتك: ${attempts.length}/${MAX_ATTEMPTS} • أفضل درجة: ${best}/${exam.questions.length} • أحدث درجة: ${latest.score}/${latest.total}</div><div class="attempt-list"></div>`;const rows=item.querySelector(".attempt-list");attempts.forEach((attempt,i)=>{const row=document.createElement("div");row.className="attempt-row";row.innerHTML=`<span>محاولة ${i+1}</span><span>${attempt.score}/${attempt.total}</span><span>${new Date(attempt.completedAt).toLocaleString("ar-EG")}</span>`;rows.append(row)});list.append(item)});}showScreen($("progressScreen"))}
 $("prevBtn").addEventListener("click",()=>{if(index>0){index--;renderQuestion()}});$("nextBtn").addEventListener("click",()=>{if(index<currentExam.questions.length-1){index++;renderQuestion()}});$("confirmBtn").addEventListener("click",()=>{if(answers[index]!==null){confirmed[index]=true;renderQuestion()}});$("finishBtn").addEventListener("click",openFinishModal);$("confirmFinishBtn").addEventListener("click",()=>finishExam(false));$("cancelFinishBtn").addEventListener("click",()=>$("finishModal").classList.add("hidden"));$("progressBtn").addEventListener("click",showProgress);$("backFromProgress").addEventListener("click",()=>{renderExams();showScreen($("homeScreen"))});$("goProgressFromResult").addEventListener("click",showProgress);$("backHomeFromResult").addEventListener("click",()=>{renderExams();showScreen($("homeScreen"))});$("studentName").addEventListener("input",()=>{$("nameError").textContent="";renderExams()});
 $("studyFlipBtn").addEventListener("click",()=>{studyFlipped=!studyFlipped;renderStudyCard()});$("studyHintBtn").addEventListener("click",()=>$("studyCardHint").classList.toggle("hidden"));$("studyPrevBtn").addEventListener("click",()=>{if(studyCardIndex>0){studyCardIndex--;studyFlipped=false;renderStudyCard()}});$("studyNextBtn").addEventListener("click",()=>{if(studyCardIndex<currentExam.studyDecks[studyDeckIndex].cards.length-1){studyCardIndex++;studyFlipped=false;renderStudyCard()}});$("studyKnowBtn").addEventListener("click",()=>{studyMastered[studyDeckIndex][studyCardIndex]=!studyMastered[studyDeckIndex][studyCardIndex];renderStudyCard()});
+const shuffleAllQuestions=shuffledQuestions;
+let renderExams,startExam;
+shuffledQuestions=function(exam,count=exam.questions.length){
+  return shuffleAllQuestions(exam).slice(0,count).map(question=>({
+    ...question,
+    explanation:question.explanation??question.exp
+  }));
+};
+renderExams=function(){
+  const grid=$("examsGrid");
+  grid.replaceChildren();
+  student=$("studentName").value.trim();
+  EXAMS.filter(exam=>exam.visible!==false).forEach(exam=>{
+    const attempts=student?getAttempts(exam.id,student):[];
+    const exhausted=Boolean(student&&attempts.length>=MAX_ATTEMPTS);
+    const card=document.createElement("div");
+    card.className=`exam-card ${exhausted?"attempt-exhausted":""}`;
+    const detail=document.createElement("div");
+    const heading=document.createElement("h3");
+    const description=document.createElement("p");
+    const summary=document.createElement("div");
+    const tag=document.createElement("span");
+    const actions=document.createElement("div");
+    heading.textContent=exam.title;
+    description.textContent=exam.desc;
+    summary.className="attempt-summary";
+    summary.textContent=student
+      ?`المحاولات: ${attempts.length}/${MAX_ATTEMPTS} • ${exhausted?"استنفدت المحاولات":`متبقي ${MAX_ATTEMPTS-attempts.length} محاولة`}`
+      :"اكتب اسمك لبدء المحاولات • 0/3";
+    tag.className=exhausted?"tag done-tag":"tag open-tag";
+    tag.textContent=exhausted?"محاولات مستنفدة":examStatus(exam).label;
+    detail.append(heading,description,summary);
+    actions.style.cssText="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end";
+    if(exhausted){
+      const historyButton=document.createElement("button");
+      historyButton.type="button";
+      historyButton.className="btn btn-secondary";
+      historyButton.textContent="عرض محاولاتي";
+      historyButton.addEventListener("click",()=>showAttemptHistory(exam));
+      actions.append(historyButton);
+    }else{
+      [
+        {mode:"full",label:"الاختبار الكامل (20 سؤالًا)",className:"btn btn-primary"},
+        {mode:"quick",label:"اختبار سريع (10 أسئلة عشوائية)",className:"btn btn-secondary"}
+      ].forEach(option=>{
+        const button=document.createElement("button");
+        button.type="button";
+        button.className=option.className;
+        button.textContent=option.label;
+        button.addEventListener("click",()=>startExam(exam,option.mode));
+        actions.append(button);
+      });
+    }
+    card.append(detail,tag,actions);
+    grid.append(card);
+  });
+};
+startExam=function(exam,mode="full"){
+  student=$("studentName").value.trim();
+  if(!student){
+    $("nameError").textContent="اكتب اسمك الأول عشان تبدأ الامتحان.";
+    $("studentName").focus();
+    return;
+  }
+  $("nameError").textContent="";
+  const attempts=getAttempts(exam.id,student);
+  if(attempts.length>=MAX_ATTEMPTS){
+    showAttemptHistory(exam);
+    return;
+  }
+  const questionCount=mode==="quick"?exam.quickQuestionCount:exam.questions.length;
+  currentExam={...exam,mode,questions:shuffledQuestions(exam,questionCount)};
+  answers=Array(currentExam.questions.length).fill(null);
+  confirmed=Array(currentExam.questions.length).fill(false);
+  index=0;
+  remaining=currentExam.time*60;
+  showScreen($("examScreen"));
+  renderQuestion();
+  updateTimer();
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    remaining--;
+    updateTimer();
+    if(remaining<=0){
+      clearInterval(timer);
+      finishExam(true);
+    }
+  },1000);
+};
+const renderQuestionWithOriginal=renderQuestion;
+renderQuestion=function(){
+  renderQuestionWithOriginal();
+  if(currentExam?.id==="business-analytics"){
+    const question=currentExam.questions[index];
+    $("qBadge").textContent=`${question.topic} • ${question.type}`;
+  }
+};
+const renderResultWithOriginal=renderResult;
+renderResult=function(exam,result){
+  renderResultWithOriginal(exam,result);
+  if(exam.id==="business-analytics"){
+    const pct=Math.round(result.score/result.total*100);
+    $("resultMsg").textContent=pct>=90
+      ?"ممتاز جدًا! أداء رائع في تحليلات الأعمال."
+      :pct>=75
+        ?"نتيجة قوية؛ راجع الإجابات الخاطئة."
+        :pct>=60
+          ?"نتيجة جيدة؛ راجع الشروحات لتحسين مستواك."
+          :"راجع الأسئلة والشروحات ثم حاول مرة أخرى.";
+    $("studentLabel").textContent+=` • ${result.total===10?"الاختبار السريع":"الاختبار الكامل"}`;
+  }
+};
+const finishExamWithOriginal=finishExam;
+finishExam=function(timeout=false){
+  const isBusinessAnalytics=currentExam?.id==="business-analytics";
+  const mode=currentExam?.mode;
+  finishExamWithOriginal(timeout);
+  if(isBusinessAnalytics){
+    const attempts=getAttempts(currentExam.id,student);
+    attempts[attempts.length-1].mode=mode;
+    if(history[currentExam.id]) history[currentExam.id].mode=mode;
+    saveAttempts();
+    saveHistory();
+  }
+};
+const showAttemptHistoryWithOriginal=showAttemptHistory;
+showAttemptHistory=function(exam){
+  showAttemptHistoryWithOriginal(exam);
+  const attempts=getAttempts(exam.id,$("studentName").value.trim());
+  if(attempts.length){
+    const best=attempts.reduce((current,candidate)=>
+      candidate.score/candidate.total>current.score/current.total?candidate:current
+    );
+    const stats=$("progressList").firstElementChild;
+    stats.children[1].textContent=`أفضل درجة: ${best.score}/${best.total}`;
+    const latest=attempts[attempts.length-1];
+    stats.children[2].textContent=`أحدث درجة: ${latest.score}/${latest.total}`;
+  }
+};
+const showProgressWithOriginal=showProgress;
+showProgress=function(){
+  showProgressWithOriginal();
+  if(!student) return;
+  EXAMS.forEach(exam=>{
+    const attempts=getAttempts(exam.id,student);
+    if(!attempts.length) return;
+    const item=[...$("progressList").querySelectorAll(".progress-item")]
+      .find(entry=>entry.querySelector("strong")?.textContent===exam.title);
+    if(!item) return;
+    const best=attempts.reduce((current,candidate)=>
+      candidate.score/candidate.total>current.score/current.total?candidate:current
+    );
+    const latest=attempts[attempts.length-1];
+    item.children[1].textContent=`محاولاتك: ${attempts.length}/${MAX_ATTEMPTS} • أفضل درجة: ${best.score}/${best.total} • أحدث درجة: ${latest.score}/${latest.total}`;
+  });
+};
 renderExams();
 })();
 </script>
